@@ -78,7 +78,8 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .tape-track { display: flex; width: max-content; animation: tape 28s linear infinite; padding: .5rem 0; }
 .tape-segment { display: flex; flex: none; min-width: 105vw; justify-content: space-around; align-items: center; gap: 1.25rem; padding-inline-end: 1.25rem; }
 .tape-track[data-paused="true"] { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .tape-control { display: none; } }
+.tape-reduced-control { display: none; }
+@media (prefers-reduced-motion: reduce) { .tape-control { display: none; } .tape-reduced-control { display: flex; } }
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* textura de grão sutil (só preto/branco) */
@@ -92,7 +93,7 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .rise, .tape-track { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rise, .tape-track:not([data-play-reduced="true"]) { animation: none; } * { transition: none !important; } }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }

@@ -55,6 +55,7 @@ export default function Home() {
         <div className="min-w-0">
           <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo">explorar</span> hoje?</h1>
           <div className="mt-6 max-w-2xl"><SearchBox /></div>
+          <Link href="/guia/" className="mt-4 inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-roxo">✦ Guia com IA — encontre por onde começar</Link>
         </div>
         {daily && (
           <div>
@@ -64,7 +65,7 @@ export default function Home() {
         )}
       </section>
 
-      {tapeWords.length > 0 && <Tape words={tapeWords} />}
+      <Tape words={tapeWords.length ? tapeWords : ["Sem feed infinito", "Sem autoplay", "Sem cadastro", "Só conteúdo real"]} />
 
       {inProgress.length > 0 && (
         <section aria-label="Em andamento">
