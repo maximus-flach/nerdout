@@ -89,7 +89,7 @@ export function Onboarding() {
           </h1>
           <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-white/80 md:text-[19px]">
             Diga do que você curte, de <b className="text-white">qualquer assunto</b>. O NerdOut monta um <b className="text-white">Kit de Início</b> com
-            leitura, vídeo, livro, filme, podcast e uma coisa para fazer <b className="text-white">longe da tela</b>.
+            vídeos, livros, filmes, séries, jogos, podcasts e desafios para fazer <b className="text-white">longe da tela</b>.
           </p>
           <Tape words={["Sem feed infinito", "Sem autoplay", "Sem cadastro", "Só conteúdo real"]} className="my-8" />
           <p className="label mb-3 text-white/70">Qual a sua idade?</p>

@@ -42,8 +42,8 @@ export function Tape({ words, className = "" }: { words: string[]; className?: s
 
 export function SectionTitle({ n, children, sub, action }: { n?: string; children: React.ReactNode; sub?: string; action?: React.ReactNode }) {
   return (
-    <div className="mb-4 flex items-end justify-between gap-4">
-      <div>
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+      <div className="min-w-0">
         <div className="flex items-baseline gap-3">
           {n && <span className="label text-roxo">{n}</span>}
           <h2 className="display text-[30px] md:text-[38px]">{children}</h2>

@@ -1,16 +1,14 @@
 "use client";
 /**
- * Motor de "temas abertos": monta um Kit de Início para QUALQUER assunto, direto do navegador,
- * usando só fontes abertas e verificáveis (sem IA inventando nada):
- *   Wikipedia PT (resumo + temas relacionados) · Wikidata (filmes/séries/docs/jogos sobre o tema)
- *   Open Library (livros mais editados sobre o assunto) · iTunes (podcasts no Brasil)
- * Tudo vira cache no aparelho por 7 dias.
+ * Motor de "temas abertos": monta um kit para QUALQUER assunto, direto do navegador, só com fontes abertas
+ * e verificáveis (nada inventado por IA). Separa por tipo, como os kits da curadoria:
+ *   Leitura (Wikipedia PT) · Vídeos/canais (do kit da curadoria mais próximo + busca no YouTube)
+ *   Livros (Apple Books Brasil, em português) · Filmes/séries/docs/jogos (Wikidata "tema principal" + pôster da Wikipedia)
+ *   Podcasts (Apple Podcasts Brasil) · Mão na massa (atividades da curadoria + desafios do tema)
+ * Cache no aparelho por 7 dias.
  */
-import type { Item, Kind } from "./catalog";
-import { norm } from "./catalog";
+import { ITEMS, getItem, norm, searchInterests, type Item, type Kind, type Section } from "./catalog";
 
-export type TopicRole = "start" | "deepen" | "offline";
-export interface TopicItem extends Item { role: TopicRole }
 export interface TopicKit {
   title: string;
   qid?: string;
@@ -19,13 +17,14 @@ export interface TopicKit {
   url: string;
   related: string[];
   alternatives: string[];
-  items: TopicItem[];
+  sections: Partial<Record<Section | "read", Item[]>>;
+  nearest?: string; // slug do kit da curadoria mais próximo
   fetchedAt: number;
   adult?: boolean;
 }
 
 const TTL = 7 * 24 * 3600 * 1000;
-const CK = (t: string) => `nerdout:tema2:${norm(t)}`;
+const CK = (t: string) => `nerdout:tema3:${norm(t)}`;
 const enc = encodeURIComponent;
 
 async function j<T = unknown>(url: string, ms = 12000): Promise<T | null> {
@@ -45,9 +44,11 @@ async function j<T = unknown>(url: string, ms = 12000): Promise<T | null> {
 /** termos que tornam um tema impróprio para menores (filtro conservador) */
 const ADULT = /\b(sexo|sexual|pornogra|er[oó]tic|prostitu|nudez|bdsm|fetich|drogas? il[ií]citas|coca[ií]na|hero[ií]na|suic[ií]d)/i;
 export const isAdultText = (s: string) => ADULT.test(s);
-
-const SPORTS_GENRES = /esporte|futebol|basquete|beisebol|hóquei|sports|football/i;
 const NOISE = /^(Lista d|Anexo:|Campeonato .* de \d{4}|Grande Prêmio .* de \d{4}|Temporada |\d{4} )/;
+const PT_WORDS = /\b(que|não|uma|para|com|como|mais|dos|das|pelo|pela|você|também|livro|história)\b|ção|ões/gi;
+const EN_WORDS = /\b(the|and|with|from|this|that|book|which|their|your)\b/gi;
+const isPt = (s: string) => (s.match(PT_WORDS)?.length ?? 0) > (s.match(EN_WORDS)?.length ?? 0);
+const stripHtml = (s?: string) => (s ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 interface WikiSearch { query?: { search: { title: string }[] } }
 interface WikiSummary { title: string; type?: string; extract?: string; thumbnail?: { source: string }; wikibase_item?: string; content_urls?: { desktop?: { page?: string } } }
@@ -80,7 +81,6 @@ export async function buildKit(query: string): Promise<TopicKit | null> {
   if (cached) return cached;
 
   let sum = await j<WikiSummary>(`https://pt.wikipedia.org/api/rest_v1/page/summary/${enc(title.replace(/ /g, "_"))}`);
-  // página de desambiguação: tenta a próxima alternativa
   if (sum?.type === "disambiguation" && res.alternatives[0]) {
     title = res.alternatives[0];
     sum = await j<WikiSummary>(`https://pt.wikipedia.org/api/rest_v1/page/summary/${enc(title.replace(/ /g, "_"))}`);
@@ -91,44 +91,43 @@ export async function buildKit(query: string): Promise<TopicKit | null> {
   const extract = sum.extract ?? "";
   const url = sum.content_urls?.desktop?.page ?? `https://pt.wikipedia.org/wiki/${enc(title.replace(/ /g, "_"))}`;
   const slug = norm(title).replace(/[^a-z0-9]+/g, "-");
+  const nearest = searchInterests(query)[0] ?? searchInterests(title)[0];
 
-  const [related, enLabel, works, pods] = await Promise.all([
+  const [related, works, books, pods] = await Promise.all([
     relatedTopics(title),
-    qid ? englishLabel(qid) : Promise.resolve(null),
-    qid ? worksAbout(qid) : Promise.resolve([] as TopicItem[]),
-    podcasts(title, extract),
+    qid ? worksAbout(qid) : Promise.resolve([] as Item[]),
+    booksAbout(title, query),
+    podcasts(title),
   ]);
-  const books = await booksAbout(enLabel ?? title, title);
 
-  const items: TopicItem[] = [
-    {
-      id: `wp-${slug}`, kind: "read", role: "start", title: `Verbete: ${title}`, creator: "Wikipedia em português",
-      description: extract, url, lang: "pt", minAge: 11, source: "Wikipedia", image: null, interests: [],
-    },
-    {
-      id: `yt-busca-${slug}`, kind: "video", role: "start", title: `Vídeos longos sobre ${title}`, creator: "Busca no YouTube (vídeos com mais de 20 min)",
-      description: "Abre uma busca no YouTube filtrada por vídeos longos. Prefira documentários e aulas completas.",
-      url: `https://www.youtube.com/results?search_query=${enc(title + " documentário OR aula")}&sp=EgIYAg%253D%253D`,
-      lang: "pt", minAge: 11, source: "YouTube", image: null, interests: [],
-    },
-    ...books,
-    ...works,
-    ...pods,
-    {
-      id: `act-${slug}-explique`, kind: "activity", role: "offline", title: `Explique ${title} para alguém em 2 minutos, sem olhar o celular`,
-      creator: "Desafio NerdOut", cost: "R$ 0", description: "Ensinar é o jeito mais rápido de descobrir o que você entendeu de verdade (técnica Feynman).",
-      url: null, lang: "pt", minAge: 11, source: "Curadoria NerdOut", image: null, interests: [],
-    },
-    {
-      id: `act-${slug}-mapa`, kind: "activity", role: "offline", title: `Desenhe à mão um mapa do que você já sabe sobre ${title} e marque 3 dúvidas`,
-      creator: "Desafio NerdOut", cost: "R$ 0", description: "Papel e caneta. As dúvidas viram os próximos temas para explorar.",
-      url: null, lang: "pt", minAge: 11, source: "Curadoria NerdOut", image: null, interests: [],
-    },
-  ];
-
+  const fromNearest = (k: Section) => (nearest?.sections[k] ?? []).map(getItem).filter(Boolean).slice(0, 6) as Item[];
+  const base = { lang: "pt" as const, minAge: 11, interests: [] as string[] };
+  const sections: TopicKit["sections"] = {
+    read: [{ ...base, id: `wp-${slug}`, kind: "read", title: `Verbete: ${title}`, creator: "Wikipedia em português", description: extract, url, image: null, source: "Wikipedia" }],
+    video: [
+      ...fromNearest("video"),
+      { ...base, id: `yt-busca-${slug}`, kind: "video", format: "Busca", title: `Mais vídeos longos sobre ${title}`, creator: "Busca no YouTube (mais de 20 min)",
+        description: "", url: `https://www.youtube.com/results?search_query=${enc(title + " documentário")}&sp=EgIYAg%253D%253D`, image: null, source: "YouTube" },
+    ],
+    book: books,
+    film: works.filter((w) => w.kind === "film"),
+    series: works.filter((w) => w.kind === "series"),
+    game: works.filter((w) => w.kind === "game"),
+    podcast: pods,
+    channel: fromNearest("channel"),
+    activity: [
+      { ...base, id: `act-${slug}-explique`, kind: "activity", title: `Explique ${title} para alguém em 2 minutos, sem olhar o celular`, creator: "Desafio NerdOut",
+        cost: "R$ 0", duration: "10 min", description: "Ensinar é o jeito mais rápido de descobrir o que você entendeu de verdade.", url: null, image: null, source: "Curadoria NerdOut" },
+      { ...base, id: `act-${slug}-mapa`, kind: "activity", title: `Desenhe à mão um mapa do que você já sabe sobre ${title} e marque 3 dúvidas`, creator: "Desafio NerdOut",
+        cost: "R$ 0", duration: "20 min", description: "Papel e caneta. As dúvidas viram os próximos temas para explorar.", url: null, image: null, source: "Curadoria NerdOut" },
+      { ...base, id: `act-${slug}-biblioteca`, kind: "activity", title: `Vá à biblioteca e peça um livro sobre ${title}`, creator: "Desafio NerdOut",
+        cost: "R$ 0", duration: "1 h", description: "", url: null, image: null, source: "Curadoria NerdOut" },
+      ...fromNearest("activity"),
+    ],
+  };
   const kit: TopicKit = {
-    title, qid, extract, image: sum.thumbnail?.source, url, related, alternatives: res.alternatives.filter((a) => a !== title).slice(0, 4),
-    items, fetchedAt: Date.now(), adult: isAdultText(title + " " + extract),
+    title, qid, extract, image: sum.thumbnail?.source, url, related, sections, nearest: nearest?.slug,
+    alternatives: res.alternatives.filter((a) => a !== title).slice(0, 4), fetchedAt: Date.now(), adult: isAdultText(title + " " + extract),
   };
   try { localStorage.setItem(CK(title), JSON.stringify(kit)); if (norm(query) !== norm(title)) localStorage.setItem(CK(query), JSON.stringify(kit)); } catch {}
   return kit;
@@ -143,106 +142,111 @@ async function relatedTopics(title: string): Promise<string[]> {
     .slice(0, 8);
 }
 
-async function englishLabel(qid: string): Promise<string | null> {
-  const r = await j<{ entities?: Record<string, { labels?: Record<string, { value: string }> }> }>(
-    `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${qid}&props=labels&languages=en&format=json&origin=*`);
-  return r?.entities?.[qid]?.labels?.en?.value ?? null;
-}
-
-interface OLDoc { key: string; title: string; author_name?: string[]; first_publish_year?: number; language?: string[]; cover_i?: number; subject?: string[] }
-async function booksAbout(subjectEn: string, titlePt: string): Promise<TopicItem[]> {
-  const fields = "key,title,author_name,first_publish_year,language,cover_i,subject";
-  const [a, b] = await Promise.all([
-    j<{ docs: OLDoc[] }>(`https://openlibrary.org/search.json?q=${enc(`subject:"${subjectEn.toLowerCase()}"`)}&sort=editions&limit=8&fields=${fields}`),
-    j<{ docs: OLDoc[] }>(`https://openlibrary.org/search.json?q=${enc(titlePt)}&language=por&limit=4&fields=${fields}`),
-  ]);
-  const docs = [...(a?.docs ?? []), ...(b?.docs ?? [])];
+interface ITunes { results: Record<string, unknown>[] }
+/** livros em português (Apple Books Brasil), filtrando edições estrangeiras e materiais de baixa qualidade */
+async function booksAbout(title: string, query: string): Promise<Item[]> {
+  const r = await j<ITunes>(`https://itunes.apple.com/search?term=${enc(title)}&media=ebook&country=BR&lang=pt_br&limit=40`);
+  const key = norm(title).split(/\s+/).filter((w) => w.length > 3);
+  const q2 = norm(query).split(/\s+/).filter((w) => w.length > 3);
+  const out: Item[] = [];
   const seen = new Set<string>();
-  const out: TopicItem[] = [];
-  for (const d of docs) {
-    const k = norm(d.title);
-    if (seen.has(k) || !d.author_name?.length) continue;
+  for (const b of r?.results ?? []) {
+    const name = String(b.trackName ?? ""), desc = stripHtml(String(b.description ?? ""));
+    const genres = (b.genres as string[] | undefined) ?? [];
+    if (!isPt(name + " " + desc.slice(0, 400))) continue;
+    if (/resumo|caderno|apostila|concurso|enem|vestibular|box|kit /i.test(name)) continue;
+    const hay = norm(name + " " + genres.join(" ") + " " + desc.slice(0, 300));
+    if (![...key, ...q2].some((k) => hay.includes(k))) continue;
+    if (isAdultText(name + " " + genres.join(" "))) continue;
+    const k = norm(name).slice(0, 30);
+    if (seen.has(k)) continue;
     seen.add(k);
-    const subj = (d.subject ?? []).slice(0, 60).join(" ");
-    // romances "de banca" marcados com o assunto por acaso não são um bom ponto de partida
-    if (/love stories|harlequin|romance fiction|fiction, romance|contemporary romance/i.test(subj)) continue;
-    const adult = isAdultText(subj);
     out.push({
-      id: "ol-" + d.key.split("/").pop()!.toLowerCase(), kind: "book", role: "deepen", title: d.title,
-      creator: d.author_name.slice(0, 2).join(", "), year: d.first_publish_year ?? null,
-      description: "", url: `https://openlibrary.org${d.key}`, lang: d.language?.includes("por") ? "pt" : "en",
-      hasPt: !!d.language?.includes("por"), minAge: adult ? 18 : 13, source: "Open Library",
-      image: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : null, interests: [],
+      id: `ab-${b.trackId}`, kind: "book", format: "Livro", title: name, creator: String(b.artistName ?? ""),
+      year: Number(String(b.releaseDate ?? "").slice(0, 4)) || null, description: desc.slice(0, 500),
+      image: String(b.artworkUrl100 ?? "").replace("100x100bb", "400x600bb") || null, url: String(b.trackViewUrl ?? ""),
+      lang: "pt", hasPt: true, genres: genres.filter((g) => g !== "Livros").slice(0, 3), minAge: 13, source: "Apple Books", interests: [],
     });
-    if (out.length >= 4) break;
+    if (out.length >= 8) break;
   }
   return out;
 }
 
 interface SparqlRes { results: { bindings: Record<string, { value: string }>[] } }
-const TYPE_KIND: Record<string, Kind> = { Q11424: "watch", Q5398426: "watch", Q93204: "watch", Q7889: "game" };
-async function worksAbout(qid: string): Promise<TopicItem[]> {
-  const q = `SELECT ?w ?wLabel ?type (MIN(?y) AS ?year) (SAMPLE(?ciLabel) AS ?ci) (SAMPLE(?pt) AS ?ptwiki) ?links WHERE {
-    ?w wdt:P921 wd:${qid} . VALUES ?type { wd:Q11424 wd:Q5398426 wd:Q93204 wd:Q7889 } ?w wdt:P31 ?type .
-    ?w wikibase:sitelinks ?links .
+const TYPE_KIND: Record<string, { kind: Kind; format: string }> = {
+  Q11424: { kind: "film", format: "Filme" }, Q5398426: { kind: "series", format: "Série" }, Q93204: { kind: "series", format: "Documentário" },
+  Q7889: { kind: "game", format: "Videogame" }, Q131436: { kind: "game", format: "Jogo de tabuleiro" },
+};
+/** filmes, séries, documentários e jogos cujo TEMA PRINCIPAL (P921) é o assunto, ordenados por relevância (nº de Wikipedias) */
+async function worksAbout(qid: string): Promise<Item[]> {
+  const q = `SELECT ?w ?wLabel ?type (MIN(?y) AS ?year) (SAMPLE(?ciLabel) AS ?ci) (SAMPLE(?pt) AS ?ptwiki) (SAMPLE(?en) AS ?enwiki) ?links WHERE {
+    ?w wdt:P921 wd:${qid} . VALUES ?type { wd:Q11424 wd:Q5398426 wd:Q93204 wd:Q7889 wd:Q131436 } ?w wdt:P31 ?type .
+    ?w wikibase:sitelinks ?links . FILTER(?links >= 6)
     OPTIONAL { ?w wdt:P577 ?d . BIND(YEAR(?d) AS ?y) }
     OPTIONAL { ?w wdt:P3216 ?c . ?c rdfs:label ?ciLabel . FILTER(LANG(?ciLabel) = "pt") }
     OPTIONAL { ?pt schema:about ?w ; schema:isPartOf <https://pt.wikipedia.org/> . }
+    OPTIONAL { ?en schema:about ?w ; schema:isPartOf <https://en.wikipedia.org/> . }
     SERVICE wikibase:label { bd:serviceParam wikibase:language "pt-br,pt,en". }
-  } GROUP BY ?w ?wLabel ?type ?links ORDER BY DESC(?links) LIMIT 12`;
+  } GROUP BY ?w ?wLabel ?type ?links ORDER BY DESC(?links) LIMIT 18`;
   const r = await j<SparqlRes>(`https://query.wikidata.org/sparql?format=json&query=${enc(q)}`, 15000);
   const seen = new Set<string>();
-  const out: TopicItem[] = [];
+  const rows: { it: Item; en?: string }[] = [];
   for (const b of r?.results.bindings ?? []) {
-    const label0 = b.wLabel?.value ?? "";
     const id = b.w.value.split("/").pop()!;
-    const label = /^Q\d+$/.test(label0) && b.ptwiki ? decodeURIComponent(b.ptwiki.value.split("/wiki/")[1]).replace(/_/g, " ").replace(/\s*\([^)]*\)$/, "") : label0;
-    if (/^Q\d+$/.test(label) || seen.has(norm(label))) continue;
-    seen.add(norm(label));
-    const typeQ = b.type.value.split("/").pop()!;
-    const m = (b.ci?.value ?? "").match(/\b(10|12|14|16|18)\b/) ;
-    const livre = /livre/i.test(b.ci?.value ?? "");
-    const ci = m ? Number(m[1]) : livre ? 0 : null;
-    out.push({
-      id: "wd-" + id.toLowerCase(), kind: TYPE_KIND[typeQ] ?? "watch", role: "deepen", title: label,
-      year: b.year ? Number(b.year.value) : null,
-      creator: typeQ === "Q7889" ? "Jogo" : typeQ === "Q93204" ? "Documentário" : typeQ === "Q5398426" ? "Série" : "Filme",
-      description: "", classind: ci, classindKnown: ci !== null,
-      url: b.ptwiki?.value ?? `https://www.wikidata.org/wiki/${id}`, lang: b.ptwiki ? "pt" : "en",
-      minAge: TYPE_KIND[typeQ] === "game" ? (ci ?? 13) : (ci ?? 18), source: "Wikidata", image: null, interests: [],
+    const t = TYPE_KIND[b.type.value.split("/").pop()!];
+    if (!t || seen.has(id)) continue;
+    seen.add(id);
+    const label = /^Q\d+$/.test(b.wLabel?.value ?? "") && b.ptwiki ? decodeURIComponent(b.ptwiki.value.split("/wiki/")[1]).replace(/_/g, " ").replace(/\s*\([^)]*\)$/, "") : b.wLabel?.value ?? "";
+    if (/^Q\d+$/.test(label)) continue;
+    const m = (b.ci?.value ?? "").match(/\b(10|12|14|16|18)\b/);
+    const ci = m ? Number(m[1]) : /livre/i.test(b.ci?.value ?? "") ? 0 : null;
+    rows.push({
+      en: b.enwiki?.value,
+      it: {
+        id: "wd-" + id.toLowerCase(), kind: t.kind, format: t.format, title: label, year: b.year ? Number(b.year.value) : null,
+        description: "", classind: ci, ageSource: ci !== null ? "ClassInd" : "estimativa conservadora",
+        url: b.ptwiki?.value ?? b.enwiki?.value ?? `https://www.wikidata.org/wiki/${id}`, lang: b.ptwiki ? "pt" : "en",
+        minAge: ci ?? 18, source: "Wikidata/Wikipedia", image: null, interests: [],
+      },
     });
-    if (out.length >= 5) break;
   }
-  return out;
+  // pôsteres: resumo da Wikipedia em inglês (inclui pôster/capa oficial)
+  await Promise.all(rows.slice(0, 14).map(async (row) => {
+    if (!row.en) return;
+    const t = decodeURIComponent(row.en.split("/wiki/")[1]);
+    const s = await j<WikiSummary>(`https://en.wikipedia.org/api/rest_v1/page/summary/${enc(t)}`, 8000);
+    if (s?.thumbnail?.source) row.it.image = s.thumbnail.source;
+    if (s?.extract && !row.it.description) row.it.description = s.extract.slice(0, 400);
+  }));
+  return rows.map((r) => r.it);
 }
 
-interface ITunes { results: { collectionId: number; collectionName: string; artistName?: string; collectionViewUrl: string; artworkUrl600?: string; artworkUrl100?: string; primaryGenreName?: string; trackCount?: number }[] }
-async function podcasts(title: string, extract: string): Promise<TopicItem[]> {
-  const r = await j<ITunes>(`https://itunes.apple.com/search?term=${enc(title)}&media=podcast&country=BR&limit=15`);
+async function podcasts(title: string): Promise<Item[]> {
+  const r = await j<ITunes>(`https://itunes.apple.com/search?term=${enc(title)}&media=podcast&country=BR&lang=pt_br&limit=20`);
   const key = norm(title).split(" ").filter((w) => w.length > 2);
-  const sporty = SPORTS_GENRES.test(extract);
   return (r?.results ?? [])
-    .filter((p) => key.some((k) => norm(p.collectionName).includes(k)))
-    .filter((p) => sporty || !SPORTS_GENRES.test(p.primaryGenreName ?? ""))
-    .filter((p) => (p.trackCount ?? 0) >= 5 && !isAdultText(p.collectionName))
-    .slice(0, 3)
+    .filter((p) => key.some((k) => norm(String(p.collectionName ?? "")).includes(k)))
+    .filter((p) => Number(p.trackCount ?? 0) >= 8 && !isAdultText(String(p.collectionName ?? "")))
+    .slice(0, 6)
     .map((p) => ({
-      id: `pod-${p.collectionId}`, kind: "podcast" as Kind, role: "deepen" as TopicRole, title: p.collectionName,
-      creator: p.artistName ?? "Podcast", description: `${p.trackCount ?? "?"} episódios · ${p.primaryGenreName ?? ""}`,
-      url: p.collectionViewUrl, lang: "pt" as const, minAge: 13, source: "Apple Podcasts",
-      image: p.artworkUrl600 ?? p.artworkUrl100 ?? null, interests: [],
+      id: `pod-${p.collectionId}`, kind: "podcast" as Kind, format: "Podcast", title: String(p.collectionName), creator: String(p.artistName ?? "Podcast"),
+      description: `${p.trackCount ?? "?"} episódios · ${p.primaryGenreName ?? ""}`, url: String(p.collectionViewUrl ?? ""), lang: "pt" as const,
+      minAge: 13, source: "Apple Podcasts", image: String(p.artworkUrl600 ?? p.artworkUrl100 ?? "") || null, interests: [],
     }));
 }
 
-/** Temas abertos sugeridos: cada um vira um Kit gerado na hora. */
+/** temas abertos sugeridos: cada um vira um kit gerado na hora */
 export const OPEN_TOPICS: { group: string; topics: string[] }[] = [
   { group: "Universo", topics: ["Buraco negro", "Sistema Solar", "Exoplaneta", "Estação Espacial Internacional", "Big Bang", "Marte"] },
-  { group: "Planeta Terra", topics: ["Vulcão", "Tubarão", "Oceano", "Floresta Amazônica", "Terremoto", "Dinossauro"] },
-  { group: "Corpo e mente", topics: ["Sono", "Memória", "Cérebro humano", "Sistema imunológico", "Neurociência", "Estoicismo"] },
-  { group: "História", topics: ["Vikings", "Samurai", "Antigo Egito", "Revolução Francesa", "Segunda Guerra Mundial", "Império Inca"] },
-  { group: "Tecnologia", topics: ["Computador quântico", "Internet", "Criptografia", "Robótica", "Videogame", "Linux"] },
-  { group: "Esportes", topics: ["Fórmula 1", "Skate", "Xadrez", "Surfe", "Escalada", "Jiu-jitsu brasileiro"] },
-  { group: "Arte e cultura", topics: ["Anime", "Mangá", "Cinema", "Jazz", "Grafite", "Origami"] },
-  { group: "Mãos à obra", topics: ["Marcenaria", "Fermentação", "Jardinagem", "Crochê", "Aquarismo", "Cerâmica"] },
+  { group: "Planeta Terra", topics: ["Vulcão", "Tubarão", "Floresta Amazônica", "Terremoto", "Pantanal", "Antártida"] },
+  { group: "Corpo e mente", topics: ["Sono", "Memória", "Sistema imunológico", "Estoicismo", "Sonho", "Emoção"] },
+  { group: "História", topics: ["Revolução Francesa", "Império Inca", "Império Mongol", "Guerra Fria", "Piratas", "Astecas"] },
+  { group: "Tecnologia", topics: ["Computador quântico", "Internet", "Criptografia", "Linux", "Energia solar", "Carro elétrico"] },
+  { group: "Esportes", topics: ["Surfe", "Escalada", "Jiu-jitsu brasileiro", "Basquetebol", "Vôlei", "Olimpíadas"] },
+  { group: "Arte e cultura", topics: ["Jazz", "Samba", "Cordel", "Bossa nova", "Barroco", "Arte de rua"] },
+  { group: "Mãos à obra", topics: ["Cerâmica", "Apicultura", "Café", "Cervejaria caseira", "Bonsai", "Encadernação"] },
   { group: "Mistérios", topics: ["Triângulo das Bermudas", "Stonehenge", "Ilha de Páscoa", "Atlântida", "Manuscrito Voynich", "Área 51"] },
 ];
+
+/** itens que existem tanto no catálogo quanto num kit aberto usam a versão do catálogo (mais completa) */
+export const preferCatalog = (it: Item): Item => getItem(it.id) ?? ITEMS.find((x) => x.id === it.id) ?? it;

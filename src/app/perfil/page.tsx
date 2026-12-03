@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { INTERESTS, CATALOG_DATE } from "@/lib/catalog";
+import { INTERESTS, CATALOG_DATE, ITEMS } from "@/lib/catalog";
 import { useAppState, setState, exportData, resetAll, followTopic, type AgeBand } from "@/lib/store";
 import { stats, allowedInterest } from "@/lib/reco";
 import { InterestChip } from "@/components/Interest";
@@ -8,15 +8,15 @@ import { Loading } from "@/components/Loading";
 import { SectionTitle } from "@/components/Brand";
 
 const FORMATS = [
-  { v: "video", label: "Vídeos" }, { v: "book", label: "Livros" }, { v: "watch", label: "Filmes e séries" },
-  { v: "podcast", label: "Podcasts" }, { v: "activity", label: "Mão na massa" }, { v: "game", label: "Jogos" },
+  { v: "video", label: "Vídeos" }, { v: "book", label: "Livros" }, { v: "film", label: "Filmes" }, { v: "series", label: "Séries e docs" },
+  { v: "game", label: "Jogos" }, { v: "podcast", label: "Podcasts" }, { v: "activity", label: "Mão na massa" },
 ];
 const AGES: AgeBand[] = ["11-12", "13-15", "16-17", "18+"];
 
 function Stat({ n, label, big }: { n: number; label: string; big?: boolean }) {
   return (
     <div className={`${big ? "brut-roxo col-span-2 md:row-span-2 md:flex md:flex-col md:justify-end" : "border-2 border-white/40"} p-4 md:p-5`}>
-      <p className={`display ${big ? "text-[96px]" : "text-[48px]"} leading-none`}>{String(n).padStart(3, "0")}</p>
+      <p className={`display ${big ? "text-[96px]" : "text-[44px]"} leading-none`}>{String(n).padStart(big ? 3 : 2, "0")}</p>
       <p className="label mt-1 text-[10px]">{label}</p>
     </div>
   );
@@ -47,9 +47,13 @@ export default function Perfil() {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           <Stat n={st.discoveries} label="Descobertas iniciadas" big />
           <Stat n={st.activitiesDone} label="Feitas fora da tela" />
-          <Stat n={st.done} label="Conteúdos concluídos" />
-          <Stat n={st.explored + s.topicHistory.length} label="Assuntos explorados" />
-          <Stat n={Object.keys(s.topics).length} label="Temas seguidos" />
+          <Stat n={st.streak} label="Dias seguidos" />
+          <Stat n={st.booksDone} label="Livros lidos" />
+          <Stat n={st.watched} label="Filmes, séries e vídeos" />
+          <Stat n={st.gamesDone} label="Jogos" />
+          <Stat n={st.podcastsDone} label="Podcasts" />
+          <Stat n={st.explored} label="Assuntos explorados" />
+          <Stat n={st.week} label="Registros nesta semana" />
         </div>
       </section>
 
@@ -71,13 +75,13 @@ export default function Perfil() {
 
       <section>
         <SectionTitle n="03">Preferências</SectionTitle>
-        <p className="label mb-2 text-white/50">Formatos favoritos</p>
-        <div className="grid max-w-2xl grid-cols-2 gap-2 md:grid-cols-3">
+        <p className="label mb-2 text-white/50">Formatos favoritos (aparecem primeiro)</p>
+        <div className="grid max-w-2xl grid-cols-2 gap-2 md:grid-cols-4">
           {FORMATS.map((f) => {
-            const on = s.formats.includes(f.v);
+            const on = s.formats.includes(f.v) || (f.v !== "video" && f.v !== "book" && s.formats.includes("watch") && (f.v === "film" || f.v === "series"));
             return (
               <button key={f.v} type="button" aria-pressed={on} className={pill(on)}
-                onClick={() => setState((x) => ({ ...x, formats: on ? x.formats.filter((v) => v !== f.v) : [...x.formats, f.v] }))}>{f.label}</button>
+                onClick={() => setState((x) => ({ ...x, formats: on ? x.formats.filter((v) => v !== f.v && !(v === "watch" && (f.v === "film" || f.v === "series"))) : [...x.formats, f.v] }))}>{f.label}</button>
             );
           })}
         </div>
@@ -94,7 +98,7 @@ export default function Perfil() {
         <h2 className="display text-[30px]">Privacidade</h2>
         <p className="mt-2 text-sm leading-relaxed text-white/75">
           Sem cadastro. Seu perfil fica <b className="text-white">só neste aparelho</b>: nada é enviado para servidores do NerdOut e não usamos
-          rastreadores nem anúncios. Ao abrir um tema, o app consulta diretamente Wikipedia, Wikidata, Open Library e Apple Podcasts. Se você limpar os dados do navegador, o perfil é apagado.
+          rastreadores nem anúncios. Ao abrir um tema, o app consulta diretamente Wikipedia, Wikidata, Apple Books e Apple Podcasts. Se você limpar os dados do navegador, o perfil é apagado.
         </p>
         <div className="mt-5 flex flex-col gap-3 md:flex-row">
           <button type="button" onClick={download} className="brut display min-h-12 bg-black px-6 text-[18px]">Baixar meus dados</button>
@@ -107,9 +111,9 @@ export default function Perfil() {
       </section>
 
       <footer className="label pb-4 text-center text-[10px] leading-relaxed text-white/40">
-        NerdOut beta · curadoria atualizada em {new Date(CATALOG_DATE + "T12:00:00").toLocaleDateString("pt-BR")}<br />
-        Livros: Open Library · Filmes e séries: Wikidata/Wikipedia · Podcasts: Apple · Canais: YouTube<br />
-        Filmes sem classificação indicativa conhecida ficam ocultos para menores de 18.
+        NerdOut beta · {INTERESTS.length} kits · {ITEMS.length} conteúdos verificados · curadoria de {new Date(CATALOG_DATE + "T12:00:00").toLocaleDateString("pt-BR")}<br />
+        Livros: Apple Books / Open Library · Filmes, séries e jogos: Wikipedia / Wikidata · Vídeos e canais: YouTube · Podcasts: Apple<br />
+        Idade: classificação indicativa (ClassInd) quando disponível; senão, indicação da curadoria NerdOut.
       </footer>
     </main>
   );

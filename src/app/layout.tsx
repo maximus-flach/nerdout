@@ -3,6 +3,7 @@ import { Anton, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { SwRegister } from "@/components/SwRegister";
+import { Toast } from "@/components/Toast";
 
 const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div id="conteudo" className="mx-auto w-full max-w-xl px-4 pb-32 pt-4 md:max-w-3xl md:px-8 md:pb-20 md:pt-10 lg:max-w-6xl">
           {children}
         </div>
+        <Toast />
         <SwRegister />
       </body>
     </html>

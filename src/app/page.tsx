@@ -1,29 +1,44 @@
 "use client";
 import Link from "next/link";
 import { useAppState } from "@/lib/store";
-import { getInterest, getItem, ROLE_LABEL, interestIndex } from "@/lib/catalog";
-import { recommend, dailyDiscovery, suggestedInterests, allowedItem, stats } from "@/lib/reco";
+import { getInterest, interestIndex, SECTIONS, type Kind } from "@/lib/catalog";
+import { recommend, dailyDiscovery, suggestedInterests, stats, findAny } from "@/lib/reco";
 import { Onboarding } from "@/components/Onboarding";
-import { ItemCard } from "@/components/ItemCard";
+import { ActivityCard, ItemRow } from "@/components/Cards";
+import { SectionRail } from "@/components/SectionRail";
 import { InterestTile, TopicTile } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
 import { Logo, Tape, SectionTitle } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
+
+const ROWS: { kinds: Kind[]; title: string; key: "video" | "book" | "film" | "series" | "game" | "podcast" | "channel" }[] = [
+  { kinds: ["video"], title: "Para assistir hoje", key: "video" },
+  { kinds: ["book"], title: "Para ler", key: "book" },
+  { kinds: ["film"], title: "Filmes", key: "film" },
+  { kinds: ["series"], title: "Séries e documentários", key: "series" },
+  { kinds: ["game"], title: "Para jogar", key: "game" },
+  { kinds: ["podcast"], title: "Para ouvir", key: "podcast" },
+  { kinds: ["channel"], title: "Canais para seguir", key: "channel" },
+];
 
 export default function Home() {
   const s = useAppState();
   if (!s) return <Loading />;
   if (!s.onboardedAt) return <Onboarding />;
 
-  const recos = recommend(s, { kinds: ["video", "book", "watch"], limit: 6 });
-  const acts = recommend(s, { kinds: ["activity"], limit: 3 });
+  const st = stats(s);
   const daily = dailyDiscovery(s);
   const sugg = suggestedInterests(s, 5).filter((x) => x.i.slug !== daily?.interest.slug).slice(0, 4);
-  const st = stats(s);
-  const started = Object.entries(s.items).filter(([, v]) => v.status === "started").map(([id]) => getItem(id) ?? s.ext[id]).filter(Boolean);
+  const inProgress = Object.entries(s.items).filter(([, v]) => v.status === "started")
+    .sort((a, b) => b[1].updatedAt - a[1].updatedAt).map(([id]) => findAny(s, id)).filter(Boolean);
+  const acts = recommend(s, { kinds: ["activity"], limit: 4 });
   const mine = Object.keys(s.interests).map(getInterest).filter(Boolean);
   const topics = Object.values(s.topics).sort((a, b) => b.at - a.at);
   const tapeWords = [...mine.map((i) => i!.name), ...topics.map((t) => t.title)];
+  // fileiras por tipo, na ordem dos formatos preferidos
+  const pref = (k: string) => (s.formats.some((f) => f === k || (f === "watch" && (k === "film" || k === "series"))) ? 0 : 1);
+  const rows = ROWS.map((r) => ({ ...r, recos: recommend(s, { kinds: r.kinds, limit: r.key === "video" ? 6 : 12 }) }))
+    .filter((r) => r.recos.length).sort((a, b) => pref(a.key) - pref(b.key));
   let sec = 0;
   const num = () => String(++sec).padStart(2, "0");
 
@@ -36,9 +51,8 @@ export default function Home() {
         </Link>
       </header>
 
-      {/* topo: pergunta + busca; em telas grandes a descoberta do dia fica ao lado */}
-      <section className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-        <div>
+      <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
+        <div className="min-w-0">
           <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo">explorar</span> hoje?</h1>
           <div className="mt-6 max-w-2xl"><SearchBox /></div>
         </div>
@@ -52,59 +66,58 @@ export default function Home() {
 
       {tapeWords.length > 0 && <Tape words={tapeWords} />}
 
-      {started.length > 0 && (
-        <section>
-          <SectionTitle n={num()}>Continue</SectionTitle>
-          <div className="grid-items wide">{started.slice(0, 3).map((it) => <ItemCard key={it!.id} item={it!} compact external={!getItem(it!.id)} />)}</div>
+      {inProgress.length > 0 && (
+        <section aria-label="Em andamento">
+          <SectionTitle n={num()} sub="Terminou? Um toque e está registrado.">Em andamento</SectionTitle>
+          <div className="grid-items wide">{inProgress.slice(0, 6).map((it) => <ItemRow key={it!.id} item={it!} sub={it!.creator ?? undefined} />)}</div>
+        </section>
+      )}
+
+      {acts.length > 0 && (
+        <section aria-label="Faça hoje, fora da tela">
+          <SectionTitle n={num()} sub="Escolha uma, faça e toque em Fiz!"
+            action={<Link href="/fazer/" className="label flex min-h-11 shrink-0 items-center border-2 border-white/40 px-3 text-[10px] hover:border-white">Ver todas →</Link>}>
+            Faça hoje, fora da tela
+          </SectionTitle>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{acts.map((r) => <ActivityCard key={r.item.id} item={r.item} topic={getInterest(r.via)?.name} />)}</div>
         </section>
       )}
 
       {(mine.length > 0 || topics.length > 0) && (
         <section>
-          <SectionTitle n={num()} sub="Cada interesse tem um kit: comece, aprofunde e faça fora da tela.">Seus kits</SectionTitle>
+          <SectionTitle n={num()} sub="Cada kit tem vídeos, livros, filmes, jogos, podcasts e coisas para fazer.">Seus kits</SectionTitle>
           <div className="rail rail-4">
-            {mine.map((i) => (
-              <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut w-64 bg-black p-4">
-                <span className="label text-roxo">Nº {interestIndex(i!.slug)}</span>
-                <p className="display mt-1 text-[26px]">{i!.name}</p>
-                <ul className="mt-3 space-y-1.5 text-[13px] text-white/70">
-                  {i!.kit.filter((k) => { const it = getItem(k.item); return it && allowedItem(it, s); }).slice(0, 3).map((k) => {
-                    const it = getItem(k.item)!;
-                    const done = s.items[it.id]?.status === "done";
-                    return <li key={k.item} className="truncate"><span className={done ? "text-roxo" : "text-white/40"}>{done ? "■" : "□"}</span> <span className="text-white">{ROLE_LABEL[k.role]}:</span> {it.title}</li>;
-                  })}
-                </ul>
-              </Link>
-            ))}
+            {mine.map((i) => {
+              const ids = Object.values(i!.sections).flat();
+              const done = ids.filter((id) => s.items[id]?.status === "done").length;
+              return (
+                <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut flex w-60 flex-col gap-3 bg-black p-4">
+                  <span className="label text-roxo">Nº {interestIndex(i!.slug)}</span>
+                  <p className="display text-[28px] leading-[0.95]">{i!.name}</p>
+                  <p className="label text-[10px] text-white/60">{SECTIONS.filter((x) => i!.sections[x.key]?.length).map((x) => `${i!.sections[x.key].length} ${x.short}`).slice(0, 4).join(" · ")}</p>
+                  <div className="mt-auto">
+                    <div className="flex h-2.5 border-2 border-white"><div className="h-full bg-roxo" style={{ width: `${ids.length ? (done / ids.length) * 100 : 0}%` }} /></div>
+                    <p className="label mt-1 text-[9px] text-white/60">{done} de {ids.length} feitos</p>
+                  </div>
+                </Link>
+              );
+            })}
             {topics.map((t) => <div key={t.title} className="w-56"><TopicTile title={t.title} note="Kit gerado de fontes abertas" /></div>)}
           </div>
         </section>
       )}
 
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <section className="lg:col-span-8">
-          <SectionTitle n={num()} sub="Uma seleção curta, de propósito. Sem rolagem infinita.">Para você</SectionTitle>
-          <div className="grid-items">
-            {recos.map((r) => <ItemCard key={r.item.id} item={r.item} reason={r.reason} />)}
-          </div>
-          {!recos.length && <p className="text-white/60">Seus interesses do catálogo já foram explorados. Abra um tema novo lá em cima.</p>}
-        </section>
+      {rows.map((r) => (
+        <SectionRail key={r.key} kind={r.key} n={num()} title={r.title} items={r.recos.map((x) => x.item)}
+          reasons={Object.fromEntries(r.recos.map((x) => [x.item.id, x.reason]))} initial={r.key === "video" ? 3 : 6} />
+      ))}
 
-        <aside className="space-y-12 lg:col-span-4">
-          {acts.length > 0 && (
-            <section>
-              <SectionTitle n={num()} sub="Escolha uma e marque como feita.">Faça fora da tela</SectionTitle>
-              <div className="grid-items lg:!grid-cols-1">{acts.map((r) => <ItemCard key={r.item.id} item={r.item} reason={r.reason} />)}</div>
-            </section>
-          )}
-          {sugg.length > 0 && (
-            <section>
-              <SectionTitle n={num()}>Combina com você</SectionTitle>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-2">{sugg.map((x) => <InterestTile key={x.i.slug} i={x.i} note={`via ${x.from.name}`} />)}</div>
-            </section>
-          )}
-        </aside>
-      </div>
+      {sugg.length > 0 && (
+        <section>
+          <SectionTitle n={num()}>Combina com você</SectionTitle>
+          <div className="grid-tiles">{sugg.map((x) => <InterestTile key={x.i.slug} i={x.i} note={`via ${x.from.name}`} />)}</div>
+        </section>
+      )}
 
       <section className="border-2 border-white p-6 text-center md:p-10">
         <p className="display text-[40px] leading-none md:text-[56px]">Por hoje é isso.</p>

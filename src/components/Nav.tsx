@@ -7,6 +7,7 @@ import { Logo } from "./Brand";
 const TABS = [
   { href: "/", label: "Início", glyph: "◧" },
   { href: "/explorar/", label: "Explorar", glyph: "⌕" },
+  { href: "/fazer/", label: "Fazer", glyph: "✶" },
   { href: "/biblioteca/", label: "Biblioteca", glyph: "▤" },
   { href: "/perfil/", label: "Perfil", glyph: "◎" },
 ];
@@ -33,7 +34,7 @@ export function Nav() {
                 return (
                   <li key={t.href}>
                     <Link href={t.href} aria-current={on ? "page" : undefined}
-                      className={`label flex min-h-11 items-center gap-2 border-2 px-4 text-[12px] transition ${on ? "border-white bg-roxo text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
+                      className={`label flex min-h-11 items-center gap-2 border-2 px-3.5 text-[12px] transition lg:px-4 ${on ? "border-white bg-roxo text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
                       <span aria-hidden className="text-base leading-none">{t.glyph}</span>{t.label}
                     </Link>
                   </li>
@@ -45,7 +46,7 @@ export function Nav() {
       </header>
 
       <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-white bg-black pb-[env(safe-area-inset-bottom)] md:hidden">
-        <ul className="grid grid-cols-4">
+        <ul className="grid grid-cols-5">
           {TABS.map((t) => {
             const on = isActive(path, t.href);
             return (
@@ -53,7 +54,7 @@ export function Nav() {
                 <Link href={t.href} aria-current={on ? "page" : undefined}
                   className={`flex min-h-14 flex-col items-center justify-center gap-0.5 ${on ? "bg-roxo text-white" : "text-white/60"}`}>
                   <span className="text-lg leading-none" aria-hidden>{t.glyph}</span>
-                  <span className="label text-[10px]">{t.label}</span>
+                  <span className="label text-[9px]">{t.label}</span>
                 </Link>
               </li>
             );

@@ -60,6 +60,17 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
   .rail > * { width: auto !important; }
 }
 @media (min-width: 1024px) { .rail.rail-6, .rail.rail-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* trilhos por tipo de card */
+@media (min-width: 768px) {
+  .rail.rail-poster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail.rail-video { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail.rail-channel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .rail.rail-poster { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rail.rail-video { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rail.rail-channel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 
 /* fita inclinada com letreiro, de ponta a ponta da tela */
 .tape-wrap { position: relative; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; padding-block: 14px; }

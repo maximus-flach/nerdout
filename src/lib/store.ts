@@ -9,13 +9,14 @@ import type { Item } from "./catalog";
 export type AgeBand = "11-12" | "13-15" | "16-17" | "18+";
 export type Status = "saved" | "started" | "done";
 
-export interface ItemState { status?: Status; rating?: 1 | -1; dismissed?: boolean; updatedAt: number }
+export interface ItemState { status?: Status; rating?: 1 | -1; dismissed?: boolean; updatedAt: number; doneAt?: number }
 export interface TopicRef { title: string; qid?: string; at: number }
+export interface LogEntry { id: string; status: Status; at: number }
 export interface State {
   v: 1;
   onboardedAt: number | null;
   ageBand: AgeBand | null;
-  formats: string[]; // video | book | watch | activity | podcast
+  formats: string[]; // video | book | film | series | game | podcast | activity
   freeTime: string | null;
   interests: Record<string, number>; // slug -> peso (1 = escolhido)
   requested: string[]; // interesses digitados (viram temas abertos)
@@ -24,12 +25,13 @@ export interface State {
   topics: Record<string, TopicRef>; // temas abertos seguidos (chave = título na Wikipedia)
   topicHistory: { title: string; at: number }[];
   ext: Record<string, Item>; // cópia de itens vindos de temas abertos que o usuário salvou
+  log: LogEntry[]; // diário de progresso (o que começou/fez e quando)
 }
 
 const KEY = "nerdout:v1";
 export const EMPTY: State = {
   v: 1, onboardedAt: null, ageBand: null, formats: [], freeTime: null,
-  interests: {}, requested: [], items: {}, history: [], topics: {}, topicHistory: [], ext: {},
+  interests: {}, requested: [], items: {}, history: [], topics: {}, topicHistory: [], ext: {}, log: [],
 };
 
 let cache: State | null = null;
@@ -68,11 +70,45 @@ export function useAppState(): State | null {
 export const now = () => Date.now();
 
 export function setItemStatus(id: string, status: Status | undefined, snapshot?: Item) {
+  const previous = load();
+  if (previous.items[id]?.status === status) return;
+  const at = now();
+  const entry = status ? { id, status, at } : null;
   setState((s) => ({
     ...s,
+    log: entry ? [entry, ...s.log].slice(0, 500) : s.log,
     ext: snapshot ? { ...s.ext, [id]: snapshot } : s.ext,
-    items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: now() } },
+    items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: at, doneAt: status === "done" ? at : undefined } },
   }));
+  if (status) toast(id, status, at, previous.items[id]); else clearToast();
+}
+
+// ---------- aviso rápido com "desfazer" ----------
+export interface ToastMsg { id: string; status: Status; at: number; previous?: ItemState }
+let lastToast: ToastMsg | null = null;
+const toastListeners = new Set<() => void>();
+function toast(id: string, status: Status, at: number, previous?: ItemState) {
+  lastToast = { id, status, at, previous };
+  toastListeners.forEach((l) => l());
+}
+export function useToast(): ToastMsg | null {
+  return useSyncExternalStore(
+    (l) => { toastListeners.add(l); return () => toastListeners.delete(l); },
+    () => lastToast,
+    () => null,
+  );
+}
+export function clearToast() { lastToast = null; toastListeners.forEach((l) => l()); }
+export function undoLast() {
+  const t = lastToast;
+  if (!t) return;
+  setState((s) => {
+    if (s.items[t.id]?.updatedAt !== t.at) return s;
+    const items = { ...s.items };
+    if (t.previous) items[t.id] = t.previous; else delete items[t.id];
+    return { ...s, items, log: s.log.filter((e) => e.id !== t.id || e.at !== t.at || e.status !== t.status) };
+  });
+  clearToast();
 }
 
 export function followTopic(title: string, qid: string | undefined, on: boolean) {
@@ -140,15 +176,7 @@ export function resetAll() {
   listeners.forEach((l) => l());
 }
 
-/** maior classificação indicativa permitida por faixa (usa o limite inferior da faixa) */
-export function maxAgeFor(band: AgeBand | null): number {
-  switch (band) {
-    case "11-12": return 10;
-    case "13-15": return 12;
-    case "16-17": return 16;
-    default: return 99;
-  }
-}
+/** idade mínima "efetiva" do usuário para filtrar conteúdo (limite inferior da faixa) */
 export function ageFloor(band: AgeBand | null): number {
-  return band === "11-12" ? 11 : band === "13-15" ? 13 : band === "16-17" ? 16 : 18;
+  return band === "11-12" ? 11 : band === "13-15" ? 13 : band === "16-17" ? 16 : 99;
 }

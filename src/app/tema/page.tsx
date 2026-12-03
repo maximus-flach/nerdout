@@ -2,11 +2,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { buildKit, cachedKit, type TopicKit } from "@/lib/engine";
+import { buildKit, cachedKit, preferCatalog, type TopicKit } from "@/lib/engine";
 import { useAppState, followTopic, visitTopic } from "@/lib/store";
 import { allowedItem } from "@/lib/reco";
-import { searchInterests } from "@/lib/catalog";
-import { ItemCard } from "@/components/ItemCard";
+import { getInterest, SECTIONS } from "@/lib/catalog";
+import { SectionRail } from "@/components/SectionRail";
 import { InterestTile, TopicTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
 import { SectionTitle, Glasses } from "@/components/Brand";
@@ -36,7 +36,7 @@ function Tema() {
   useEffect(() => { if (kit && s?.onboardedAt) visitTopic(kit.title); }, [kit?.title, s?.onboardedAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!q) return <main><BackButton /><h1 className="display text-[44px] md:text-[72px]">Explore qualquer assunto</h1><div className="mt-4 max-w-2xl"><SearchBox /></div></main>;
-  if (!s || state === "loading") return <main><BackButton /><Loading label={`Montando o kit de “${q}”`} /></main>;
+  if (!s || state === "loading") return <main><BackButton /><Loading label={`Montando o kit de “${q}”: buscando livros, filmes, jogos e podcasts`} /></main>;
   if (state !== "ok" || !kit) {
     return (
       <main>
@@ -47,25 +47,27 @@ function Tema() {
       </main>
     );
   }
-
-  const minor = s.ageBand !== "18+";
-  if (minor && kit.adult) {
+  if (s.ageBand !== "18+" && kit.adult) {
     return (<main><BackButton /><h1 className="display text-[40px]">Tema indisponível</h1><p className="mt-2 text-white/70">Esse assunto não está disponível para a sua faixa de idade.</p></main>);
   }
 
   const following = !!s.topics[kit.title];
-  const visible = kit.items.filter((it) => allowedItem(it, s) && !s.items[it.id]?.dismissed);
-  const hidden = kit.items.length - visible.length;
-  const start = visible.filter((i) => i.role === "start");
-  const deepen = visible.filter((i) => i.role === "deepen");
-  const offline = visible.filter((i) => i.role === "offline");
-  const curated = searchInterests(kit.title).slice(0, 2);
+  const nearest = kit.nearest ? getInterest(kit.nearest) : undefined;
+  const order: (keyof TopicKit["sections"])[] = ["read", ...SECTIONS.map((x) => x.key)];
+  const titles: Record<string, string> = { read: "Comece pela leitura", ...Object.fromEntries(SECTIONS.map((x) => [x.key, x.title])) };
+  let hidden = 0;
+  const secs = order.map((k) => {
+    const all = (kit.sections[k] ?? []).map(preferCatalog);
+    const ok = all.filter((it) => allowedItem(it, s) && !s.items[it.id]?.dismissed);
+    hidden += all.length - ok.length;
+    return { k, items: ok };
+  }).filter((x) => x.items.length);
 
   return (
     <main>
       <BackButton />
-      <section className="rise grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12">
-        <div>
+      <section className="rise grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
+        <div className="min-w-0">
           <div className="label flex items-center gap-2 text-roxo"><Glasses className="h-3 w-8" color="#8a02fc" /> Tema aberto · kit gerado de fontes abertas</div>
           <h1 className="display mt-2 break-words text-[56px] leading-[0.86] md:text-[80px] lg:text-[96px]">{kit.title}</h1>
           <p className="mt-5 line-clamp-6 max-w-[65ch] leading-relaxed text-white/85 md:text-[17px]">{kit.extract}</p>
@@ -81,6 +83,13 @@ function Tema() {
               <a key={a} href={`?q=${encodeURIComponent(a)}`} className="text-white underline decoration-roxo decoration-2 underline-offset-2">{a}{i < kit.alternatives.length - 1 ? ", " : ""}</a>
             ))}</p>
           )}
+          <nav aria-label="Seções do kit" className="no-scrollbar -mx-1 mt-6 flex gap-2 overflow-x-auto px-1 md:flex-wrap">
+            {secs.map((x) => (
+              <a key={x.k} href={`#${x.k}`} className="label flex min-h-10 shrink-0 items-center border-2 border-white/50 px-3 text-[10px] hover:border-white">
+                {x.k === "read" ? "Leitura" : SECTIONS.find((y) => y.key === x.k)!.short} <span className="ml-1.5 opacity-70">{x.items.length}</span>
+              </a>
+            ))}
+          </nav>
         </div>
         {kit.image && (
           <figure className="brut order-first overflow-hidden bg-card2 lg:order-none">
@@ -89,48 +98,30 @@ function Tema() {
         )}
       </section>
 
-      {curated.length > 0 && (
+      {nearest && (
         <section className="mt-12">
-          <SectionTitle n="00" sub="Este assunto também tem um kit montado à mão pela curadoria.">Kit da curadoria</SectionTitle>
-          <div className="grid-tiles">{curated.map((i) => <InterestTile key={i.slug} i={i} variant="roxo" />)}</div>
+          <SectionTitle n="✦" sub="Este assunto tem um kit montado à mão, com vídeos, canais e atividades escolhidos pela curadoria.">Kit da curadoria</SectionTitle>
+          <div className="grid-tiles"><InterestTile i={nearest} variant="roxo" /></div>
         </section>
       )}
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="space-y-12 lg:col-span-8">
-          {start.length > 0 && (
-            <section>
-              <SectionTitle n="01">Comece</SectionTitle>
-              <div className="grid-items">{start.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
-            </section>
-          )}
-          {deepen.length > 0 && (
-            <section>
-              <SectionTitle n="02" sub="Livros, filmes, séries, jogos e podcasts encontrados nas fontes.">Aprofunde</SectionTitle>
-              <div className="grid-items">{deepen.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
-            </section>
-          )}
-        </div>
-        <aside className="lg:col-span-4">
-          {offline.length > 0 && (
-            <section>
-              <SectionTitle n="03">Faça fora da tela</SectionTitle>
-              <div className="grid-items lg:!grid-cols-1">{offline.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
-            </section>
-          )}
-          {hidden > 0 && <p className="mt-4 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa ou por você.</p>}
-        </aside>
+      <div className="mt-12 space-y-14">
+        {secs.map((x, i) => (
+          <SectionRail key={x.k} id={x.k} kind={x.k} n={String(i + 1).padStart(2, "0")} title={titles[x.k]} items={x.items}
+            initial={x.k === "activity" ? 6 : 12} />
+        ))}
       </div>
+      {hidden > 0 && <p className="mt-4 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa ou por você.</p>}
 
       {kit.related.length > 0 && (
         <section className="mt-16">
-          <SectionTitle n="04" sub="Cada um abre um kit novo. Não tem fim, mas também não tem feed.">Puxe o fio</SectionTitle>
+          <SectionTitle sub="Cada um abre um kit novo. Não tem fim, mas também não tem feed.">Puxe o fio</SectionTitle>
           <div className="grid-tiles">{kit.related.map((t) => <TopicTile key={t} title={t} />)}</div>
         </section>
       )}
 
       <p className="label mt-14 text-center text-[10px] leading-relaxed text-white/40">
-        Fontes: Wikipedia · Wikidata · Open Library · Apple Podcasts · YouTube<br />Seleção automática de conteúdos reais. Nada é inventado.
+        Fontes: Wikipedia · Wikidata · Apple Books · Apple Podcasts · YouTube<br />Seleção automática de conteúdos reais. Nada é inventado.
       </p>
     </main>
   );

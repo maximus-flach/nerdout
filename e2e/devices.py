@@ -12,11 +12,14 @@ DEVICES = {
     "notebook": dict(viewport={"width": 1366, "height": 768}, device_scale_factor=1),
     "desktop": dict(viewport={"width": 1920, "height": 1080}, device_scale_factor=1),
 }
-PAGES = [("home", "/"), ("kit", "/interesse/astronomia/"), ("detalhe", "/conteudo/ol-ol15829966w/"),
-         ("tema", "/tema/?q=Vikings"), ("explorar", "/explorar/"), ("biblioteca", "/biblioteca/"), ("perfil", "/perfil/")]
+_cat = json.load(open(os.path.join(os.path.dirname(__file__), "..", "src", "data", "catalog.json"), encoding="utf-8"))
+_film = next(i["id"] for i in _cat["items"] if i["kind"] == "film" and "astronomia" in i["interests"])
+_book = next(i["id"] for i in _cat["items"] if i["kind"] == "book" and "astronomia" in i["interests"])
+PAGES = [("home", "/"), ("kit", "/interesse/astronomia/"), ("detalhe", f"/conteudo/{_film}/"),
+         ("tema", "/tema/?q=Vikings"), ("explorar", "/explorar/"), ("fazer", "/fazer/"), ("biblioteca", "/biblioteca/"), ("perfil", "/perfil/")]
 STATE = {"v": 1, "onboardedAt": 1, "ageBand": "18+", "formats": ["book"], "freeTime": "1 a 2 h",
-         "interests": {"astronomia": 1, "minecraft": 1, "xadrez": 1}, "requested": [], "items": {"yt-spacetoday": {"status": "started", "updatedAt": 1}},
-         "history": [{"slug": "astronomia", "at": 1}], "topics": {"Vikings": {"title": "Vikings", "at": 1}}, "topicHistory": [], "ext": {}}
+         "interests": {"astronomia": 1, "minecraft": 1, "xadrez": 1}, "requested": [], "items": {_book: {"status": "started", "updatedAt": 1}},
+         "history": [{"slug": "astronomia", "at": 1}], "topics": {"Vikings": {"title": "Vikings", "at": 1}}, "topicHistory": [], "ext": {}, "log": []}
 problems = []
 with sync_playwright() as p:
     b = p.chromium.launch(channel="msedge")

@@ -1,10 +1,9 @@
-import { INTERESTS, ITEMS, getInterest, type Interest, type Item, type Kind } from "./catalog";
-import { maxAgeFor, ageFloor, type State } from "./store";
+import { INTERESTS, ITEMS, getInterest, getItem, type Interest, type Item, type Kind } from "./catalog";
+import { ageFloor, type State } from "./store";
 
-/** item pode ser mostrado para a faixa etária? (filmes sem classificação conhecida ficam ocultos para menores) */
+/** item pode ser mostrado para a faixa etária? (classificação indicativa ou indicação da curadoria) */
 export function allowedItem(it: Item, s: State): boolean {
-  if (it.kind === "watch") return (it.classind ?? 99) <= maxAgeFor(s.ageBand) || s.ageBand === "18+";
-  return it.minAge <= Math.max(ageFloor(s.ageBand), 11);
+  return (it.minAge ?? 18) <= ageFloor(s.ageBand);
 }
 export function allowedInterest(i: Interest, s: State): boolean {
   return i.minAge <= ageFloor(s.ageBand);
@@ -12,8 +11,15 @@ export function allowedInterest(i: Interest, s: State): boolean {
 
 export interface Reco { item: Item; score: number; reason: string; via: string }
 
+/** formatos escolhidos no onboarding -> tipos de item */
+const FORMAT_KINDS: Record<string, Kind[]> = {
+  video: ["video", "channel"], book: ["book"], watch: ["film", "series"], film: ["film"], series: ["series"],
+  game: ["game"], podcast: ["podcast"], activity: ["activity"],
+};
+export const prefersKind = (s: State, k: Kind) => s.formats.some((f) => FORMAT_KINDS[f]?.includes(k));
+
 /** Score determinístico e explicável. Sem IA, sem "trending" disfarçado. */
-export function recommend(s: State, opts: { kinds?: Kind[]; limit?: number } = {}): Reco[] {
+export function recommend(s: State, opts: { kinds?: Kind[]; limit?: number; seed?: number } = {}): Reco[] {
   const chosen = s.interests;
   const relatedW: Record<string, { w: number; from: string }> = {};
   for (const [slug, w] of Object.entries(chosen)) {
@@ -31,7 +37,8 @@ export function recommend(s: State, opts: { kinds?: Kind[]; limit?: number } = {
     if (!allowedItem(it, s)) continue;
     let best = 0, reason = "", via = "";
     for (const slug of it.interests) {
-      const i = getInterest(slug)!;
+      const i = getInterest(slug);
+      if (!i) continue;
       if (chosen[slug] !== undefined && chosen[slug] > best) {
         best = chosen[slug]; via = slug; reason = `Porque você curte ${i.name}`;
       } else if (relatedW[slug] && relatedW[slug].w > best) {
@@ -41,10 +48,15 @@ export function recommend(s: State, opts: { kinds?: Kind[]; limit?: number } = {
     }
     if (!best) continue;
     let score = best;
-    if (s.formats.includes(it.kind)) { score *= 1.4; reason += `, e você prefere ${fmt(it.kind)}`; }
-    if (it.lang === "pt" && (it.kind === "video" || it.kind === "book")) score *= 1.15;
-    if (st?.status === "saved") score *= 0.6; // já está na biblioteca
-    if (st?.status === "started") score *= 0.4;
+    if (prefersKind(s, it.kind)) score *= 1.4;
+    if (it.lang === "pt") score *= 1.15;
+    if (it.image) score *= 1.1;
+    if (it.interests.length > 1) score *= 1 + 0.05 * Math.min(4, it.interests.length - 1); // conecta vários interesses
+    if (st?.status === "saved") score *= 0.6;
+    if (st?.status === "started") score *= 0.3;
+    // variação diária leve, para a home não ser sempre igual (determinística por dia)
+    const day = opts.seed ?? Math.floor(Date.now() / 86400000);
+    score *= 1 + (hash(it.id + day) % 100) / 500;
     out.push({ item: it, score, reason, via });
   }
   out.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id));
@@ -55,7 +67,14 @@ export function recommend(s: State, opts: { kinds?: Kind[]; limit?: number } = {
   return first.concat(rest).slice(0, opts.limit ?? 12);
 }
 
-const fmt = (k: Kind) => ({ video: "vídeos", book: "livros", watch: "filmes e séries", activity: "mão na massa", podcast: "podcasts", game: "jogos", read: "leituras" })[k];
+function hash(s: string) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+
+export function reasonFor(s: State, it: Item): string {
+  const r = recommend(s, { limit: 9999 }).find((x) => x.item.id === it.id);
+  if (r) return r.reason;
+  const i = it.interests.map(getInterest).find(Boolean);
+  return i ? `Faz parte do kit de ${i.name}` : "";
+}
 
 /** Descoberta do dia: um interesse novo, conectado aos seus, que muda uma vez por dia */
 export function dailyDiscovery(s: State, date = new Date()): { interest: Interest; from?: Interest } | null {
@@ -77,7 +96,7 @@ export function suggestedInterests(s: State, n = 6): { i: Interest; from: Intere
   const chosen = new Set(Object.keys(s.interests));
   const count: Record<string, { c: number; from: Interest }> = {};
   for (const slug of chosen) for (const r of getInterest(slug)?.related ?? []) {
-    if (chosen.has(r)) continue;
+    if (chosen.has(r) || !getInterest(r)) continue;
     count[r] = { c: (count[r]?.c ?? 0) + (s.interests[slug] ?? 1), from: count[r]?.from ?? getInterest(slug)! };
   }
   return Object.entries(count)
@@ -87,16 +106,25 @@ export function suggestedInterests(s: State, n = 6): { i: Interest; from: Intere
     .slice(0, n);
 }
 
+export const findAny = (s: State, id: string): Item | undefined => getItem(id) ?? s.ext[id];
+
 export function stats(s: State) {
   const vals = Object.entries(s.items);
   const by = (st: string) => vals.filter(([, v]) => v.status === st).length;
-  const activitiesDone = vals.filter(([id, v]) => id.startsWith("act-") && v.status === "done").length;
+  const doneOf = (k: Kind) => vals.filter(([id, v]) => v.status === "done" && findAny(s, id)?.kind === k).length;
+  const weekAgo = Date.now() - 7 * 86400000;
+  const days = new Set(s.log.filter((e) => e.status !== "saved").map((e) => new Date(e.at).toDateString()));
+  let streak = 0;
+  for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate() - 1)) streak++;
   return {
-    saved: by("saved"), started: by("started"), done: by("done"), activitiesDone,
+    saved: by("saved"), started: by("started"), done: by("done"),
     // métrica norte: descobertas iniciadas (começou ou concluiu)
     discoveries: by("started") + by("done"),
+    activitiesDone: doneOf("activity"), booksDone: doneOf("book"), watched: doneOf("film") + doneOf("series") + doneOf("video"),
+    gamesDone: doneOf("game"), podcastsDone: doneOf("podcast"),
+    week: s.log.filter((e) => e.at > weekAgo && e.status !== "saved").length,
+    streak,
     interests: Object.keys(s.interests).length,
-    explored: s.history.length,
-    liked: vals.filter(([, v]) => v.rating === 1).length,
+    explored: s.history.length + s.topicHistory.length,
   };
 }
