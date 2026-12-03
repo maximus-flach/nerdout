@@ -1,7 +1,7 @@
 import raw from "@/data/catalog.json";
 
 export type Kind = "video" | "channel" | "book" | "film" | "series" | "game" | "podcast" | "activity" | "read";
-export type Section = "video" | "channel" | "book" | "film" | "series" | "game" | "podcast" | "activity";
+export type Section = Kind;
 
 export interface Item {
   id: string;
@@ -24,6 +24,8 @@ export interface Item {
   ageSource?: string;
   cost?: string;
   duration?: string;
+  materials?: string;
+  activityStyle?: string;
   minutes?: number;
   views?: number;
   subs?: number;
@@ -60,6 +62,7 @@ export const ACTIVITIES = ITEMS.filter((i) => i.kind === "activity");
 
 /** ordem e nomes das seções de um kit */
 export const SECTIONS: { key: Section; title: string; verb: string; short: string }[] = [
+  { key: "read", title: "Leituras introdutórias", verb: "ler", short: "Leituras" },
   { key: "video", title: "Vídeos para começar", verb: "assistir", short: "Vídeos" },
   { key: "book", title: "Livros", verb: "ler", short: "Livros" },
   { key: "film", title: "Filmes", verb: "assistir", short: "Filmes" },

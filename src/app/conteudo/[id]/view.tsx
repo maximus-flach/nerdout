@@ -6,6 +6,7 @@ import { reasonFor, allowedItem } from "@/lib/reco";
 import { Art, fmtNum } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
 import { BackButton, Loading } from "@/components/Loading";
+import { workshopPicks } from "@/lib/workshop";
 
 const PLURAL: Record<string, string> = { video: "vídeos", channel: "canais", book: "livros", film: "filmes", series: "séries", game: "jogos", podcast: "podcasts", activity: "atividades", read: "leituras" };
 
@@ -22,7 +23,7 @@ export function ItemView({ id }: { id: string }) {
     return (<main><BackButton /><p className="text-white/70">Este conteúdo não está disponível para a sua faixa de idade.</p></main>);
 
   const STEPS: { v: Status; label: string }[] = [{ v: "saved", label: w.saved }, { v: "started", label: it.kind === "activity" && st?.status !== "started" ? "Comecei" : w.started }, { v: "done", label: w.done }];
-  const more = ITEMS.filter((x) => x.id !== id && x.kind === it.kind && x.interests.some((i) => it.interests.includes(i)) && allowedItem(x, s)).slice(0, 12);
+  const more = it.kind === "activity" ? workshopPicks(s, it.interests[0], it) : ITEMS.filter((x) => x.id !== id && x.kind === it.kind && x.interests.some((i) => it.interests.includes(i)) && allowedItem(x, s)).slice(0, 12);
   const wide = it.kind === "video";
   const tall = it.kind === "book" || it.kind === "film" || it.kind === "series" || it.kind === "game";
 
@@ -76,6 +77,7 @@ export function ItemView({ id }: { id: string }) {
       {it.description && (
         <section className="mt-10 max-w-3xl">
           <p className="label mb-2 text-[10px] text-white/50">{it.kind === "book" ? "Sinopse" : it.kind === "channel" ? "Sobre o canal" : it.kind === "activity" ? "" : "Sobre"} · {it.source}</p>
+          {it.materials && <p className="mb-2"><b>Materiais:</b> {it.materials}</p>}
           <p className="leading-relaxed text-white/85 md:text-[17px]">{it.description}</p>
         </section>
       )}
@@ -99,7 +101,7 @@ export function ItemView({ id }: { id: string }) {
       </div>
 
       {more.length > 0 && (
-        <div className="mt-14"><SectionRail kind={it.kind === "read" ? "read" : (it.kind as never)} title={`Mais ${PLURAL[it.kind]} do mesmo tema`} items={more} initial={6} /></div>
+        <div className="mt-14"><SectionRail kind={it.kind === "read" ? "read" : (it.kind as never)} title={it.kind === "activity" ? "Próximas ideias escolhidas pela IA" : `Mais ${PLURAL[it.kind]} do mesmo tema`} items={more} initial={6} /></div>
       )}
 
       <div className="mt-10 max-w-xl border-t-2 border-white/15 pt-5">

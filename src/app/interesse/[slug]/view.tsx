@@ -8,6 +8,7 @@ import { SectionRail } from "@/components/SectionRail";
 import { InterestTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
 import { SectionTitle, Tape } from "@/components/Brand";
+import { workshopPicks } from "@/lib/workshop";
 
 export function InterestView({ slug }: { slug: string }) {
   const s = useAppState();
@@ -27,6 +28,7 @@ export function InterestView({ slug }: { slug: string }) {
   const done = ids.filter((id) => s.items[id]?.status === "done").length;
   const started = ids.filter((id) => s.items[id]?.status === "started").length;
   const hidden = secs.reduce((a, x) => a + x.hidden, 0);
+  const picks = workshopPicks(s, slug);
 
   return (
     <main>
@@ -61,6 +63,7 @@ export function InterestView({ slug }: { slug: string }) {
         </nav>
       </section>
 
+      {picks.length > 0 && <section className="mt-10"><SectionRail kind="activity" title="Seleção de IA para começar" sub="Atividades deste tema, ordenadas por afinidade e variedade." items={picks} initial={3} /></section>}
       <div className="mt-12 space-y-14">
         {secs.map((x, idx) => (
           <SectionRail key={x.key} id={x.key} kind={x.key} n={String(idx + 1).padStart(2, "0")} title={x.title} items={x.items}

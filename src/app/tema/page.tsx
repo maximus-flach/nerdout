@@ -11,6 +11,7 @@ import { InterestTile, TopicTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
 import { SectionTitle, Glasses } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
+import { workshopPicks } from "@/lib/workshop";
 
 export default function TemaPage() {
   return <Suspense fallback={<Loading label="Montando o kit" />}><Tema /></Suspense>;
@@ -53,15 +54,17 @@ function Tema() {
 
   const following = !!s.topics[kit.title];
   const nearest = kit.nearest ? getInterest(kit.nearest) : undefined;
-  const order: (keyof TopicKit["sections"])[] = ["read", ...SECTIONS.map((x) => x.key)];
-  const titles: Record<string, string> = { read: "Comece pela leitura", ...Object.fromEntries(SECTIONS.map((x) => [x.key, x.title])) };
-  let hidden = 0;
-  const secs = order.map((k) => {
+  const picks = kit.exactKit && nearest && allowedInterest(nearest, s) ? workshopPicks(s, nearest.slug) : [];
+  const order: (keyof TopicKit["sections"])[] = SECTIONS.map((x) => x.key);
+  const titles: Record<string, string> = { ...Object.fromEntries(SECTIONS.map((x) => [x.key, x.title])), read: "Comece pela leitura" };
+  const sections = order.map((k) => {
     const all = (kit.sections[k] ?? []).map(preferCatalog);
-    const ok = all.filter((it) => allowedItem(it, s) && !s.items[it.id]?.dismissed);
-    hidden += all.length - ok.length;
-    return { k, items: ok };
-  }).filter((x) => x.items.length);
+    const items = k === 'activity' ? [...new Map([...picks, ...all].map(it => [it.id, it])).values()] : all;
+    const ok = items.filter((it) => allowedItem(it, s) && !s.items[it.id]?.dismissed);
+    return { k, items: ok, hidden: items.length - ok.length };
+  });
+  const hidden = sections.reduce((total, section) => total + section.hidden, 0);
+  const secs = sections.filter((x) => x.items.length);
 
   return (
     <main>

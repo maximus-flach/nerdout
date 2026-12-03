@@ -10,4 +10,12 @@ for (let i = 0; i < catalog.interests.length; i += 12) {
   result.tolist().forEach((v, n) => topics[batch[n].slug] = v.map(x => Math.round(x * 10000) / 10000));
 }
 await fs.writeFile(new URL('../src/data/guide-index.json', import.meta.url), JSON.stringify(topics));
-console.log(`Indexados ${Object.keys(topics).length} temas`);
+const ideas = {};
+const activities = catalog.items.filter(it => it.kind === 'activity');
+for (let i = 0; i < activities.length; i += 16) {
+  const batch = activities.slice(i, i + 16);
+  const vectors = await model(batch.map(x => `${x.title}. ${x.description || ''}`), {pooling:'mean', normalize:true});
+  vectors.tolist().forEach((v,n) => { ideas[batch[n].id] = v.map(x=>Math.round(x*10000)/10000); });
+}
+await fs.writeFile(new URL('../src/data/workshop-index.json', import.meta.url), JSON.stringify(ideas));
+console.log(`Indexados ${Object.keys(topics).length} temas e ${Object.keys(ideas).length} atividades`);
