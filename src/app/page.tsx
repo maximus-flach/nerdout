@@ -1,69 +1,101 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { useAppState } from "@/lib/store";
+import { getInterest, getItem, ROLE_LABEL } from "@/lib/catalog";
+import { recommend, dailyDiscovery, suggestedInterests, allowedItem, stats } from "@/lib/reco";
+import { Onboarding } from "@/components/Onboarding";
+import { ItemCard } from "@/components/ItemCard";
+import { InterestTile } from "@/components/Interest";
+import { Loading } from "@/components/Loading";
 
 export default function Home() {
+  const s = useAppState();
+  if (!s) return <Loading />;
+  if (!s.onboardedAt) return <Onboarding />;
+
+  const recos = recommend(s, { kinds: ["video", "book", "watch"], limit: 6 });
+  const acts = recommend(s, { kinds: ["activity"], limit: 3 });
+  const daily = dailyDiscovery(s);
+  const sugg = suggestedInterests(s, 5).filter((x) => x.i.slug !== daily?.interest.slug).slice(0, 4);
+  const st = stats(s);
+  const started = Object.entries(s.items).filter(([, v]) => v.status === "started").map(([id]) => getItem(id)!).filter(Boolean);
+  const mine = Object.keys(s.interests).map(getInterest).filter(Boolean);
+  const hour = new Date().getHours();
+  const hi = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="space-y-8">
+      <header className="flex items-end justify-between">
+        <div>
+          <p className="text-sm text-muted">{hi} 👋</p>
+          <h1 className="text-2xl font-extrabold tracking-tight">O que vamos explorar hoje?</h1>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Link href="/perfil/" className="rounded-full border border-line bg-card px-3 py-1.5 text-xs text-muted" title="Descobertas iniciadas">
+          ✦ <b className="text-verde">{st.discoveries}</b> iniciadas
+        </Link>
+      </header>
+
+      {daily && (
+        <section>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted">Descoberta do dia</h2>
+          <InterestTile i={daily.interest} note={daily.from ? `Porque você curte ${daily.from.name}` : "Algo novo para você"} />
+        </section>
+      )}
+
+      {started.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-lg font-bold">Continue de onde parou</h2>
+          <div className="space-y-2">{started.slice(0, 3).map((it) => <ItemCard key={it.id} item={it} compact />)}</div>
+        </section>
+      )}
+
+      <section>
+        <h2 className="mb-3 text-lg font-bold">Seus Kits de Início</h2>
+        <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+          {mine.map((i) => (
+            <Link key={i!.slug} href={`/interesse/${i!.slug}/`}
+              className="w-64 shrink-0 snap-start rounded-2xl border border-line bg-card p-4 transition hover:border-roxo/60">
+              <p className="font-bold">{i!.name}</p>
+              <ul className="mt-2 space-y-1 text-sm text-muted">
+                {i!.kit.filter((k) => { const it = getItem(k.item); return it && allowedItem(it, s); }).slice(0, 3).map((k) => {
+                  const it = getItem(k.item)!;
+                  const done = s.items[it.id]?.status === "done";
+                  return <li key={k.item} className="truncate">{done ? "✅" : "○"} <span className="text-txt/80">{ROLE_LABEL[k.role]}:</span> {it.title}</li>;
+                })}
+              </ul>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-lg font-bold">Para você</h2>
+        <p className="mb-3 text-sm text-muted">Uma seleção curta, de propósito. Sem rolagem infinita.</p>
+        <div className="space-y-2">
+          {recos.map((r) => <ItemCard key={r.item.id} item={r.item} reason={r.reason} />)}
+          {!recos.length && <p className="text-muted">Você já viu tudo daqui! Adicione interesses em Explorar.</p>}
+        </div>
+      </section>
+
+      {acts.length > 0 && (
+        <section>
+          <h2 className="mb-1 text-lg font-bold">Faça fora da tela 🌱</h2>
+          <p className="mb-3 text-sm text-muted">Escolha uma e marque como concluída quando fizer.</p>
+          <div className="space-y-2">{acts.map((r) => <ItemCard key={r.item.id} item={r.item} reason={r.reason} />)}</div>
+        </section>
+      )}
+
+      {sugg.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-lg font-bold">Interesses que combinam com você</h2>
+          <div className="grid grid-cols-2 gap-3">{sugg.map((x) => <InterestTile key={x.i.slug} i={x.i} note={`via ${x.from.name}`} />)}</div>
+        </section>
+      )}
+
+      <section className="rounded-2xl border border-line bg-card2 p-5 text-center">
+        <p className="text-lg font-bold">Por hoje é isso ✌️</p>
+        <p className="mt-1 text-sm text-muted">Escolha uma coisa acima e vá fazer. O NerdOut funciona melhor fechado.</p>
+      </section>
+    </main>
   );
 }

@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NerdOut (app)
 
-## Getting Started
+**Stop scrolling. Start exploring.** Um PWA que ajuda você a descobrir hobbies e interesses novos, com Kits de Início montados a partir de conteúdos reais e verificados.
 
-First, run the development server:
+- Sem cadastro e sem servidor: o perfil fica no aparelho (localStorage) e pode ser exportado ou apagado em *Perfil*.
+- Sem feed infinito, sem autoplay e sem notificações.
+- Recomendações determinísticas e explicáveis ("Porque você curte X"). "Não me interessa" é uma regra rígida.
+- Filtro por faixa de idade (11 a 30+): filmes sem classificação indicativa conhecida ficam ocultos para menores.
 
+## Desenvolvimento
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # gera out/ (export estático)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Testes ponta a ponta
+```bash
+cd out && python -m http.server 4173   # em outro terminal
+uv run --with playwright python e2e/test.py
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Dados
+`src/data/catalog.json` é gerado pelos scripts de curadoria (fora deste repositório) a partir de Open Library, Wikidata/Wikipedia e YouTube.
+Este produto usa dados da Open Library e do Wikidata (CC0). Não é endossado por esses serviços.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+Todo push em `main` publica no GitHub Pages via `.github/workflows/deploy.yml`.

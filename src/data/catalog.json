@@ -1,0 +1,3384 @@
+{
+ "generatedAt": "2026-12-02",
+ "interests": [
+  {
+   "slug": "astronomia",
+   "name": "Astronomia",
+   "category": "Ciência",
+   "minAge": 11,
+   "why": "Entender o tamanho do universo muda a forma como você olha o céu à noite.",
+   "related": [
+    "fisica",
+    "fotografia",
+    "ficcao-cientifica"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-spacetoday"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol15829966w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q5174583"
+    },
+    {
+     "role": "offline",
+     "item": "act-astronomia"
+    }
+   ]
+  },
+  {
+   "slug": "fisica",
+   "name": "Física do dia a dia",
+   "category": "Ciência",
+   "minAge": 11,
+   "why": "Explica por que as coisas funcionam — de um micro-ondas a um buraco negro.",
+   "related": [
+    "astronomia",
+    "engenharia",
+    "matematica"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-cienciatododia"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol1892617w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q13417189"
+    },
+    {
+     "role": "offline",
+     "item": "act-fisica"
+    }
+   ]
+  },
+  {
+   "slug": "matematica",
+   "name": "Matemática curiosa",
+   "category": "Ciência",
+   "minAge": 11,
+   "why": "Matemática como quebra-cabeça, não como prova.",
+   "related": [
+    "programacao",
+    "xadrez",
+    "cubo-magico"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-3blue1brown"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol973176w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q20992425"
+    },
+    {
+     "role": "offline",
+     "item": "act-matematica"
+    }
+   ]
+  },
+  {
+   "slug": "paleontologia",
+   "name": "Dinossauros e paleontologia",
+   "category": "Ciência",
+   "minAge": 11,
+   "why": "Detetives de um mundo que existiu por 165 milhões de anos.",
+   "related": [
+    "biologia",
+    "historia-brasil",
+    "desenho"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol20152885w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q111582387"
+    },
+    {
+     "role": "offline",
+     "item": "act-paleontologia"
+    }
+   ]
+  },
+  {
+   "slug": "biologia",
+   "name": "Natureza e vida selvagem",
+   "category": "Ciência",
+   "minAge": 11,
+   "why": "O planeta tem histórias melhores que qualquer roteiro.",
+   "related": [
+    "observacao-aves",
+    "jardinagem",
+    "paleontologia"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol21691989w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q60747233"
+    },
+    {
+     "role": "offline",
+     "item": "act-biologia"
+    }
+   ]
+  },
+  {
+   "slug": "observacao-aves",
+   "name": "Observação de aves",
+   "category": "Ar livre",
+   "minAge": 11,
+   "why": "O Brasil tem uma das maiores diversidades de aves do mundo — e muitas estão no seu bairro.",
+   "related": [
+    "biologia",
+    "fotografia",
+    "caminhada"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol3527164w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q1304692"
+    },
+    {
+     "role": "offline",
+     "item": "act-observacao-aves"
+    }
+   ]
+  },
+  {
+   "slug": "imperio-romano",
+   "name": "Império Romano",
+   "category": "História",
+   "minAge": 11,
+   "why": "Política, guerras, engenharia — muito do nosso mundo veio de Roma.",
+   "related": [
+    "mitologia-grega",
+    "filosofia",
+    "arquitetura"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol17340134w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q128518"
+    },
+    {
+     "role": "offline",
+     "item": "act-imperio-romano"
+    }
+   ]
+  },
+  {
+   "slug": "egito-antigo",
+   "name": "Egito Antigo",
+   "category": "História",
+   "minAge": 11,
+   "why": "Pirâmides, múmias e uma civilização que durou 3 mil anos.",
+   "related": [
+    "mitologia-grega",
+    "arquitetura",
+    "imperio-romano"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol16962945w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q202508"
+    },
+    {
+     "role": "offline",
+     "item": "act-egito-antigo"
+    }
+   ]
+  },
+  {
+   "slug": "historia-brasil",
+   "name": "História do Brasil",
+   "category": "História",
+   "minAge": 11,
+   "why": "As histórias reais por trás das ruas, feriados e nomes que você já conhece.",
+   "related": [
+    "geopolitica",
+    "imperio-romano",
+    "fotografia"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-buenasideias"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol16925673w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q1054036"
+    },
+    {
+     "role": "offline",
+     "item": "act-historia-brasil"
+    }
+   ]
+  },
+  {
+   "slug": "geopolitica",
+   "name": "Geopolítica e mapas",
+   "category": "História",
+   "minAge": 13,
+   "why": "Por que os países são como são — e o mapa explica mais do que parece.",
+   "related": [
+    "historia-brasil",
+    "economia",
+    "idiomas"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol20010115w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q58894738"
+    },
+    {
+     "role": "offline",
+     "item": "act-geopolitica"
+    }
+   ]
+  },
+  {
+   "slug": "mitologia-grega",
+   "name": "Mitologia grega",
+   "category": "Mitologia",
+   "minAge": 11,
+   "why": "Deuses, heróis e monstros que inspiraram metade dos filmes e jogos.",
+   "related": [
+    "imperio-romano",
+    "mitologia-nordica",
+    "fantasia"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol492658w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q96749211"
+    },
+    {
+     "role": "offline",
+     "item": "act-mitologia-grega"
+    }
+   ]
+  },
+  {
+   "slug": "mitologia-nordica",
+   "name": "Mitologia nórdica",
+   "category": "Mitologia",
+   "minAge": 11,
+   "why": "Thor, Loki e o Ragnarök originais são mais estranhos que os da Marvel.",
+   "related": [
+    "mitologia-grega",
+    "fantasia",
+    "rpg-de-mesa"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol17619634w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q373096"
+    },
+    {
+     "role": "offline",
+     "item": "act-mitologia-nordica"
+    }
+   ]
+  },
+  {
+   "slug": "filosofia",
+   "name": "Filosofia",
+   "category": "Humanidades",
+   "minAge": 13,
+   "why": "Ferramentas para pensar melhor sobre qualquer assunto.",
+   "related": [
+    "imperio-romano",
+    "psicologia",
+    "escrita-criativa"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol922430w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q214801"
+    },
+    {
+     "role": "offline",
+     "item": "act-filosofia"
+    }
+   ]
+  },
+  {
+   "slug": "psicologia",
+   "name": "Psicologia e hábitos",
+   "category": "Humanidades",
+   "minAge": 13,
+   "why": "Entender por que você faz o que faz — inclusive rolar o feed.",
+   "related": [
+    "filosofia",
+    "financas",
+    "corrida"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol17930368w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q6144664"
+    },
+    {
+     "role": "offline",
+     "item": "act-psicologia"
+    }
+   ]
+  },
+  {
+   "slug": "financas",
+   "name": "Dinheiro e finanças pessoais",
+   "category": "Humanidades",
+   "minAge": 13,
+   "why": "Saber lidar com dinheiro cedo é uma vantagem gigante.",
+   "related": [
+    "psicologia",
+    "economia",
+    "empreendedorismo"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol21640039w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q19850715"
+    },
+    {
+     "role": "offline",
+     "item": "act-financas"
+    }
+   ]
+  },
+  {
+   "slug": "economia",
+   "name": "Economia",
+   "category": "Humanidades",
+   "minAge": 13,
+   "why": "Preços, inflação e crises explicados sem fórmula chata.",
+   "related": [
+    "financas",
+    "geopolitica",
+    "empreendedorismo"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol278022w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q645931"
+    },
+    {
+     "role": "offline",
+     "item": "act-economia"
+    }
+   ]
+  },
+  {
+   "slug": "empreendedorismo",
+   "name": "Criar o próprio projeto",
+   "category": "Humanidades",
+   "minAge": 13,
+   "why": "Transformar uma ideia em algo real — mesmo pequeno.",
+   "related": [
+    "financas",
+    "programacao",
+    "design-grafico"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol16086010w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q185888"
+    },
+    {
+     "role": "offline",
+     "item": "act-empreendedorismo"
+    }
+   ]
+  },
+  {
+   "slug": "programacao",
+   "name": "Programação",
+   "category": "Tecnologia",
+   "minAge": 11,
+   "why": "Criar coisas que funcionam a partir do nada.",
+   "related": [
+    "dev-jogos",
+    "robotica",
+    "inteligencia-artificial"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-cursoemvideo"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol17192141w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q14918344"
+    },
+    {
+     "role": "offline",
+     "item": "act-programacao"
+    }
+   ]
+  },
+  {
+   "slug": "inteligencia-artificial",
+   "name": "Inteligência artificial",
+   "category": "Tecnologia",
+   "minAge": 13,
+   "why": "Entender como as IAs funcionam em vez de só usá-las.",
+   "related": [
+    "programacao",
+    "filosofia",
+    "matematica"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-3blue1brown"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol19717530w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q40415503"
+    },
+    {
+     "role": "offline",
+     "item": "act-inteligencia-artificial"
+    }
+   ]
+  },
+  {
+   "slug": "dev-jogos",
+   "name": "Criar jogos",
+   "category": "Tecnologia",
+   "minAge": 11,
+   "why": "Sair do lado de quem joga e ir para o lado de quem cria.",
+   "related": [
+    "programacao",
+    "minecraft",
+    "desenho"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-brackeys"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol8955085w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q1096935"
+    },
+    {
+     "role": "offline",
+     "item": "act-dev-jogos"
+    }
+   ]
+  },
+  {
+   "slug": "robotica",
+   "name": "Robótica e eletrônica",
+   "category": "Tecnologia",
+   "minAge": 11,
+   "why": "Fazer coisas físicas se mexerem com código.",
+   "related": [
+    "programacao",
+    "engenharia",
+    "fisica"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-manualdomundo"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol13809280w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q13091172"
+    },
+    {
+     "role": "offline",
+     "item": "act-robotica"
+    }
+   ]
+  },
+  {
+   "slug": "engenharia",
+   "name": "Engenharia e como as coisas funcionam",
+   "category": "Tecnologia",
+   "minAge": 11,
+   "why": "Pontes, aviões e celulares têm histórias incríveis por dentro.",
+   "related": [
+    "robotica",
+    "arquitetura",
+    "fisica"
+   ],
+   "kit": [
+    {
+     "role": "start",
+     "item": "yt-manualdomundo"
+    },
+    {
+     "role": "deepen",
+     "item": "ol-ol15130328w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q106428"
+    },
+    {
+     "role": "offline",
+     "item": "act-engenharia"
+    }
+   ]
+  },
+  {
+   "slug": "minecraft",
+   "name": "Minecraft (além do jogo)",
+   "category": "Jogos",
+   "minAge": 11,
+   "why": "Quem gosta de construir no Minecraft já tem cabeça de arquiteto e engenheiro.",
+   "related": [
+    "arquitetura",
+    "engenharia",
+    "dev-jogos"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol1914022w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q2608065"
+    },
+    {
+     "role": "offline",
+     "item": "act-minecraft"
+    }
+   ]
+  },
+  {
+   "slug": "arquitetura",
+   "name": "Arquitetura e castelos",
+   "category": "Arte",
+   "minAge": 11,
+   "why": "Por que as construções têm a forma que têm — de catedrais a casas.",
+   "related": [
+    "minecraft",
+    "desenho",
+    "imperio-romano"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol31591383w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q207698"
+    },
+    {
+     "role": "offline",
+     "item": "act-arquitetura"
+    }
+   ]
+  },
+  {
+   "slug": "xadrez",
+   "name": "Xadrez",
+   "category": "Jogos",
+   "minAge": 11,
+   "why": "Um jogo de 1.500 anos que treina paciência e estratégia.",
+   "related": [
+    "matematica",
+    "jogos-tabuleiro",
+    "cubo-magico"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol6572297w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q85808226"
+    },
+    {
+     "role": "offline",
+     "item": "act-xadrez"
+    }
+   ]
+  },
+  {
+   "slug": "jogos-tabuleiro",
+   "name": "Jogos de tabuleiro modernos",
+   "category": "Jogos",
+   "minAge": 11,
+   "why": "Muito além de Banco Imobiliário: estratégia, cooperação e amigos na mesa.",
+   "related": [
+    "xadrez",
+    "rpg-de-mesa",
+    "matematica"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol16700073w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q222939"
+    },
+    {
+     "role": "offline",
+     "item": "act-jogos-tabuleiro"
+    }
+   ]
+  },
+  {
+   "slug": "rpg-de-mesa",
+   "name": "RPG de mesa",
+   "category": "Jogos",
+   "minAge": 11,
+   "why": "Contar histórias em grupo — vocês decidem o que acontece.",
+   "related": [
+    "mitologia-nordica",
+    "escrita-criativa",
+    "fantasia"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol4685997w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q105554572"
+    },
+    {
+     "role": "offline",
+     "item": "act-rpg-de-mesa"
+    }
+   ]
+  },
+  {
+   "slug": "cubo-magico",
+   "name": "Cubo mágico",
+   "category": "Jogos",
+   "minAge": 11,
+   "why": "Parece impossível até você aprender o método — depois vicia (do jeito bom).",
+   "related": [
+    "matematica",
+    "xadrez",
+    "programacao"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol8366798w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q97495263"
+    },
+    {
+     "role": "offline",
+     "item": "act-cubo-magico"
+    }
+   ]
+  },
+  {
+   "slug": "desenho",
+   "name": "Desenho",
+   "category": "Arte",
+   "minAge": 11,
+   "why": "Qualquer pessoa aprende a desenhar — é técnica, não dom.",
+   "related": [
+    "manga",
+    "arquitetura",
+    "design-grafico"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol15359704w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q23013713"
+    },
+    {
+     "role": "offline",
+     "item": "act-desenho"
+    }
+   ]
+  },
+  {
+   "slug": "manga",
+   "name": "Desenhar mangá",
+   "category": "Arte",
+   "minAge": 11,
+   "why": "Do fã de anime ao criador das próprias histórias.",
+   "related": [
+    "desenho",
+    "escrita-criativa",
+    "idiomas"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol276030w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q11327594"
+    },
+    {
+     "role": "offline",
+     "item": "act-manga"
+    }
+   ]
+  },
+  {
+   "slug": "design-grafico",
+   "name": "Design gráfico",
+   "category": "Arte",
+   "minAge": 13,
+   "why": "Entender por que alguns cartazes, logos e sites são bonitos.",
+   "related": [
+    "desenho",
+    "fotografia",
+    "empreendedorismo"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol16489931w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q28739655"
+    },
+    {
+     "role": "offline",
+     "item": "act-design-grafico"
+    }
+   ]
+  },
+  {
+   "slug": "fotografia",
+   "name": "Fotografia com celular",
+   "category": "Arte",
+   "minAge": 11,
+   "why": "Ver o mundo com mais atenção — seu celular já é a câmera.",
+   "related": [
+    "design-grafico",
+    "observacao-aves",
+    "astronomia"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol3901933w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q17540704"
+    },
+    {
+     "role": "offline",
+     "item": "act-fotografia"
+    }
+   ]
+  },
+  {
+   "slug": "escrita-criativa",
+   "name": "Escrita criativa",
+   "category": "Arte",
+   "minAge": 11,
+   "why": "Criar mundos e personagens só com palavras.",
+   "related": [
+    "rpg-de-mesa",
+    "fantasia",
+    "manga"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol81601w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q106316"
+    },
+    {
+     "role": "offline",
+     "item": "act-escrita-criativa"
+    }
+   ]
+  },
+  {
+   "slug": "fantasia",
+   "name": "Literatura de fantasia",
+   "category": "Literatura",
+   "minAge": 11,
+   "why": "Mundos inteiros para explorar — sem tela.",
+   "related": [
+    "mitologia-nordica",
+    "rpg-de-mesa",
+    "escrita-criativa"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol27482w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q127367"
+    },
+    {
+     "role": "offline",
+     "item": "act-fantasia"
+    }
+   ]
+  },
+  {
+   "slug": "ficcao-cientifica",
+   "name": "Ficção científica",
+   "category": "Literatura",
+   "minAge": 13,
+   "why": "Histórias sobre o futuro que fazem pensar sobre o presente.",
+   "related": [
+    "astronomia",
+    "inteligencia-artificial",
+    "filosofia"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol893414w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q20382729"
+    },
+    {
+     "role": "offline",
+     "item": "act-ficcao-cientifica"
+    }
+   ]
+  },
+  {
+   "slug": "idiomas",
+   "name": "Japonês e outros idiomas",
+   "category": "Idiomas",
+   "minAge": 11,
+   "why": "Um idioma novo é uma porta para uma cultura inteira.",
+   "related": [
+    "manga",
+    "geopolitica",
+    "culinaria"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol34588435w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q21697406"
+    },
+    {
+     "role": "offline",
+     "item": "act-idiomas"
+    }
+   ]
+  },
+  {
+   "slug": "culinaria",
+   "name": "Culinária",
+   "category": "Mão na massa",
+   "minAge": 11,
+   "why": "Comida boa feita por você — e um superpoder para a vida toda.",
+   "related": [
+    "jardinagem",
+    "idiomas",
+    "biologia"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol18147901w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q170035"
+    },
+    {
+     "role": "offline",
+     "item": "act-culinaria"
+    }
+   ]
+  },
+  {
+   "slug": "jardinagem",
+   "name": "Hortas e plantas",
+   "category": "Mão na massa",
+   "minAge": 11,
+   "why": "Ver algo crescer porque você cuidou.",
+   "related": [
+    "culinaria",
+    "biologia",
+    "observacao-aves"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol5840575w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q99935074"
+    },
+    {
+     "role": "offline",
+     "item": "act-jardinagem"
+    }
+   ]
+  },
+  {
+   "slug": "violao",
+   "name": "Violão",
+   "category": "Música",
+   "minAge": 11,
+   "why": "Tocar suas músicas favoritas em poucas semanas de prática.",
+   "related": [
+    "producao-musical",
+    "escrita-criativa",
+    "idiomas"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol2038245w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q820753"
+    },
+    {
+     "role": "offline",
+     "item": "act-violao"
+    }
+   ]
+  },
+  {
+   "slug": "producao-musical",
+   "name": "Produção musical",
+   "category": "Música",
+   "minAge": 13,
+   "why": "Criar batidas e músicas no computador ou celular.",
+   "related": [
+    "violao",
+    "programacao",
+    "design-grafico"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol19649956w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q15648198"
+    },
+    {
+     "role": "offline",
+     "item": "act-producao-musical"
+    }
+   ]
+  },
+  {
+   "slug": "corrida",
+   "name": "Corrida",
+   "category": "Esporte",
+   "minAge": 11,
+   "why": "O esporte mais barato que existe — e um ótimo antídoto para o feed.",
+   "related": [
+    "psicologia",
+    "caminhada",
+    "observacao-aves"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol13805586w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q207921"
+    },
+    {
+     "role": "offline",
+     "item": "act-corrida"
+    }
+   ]
+  },
+  {
+   "slug": "caminhada",
+   "name": "Trilhas e caminhadas",
+   "category": "Ar livre",
+   "minAge": 11,
+   "why": "Explorar a natureza perto de casa, a pé.",
+   "related": [
+    "corrida",
+    "fotografia",
+    "observacao-aves"
+   ],
+   "kit": [
+    {
+     "role": "deepen",
+     "item": "ol-ol74123w"
+    },
+    {
+     "role": "deepen",
+     "item": "wd-q269912"
+    },
+    {
+     "role": "offline",
+     "item": "act-caminhada"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "yt-spacetoday",
+   "kind": "video",
+   "title": "SpaceToday",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@SpaceToday",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "astronomia"
+   ]
+  },
+  {
+   "id": "ol-ol15829966w",
+   "kind": "book",
+   "title": "Cosmos",
+   "creator": "Carl Sagan",
+   "year": 1980,
+   "description": "This book is about science in its broadest human context, how science and civilization grew up together. It is the story of our long journey of discovery and the forces and individuals who helped to shape modern science, including Democritus, Hypatia, Kepler, Newton, Huygens, Champollion, Lowell and Humason. The book also explores spacecraft missions of discovery of the nearby planets, the researc",
+   "url": "https://openlibrary.org/works/OL15829966W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol15829966w.jpg",
+   "interests": [
+    "astronomia"
+   ]
+  },
+  {
+   "id": "wd-q5174583",
+   "kind": "watch",
+   "title": "Cosmos: A Spacetime Odyssey",
+   "originalTitle": "Cosmos: A Spacetime Odyssey",
+   "year": 2014,
+   "description": "Série de TV",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Cosmos%3A_A_Spacetime_Odyssey",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "astronomia"
+   ]
+  },
+  {
+   "id": "act-astronomia",
+   "kind": "activity",
+   "title": "Identificar a Lua, Vênus e Júpiter a olho nu usando o app gratuito Stellarium",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "astronomia"
+   ]
+  },
+  {
+   "id": "yt-cienciatododia",
+   "kind": "video",
+   "title": "Ciência Todo Dia",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@CienciaTodoDia",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "fisica"
+   ]
+  },
+  {
+   "id": "ol-ol1892617w",
+   "kind": "book",
+   "title": "A Brief History of Time",
+   "creator": "Stephen Hawking",
+   "year": 1988,
+   "description": "Stephen Hawking's ‘A Brief History of Time* has become an international publishing phenomenon. Translated into thirty languages, it has sold over ten million copies worldwide and lives on as a science book that continues to captivate and inspire new readers each year. When it was first published in 1988 the ideas discussed in it were at the cutting edge of what was then known about the universe. I",
+   "url": "https://openlibrary.org/works/OL1892617W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol1892617w.jpg",
+   "interests": [
+    "fisica"
+   ]
+  },
+  {
+   "id": "wd-q13417189",
+   "kind": "watch",
+   "title": "Interestelar",
+   "originalTitle": "Interstellar",
+   "year": 2014,
+   "description": "Filme de ficção cienífica de 2014 de Christopher Nolan",
+   "classind": 10,
+   "url": "https://pt.wikipedia.org/wiki/Interstellar",
+   "lang": "pt",
+   "minAge": 10,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "fisica"
+   ]
+  },
+  {
+   "id": "act-fisica",
+   "kind": "activity",
+   "title": "Fazer 3 experimentos caseiros (ovo na garrafa, densidade, ímã)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–20",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "fisica"
+   ]
+  },
+  {
+   "id": "yt-3blue1brown",
+   "kind": "video",
+   "title": "3Blue1Brown",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@3blue1brown",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "matematica",
+    "inteligencia-artificial"
+   ]
+  },
+  {
+   "id": "ol-ol973176w",
+   "kind": "book",
+   "title": "Der Zahlenteufel",
+   "creator": "Hans Magnus Enzensberger",
+   "year": 1997,
+   "description": "Annoyed with his math teacher who assigns word problems and won't let him use a calculator, twelve-year-old Robert finds help from the number devil in his dreams.",
+   "url": "https://openlibrary.org/works/OL973176W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol973176w.jpg",
+   "interests": [
+    "matematica"
+   ]
+  },
+  {
+   "id": "wd-q20992425",
+   "kind": "watch",
+   "title": "O Homem que Viu o Infinito",
+   "originalTitle": "The Man Who Knew Infinity",
+   "year": 2015,
+   "description": "filme de 2015 dirigido por Matt Brown",
+   "classind": 12,
+   "url": "https://pt.wikipedia.org/wiki/The_Man_Who_Knew_Infinity_%28filme%29",
+   "lang": "pt",
+   "minAge": 12,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "matematica"
+   ]
+  },
+  {
+   "id": "act-matematica",
+   "kind": "activity",
+   "title": "Resolver um desafio de lógica por dia no papel",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "matematica"
+   ]
+  },
+  {
+   "id": "ol-ol20152885w",
+   "kind": "book",
+   "title": "The Rise and Fall of the Dinosaurs",
+   "creator": "Steve Brusatte",
+   "year": 2018,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL20152885W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol20152885w.jpg",
+   "interests": [
+    "paleontologia"
+   ]
+  },
+  {
+   "id": "wd-q111582387",
+   "kind": "watch",
+   "title": "Planeta Pré-Histórico",
+   "originalTitle": "Prehistoric Planet",
+   "year": 2022,
+   "description": "Documentário paleotólogico britânico",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Planeta_Pr%C3%A9-Hist%C3%B3rico",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "paleontologia"
+   ]
+  },
+  {
+   "id": "act-paleontologia",
+   "kind": "activity",
+   "title": "Visitar um museu de ciências naturais da sua cidade",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–30",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "paleontologia"
+   ]
+  },
+  {
+   "id": "ol-ol21691989w",
+   "kind": "book",
+   "title": "A Life on Our Planet",
+   "creator": "David Attenborough, Jonnie Hughes",
+   "year": 2020,
+   "description": "As a young man, Attenborough felt he was out there in the wild, experiencing the untouched natural world. But it was an illusion. The tragedy of our time has been happening all around us, barely noticeable from day to day: the loss of our planet's wild places, its biodiversity. Here he shares his witness statement from a lifetime of wisdom. And he offers a hopeful vision for the future: how we can",
+   "url": "https://openlibrary.org/works/OL21691989W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol21691989w.jpg",
+   "interests": [
+    "biologia"
+   ]
+  },
+  {
+   "id": "wd-q60747233",
+   "kind": "watch",
+   "title": "Our Planet",
+   "originalTitle": "Our Planet",
+   "year": 2019,
+   "description": "2019 British nature documentary series",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Our_Planet",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "biologia"
+   ]
+  },
+  {
+   "id": "act-biologia",
+   "kind": "activity",
+   "title": "Registrar 5 espécies de aves ou plantas do seu bairro",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "biologia"
+   ]
+  },
+  {
+   "id": "ol-ol3527164w",
+   "kind": "book",
+   "title": "The Sibley guide to bird life & behavior",
+   "creator": "David Sibley",
+   "year": 2001,
+   "description": "Watching and identifying birds quickly leads to curiosity about how and why birds do the things they do. How does a tiny chickadee survive subzero temperatures? How does an albatross cross miles of ocean without flapping? Why do male wood-warblers have two distinct song types? The answers, or proposed answers, exist in technical papers and in textbooks, but such resources are often inaccessible to",
+   "url": "https://openlibrary.org/works/OL3527164W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol3527164w.jpg",
+   "interests": [
+    "observacao-aves"
+   ]
+  },
+  {
+   "id": "wd-q1304692",
+   "kind": "watch",
+   "title": "The Big Year",
+   "originalTitle": "The Big Year",
+   "year": 2011,
+   "description": "filme de 2011 dirigido por David Frankel",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/The_Big_Year",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "observacao-aves"
+   ]
+  },
+  {
+   "id": "act-observacao-aves",
+   "kind": "activity",
+   "title": "Sair 30 min de manhã e anotar as aves que ouvir/vir",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela. Se você tem menos de 18, faça com um adulto.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "observacao-aves"
+   ]
+  },
+  {
+   "id": "ol-ol17340134w",
+   "kind": "book",
+   "title": "SPQR",
+   "creator": "Mary Beard, Silvia Furió",
+   "year": 2015,
+   "description": "\"Ancient Rome matters. Its history of empire, conquest, cruelty and excess is something against which we still judge ourselves. Its myths and stories - from Romulus and Remus to the Rape of Lucretia - still strike a chord with us. And its debates about citizenship, security and the rights of the individual still influence our own debates on civil liberty today. SPQR is a new look at Roman history ",
+   "url": "https://openlibrary.org/works/OL17340134W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol17340134w.jpg",
+   "interests": [
+    "imperio-romano"
+   ]
+  },
+  {
+   "id": "wd-q128518",
+   "kind": "watch",
+   "title": "Gladiador",
+   "originalTitle": "Gladiator",
+   "year": 2000,
+   "description": "filme de 2000 por Ridley Scott",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Gladiador_%28filme%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "imperio-romano"
+   ]
+  },
+  {
+   "id": "act-imperio-romano",
+   "kind": "activity",
+   "title": "Desenhar o mapa do império no auge e marcar 5 cidades que existem até hoje",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "imperio-romano"
+   ]
+  },
+  {
+   "id": "ol-ol16962945w",
+   "kind": "book",
+   "title": "The rise and fall of ancient Egypt",
+   "creator": "Toby A. H. Wilkinson",
+   "year": 2010,
+   "description": "The story of Ancient Egypt and the extraordinary civilisation that flourished along the banks of the River Nile can seem like a gorgeous pageant studded with exceptional events. Among them are the building of the pyramids, the conquest of Nubia, Akhenaten's religious revolution, the power and beauty of Nefertiti, the life and death of Tutankhamun, the ruthlessness of Ramesses, Alexander the Great'",
+   "url": "https://openlibrary.org/works/OL16962945W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol16962945w.jpg",
+   "interests": [
+    "egito-antigo"
+   ]
+  },
+  {
+   "id": "wd-q202508",
+   "kind": "watch",
+   "title": "A Múmia",
+   "originalTitle": "The Mummy",
+   "year": 1999,
+   "description": "Filme de aventura estadunidens escrito e dirigido por Stephen Sommers",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/A_M%C3%BAmia_%281999%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "egito-antigo"
+   ]
+  },
+  {
+   "id": "act-egito-antigo",
+   "kind": "activity",
+   "title": "Escrever seu nome em hieróglifos",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "egito-antigo"
+   ]
+  },
+  {
+   "id": "yt-buenasideias",
+   "kind": "video",
+   "title": "Buenas Ideias",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@buenasideias",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "historia-brasil"
+   ]
+  },
+  {
+   "id": "ol-ol16925673w",
+   "kind": "book",
+   "title": "1808",
+   "creator": "Laurentino Gomes",
+   "year": 2007,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL16925673W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol16925673w.jpg",
+   "interests": [
+    "historia-brasil"
+   ]
+  },
+  {
+   "id": "wd-q1054036",
+   "kind": "watch",
+   "title": "Central do Brasil",
+   "originalTitle": "Central do Brasil",
+   "year": 1998,
+   "description": "filme de 1988 dirigido por Walter Salles",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Central_do_Brasil_%28filme%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "historia-brasil"
+   ]
+  },
+  {
+   "id": "act-historia-brasil",
+   "kind": "activity",
+   "title": "Descobrir quem dá nome à sua rua e por quê",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "historia-brasil"
+   ]
+  },
+  {
+   "id": "ol-ol20010115w",
+   "kind": "book",
+   "title": "Prisoners of geography",
+   "creator": "Tim Marshall",
+   "year": 2015,
+   "description": "All leaders are constrained by geography. Their choices are limited by mountains, rivers, seas and concrete. Yes, to understand world events you need to understand people, ideas and movements - but if you don't know geography, you'll never have the full picture. To understand Putin's actions, for example, it is essential to consider that, to be a world power, Russia must have a navy. And if its po",
+   "url": "https://openlibrary.org/works/OL20010115W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol20010115w.jpg",
+   "interests": [
+    "geopolitica"
+   ]
+  },
+  {
+   "id": "wd-q58894738",
+   "kind": "watch",
+   "title": "Dois Papas",
+   "originalTitle": "The Two Popes",
+   "year": 2019,
+   "description": "filme de 2019 dirigido por Fernando Meirelles",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Dois_Papas",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "geopolitica"
+   ]
+  },
+  {
+   "id": "act-geopolitica",
+   "kind": "activity",
+   "title": "Pegar um mapa-múndi em branco e preencher de memória",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "geopolitica"
+   ]
+  },
+  {
+   "id": "ol-ol492658w",
+   "kind": "book",
+   "title": "The Lightning Thief",
+   "creator": "Rick Riordan",
+   "year": 2005,
+   "description": "Twelve-year-old Percy Jackson is on the most dangerous quest of his life.  With the help of a satyr and a daughter of Athena, Percy must journey across the United States to catch a thief who has stolen the original weapon of mass destruction—Zeus’ master bolt.  Along the way, he must face a host of mythological enemies determined to stop him.  Most of all, he must come to terms with a father he ha",
+   "url": "https://openlibrary.org/works/OL492658W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol492658w.jpg",
+   "interests": [
+    "mitologia-grega"
+   ]
+  },
+  {
+   "id": "wd-q96749211",
+   "kind": "watch",
+   "title": "Percy Jackson e os Olimpianos",
+   "originalTitle": "Percy Jackson and the Olympians",
+   "year": 2023,
+   "description": "série de televisão americana",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Percy_Jackson_and_the_Olympians_%28s%C3%A9rie_de_televis%C3%A3o%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "mitologia-grega"
+   ]
+  },
+  {
+   "id": "act-mitologia-grega",
+   "kind": "activity",
+   "title": "Montar uma árvore genealógica dos deuses do Olimpo",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "mitologia-grega"
+   ]
+  },
+  {
+   "id": "ol-ol17619634w",
+   "kind": "book",
+   "title": "Norse Mythology",
+   "creator": "Neil Gaiman, Anna Llisterri",
+   "year": 2016,
+   "description": "Neil Gaiman has long been inspired by ancient mythology in creating the fantastical realms of his fiction. Now he turns his attention back to the source, presenting a bravura rendition of the great northern tales.\r",
+   "url": "https://openlibrary.org/works/OL17619634W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol17619634w.jpg",
+   "interests": [
+    "mitologia-nordica"
+   ]
+  },
+  {
+   "id": "wd-q373096",
+   "kind": "watch",
+   "title": "How to Train Your Dragon",
+   "originalTitle": "How to Train Your Dragon",
+   "year": 2010,
+   "description": "filme infantil de 2010",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/How_to_Train_Your_Dragon_%28filme_de_2010%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "mitologia-nordica"
+   ]
+  },
+  {
+   "id": "act-mitologia-nordica",
+   "kind": "activity",
+   "title": "Ler um conto por noite e recontar para alguém",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "mitologia-nordica"
+   ]
+  },
+  {
+   "id": "ol-ol922430w",
+   "kind": "book",
+   "title": "Sofies verden",
+   "creator": "Jostein Gaarder, Helene Hervieu",
+   "year": 1991,
+   "description": "A page-turning novel that is also an exploration of the great philosophical concepts of Western thought, Sophie's World has fired the imagination of readers all over the world, with more than twenty million copies in print.\r",
+   "url": "https://openlibrary.org/works/OL922430W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol922430w.jpg",
+   "interests": [
+    "filosofia"
+   ]
+  },
+  {
+   "id": "wd-q214801",
+   "kind": "watch",
+   "title": "O Show de Truman: O Show da Vida",
+   "originalTitle": "The Truman Show",
+   "year": 1998,
+   "description": "filme 1998 dirigido por Peter Weir",
+   "classind": 10,
+   "url": "https://pt.wikipedia.org/wiki/The_Truman_Show",
+   "lang": "pt",
+   "minAge": 10,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "filosofia"
+   ]
+  },
+  {
+   "id": "act-filosofia",
+   "kind": "activity",
+   "title": "Escrever 10 minutos por dia sobre uma pergunta difícil",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "filosofia"
+   ]
+  },
+  {
+   "id": "ol-ol17930368w",
+   "kind": "book",
+   "title": "Atomic Habits",
+   "creator": "James Clear",
+   "year": 2016,
+   "description": "No matter your goals, Atomic Habits offers a proven framework for improving every day. James Clear, one of the world's leading experts on habit formation, reveals practical strategies that will teach you exactly how to form good habits, break bad ones, and master the tiny behaviors that lead to remarkable results.",
+   "url": "https://openlibrary.org/works/OL17930368W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol17930368w.jpg",
+   "interests": [
+    "psicologia"
+   ]
+  },
+  {
+   "id": "wd-q6144664",
+   "kind": "watch",
+   "title": "Divertida Mente",
+   "originalTitle": "Inside Out",
+   "year": 2015,
+   "description": "filme de animação de 2015 dirigido por Pete Docter",
+   "classind": 0,
+   "url": "https://pt.wikipedia.org/wiki/Inside_Out_%28filme_de_2015%29",
+   "lang": "pt",
+   "minAge": 0,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "psicologia"
+   ]
+  },
+  {
+   "id": "act-psicologia",
+   "kind": "activity",
+   "title": "Trocar um hábito de tela por 15 minutos de outra atividade durante 7 dias",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "psicologia"
+   ]
+  },
+  {
+   "id": "ol-ol21640039w",
+   "kind": "book",
+   "title": "The Psychology of Money",
+   "creator": "Morgan Housel",
+   "year": 2020,
+   "description": "Timeless lessons on wealth, greed, and happiness doing well with money isn’t necessarily about what you know. It’s about how you behave. And behavior is hard to teach, even to really smart people. How to manage money, invest it, and make business decisions are typically considered to involve a lot of mathematical calculations, where data and formulae tell us exactly what to do. But in the real wor",
+   "url": "https://openlibrary.org/works/OL21640039W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol21640039w.jpg",
+   "interests": [
+    "financas"
+   ]
+  },
+  {
+   "id": "wd-q19850715",
+   "kind": "watch",
+   "title": "The Big Short",
+   "originalTitle": "The Big Short",
+   "year": 2015,
+   "description": "filme de 2015 dirigido por Adam McKay",
+   "classind": 14,
+   "url": "https://pt.wikipedia.org/wiki/The_Big_Short",
+   "lang": "pt",
+   "minAge": 14,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "financas"
+   ]
+  },
+  {
+   "id": "act-financas",
+   "kind": "activity",
+   "title": "Anotar todos os gastos por 30 dias numa planilha",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "financas"
+   ]
+  },
+  {
+   "id": "ol-ol278022w",
+   "kind": "book",
+   "title": "Freakonomics",
+   "creator": "Steven D. Levitt, Stephen J. Dubner",
+   "year": 2005,
+   "description": "*A Rogue Economist Explores the Hidden Side of Everything*\r",
+   "url": "https://openlibrary.org/works/OL278022W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol278022w.jpg",
+   "interests": [
+    "economia"
+   ]
+  },
+  {
+   "id": "wd-q645931",
+   "kind": "watch",
+   "title": "Trabalho Interno",
+   "originalTitle": "Inside Job",
+   "year": 2010,
+   "description": "2010 documentário filme",
+   "classind": 10,
+   "url": "https://pt.wikipedia.org/wiki/Inside_Job",
+   "lang": "pt",
+   "minAge": 10,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "economia"
+   ]
+  },
+  {
+   "id": "act-economia",
+   "kind": "activity",
+   "title": "Comparar o preço de 5 produtos do mercado com o do ano passado",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "economia"
+   ]
+  },
+  {
+   "id": "ol-ol16086010w",
+   "kind": "book",
+   "title": "The Lean Startup",
+   "creator": "Eric Ries",
+   "year": 2011,
+   "description": "\"Most startups are built to fail. But those failures, according to entrepreneur Eric Ries, are preventable. Startups don't fail because of bad execution, or missed deadlines, or blown budgets. They fail because they are building something nobody wants. Whether they arise from someone's garage or are created within a mature Fortune 500 organization, new ventures, by definition, are designed to crea",
+   "url": "https://openlibrary.org/works/OL16086010W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol16086010w.jpg",
+   "interests": [
+    "empreendedorismo"
+   ]
+  },
+  {
+   "id": "wd-q185888",
+   "kind": "watch",
+   "title": "A Rede Social",
+   "originalTitle": "The Social Network",
+   "year": 2010,
+   "description": "filme de 2010 dirigido por David Fincher",
+   "classind": 14,
+   "url": "https://pt.wikipedia.org/wiki/A_Rede_Social",
+   "lang": "pt",
+   "minAge": 14,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "empreendedorismo"
+   ]
+  },
+  {
+   "id": "act-empreendedorismo",
+   "kind": "activity",
+   "title": "Vender algo que você fez (desenho, doce, serviço) para 3 pessoas",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–50",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "empreendedorismo"
+   ]
+  },
+  {
+   "id": "yt-cursoemvideo",
+   "kind": "video",
+   "title": "Curso em Vídeo",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@CursoemVideo",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "programacao"
+   ]
+  },
+  {
+   "id": "ol-ol17192141w",
+   "kind": "book",
+   "title": "Automate the Boring Stuff with Python",
+   "creator": "Al Sweigart",
+   "year": 2015,
+   "description": "If you've ever spent hours renaming files or updating hundreds of spreadsheet cells, you know how tedious tasks like these can be. But what if you could have your computer do them for you?\r",
+   "url": "https://openlibrary.org/works/OL17192141W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol17192141w.jpg",
+   "interests": [
+    "programacao"
+   ]
+  },
+  {
+   "id": "wd-q14918344",
+   "kind": "watch",
+   "title": "O Jogo da Imitação",
+   "originalTitle": "The Imitation Game",
+   "year": 2014,
+   "description": "filme de 2014 dirigido por Morten Tyldum",
+   "classind": 12,
+   "url": "https://pt.wikipedia.org/wiki/O_Jogo_da_Imita%C3%A7%C3%A3o",
+   "lang": "pt",
+   "minAge": 12,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "programacao"
+   ]
+  },
+  {
+   "id": "act-programacao",
+   "kind": "activity",
+   "title": "Fazer um programa que resolve uma chatice sua (ex.: renomear fotos)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "programacao"
+   ]
+  },
+  {
+   "id": "ol-ol19717530w",
+   "kind": "book",
+   "title": "Life 3.0",
+   "creator": "Max Tegmark",
+   "year": 2017,
+   "description": "\"How will artificial intelligence affect crime, war, justice, jobs, society and our very sense of being human? The rise of AI has the potential to transform our future more than any other technology--and there's nobody better qualified or situated to explore that future than Max Tegmark, an MIT professor who's helped mainstream research on how to keep AI beneficial. How can we grow our prosperity ",
+   "url": "https://openlibrary.org/works/OL19717530W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol19717530w.jpg",
+   "interests": [
+    "inteligencia-artificial"
+   ]
+  },
+  {
+   "id": "wd-q40415503",
+   "kind": "watch",
+   "title": "AlphaGo",
+   "originalTitle": "AlphaGo",
+   "year": 2017,
+   "description": "2017 documentary film about AlphaGo",
+   "classind": null,
+   "url": "https://www.wikidata.org/wiki/Q40415503",
+   "lang": "en",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "inteligencia-artificial"
+   ]
+  },
+  {
+   "id": "act-inteligencia-artificial",
+   "kind": "activity",
+   "title": "Treinar um classificador simples no Teachable Machine do Google",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "inteligencia-artificial"
+   ]
+  },
+  {
+   "id": "yt-brackeys",
+   "kind": "video",
+   "title": "Brackeys",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@Brackeys",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "dev-jogos"
+   ]
+  },
+  {
+   "id": "ol-ol8955085w",
+   "kind": "book",
+   "title": "Theory of Fun for Game Design",
+   "creator": "Raph Koster",
+   "year": 2004,
+   "description": "It's about\r",
+   "url": "https://openlibrary.org/works/OL8955085W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol8955085w.jpg",
+   "interests": [
+    "dev-jogos"
+   ]
+  },
+  {
+   "id": "wd-q1096935",
+   "kind": "watch",
+   "title": "Indie Game: The Movie",
+   "originalTitle": "Indie Game: The Movie",
+   "year": 2012,
+   "description": "2012 film",
+   "classind": null,
+   "url": "https://www.wikidata.org/wiki/Q1096935",
+   "lang": "en",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "dev-jogos"
+   ]
+  },
+  {
+   "id": "act-dev-jogos",
+   "kind": "activity",
+   "title": "Fazer um jogo de 1 fase no Scratch ou Godot em um fim de semana",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "dev-jogos"
+   ]
+  },
+  {
+   "id": "yt-manualdomundo",
+   "kind": "video",
+   "title": "Manual do Mundo",
+   "creator": "Canal no YouTube",
+   "description": "Canal de vídeos longos em português relacionado ao tema.",
+   "url": "https://www.youtube.com/@ManualdoMundo",
+   "lang": "pt",
+   "minAge": 11,
+   "source": "YouTube",
+   "image": null,
+   "interests": [
+    "robotica",
+    "engenharia"
+   ]
+  },
+  {
+   "id": "ol-ol13809280w",
+   "kind": "book",
+   "title": "Getting Started with Arduino",
+   "creator": "Massimo Banzi",
+   "year": 2008,
+   "description": "The Arduino Hardware\r",
+   "url": "https://openlibrary.org/works/OL13809280W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol13809280w.jpg",
+   "interests": [
+    "robotica"
+   ]
+  },
+  {
+   "id": "wd-q13091172",
+   "kind": "watch",
+   "title": "Operação Big Hero",
+   "originalTitle": "Big Hero 6",
+   "year": 2014,
+   "description": "filme de animação da Disney",
+   "classind": 0,
+   "url": "https://pt.wikipedia.org/wiki/Big_Hero_6",
+   "lang": "pt",
+   "minAge": 0,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "robotica"
+   ]
+  },
+  {
+   "id": "act-robotica",
+   "kind": "activity",
+   "title": "Montar um circuito com LED e sensor (simulador Tinkercad é grátis)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–150",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "robotica"
+   ]
+  },
+  {
+   "id": "ol-ol15130328w",
+   "kind": "book",
+   "title": "The Way Things Work",
+   "creator": "David Macaulay",
+   "year": 1988,
+   "description": "Text and numerous detailed illustrations introduce and explain the scientific principles and workings of hundreds of machines. Includes new material about digital technology.",
+   "url": "https://openlibrary.org/works/OL15130328W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol15130328w.jpg",
+   "interests": [
+    "engenharia"
+   ]
+  },
+  {
+   "id": "wd-q106428",
+   "kind": "watch",
+   "title": "Apollo 13",
+   "originalTitle": "Apollo 13",
+   "year": 1995,
+   "description": "filme de 1995 dirigido por Ron Howard",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Apollo_13_%28filme%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "engenharia"
+   ]
+  },
+  {
+   "id": "act-engenharia",
+   "kind": "activity",
+   "title": "Construir uma ponte de palitos que aguente 1 kg",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 10",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "engenharia"
+   ]
+  },
+  {
+   "id": "ol-ol1914022w",
+   "kind": "book",
+   "title": "The Pillars of the Earth",
+   "creator": "Ken Follett",
+   "year": 1989,
+   "description": "The Pillars of the Earth is a historical novel by Welsh author Ken Follett published in 1989 about the building of a cathedral in the fictional town of Kingsbridge, England. Set in the 12th century, the novel covers the time between the sinking of the White Ship and the murder of Thomas Becket, but focuses primarily on the Anarchy. The book traces the development of Gothic architecture out of the ",
+   "url": "https://openlibrary.org/works/OL1914022W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol1914022w.jpg",
+   "interests": [
+    "minecraft"
+   ]
+  },
+  {
+   "id": "wd-q2608065",
+   "kind": "watch",
+   "title": "The Lego Movie",
+   "originalTitle": "The Lego Movie",
+   "year": 2014,
+   "description": "filme de animação estadunidense de 2014 dirigido por Phil Lord e Christopher Miller",
+   "classind": 0,
+   "url": "https://pt.wikipedia.org/wiki/The_Lego_Movie",
+   "lang": "pt",
+   "minAge": 0,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "minecraft"
+   ]
+  },
+  {
+   "id": "act-minecraft",
+   "kind": "activity",
+   "title": "Recriar no jogo um prédio real da sua cidade usando fotos de referência",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "minecraft"
+   ]
+  },
+  {
+   "id": "ol-ol31591383w",
+   "kind": "book",
+   "title": "Cathedral - The Story Of Its Construction, Book Club Edition",
+   "creator": "David Macaulay",
+   "year": 1973,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL31591383W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": null,
+   "interests": [
+    "arquitetura"
+   ]
+  },
+  {
+   "id": "wd-q207698",
+   "kind": "watch",
+   "title": "Kingdom of Heaven",
+   "originalTitle": "Kingdom of Heaven",
+   "year": 2005,
+   "description": "Filme",
+   "classind": 14,
+   "url": "https://pt.wikipedia.org/wiki/Kingdom_of_Heaven",
+   "lang": "pt",
+   "minAge": 14,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "arquitetura"
+   ]
+  },
+  {
+   "id": "act-arquitetura",
+   "kind": "activity",
+   "title": "Desenhar a fachada da sua casa ou escola em perspectiva",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "arquitetura"
+   ]
+  },
+  {
+   "id": "ol-ol6572297w",
+   "kind": "book",
+   "title": "Bobby Fischer Teaches Chess",
+   "creator": "Bobby Fischer, Stuart Margulies",
+   "year": 1966,
+   "description": "In this book, former World Champion Bobby Fischer teaches how to play the game of chess and lots of checkmate patterns.",
+   "url": "https://openlibrary.org/works/OL6572297W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol6572297w.jpg",
+   "interests": [
+    "xadrez"
+   ]
+  },
+  {
+   "id": "wd-q85808226",
+   "kind": "watch",
+   "title": "The Queen's Gambit",
+   "originalTitle": "The Queen's Gambit",
+   "year": 2020,
+   "description": "minissérie norte-americana",
+   "classind": 16,
+   "url": "https://pt.wikipedia.org/wiki/The_Queen%27s_Gambit",
+   "lang": "pt",
+   "minAge": 16,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "xadrez"
+   ]
+  },
+  {
+   "id": "act-xadrez",
+   "kind": "activity",
+   "title": "Jogar uma partida presencial por semana (praça, escola ou família)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–40",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "xadrez"
+   ]
+  },
+  {
+   "id": "ol-ol16700073w",
+   "kind": "book",
+   "title": "Eurogames",
+   "creator": "Stewart Woods",
+   "year": 2012,
+   "description": "\"This book chronicles the evolution of tabletop hobby gaming, explores why hobbyists play eurogames, how players balance the structure of competitive play with the demands of an intimate social gathering, and to what extent the social context of the game encounter shapes the playing experience. This innovative work highlights a popular alternative trend in the gaming community\"--Provided by publis",
+   "url": "https://openlibrary.org/works/OL16700073W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol16700073w.jpg",
+   "interests": [
+    "jogos-tabuleiro"
+   ]
+  },
+  {
+   "id": "wd-q222939",
+   "kind": "watch",
+   "title": "Jumanji",
+   "originalTitle": "Jumanji",
+   "year": 1995,
+   "description": "filme de 1995 dirigido por Joe Johnston",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Jumanji",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "jogos-tabuleiro"
+   ]
+  },
+  {
+   "id": "act-jogos-tabuleiro",
+   "kind": "activity",
+   "title": "Organizar uma noite de jogos com amigos (procure uma ludoteca na sua cidade)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–200",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "jogos-tabuleiro"
+   ]
+  },
+  {
+   "id": "ol-ol4685997w",
+   "kind": "book",
+   "title": "Players Handbook",
+   "creator": "Jonathan Tweet, Wizards RPG Team",
+   "year": 2003,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL4685997W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol4685997w.jpg",
+   "interests": [
+    "rpg-de-mesa"
+   ]
+  },
+  {
+   "id": "wd-q105554572",
+   "kind": "watch",
+   "title": "Dungeons & Dragons: Honor Among Thieves",
+   "originalTitle": "Dungeons & Dragons: Honor Among Thieves",
+   "year": 2023,
+   "description": "filme de 2023",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Dungeons_%26_Dragons%3A_Honor_Among_Thieves",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "rpg-de-mesa"
+   ]
+  },
+  {
+   "id": "act-rpg-de-mesa",
+   "kind": "activity",
+   "title": "Jogar uma aventura curta com 3 amigos usando regras gratuitas",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "rpg-de-mesa"
+   ]
+  },
+  {
+   "id": "ol-ol8366798w",
+   "kind": "book",
+   "title": "The Simple Solution to Rubik's Cube",
+   "creator": "James G. Nourse",
+   "year": 1981,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL8366798W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol8366798w.jpg",
+   "interests": [
+    "cubo-magico"
+   ]
+  },
+  {
+   "id": "wd-q97495263",
+   "kind": "watch",
+   "title": "The Speed Cubers",
+   "originalTitle": "The Speed Cubers",
+   "year": 2020,
+   "description": "2020 documentary film directed by Sue Kim",
+   "classind": 0,
+   "url": "https://www.wikidata.org/wiki/Q97495263",
+   "lang": "en",
+   "minAge": 0,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "cubo-magico"
+   ]
+  },
+  {
+   "id": "act-cubo-magico",
+   "kind": "activity",
+   "title": "Aprender o método de camadas e resolver o cubo inteiro",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 20–40",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "cubo-magico"
+   ]
+  },
+  {
+   "id": "ol-ol15359704w",
+   "kind": "book",
+   "title": "The New Drawing on the Right Side of the Brain",
+   "creator": "Betty Edwards",
+   "year": 1999,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL15359704W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol15359704w.jpg",
+   "interests": [
+    "desenho"
+   ]
+  },
+  {
+   "id": "wd-q23013713",
+   "kind": "watch",
+   "title": "Com Amor, Van Gogh",
+   "originalTitle": "Loving Vincent",
+   "year": 2017,
+   "description": "2017 fully painted feature film",
+   "classind": 10,
+   "url": "https://pt.wikipedia.org/wiki/Loving_Vincent",
+   "lang": "pt",
+   "minAge": 10,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "desenho"
+   ]
+  },
+  {
+   "id": "act-desenho",
+   "kind": "activity",
+   "title": "Desenhar 1 objeto da sua mesa por dia durante 30 dias",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 20",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "desenho"
+   ]
+  },
+  {
+   "id": "ol-ol276030w",
+   "kind": "book",
+   "title": "Making Comics",
+   "creator": "Scott McCloud",
+   "year": 2006,
+   "description": "Presents instructions for aspiring cartoonists on the art form's key techniques, sharing concise and accessible guidelines on such principles as capturing the human condition through words and images in a minimalist style.",
+   "url": "https://openlibrary.org/works/OL276030W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol276030w.jpg",
+   "interests": [
+    "manga"
+   ]
+  },
+  {
+   "id": "wd-q11327594",
+   "kind": "watch",
+   "title": "Bakuman",
+   "originalTitle": "Bakuman",
+   "year": 2010,
+   "description": "série de televisão de anime japonesa",
+   "classind": null,
+   "url": "https://www.wikidata.org/wiki/Q11327594",
+   "lang": "en",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "manga"
+   ]
+  },
+  {
+   "id": "act-manga",
+   "kind": "activity",
+   "title": "Criar uma tirinha de 4 quadros",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 20",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "manga"
+   ]
+  },
+  {
+   "id": "ol-ol16489931w",
+   "kind": "book",
+   "title": "Steal like an artist",
+   "creator": "Austin Kleon",
+   "year": 2012,
+   "description": "When asked to talk to students at Broome Community College in upstate New York in the spring of 2011, Austin Kleon wrote a simple list often things he wished he'd heard when he was their age: 'Steal like an artist; Don't wait until you know who you are to start making things; Write the book you want to read; Use your hands; Side projects are important; Do good work and put it where people can see ",
+   "url": "https://openlibrary.org/works/OL16489931W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol16489931w.jpg",
+   "interests": [
+    "design-grafico"
+   ]
+  },
+  {
+   "id": "wd-q28739655",
+   "kind": "watch",
+   "title": "Abstract: The Art of Design",
+   "originalTitle": "Abstract: The Art of Design",
+   "year": 2017,
+   "description": "US television program",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Abstract-_The_Art_of_Design",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "design-grafico"
+   ]
+  },
+  {
+   "id": "act-design-grafico",
+   "kind": "activity",
+   "title": "Redesenhar o logo de uma marca que você usa",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "design-grafico"
+   ]
+  },
+  {
+   "id": "ol-ol3901933w",
+   "kind": "book",
+   "title": "Understanding exposure",
+   "creator": "Bryan F. Peterson, Bryan Peterson",
+   "year": 1990,
+   "description": "Veteran photographer Bryan Peterson demystifies complex concepts of exposure in photography by explaining the fundamentals of light, aperture, shutter speed, and how they interact with and influence one another. This book explains how to get or lose sharpness and contrast in images, freeze in action, and take the best meter readings while also exploring filters, flash, and light. This forth editio",
+   "url": "https://openlibrary.org/works/OL3901933W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol3901933w.jpg",
+   "interests": [
+    "fotografia"
+   ]
+  },
+  {
+   "id": "wd-q17540704",
+   "kind": "watch",
+   "title": "Finding Vivian Maier",
+   "originalTitle": "Finding Vivian Maier",
+   "year": 2013,
+   "description": "filme de 2013 dirigido por John Maloof e Charlie Siskel",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Finding_Vivian_Maier",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "fotografia"
+   ]
+  },
+  {
+   "id": "act-fotografia",
+   "kind": "activity",
+   "title": "Caminhada fotográfica de 30 min com tema (ex.: só sombras)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "fotografia"
+   ]
+  },
+  {
+   "id": "ol-ol81601w",
+   "kind": "book",
+   "title": "On Writing",
+   "creator": "Stephen King",
+   "year": 1999,
+   "description": "On Writing is both a textbook for writers and a memoir of Stephen's life and will, thus, appeal even to those who are not aspiring writers. If you've always wondered what led Steve to become a writer and how he came to be the success he is today, this will answer those questions.\r",
+   "url": "https://openlibrary.org/works/OL81601W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol81601w.jpg",
+   "interests": [
+    "escrita-criativa"
+   ]
+  },
+  {
+   "id": "wd-q106316",
+   "kind": "watch",
+   "title": "Dead Poets Society",
+   "originalTitle": "Dead Poets Society",
+   "year": 1989,
+   "description": "filme de 1989 realizado por Peter Weir",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Dead_Poets_Society",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "escrita-criativa"
+   ]
+  },
+  {
+   "id": "act-escrita-criativa",
+   "kind": "activity",
+   "title": "Escrever 15 minutos por dia durante 2 semanas",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "escrita-criativa"
+   ]
+  },
+  {
+   "id": "ol-ol27482w",
+   "kind": "book",
+   "title": "The Hobbit",
+   "creator": "J.R.R. Tolkien",
+   "year": 1937,
+   "description": "The Hobbit is a tale of high adventure, undertaken by a company of dwarves in search of dragon-guarded gold. A reluctant partner in this perilous quest is Bilbo Baggins, a comfort-loving unambitious hobbit, who surprises even himself by his resourcefulness and skill as a burglar.\r",
+   "url": "https://openlibrary.org/works/OL27482W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol27482w.jpg",
+   "interests": [
+    "fantasia"
+   ]
+  },
+  {
+   "id": "wd-q127367",
+   "kind": "watch",
+   "title": "The Lord of the Rings: The Fellowship of the Ring",
+   "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+   "year": 2001,
+   "description": "filme de 2001 realizado por Peter Jackson",
+   "classind": 14,
+   "url": "https://pt.wikipedia.org/wiki/The_Lord_of_the_Rings%3A_The_Fellowship_of_the_Ring",
+   "lang": "pt",
+   "minAge": 14,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "fantasia"
+   ]
+  },
+  {
+   "id": "act-fantasia",
+   "kind": "activity",
+   "title": "Ler 20 páginas por noite antes de dormir no lugar do celular",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–40",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "fantasia"
+   ]
+  },
+  {
+   "id": "ol-ol893414w",
+   "kind": "book",
+   "title": "Dune",
+   "creator": "Frank Herbert",
+   "year": 1965,
+   "description": "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the \"spice\" melange, a drug capable of extending life and enhancing consciousness. Coveted across the known universe, melange is a prize worth killing for...\r",
+   "url": "https://openlibrary.org/works/OL893414W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol893414w.jpg",
+   "interests": [
+    "ficcao-cientifica"
+   ]
+  },
+  {
+   "id": "wd-q20382729",
+   "kind": "watch",
+   "title": "A Chegada",
+   "originalTitle": "Arrival",
+   "year": 2016,
+   "description": "filme de 2016 dirigido por Denis Villenueve",
+   "classind": 10,
+   "url": "https://pt.wikipedia.org/wiki/Arrival_%28filme%29",
+   "lang": "pt",
+   "minAge": 10,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "ficcao-cientifica"
+   ]
+  },
+  {
+   "id": "act-ficcao-cientifica",
+   "kind": "activity",
+   "title": "Ler um conto curto de ficção científica por semana",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "ficcao-cientifica"
+   ]
+  },
+  {
+   "id": "ol-ol34588435w",
+   "kind": "book",
+   "title": "Japanese From Zero! 1",
+   "creator": "George Trombley, Yukari Takenaka",
+   "year": 2006,
+   "description": "Japanese From Zero! is an innovative and integrated approach to learning Japanese developed by professional Japanese interpreter George Trombley and co-writer Yukari Takenaka.\r",
+   "url": "https://openlibrary.org/works/OL34588435W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol34588435w.jpg",
+   "interests": [
+    "idiomas"
+   ]
+  },
+  {
+   "id": "wd-q21697406",
+   "kind": "watch",
+   "title": "Kimi no Na wa.",
+   "originalTitle": "Your Name",
+   "year": 2016,
+   "description": "2016 anime film directed by Makoto Shinkai",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Kimi_no_Na_wa",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "idiomas"
+   ]
+  },
+  {
+   "id": "act-idiomas",
+   "kind": "activity",
+   "title": "Aprender o hiragana em 2 semanas com cartões de papel",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "idiomas"
+   ]
+  },
+  {
+   "id": "ol-ol18147901w",
+   "kind": "book",
+   "title": "Salt, Fat, Acid, Heat",
+   "creator": "Samin Nosrat",
+   "year": 2017,
+   "description": "A visionary new master class in cooking that distills decades of professional experience into just four simple elements, from the woman declared “America’s next great cooking teacher” by Alice Waters.\r",
+   "url": "https://openlibrary.org/works/OL18147901W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol18147901w.jpg",
+   "interests": [
+    "culinaria"
+   ]
+  },
+  {
+   "id": "wd-q170035",
+   "kind": "watch",
+   "title": "Ratatouille",
+   "originalTitle": "Ratatouille",
+   "year": 2007,
+   "description": "filme de animação de 2007 dirigido por Brad Bird",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Ratatouille_%28filme%29",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "culinaria"
+   ]
+  },
+  {
+   "id": "act-culinaria",
+   "kind": "activity",
+   "title": "Cozinhar uma refeição completa para a família uma vez por semana",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 30–60",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "culinaria"
+   ]
+  },
+  {
+   "id": "ol-ol5840575w",
+   "kind": "book",
+   "title": "The vegetable gardener's bible",
+   "creator": "Edward C. Smith",
+   "year": 2000,
+   "description": "The invaluable resource for home food gardeners!Ed Smith's W-O-R-D system has helped countless gardeners grow an abundance of vegetables and herbs. And those tomatoes and zucchini and basil and cucumbers have nourished countless families, neighbors, and friends with delicious, fresh produce. The Vegetable Gardener's Bible is essential reading for locavores in every corner of North America!EVERYTHI",
+   "url": "https://openlibrary.org/works/OL5840575W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol5840575w.jpg",
+   "interests": [
+    "jardinagem"
+   ]
+  },
+  {
+   "id": "wd-q99935074",
+   "kind": "watch",
+   "title": "Kiss the Ground",
+   "originalTitle": "Kiss the Ground",
+   "year": 2020,
+   "description": "documentary on soil health",
+   "classind": null,
+   "url": "https://www.wikidata.org/wiki/Q99935074",
+   "lang": "en",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "jardinagem"
+   ]
+  },
+  {
+   "id": "act-jardinagem",
+   "kind": "activity",
+   "title": "Plantar temperos numa garrafa PET na janela",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 10–20",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "jardinagem"
+   ]
+  },
+  {
+   "id": "ol-ol2038245w",
+   "kind": "book",
+   "title": "Guitar for dummies",
+   "creator": "Mark Phillips, Mark Phillips",
+   "year": 1998,
+   "description": "Have you always wanted to play guitar? Who wouldn't? Think of Jimi Hendrix wailing away on his Stratocaster. . . Chuck Berry duck-walking across the stage to \"Johnny B. Goode\". . .B.B. King making his \"Lucille\" cry the blues. No doubt about it--guitars are cool.   Guitar For Dummies 2nd Edition tells you everything a beginning or intermediate guitarist needs to know: from buying a guitar to tuning",
+   "url": "https://openlibrary.org/works/OL2038245W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol2038245w.jpg",
+   "interests": [
+    "violao"
+   ]
+  },
+  {
+   "id": "wd-q820753",
+   "kind": "watch",
+   "title": "Escola de Rock",
+   "originalTitle": "School of Rock",
+   "year": 2003,
+   "description": "filme de 2003 dirigido por Richard Linklater",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Escola_de_Rock",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "violao"
+   ]
+  },
+  {
+   "id": "act-violao",
+   "kind": "activity",
+   "title": "Aprender 4 acordes e tocar uma música inteira",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–400",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "violao"
+   ]
+  },
+  {
+   "id": "ol-ol19649956w",
+   "kind": "book",
+   "title": "Making Music: 74 Creative Strategies for Electronic Music Producers",
+   "creator": "Dennis DeSantis",
+   "year": 2015,
+   "description": "",
+   "url": "https://openlibrary.org/works/OL19649956W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 13,
+   "source": "Open Library",
+   "image": "covers/ol-ol19649956w.jpg",
+   "interests": [
+    "producao-musical"
+   ]
+  },
+  {
+   "id": "wd-q15648198",
+   "kind": "watch",
+   "title": "Whiplash",
+   "originalTitle": "Whiplash",
+   "year": 2014,
+   "description": "filme de 2014 dirigido por Damien Chazelle",
+   "classind": 12,
+   "url": "https://pt.wikipedia.org/wiki/Whiplash_%28filme%29",
+   "lang": "pt",
+   "minAge": 12,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "producao-musical"
+   ]
+  },
+  {
+   "id": "act-producao-musical",
+   "kind": "activity",
+   "title": "Fazer um beat de 30 segundos no BandLab (grátis)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "producao-musical"
+   ]
+  },
+  {
+   "id": "ol-ol13805586w",
+   "kind": "book",
+   "title": "Born to Run",
+   "creator": "Christopher McDougall, Fred Sanders",
+   "year": 2009,
+   "description": "Born to Run: A Hidden Tribe, Superathletes, and the Greatest Race the World Has Never Seen, is a 2009 best-selling non-fiction written by the American author and journalist Christopher McDougall.",
+   "url": "https://openlibrary.org/works/OL13805586W",
+   "lang": "pt",
+   "hasPt": true,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol13805586w.jpg",
+   "interests": [
+    "corrida"
+   ]
+  },
+  {
+   "id": "wd-q207921",
+   "kind": "watch",
+   "title": "Chariots of Fire",
+   "originalTitle": "Chariots of Fire",
+   "year": 1981,
+   "description": "filme de 1981 dirigido por Hugh Hudson",
+   "classind": null,
+   "url": "https://pt.wikipedia.org/wiki/Chariots_of_Fire",
+   "lang": "pt",
+   "minAge": 18,
+   "classindKnown": false,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "corrida"
+   ]
+  },
+  {
+   "id": "act-corrida",
+   "kind": "activity",
+   "title": "Programa caminhada→corrida de 5 km em 8 semanas",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0",
+   "description": "Atividade prática para fazer longe da tela.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "corrida"
+   ]
+  },
+  {
+   "id": "ol-ol74123w",
+   "kind": "book",
+   "title": "A Walk in the Woods",
+   "creator": "Bill Bryson",
+   "year": 1997,
+   "description": "Bill Bryson describes his attempt to walk the Appalachian Trail with his friend \"Stephen Katz\". The book is written in a humorous style, interspersed with more serious discussions of matters relating to the trail's history, and the surrounding sociology, ecology, trees, plants, animals and people.",
+   "url": "https://openlibrary.org/works/OL74123W",
+   "lang": "en",
+   "hasPt": false,
+   "minAge": 11,
+   "source": "Open Library",
+   "image": "covers/ol-ol74123w.jpg",
+   "interests": [
+    "caminhada"
+   ]
+  },
+  {
+   "id": "wd-q269912",
+   "kind": "watch",
+   "title": "Into the Wild",
+   "originalTitle": "Into the Wild",
+   "year": 2007,
+   "description": "filme de 2007 dirigido por Sean Penn",
+   "classind": 12,
+   "url": "https://pt.wikipedia.org/wiki/Into_the_Wild_%28filme%29",
+   "lang": "pt",
+   "minAge": 12,
+   "classindKnown": true,
+   "source": "Wikidata/Wikipedia",
+   "image": null,
+   "interests": [
+    "caminhada"
+   ]
+  },
+  {
+   "id": "act-caminhada",
+   "kind": "activity",
+   "title": "Fazer uma trilha curta e segura (com adulto, se for menor)",
+   "creator": "Atividade NerdOut",
+   "cost": "R$ 0–30",
+   "description": "Atividade prática para fazer longe da tela. Se você tem menos de 18, faça com um adulto.",
+   "url": null,
+   "lang": "pt",
+   "minAge": 11,
+   "source": "Curadoria NerdOut",
+   "image": null,
+   "interests": [
+    "caminhada"
+   ]
+  }
+ ]
+}
