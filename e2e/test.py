@@ -95,7 +95,7 @@ with sync_playwright() as p:
     L = labels(pg); print("   seções do tema Tubarão:", L)
     check("tema aberto: leitura + livros + filmes separados", all(x in L for x in ["Comece pela leitura", "Livros", "Filmes"]))
     check("tema aberto: filme com pôster", pg.locator("section[aria-label='Filmes'] img").count() >= 1)
-    check("tema aberto: kit da curadoria sugerido", pg.locator("text=Kit da curadoria").count() == 1)
+    check("tema aberto: kit da curadoria sugerido", pg.get_by_role("heading", name="Kit relacionado da curadoria").count() == 1)
 
     # ---------- biblioteca / perfil ----------
     pg.goto(BASE + "/biblioteca/"); pg.locator("h1").wait_for()

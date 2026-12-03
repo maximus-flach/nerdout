@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { buildKit, cachedKit, preferCatalog, type TopicKit } from "@/lib/engine";
 import { useAppState, followTopic, visitTopic } from "@/lib/store";
-import { allowedItem } from "@/lib/reco";
+import { allowedInterest, allowedItem } from "@/lib/reco";
 import { getInterest, SECTIONS } from "@/lib/catalog";
 import { SectionRail } from "@/components/SectionRail";
 import { InterestTile, TopicTile } from "@/components/Interest";
@@ -98,9 +98,11 @@ function Tema() {
         )}
       </section>
 
-      {nearest && (
+      {nearest && allowedInterest(nearest, s) && (
         <section className="mt-12">
-          <SectionTitle n="✦" sub="Este assunto tem um kit montado à mão, com vídeos, canais e atividades escolhidos pela curadoria.">Kit da curadoria</SectionTitle>
+          <SectionTitle n="✦" sub={kit.exactKit ? "Seleção montada à mão para este assunto." : "Para explorar um assunto mais amplo, sem misturar as recomendações dos dois temas."}>
+            {kit.exactKit ? "Kit da curadoria" : "Kit relacionado da curadoria"}
+          </SectionTitle>
           <div className="grid-tiles"><InterestTile i={nearest} variant="roxo" /></div>
         </section>
       )}

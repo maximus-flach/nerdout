@@ -1,4 +1,6 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
+import { useState } from "react";
 import Link from "next/link";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -23,19 +25,27 @@ export function Logo({ size = 30 }: { size?: number }) {
 
 /** fita inclinada com letreiro rolando, de ponta a ponta da tela (assinatura visual) */
 export function Tape({ words, className = "" }: { words: string[]; className?: string }) {
+  const [paused, setPaused] = useState(false);
+  if (!words.length) return null;
+  const labels = Array.from({ length: Math.max(1, Math.ceil(12 / words.length)) }, () => words).flat();
   const row = (
-    <>
-      {words.map((w, i) => (
+    <div className="tape-segment">
+      {labels.map((w, i) => (
         <span key={i} className="flex shrink-0 items-center gap-5 whitespace-nowrap">
           <span className="display text-[22px] text-black md:text-[26px]">{w}</span>
           <Glasses className="h-3 w-8 shrink-0" color="#fff" />
         </span>
       ))}
-    </>
+    </div>
   );
   return (
-    <div className={`tape-wrap ${className}`} aria-hidden>
-      <div className="tape"><div className="tape-track">{row}{row}{row}</div></div>
+    <div className={`tape-wrap ${className}`}>
+      <div className="tape" aria-hidden><div className="tape-track" data-paused={paused}>{row}{row}</div></div>
+      <div className="tape-control mx-auto flex max-w-6xl justify-end px-4 pt-2">
+        <button type="button" className="label min-h-11 px-2 text-white/70 hover:text-white" onClick={() => setPaused(!paused)}>
+          {paused ? "Retomar faixa" : "Pausar faixa"}
+        </button>
+      </div>
     </div>
   );
 }

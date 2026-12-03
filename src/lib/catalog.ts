@@ -173,6 +173,26 @@ const SYNONYMS: Record<string, string[]> = {
   magica: ["magico", "truques", "ilusionismo"],
 };
 
+// Uma busca de navegação pode ser aproximada. Para preencher recomendações,
+// use somente identidade do assunto ou uma ponte editorial explícita.
+const TOPIC_BRIDGES: Readonly<Record<string, string>> = {
+  tafonomia: "paleontologia",
+  fossilizacao: "paleontologia",
+  "registro fossil": "paleontologia",
+  tubarao: "oceanos",
+  "buraco negro": "astronomia",
+  vikings: "mitologia-nordica",
+};
+
+export function matchTopicKit(canonicalTitle: string): { interest: Interest; exact: boolean } | undefined {
+  const key = norm(canonicalTitle);
+  if (!key) return;
+  const exact = INTERESTS.find((i) => [norm(i.name), i.slug.replace(/-/g, " "), norm(i.kw)].includes(key));
+  if (exact) return { interest: exact, exact: true };
+  const bridge = getInterest(TOPIC_BRIDGES[key] ?? "");
+  if (bridge) return { interest: bridge, exact: false };
+}
+
 export function searchInterests(q: string): Interest[] {
   const n = norm(q);
   if (!n) return [];
@@ -181,8 +201,8 @@ export function searchInterests(q: string): Interest[] {
     let s = 0;
     for (const h of hay) {
       if (h === n) s = Math.max(s, 10);
-      else if (h.startsWith(n) || n.startsWith(h)) s = Math.max(s, 6);
-      else if (h.includes(n) || (n.length > 3 && n.includes(h))) s = Math.max(s, 4);
+      else if (n.length >= 3 && (h.startsWith(n) || h.includes(` ${n}`))) s = Math.max(s, 6);
+      else if (h.length >= 3 && ` ${n} `.includes(` ${h} `)) s = Math.max(s, 4);
     }
     return { i, s };
   }).filter((x) => x.s > 0);

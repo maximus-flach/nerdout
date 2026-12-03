@@ -7,7 +7,7 @@
  *   Podcasts (Apple Podcasts Brasil) · Mão na massa (atividades da curadoria + desafios do tema)
  * Cache no aparelho por 7 dias.
  */
-import { ITEMS, getItem, norm, searchInterests, type Item, type Kind, type Section } from "./catalog";
+import { ITEMS, getItem, norm, matchTopicKit, type Item, type Kind, type Section } from "./catalog";
 
 export interface TopicKit {
   title: string;
@@ -18,13 +18,23 @@ export interface TopicKit {
   related: string[];
   alternatives: string[];
   sections: Partial<Record<Section | "read", Item[]>>;
-  nearest?: string; // slug do kit da curadoria mais próximo
+  nearest?: string;
+  exactKit?: boolean;
   fetchedAt: number;
   adult?: boolean;
 }
 
+// Ponte editorial específica para o verbete do animal, mesmo se o SPARQL estiver fora do ar.
+const JAWS: Item = {
+  id: "wd-q189505", kind: "film", format: "Filme", title: "Tubarão", year: 1975,
+  description: "Ficção de suspense sobre um ataque de tubarão. Explore como o cinema retrata o animal, não como fonte sobre seu comportamento.",
+  image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Jaws_movie_poster.jpg/330px-Jaws_movie_poster.jpg",
+  url: "https://pt.wikipedia.org/wiki/Tubar%C3%A3o_(filme)", lang: "pt", minAge: 14, classind: 14,
+  ageSource: "ClassInd", source: "Wikipedia/Wikidata", interests: [],
+};
+
 const TTL = 7 * 24 * 3600 * 1000;
-const CK = (t: string) => `nerdout:tema3:${norm(t)}`;
+const CK = (t: string) => `nerdout:tema4:${norm(t)}`;
 const enc = encodeURIComponent;
 
 async function j<T = unknown>(url: string, ms = 12000): Promise<T | null> {
@@ -91,30 +101,30 @@ export async function buildKit(query: string): Promise<TopicKit | null> {
   const extract = sum.extract ?? "";
   const url = sum.content_urls?.desktop?.page ?? `https://pt.wikipedia.org/wiki/${enc(title.replace(/ /g, "_"))}`;
   const slug = norm(title).replace(/[^a-z0-9]+/g, "-");
-  const nearest = searchInterests(query)[0] ?? searchInterests(title)[0];
+  const match = matchTopicKit(title);
 
   const [related, works, books, pods] = await Promise.all([
     relatedTopics(title),
     qid ? worksAbout(qid) : Promise.resolve([] as Item[]),
-    booksAbout(title, query),
+    booksAbout(title),
     podcasts(title),
   ]);
 
-  const fromNearest = (k: Section) => (nearest?.sections[k] ?? []).map(getItem).filter(Boolean).slice(0, 6) as Item[];
+  const fromExact = (k: Section) => (match?.exact ? match.interest.sections[k] : []).map(getItem).filter((item): item is Item => !!item).slice(0, 6);
   const base = { lang: "pt" as const, minAge: 11, interests: [] as string[] };
   const sections: TopicKit["sections"] = {
     read: [{ ...base, id: `wp-${slug}`, kind: "read", title: `Verbete: ${title}`, creator: "Wikipedia em português", description: extract, url, image: null, source: "Wikipedia" }],
     video: [
-      ...fromNearest("video"),
+      ...fromExact("video"),
       { ...base, id: `yt-busca-${slug}`, kind: "video", format: "Busca", title: `Mais vídeos longos sobre ${title}`, creator: "Busca no YouTube (mais de 20 min)",
         description: "", url: `https://www.youtube.com/results?search_query=${enc(title + " documentário")}&sp=EgIYAg%253D%253D`, image: null, source: "YouTube" },
     ],
     book: books,
-    film: works.filter((w) => w.kind === "film"),
+    film: [...new Map([...works.filter((w) => w.kind === "film"), ...(qid === "Q7372" ? [JAWS] : [])].map((film) => [film.id, film])).values()],
     series: works.filter((w) => w.kind === "series"),
     game: works.filter((w) => w.kind === "game"),
     podcast: pods,
-    channel: fromNearest("channel"),
+    channel: fromExact("channel"),
     activity: [
       { ...base, id: `act-${slug}-explique`, kind: "activity", title: `Explique ${title} para alguém em 2 minutos, sem olhar o celular`, creator: "Desafio NerdOut",
         cost: "R$ 0", duration: "10 min", description: "Ensinar é o jeito mais rápido de descobrir o que você entendeu de verdade.", url: null, image: null, source: "Curadoria NerdOut" },
@@ -122,11 +132,11 @@ export async function buildKit(query: string): Promise<TopicKit | null> {
         cost: "R$ 0", duration: "20 min", description: "Papel e caneta. As dúvidas viram os próximos temas para explorar.", url: null, image: null, source: "Curadoria NerdOut" },
       { ...base, id: `act-${slug}-biblioteca`, kind: "activity", title: `Vá à biblioteca e peça um livro sobre ${title}`, creator: "Desafio NerdOut",
         cost: "R$ 0", duration: "1 h", description: "", url: null, image: null, source: "Curadoria NerdOut" },
-      ...fromNearest("activity"),
+      ...fromExact("activity"),
     ],
   };
   const kit: TopicKit = {
-    title, qid, extract, image: sum.thumbnail?.source, url, related, sections, nearest: nearest?.slug,
+    title, qid, extract, image: sum.thumbnail?.source, url, related, sections, nearest: match?.interest.slug, exactKit: match?.exact,
     alternatives: res.alternatives.filter((a) => a !== title).slice(0, 4), fetchedAt: Date.now(), adult: isAdultText(title + " " + extract),
   };
   try { localStorage.setItem(CK(title), JSON.stringify(kit)); if (norm(query) !== norm(title)) localStorage.setItem(CK(query), JSON.stringify(kit)); } catch {}
@@ -144,10 +154,10 @@ async function relatedTopics(title: string): Promise<string[]> {
 
 interface ITunes { results: Record<string, unknown>[] }
 /** livros em português (Apple Books Brasil), filtrando edições estrangeiras e materiais de baixa qualidade */
-async function booksAbout(title: string, query: string): Promise<Item[]> {
+async function booksAbout(title: string): Promise<Item[]> {
   const r = await j<ITunes>(`https://itunes.apple.com/search?term=${enc(title)}&media=ebook&country=BR&lang=pt_br&limit=40`);
-  const key = norm(title).split(/\s+/).filter((w) => w.length > 3);
-  const q2 = norm(query).split(/\s+/).filter((w) => w.length > 3);
+  const words = (text: string) => norm(text).match(/[a-z0-9]+/g) ?? [];
+  const key = words(title.replace(/\s*\([^)]*\)$/, "")).filter((w) => !["de", "da", "do", "das", "dos", "e", "o", "a"].includes(w));
   const out: Item[] = [];
   const seen = new Set<string>();
   for (const b of r?.results ?? []) {
@@ -155,8 +165,8 @@ async function booksAbout(title: string, query: string): Promise<Item[]> {
     const genres = (b.genres as string[] | undefined) ?? [];
     if (!isPt(name + " " + desc.slice(0, 400))) continue;
     if (/resumo|caderno|apostila|concurso|enem|vestibular|box|kit /i.test(name)) continue;
-    const hay = norm(name + " " + genres.join(" ") + " " + desc.slice(0, 300));
-    if (![...key, ...q2].some((k) => hay.includes(k))) continue;
+    const hay = new Set(words(name + " " + genres.join(" ")));
+    if (!key.length || !key.every((k) => hay.has(k) || hay.has(`${k}s`))) continue;
     if (isAdultText(name + " " + genres.join(" "))) continue;
     const k = norm(name).slice(0, 30);
     if (seen.has(k)) continue;

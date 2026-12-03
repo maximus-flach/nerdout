@@ -75,7 +75,10 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 /* fita inclinada com letreiro, de ponta a ponta da tela */
 .tape-wrap { position: relative; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; padding-block: 14px; }
 .tape { transform: rotate(-2.5deg); margin-inline: -2%; background: #8a02fc; border-block: 2px solid #fff; overflow: hidden; white-space: nowrap; }
-.tape-track { display: inline-flex; flex-wrap: nowrap; width: max-content; gap: 1.25rem; align-items: center; animation: tape 40s linear infinite; padding: .5rem 0; }
+.tape-track { display: flex; width: max-content; animation: tape 28s linear infinite; padding: .5rem 0; }
+.tape-segment { display: flex; flex: none; min-width: 105vw; justify-content: space-around; align-items: center; gap: 1.25rem; padding-inline-end: 1.25rem; }
+.tape-track[data-paused="true"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .tape-control { display: none; } }
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* textura de grão sutil (só preto/branco) */
