@@ -14,6 +14,8 @@ export interface TopicRef { title: string; qid?: string; at: number }
 export interface LogEntry { id: string; status: Status; at: number }
 export interface State {
   v: 1;
+  pilotStartedAt?: number;
+  guideFeedback?: Record<string, number>;
   onboardedAt: number | null;
   ageBand: AgeBand | null;
   formats: string[]; // video | book | film | series | game | podcast | activity
@@ -178,5 +180,5 @@ export function resetAll() {
 
 /** idade mínima "efetiva" do usuário para filtrar conteúdo (limite inferior da faixa) */
 export function ageFloor(band: AgeBand | null): number {
-  return band === "11-12" ? 11 : band === "13-15" ? 13 : band === "16-17" ? 16 : 99;
+  return band === "11-12" ? 11 : band === "13-15" ? 13 : band === "16-17" ? 16 : band === "18+" ? 99 : 11;
 }

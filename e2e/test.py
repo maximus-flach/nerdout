@@ -117,7 +117,8 @@ with sync_playwright() as p:
     pg2.get_by_role("button", name="Ver meus kits").click(); pg2.wait_for_selector("text=Faça hoje")
     pg2.goto(BASE + "/interesse/imperio-romano/"); pg2.wait_for_selector("h1"); pg2.wait_for_load_state("networkidle")
     check("11–12: Gladiador oculto", pg2.locator("h3:text-is('Gladiador')").count() == 0)
-    check("11–12: Asterix visível", pg2.locator("h3:has-text('Asterix')").count() >= 1)
+    check("11–12: filme sem classificação confirmada não aparece", pg2.locator("section[aria-label='Filmes'] h3:has-text('Asterix')").count() == 0)
+    check("11–12: canais e vídeos externos não revisados não aparecem", pg2.locator("section[aria-label='Canais para seguir'], section[aria-label='Vídeos para começar']").count() == 0)
 
     check("sem erros de JavaScript", not errs); print(errs[:5])
     b.close()

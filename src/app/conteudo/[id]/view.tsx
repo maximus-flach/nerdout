@@ -109,6 +109,7 @@ export function ItemView({ id }: { id: string }) {
           <button type="button" onClick={() => dismissItem(id)} className="min-h-11 px-1 text-sm text-white/60 underline hover:text-white">Não me interessa (não mostrar mais)</button>
         )}
       </div>
+      {it.imageLabel && <p className="mt-8 text-sm text-white/70">{it.imageCredit ? <a href={it.imageCredit} target="_blank" rel="noopener noreferrer" className="underline">{it.imageLabel} ↗</a> : `${it.imageLabel} · não é a capa oficial`}</p>}
       <p className="label mt-8 text-[10px] text-white/40">Fonte: {it.source}{it.ageSource ? ` · Idade: ${it.ageSource}` : ""}. O NerdOut não hospeda este conteúdo.</p>
     </main>
   );

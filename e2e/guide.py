@@ -21,5 +21,10 @@ with sync_playwright() as p:
     page.get_by_role('button', name='Buscar com IA').click()
     expect(page.locator('main a[href*="/interesse/paleontologia/"]')).to_be_visible(timeout=120000)
     assert page.locator('main a[href*="/interesse/"]').count() == 1
+    page.get_by_role('button', name='Não tem a ver').click()
+    expect(page.get_by_text('Sugestão ocultada no guia neste aparelho.', exact=False)).to_be_visible()
+    assert page.locator('main a[href*="/interesse/paleontologia/"]').count() == 0
+    stored = page.evaluate('localStorage.getItem("nerdout:v1")')
+    assert 'paleontologia' in stored and 'seres vivos' not in stored
     print('OK: inferência real e faixa em 360, 820 e 1366 px com movimento reduzido.')
     browser.close()

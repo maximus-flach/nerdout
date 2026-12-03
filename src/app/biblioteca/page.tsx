@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { getInterest, KIND_LABEL, type Kind } from "@/lib/catalog";
 import { useAppState, undismissItem, type Status } from "@/lib/store";
-import { findAny } from "@/lib/reco";
+import { allowedItem, findAny } from "@/lib/reco";
 import { ItemTile } from "@/components/Cards";
 import { InterestTile, TopicTile } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
@@ -24,7 +24,7 @@ export default function Biblioteca() {
 
   const byStatus = (st: Status) =>
     Object.entries(s.items).filter(([, v]) => v.status === st).sort((a, b) => b[1].updatedAt - a[1].updatedAt)
-      .map(([id]) => findAny(s, id)).filter((x) => x && (kind === "all" || x.kind === kind));
+      .map(([id]) => findAny(s, id)).filter((x) => x && allowedItem(x, s) && (kind === "all" || x.kind === kind));
   const nInterests = Object.keys(s.interests).length + Object.keys(s.topics).length;
   const count = (k: Tab) => k === "interests" ? nInterests : k === "history" ? s.log.length : Object.values(s.items).filter((v) => v.status === k).length;
   const dismissed = Object.entries(s.items).filter(([, v]) => v.dismissed).map(([id]) => findAny(s, id)).filter(Boolean);

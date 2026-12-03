@@ -156,7 +156,7 @@ export function ActivityCard({ item, reason, topic }: { item: Item; reason?: str
         {item.duration && <span className="text-white/70">◷ {item.duration}</span>}
         {item.cost && <span className="text-white/70">{item.cost}</span>}
       </div>
-      <p className={`text-[15px] font-semibold leading-snug ${done ? "text-white/60 line-through decoration-roxo decoration-2" : ""}`}>{item.title}</p>
+      <div className="flex items-start gap-3"><Art item={item} className="h-14 w-14 shrink-0" /><p className={`text-[15px] font-semibold leading-snug ${done ? "text-white/60 line-through decoration-roxo decoration-2" : ""}`}>{item.title}</p></div>
       {(topic || reason) && <p className="text-[12px] text-white/60">{topic ? `#${topic}` : `→ ${reason}`}</p>}
       <div className="mt-auto"><QuickStatus item={item} /></div>
     </div>

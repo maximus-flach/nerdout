@@ -13,6 +13,8 @@ export interface Item {
   year?: number | null;
   description?: string;
   image: string | null;
+  imageLabel?: string;
+  imageCredit?: string;
   url: string | null;
   olUrl?: string | null;
   lang: "pt" | "en";

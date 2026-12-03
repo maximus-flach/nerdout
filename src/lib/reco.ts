@@ -3,7 +3,13 @@ import { ageFloor, type State } from "./store";
 
 /** item pode ser mostrado para a faixa etária? (classificação indicativa ou indicação da curadoria) */
 export function allowedItem(it: Item, s: State): boolean {
-  return (it.minAge ?? 18) <= ageFloor(s.ageBand);
+  if ((it.minAge ?? 18) > ageFloor(s.ageBand)) return false;
+  if (s.ageBand === '18+') return true;
+  // YouTube channels, searches and specific uploads have not been individually age-reviewed.
+  if (it.kind === 'channel' || (it.kind === 'video' && it.source === 'YouTube')) return false;
+  if ((it.kind === 'film' || it.kind === 'series') && it.classind == null) return false;
+  if (it.kind === 'activity' && /^(act-marcenaria|act-robotica-1$|act-formula-1-0$|act-corrida-2$|act-mergulho)/.test(it.id)) return false;
+  return true;
 }
 export function allowedInterest(i: Interest, s: State): boolean {
   return i.minAge <= ageFloor(s.ageBand);

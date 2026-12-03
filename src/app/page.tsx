@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useAppState } from "@/lib/store";
 import { getInterest, interestIndex, SECTIONS, type Kind } from "@/lib/catalog";
-import { recommend, dailyDiscovery, suggestedInterests, stats, findAny } from "@/lib/reco";
+import { recommend, dailyDiscovery, suggestedInterests, stats, findAny, allowedItem } from "@/lib/reco";
 import { Onboarding } from "@/components/Onboarding";
 import { ActivityCard, ItemRow } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
@@ -30,7 +30,7 @@ export default function Home() {
   const daily = dailyDiscovery(s);
   const sugg = suggestedInterests(s, 5).filter((x) => x.i.slug !== daily?.interest.slug).slice(0, 4);
   const inProgress = Object.entries(s.items).filter(([, v]) => v.status === "started")
-    .sort((a, b) => b[1].updatedAt - a[1].updatedAt).map(([id]) => findAny(s, id)).filter(Boolean);
+    .sort((a, b) => b[1].updatedAt - a[1].updatedAt).map(([id]) => findAny(s, id)).filter(it => it && allowedItem(it, s));
   const acts = recommend(s, { kinds: ["activity"], limit: 4 });
   const mine = Object.keys(s.interests).map(getInterest).filter(Boolean);
   const topics = Object.values(s.topics).sort((a, b) => b.at - a.at);
@@ -67,6 +67,7 @@ export default function Home() {
 
       <Tape words={tapeWords.length ? tapeWords : ["Sem feed infinito", "Sem autoplay", "Sem cadastro", "Só conteúdo real"]} />
 
+      {s.ageBand === '18+' && <Link href="/piloto/" className="inline-flex min-h-11 items-center underline">Participar do piloto de 7 dias →</Link>}
       {inProgress.length > 0 && (
         <section aria-label="Em andamento">
           <SectionTitle n={num()} sub="Terminou? Um toque e está registrado.">Em andamento</SectionTitle>
