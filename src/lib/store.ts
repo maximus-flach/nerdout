@@ -39,11 +39,36 @@ export const EMPTY: State = {
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
+function normalizeState(input: unknown): State {
+  const s = input && typeof input === 'object' && !Array.isArray(input) ? input as Record<string, unknown> : {};
+  const record = (v: unknown): Record<string, unknown> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {};
+  const array = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
+  const safeKey = (k: string) => !['__proto__','constructor','prototype'].includes(k);
+  const objects = (v: unknown) => Object.fromEntries(Object.entries(record(v)).filter(([k,x]) => safeKey(k) && x !== null && typeof x === 'object' && !Array.isArray(x)));
+  const age = ['11-12','13-15','16-17','18+'].includes(String(s.ageBand)) ? s.ageBand as AgeBand : null;
+  const log = array(s.log).filter((x): x is LogEntry => !!x && typeof x === 'object' && typeof (x as LogEntry).id === 'string' && Number.isFinite((x as LogEntry).at) && ['saved','started','done'].includes((x as LogEntry).status));
+  return {
+    ...EMPTY,
+    onboardedAt: typeof s.onboardedAt === 'number' && Number.isFinite(s.onboardedAt) && age ? s.onboardedAt : null,
+    ageBand: age, formats: array(s.formats).filter((x): x is string => typeof x === 'string'),
+    freeTime: typeof s.freeTime === 'string' ? s.freeTime : null,
+    interests: Object.fromEntries(Object.entries(record(s.interests)).filter(([k,v]) => safeKey(k) && typeof v === 'number' && Number.isFinite(v))) as Record<string, number>,
+    requested: array(s.requested).filter((x): x is string => typeof x === 'string'),
+    items: objects(s.items) as State['items'], ext: objects(s.ext) as State['ext'],
+    topics: Object.fromEntries(Object.entries(objects(s.topics)).filter(([,v]) => typeof (v as TopicRef).title === 'string')) as State['topics'],
+    history: array(s.history).filter((x): x is State['history'][number] => !!x && typeof x === 'object' && typeof (x as State['history'][number]).slug === 'string' && Number.isFinite((x as State['history'][number]).at)),
+    topicHistory: array(s.topicHistory).filter((x): x is State['topicHistory'][number] => !!x && typeof x === 'object' && typeof (x as State['topicHistory'][number]).title === 'string' && Number.isFinite((x as State['topicHistory'][number]).at)),
+    log,
+    pilotStartedAt: typeof s.pilotStartedAt === 'number' && Number.isFinite(s.pilotStartedAt) ? s.pilotStartedAt : undefined,
+    guideFeedback: Object.fromEntries(Object.entries(record(s.guideFeedback)).filter(([k,v]) => safeKey(k) && typeof v === 'number' && Number.isFinite(v))) as Record<string,number>,
+  };
+}
+
 function load(): State {
   if (cache) return cache;
   try {
     const raw = localStorage.getItem(KEY);
-    cache = raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY;
+    cache = raw ? normalizeState(JSON.parse(raw)) : EMPTY;
   } catch {
     cache = EMPTY;
   }
