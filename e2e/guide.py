@@ -18,6 +18,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     page.goto(base + '/guia/')
     page.get_by_label('O que despertou').fill('Como os seres vivos viram fósseis?')
+    page.get_by_label('O que quer fazer agora?').select_option('activity')
     page.get_by_role('button', name='Buscar com IA').click()
     expect(page.locator('main a[href*="/interesse/paleontologia/"]')).to_be_visible(timeout=120000)
     assert page.locator('main a[href*="/interesse/"]').count() == 1

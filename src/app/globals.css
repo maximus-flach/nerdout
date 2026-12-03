@@ -99,4 +99,12 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .no-scrollbar { scrollbar-width: none; }
 :focus-visible { outline: 3px solid #8a02fc; outline-offset: 3px; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+@media print {
+  html, body { background: white !important; color: black !important; }
+  body::before, nav, header, .no-print, .skip { display: none !important; }
+  #conteudo { max-width: none; padding: 0; }
+  .print-sheet { color: black; font-size: 12pt; }
+  .print-sheet h1 { font-size: 24pt; }
+}
+
 .skip:focus { left: 8px; background: #8a02fc; color: #fff; padding: 10px 14px; border: 2px solid #fff; }

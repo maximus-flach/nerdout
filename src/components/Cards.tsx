@@ -163,6 +163,7 @@ export function ActivityCard({ item, reason, topic }: { item: Item; reason?: str
       {(topic || reason) && <p className="text-[12px] text-white/60">{topic ? `#${topic}` : `→ ${reason}`}</p>}
       {item.activityStyle && <p className="label text-white/65">{STYLES[item.activityStyle]}</p>}
       <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="min-h-11 self-start text-sm underline">{open ? 'Fechar ideia' : 'Ver ideia'}</button>
+      <Link href={`/ficha/?id=${encodeURIComponent(item.id)}`} className="inline-flex min-h-11 items-center self-start text-sm underline">Ficha sem tela</Link>
       {open && <div className="space-y-3 border-t border-white/20 pt-3 text-sm">
         {item.materials && <p><b>Materiais:</b> {item.materials}</p>}
         {item.description && <p>{item.description}</p>}

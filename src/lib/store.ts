@@ -194,6 +194,21 @@ export function visitInterest(slug: string) {
   });
 }
 
+export function restoreBackup(text: string): void {
+  if (text.length > 5_000_000) throw new Error('O backup excede 5 MB.');
+  const parsed: unknown = JSON.parse(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (parsed as State).v !== 1) throw new Error('Arquivo não é um backup NerdOut compatível.');
+  const source = parsed as State;
+  if (!source.items || typeof source.items !== 'object' || Array.isArray(source.items) || !source.interests || typeof source.interests !== 'object' || Array.isArray(source.interests)) throw new Error('Estrutura de backup inválida.');
+  const normalized = normalizeState(parsed);
+  // Não importar links, imagens ou conteúdo arbitrários de um arquivo externo.
+  normalized.ext = {};
+  localStorage.setItem(KEY, JSON.stringify(normalized));
+  cache = normalized;
+  clearToast();
+  listeners.forEach(l => l());
+}
+
 export function exportData(): string {
   return JSON.stringify(load(), null, 2);
 }

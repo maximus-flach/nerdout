@@ -5,6 +5,8 @@ import { useAppState, setState, exportData, resetAll, followTopic, type AgeBand 
 import { stats, allowedInterest } from "@/lib/reco";
 import { InterestChip } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
+import { BackupRestore } from '@/components/BackupRestore';
+import Link from 'next/link';
 import { SectionTitle } from "@/components/Brand";
 
 const FORMATS = [
@@ -110,6 +112,8 @@ export default function Perfil() {
         </div>
       </section>
 
+      <div className="flex flex-wrap gap-3"><Link href="/entrar/" className="brut inline-flex min-h-12 items-center px-4">Entrar / proteger minha biblioteca</Link><Link href="/planos/" className="inline-flex min-h-12 items-center px-4 underline">Planos Free e Premium</Link><Link href="/mapa/" className="inline-flex min-h-12 items-center px-4 underline">Mapa de interesses</Link></div>
+      <BackupRestore />
       <footer className="label pb-4 text-center text-[10px] leading-relaxed text-white/40">
         NerdOut beta · {INTERESTS.length} kits · {ITEMS.length} conteúdos verificados · curadoria de {new Date(CATALOG_DATE + "T12:00:00").toLocaleDateString("pt-BR")}<br />
         Livros: Apple Books / Open Library · Filmes, séries e jogos: Wikipedia / Wikidata · Vídeos e canais: YouTube · Podcasts: Apple<br />

@@ -28,10 +28,14 @@ export default function Fazer() {
   const [cat, setCat] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [style, setStyle] = useState("");
+  const [minutes, setMinutes] = useState('');
+  const [materials, setMaterials] = useState('');
   const list = useMemo(() => {
     if (!s) return [];
     return ACTIVITIES.filter((a) => allowedItem(a, s))
       .filter((a) => !s.items[a.id]?.dismissed)
+      .filter((a) => !minutes || minutesOf(a.duration) <= Number(minutes))
+      .filter((a) => !materials.trim() || !!a.materials && norm(a.materials).includes(norm(materials.trim())))
       .filter((a) => !style || a.activityStyle === style)
       .filter((a) => !cat || a.interests.some((i) => getInterest(i)?.category === cat))
       .filter((a) => !q.trim() || norm(a.title + " " + a.interests.map((i) => getInterest(i)?.name).join(" ")).includes(norm(q)))
@@ -51,7 +55,7 @@ export default function Fazer() {
         const done = (x: typeof a) => (s.items[x.id]?.status === "done" ? 1 : 0);
         return done(a) - done(b) || mine(a) - mine(b) || minutesOf(a.duration) - minutesOf(b.duration);
       });
-  }, [s, f, cat, q, style]);
+  }, [s, f, cat, q, style, minutes, materials]);
   if (!s) return <Loading />;
   const st = stats(s);
   const pill = (on: boolean) => `label min-h-11 shrink-0 border-2 px-3.5 text-[11px] transition ${on ? "border-white bg-roxo" : "border-white/35 hover:border-white"}`;
@@ -71,6 +75,11 @@ export default function Fazer() {
       <div className="mt-10">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: cozinhar, desenhar, ao ar livre…" aria-label="Buscar atividades"
           className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-black px-4 text-white outline-none placeholder:text-white/40 focus:border-white" />
+        <div className="mb-4 grid max-w-xl gap-3 sm:grid-cols-2">
+          <label>Tempo disponível<select aria-label="Tempo disponível" value={minutes} onChange={e=>setMinutes(e.target.value)} className="mt-1 block min-h-12 w-full border border-white/50 bg-black px-3"><option value="">Qualquer duração</option><option value="10">Até 10 minutos</option><option value="20">Até 20 minutos</option><option value="30">Até 30 minutos</option><option value="60">Até uma hora</option></select></label>
+          <label>Materiais disponíveis<input aria-label="Materiais disponíveis" value={materials} onChange={e=>setMaterials(e.target.value)} placeholder="Ex.: papel" className="mt-1 block min-h-12 w-full border border-white/50 bg-black px-3" /></label>
+        </div>
+        <p className="mb-3 text-sm text-white/65">O filtro de materiais só encontra atividades com materiais descritos; confira a lista completa antes de começar.</p>
         <label className="mb-3 flex max-w-xl flex-wrap items-center gap-2 text-sm">Tipo de atividade
           <select value={style} onChange={e => setStyle(e.target.value)} className="min-h-11 border border-white/50 bg-black px-3">
             <option value="">Todos os tipos</option>

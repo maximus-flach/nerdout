@@ -21,7 +21,7 @@ with sync_playwright() as p:
     if errors or not valid: failures.append('quota')
     print('quota','PASS' if valid and not errors else 'FAIL',errors[:1]);page.close()
     page=b.new_page();page.route('**/huggingface.co/**',lambda r:r.abort());page.route('**/cdn.jsdelivr.net/**',lambda r:r.abort())
-    page.goto(base+'/guia/');page.get_by_label('O que despertou').fill('Fósseis e dinossauros');page.get_by_role('button',name='Buscar com IA').click()
+    page.goto(base+'/guia/');page.get_by_label('O que despertou').fill('Fósseis e dinossauros');page.get_by_label('O que quer fazer agora?').select_option('activity');page.get_by_role('button',name='Buscar com IA').click()
     try:
         page.get_by_text('Não consegui executar o modelo neste aparelho.', exact=False).wait_for(timeout=45000)
         print('guia-sem-modelo PASS: erro e alternativa apresentados')

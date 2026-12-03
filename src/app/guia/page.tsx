@@ -1,7 +1,7 @@
 "use client";
 import { useState } from 'react';
 import Link from 'next/link';
-import { getInterest, getItem, type Interest, type Item } from '@/lib/catalog';
+import { getInterest, getItem, type Interest, type Item, type Kind } from '@/lib/catalog';
 import { allowedInterest, allowedItem } from '@/lib/reco';
 import { setState, useAppState } from '@/lib/store';
 import { ItemTile } from '@/components/Cards';
@@ -10,12 +10,13 @@ export default function Guide() {
   const profile = useAppState();
   const [query, setQuery] = useState('');
   const [feedback, setFeedback] = useState(false);
+  const [goal, setGoal] = useState('');
   const [status, setStatus] = useState<'idle'|'loading'|'done'|'error'>('idle');
   const [results, setResults] = useState<{ topic: Interest; item?: Item }[]>([]);
   async function ask(e: React.FormEvent) {
     e.preventDefault();
     const text = query.trim();
-    if (!text || status === 'loading' || !profile) return;
+    if (!text || !goal || status === 'loading' || !profile) return;
     setStatus('loading'); setResults([]);
     try {
       const { rankTopics } = await import('@/lib/guide-model');
@@ -26,8 +27,8 @@ export default function Guide() {
         const topic = getInterest(result.slug);
         if (!topic || !allowedInterest(topic, profile) || profile.guideFeedback?.[topic.slug]) continue;
         const candidates = Object.values(topic.sections).flat().map(getItem).filter((it): it is Item => !!it && allowedItem(it, profile) && !profile.items[it.id]?.dismissed && profile.items[it.id]?.status !== 'done' && profile.items[it.id]?.rating !== -1);
-        const offline = /fora da tela|sem tela|sem celular|mão na massa|ao ar livre/i.test(text);
-        const item = offline ? candidates.find(it => it.kind === 'activity') : undefined;
+        const type: Kind = goal as Kind;
+        const item = candidates.find(it => it.kind === type);
         next.push({ topic, item });
       }
       setResults(next); setStatus('done');
@@ -40,8 +41,9 @@ export default function Guide() {
     <form onSubmit={ask} className="grid max-w-xl gap-3">
       <label htmlFor="guide-query">O que despertou sua curiosidade?</label>
       <input id="guide-query" maxLength={240} value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Como os seres vivos viram fósseis?" className="min-h-12 border-2 border-white bg-black px-3" />
+      <label>O que quer fazer agora?<select aria-label="O que quer fazer agora?" value={goal} onChange={e=>setGoal(e.target.value)} className="mt-2 block min-h-12 w-full border border-white/50 bg-black px-3"><option value="">Escolha um formato</option><option value="activity">Praticar fora da tela</option><option value="book">Ler um livro</option><option value="video">Assistir a um vídeo</option><option value="game">Jogar</option><option value="podcast">Ouvir um podcast</option></select></label>
       <p className="text-sm text-white/70">A frase é processada no aparelho. O primeiro uso baixa um modelo grande, cerca de 120 MB. Prefira Wi-Fi e evite digitar dados pessoais.</p>
-      <button disabled={!query.trim() || !profile || status === 'loading'} className="brut-roxo min-h-12 px-4 font-bold" type="submit">Buscar com IA</button>
+      <button disabled={!query.trim() || !goal || !profile || status === 'loading'} className="brut-roxo min-h-12 px-4 font-bold" type="submit">Buscar com IA</button>
       <Link href="/explorar/" className="inline-flex min-h-11 items-center underline">Explorar sem baixar o modelo →</Link>
     </form>
     {feedback && <p role="status">Sugestão ocultada no guia neste aparelho. A frase não foi guardada. <button className="min-h-11 underline" type="button" onClick={() => { setState(s => ({...s, guideFeedback: {}})); setFeedback(false); }}>Limpar feedback do guia</button></p>}

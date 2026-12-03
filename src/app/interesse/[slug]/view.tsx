@@ -73,6 +73,9 @@ export function InterestView({ slug }: { slug: string }) {
       {hidden > 0 && <p className="mt-4 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa ou por você.</p>}
 
       <section className="mt-14">
+        <Link href={`/trilha/?tema=${slug}`} className="brut-roxo inline-flex min-h-12 items-center px-5">Começar uma trilha introdutória →</Link>
+      </section>
+      <section className="mt-14">
         <Link href={`/tema/?q=${encodeURIComponent(i.name.replace(/\s*\(.*\)$/, ""))}`} className="brut flex min-h-16 items-center justify-between bg-black p-4 md:p-6">
           <span><span className="label block text-roxo">Quer ainda mais?</span><span className="display text-[24px]">Abrir o tema completo</span></span>
           <span className="display text-[28px]">→</span>
