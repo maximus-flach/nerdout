@@ -31,11 +31,11 @@ export default function Biblioteca() {
 
   return (
     <main>
-      <h1 className="display text-[64px] leading-[0.86]">Biblio<span className="text-roxo">teca</span></h1>
-      <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4" role="tablist">
+      <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Biblio<span className="text-roxo">teca</span></h1>
+      <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="tablist">
         {TABS.map((t) => (
           <button key={t.k} type="button" role="tab" aria-selected={tab === t.k} onClick={() => setTab(t.k)}
-            className={`label shrink-0 border-2 px-3 py-2 text-[11px] ${tab === t.k ? "border-white bg-roxo" : "border-white/35"}`}>
+            className={`label min-h-11 shrink-0 border-2 px-3.5 text-[11px] transition ${tab === t.k ? "border-white bg-roxo" : "border-white/35 hover:border-white"}`}>
             {t.label} <span className="opacity-70">{String(count(t.k)).padStart(2, "0")}</span>
           </button>
         ))}
@@ -44,13 +44,13 @@ export default function Biblioteca() {
       <div className="mt-6">
         {(tab === "saved" || tab === "started" || tab === "done") && (() => {
           const list = byStatus(tab);
-          return list.length ? <div className="space-y-3">{list.map((it) => <ItemCard key={it!.id} item={it!} external={!getItem(it!.id)} />)}</div>
+          return list.length ? <div className="grid-items wide">{list.map((it) => <ItemCard key={it!.id} item={it!} external={!getItem(it!.id)} />)}</div>
             : <Empty text={tab === "saved" ? "Nada salvo ainda. Toque em Salvar em qualquer conteúdo." : tab === "started" ? "Quando começar algo, marque Comecei." : "O que você concluir aparece aqui."} />;
         })()}
 
         {tab === "interests" && (
           nInterests ? (
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid-tiles">
               {Object.keys(s.interests).map(getInterest).filter(Boolean).map((i) => <InterestTile key={i!.slug} i={i!} />)}
               {Object.values(s.topics).map((t) => <TopicTile key={t.title} title={t.title} />)}
             </div>
@@ -59,10 +59,10 @@ export default function Biblioteca() {
 
         {tab === "history" && (
           history.length ? (
-            <ol className="divide-y-2 divide-white/10 border-2 border-white/30">
+            <ol className="max-w-3xl divide-y-2 divide-white/10 border-2 border-white/30">
               {history.map((h) => (
                 <li key={h.href + h.at}>
-                  <Link href={h.href} className="flex items-center justify-between px-4 py-3 hover:bg-roxo">
+                  <Link href={h.href} className="flex min-h-12 items-center justify-between px-4 py-3 hover:bg-roxo">
                     <span className="font-semibold">{h.name}</span>
                     <span className="label text-[10px] text-white/60">{new Date(h.at).toLocaleDateString("pt-BR")}</span>
                   </Link>
@@ -74,7 +74,7 @@ export default function Biblioteca() {
       </div>
 
       {dismissed.length > 0 && (
-        <details className="mt-12 border-2 border-white/30 p-4 text-sm">
+        <details className="mt-12 max-w-3xl border-2 border-white/30 p-4 text-sm">
           <summary className="label cursor-pointer text-white/70">Ocultados por você ({dismissed.length})</summary>
           <ul className="mt-3 space-y-2">
             {dismissed.map((it) => (

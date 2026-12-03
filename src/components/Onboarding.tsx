@@ -26,7 +26,7 @@ function Next({ disabled, onClick, children }: { disabled?: boolean; onClick: ()
 function Opt({ on, onClick, children, className = "" }: { on: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`border-2 text-left font-semibold transition ${on ? "border-white bg-roxo text-white" : "border-white/35 text-white hover:border-white"} ${className}`}>
+      className={`min-h-11 border-2 text-left font-semibold transition ${on ? "border-white bg-roxo text-white" : "border-white/35 text-white hover:border-white"} ${className}`}>
       {children}
     </button>
   );
@@ -72,7 +72,7 @@ export function Onboarding() {
   }
 
   return (
-    <div className="flex min-h-[88vh] flex-col">
+    <div className="mx-auto flex min-h-[88vh] max-w-2xl flex-col md:min-h-[80vh]">
       <div className="mb-6 flex items-center justify-between">
         <span className="flex items-center gap-2">
           <img src={`${base}/logo-mark.png`} alt="" className="h-7 w-auto" />
@@ -83,11 +83,11 @@ export function Onboarding() {
 
       {step === 0 && (
         <div className="rise flex flex-1 flex-col">
-          <h1 className="display text-[76px] leading-[0.86]">
+          <h1 className="display text-[76px] leading-[0.86] md:text-[120px]">
             <span className="strike">Stop</span><br /><span className="strike">scrolling.</span><br />
             <span className="text-roxo">Start</span><br />exploring.
           </h1>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/80">
+          <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-white/80 md:text-[19px]">
             Diga do que você curte, de <b className="text-white">qualquer assunto</b>. O NerdOut monta um <b className="text-white">Kit de Início</b> com
             leitura, vídeo, livro, filme, podcast e uma coisa para fazer <b className="text-white">longe da tela</b>.
           </p>
@@ -108,7 +108,7 @@ export function Onboarding() {
           <div className="mt-4 flex gap-2">
             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addOpenTopic()}
               placeholder="Digite um assunto" aria-label="Digite um assunto"
-              className="min-w-0 flex-1 border-2 border-white bg-black px-4 py-3 text-white outline-none placeholder:text-white/40 focus:border-roxo" />
+              className="min-h-12 min-w-0 flex-1 border-2 border-white bg-black px-4 text-white outline-none placeholder:text-white/40 focus:border-roxo" />
           </div>
           {q.trim() && (
             <div className="mt-2 border-2 border-white/30 p-3">
@@ -120,7 +120,7 @@ export function Onboarding() {
                 </div>
               )}
               <button type="button" onClick={addOpenTopic} disabled={busy}
-                className="label w-full border-2 border-roxo px-3 py-2.5 text-left text-white">
+                className="label min-h-11 w-full border-2 border-roxo px-3 text-left text-white hover:bg-roxo">
                 {busy ? "Procurando…" : <>+ Explorar “{q.trim()}” como tema aberto</>}
               </button>
               {msg && <p className="mt-2 text-sm text-white/70">{msg}</p>}
@@ -130,7 +130,7 @@ export function Onboarding() {
             <div className="mt-3 flex flex-wrap gap-2">
               {topics.map((t) => (
                 <button key={t.title} type="button" onClick={() => setTopics(topics.filter((x) => x.title !== t.title))}
-                  className="border-2 border-white bg-roxo px-3 py-1.5 text-sm font-semibold">✓ {t.title} ×</button>
+                  className="min-h-11 border-2 border-white bg-roxo px-3.5 text-sm font-semibold">✓ {t.title} ×</button>
               ))}
             </div>
           )}
@@ -156,7 +156,7 @@ export function Onboarding() {
         <div className="rise flex flex-1 flex-col">
           <h2 className="display text-[44px]">Como você prefere descobrir?</h2>
           <p className="mt-1 text-white/70">Muda a ordem das recomendações. Pode pular.</p>
-          <div className="mt-6 grid grid-cols-2 gap-2">
+          <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">
             {FORMATS.map((f) => <Opt key={f.v} on={formats.includes(f.v)} onClick={() => setFormats(toggle(formats, f.v))} className="px-3 py-4">{f.label}</Opt>)}
           </div>
           <div className="mt-auto pt-8"><Next onClick={() => setStep(3)}>Continuar →</Next></div>
@@ -174,7 +174,7 @@ export function Onboarding() {
         </div>
       )}
 
-      {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="label mt-4 py-2 text-white/60">← Voltar</button>}
+      {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="label mt-4 min-h-11 self-start px-1 text-white/60 hover:text-white">← Voltar</button>}
     </div>
   );
 }

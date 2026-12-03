@@ -35,7 +35,7 @@ function Tema() {
 
   useEffect(() => { if (kit && s?.onboardedAt) visitTopic(kit.title); }, [kit?.title, s?.onboardedAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!q) return <main><BackButton /><h1 className="display text-[44px]">Explore qualquer assunto</h1><div className="mt-4"><SearchBox /></div></main>;
+  if (!q) return <main><BackButton /><h1 className="display text-[44px] md:text-[72px]">Explore qualquer assunto</h1><div className="mt-4 max-w-2xl"><SearchBox /></div></main>;
   if (!s || state === "loading") return <main><BackButton /><Loading label={`Montando o kit de “${q}”`} /></main>;
   if (state !== "ok" || !kit) {
     return (
@@ -43,7 +43,7 @@ function Tema() {
         <BackButton />
         <h1 className="display text-[44px]">Nada encontrado</h1>
         <p className="mt-2 text-white/70">{state === "error" ? "Sem conexão com as fontes agora. Tente de novo em instantes." : `Não achei “${q}” na Wikipedia em português. Tente outra palavra.`}</p>
-        <div className="mt-5"><SearchBox initial={q} /></div>
+        <div className="mt-5 max-w-2xl"><SearchBox initial={q} /></div>
       </main>
     );
   }
@@ -64,61 +64,72 @@ function Tema() {
   return (
     <main>
       <BackButton />
-      <section className="rise">
-        <div className="label flex items-center gap-2 text-roxo"><Glasses className="h-3 w-8" color="#8a02fc" /> Tema aberto · kit gerado de fontes abertas</div>
-        <h1 className="display mt-2 break-words text-[60px] leading-[0.86]">{kit.title}</h1>
-        {kit.image && (
-          <div className="duo brut mt-5 aspect-[16/10] w-full"><img src={kit.image} alt="" /></div>
-        )}
-        <p className="mt-5 line-clamp-6 leading-relaxed text-white/85">{kit.extract}</p>
-        <div className="mt-5 flex gap-3">
-          <button type="button" onClick={() => followTopic(kit.title, kit.qid, !following)}
-            className={`${following ? "brut bg-black" : "brut-roxo"} display flex-1 py-3 text-[20px]`}>
-            {following ? "✓ Nos meus temas" : "+ Seguir este tema"}
-          </button>
+      <section className="rise grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12">
+        <div>
+          <div className="label flex items-center gap-2 text-roxo"><Glasses className="h-3 w-8" color="#8a02fc" /> Tema aberto · kit gerado de fontes abertas</div>
+          <h1 className="display mt-2 break-words text-[56px] leading-[0.86] md:text-[80px] lg:text-[96px]">{kit.title}</h1>
+          <p className="mt-5 line-clamp-6 max-w-[65ch] leading-relaxed text-white/85 md:text-[17px]">{kit.extract}</p>
+          <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+            <button type="button" onClick={() => followTopic(kit.title, kit.qid, !following)}
+              className={`${following ? "brut bg-black" : "brut-roxo"} display min-h-12 flex-1 px-6 py-3 text-[20px] md:flex-none`}>
+              {following ? "✓ Nos meus temas" : "+ Seguir este tema"}
+            </button>
+            <a href={kit.url} target="_blank" rel="noopener noreferrer" className="label flex min-h-12 items-center justify-center border-2 border-white/40 px-4 hover:border-white">Ler na Wikipedia ↗</a>
+          </div>
+          {kit.alternatives.length > 0 && (
+            <p className="mt-4 text-[13px] text-white/60">Não era isso? {kit.alternatives.map((a, i) => (
+              <a key={a} href={`?q=${encodeURIComponent(a)}`} className="text-white underline decoration-roxo decoration-2 underline-offset-2">{a}{i < kit.alternatives.length - 1 ? ", " : ""}</a>
+            ))}</p>
+          )}
         </div>
-        {kit.alternatives.length > 0 && (
-          <p className="mt-3 text-[13px] text-white/60">Não era isso? {kit.alternatives.map((a, i) => (
-            <a key={a} href={`?q=${encodeURIComponent(a)}`} className="text-white underline decoration-roxo decoration-2 underline-offset-2">{a}{i < kit.alternatives.length - 1 ? ", " : ""}</a>
-          ))}</p>
+        {kit.image && (
+          <figure className="brut order-first overflow-hidden bg-card2 lg:order-none">
+            <img src={kit.image} alt={`Imagem ilustrativa: ${kit.title}`} className="aspect-[16/9] h-full w-full object-cover lg:aspect-[4/3]" />
+          </figure>
         )}
       </section>
 
       {curated.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-12">
           <SectionTitle n="00" sub="Este assunto também tem um kit montado à mão pela curadoria.">Kit da curadoria</SectionTitle>
-          <div className="grid grid-cols-2 gap-4">{curated.map((i) => <InterestTile key={i.slug} i={i} variant="roxo" />)}</div>
+          <div className="grid-tiles">{curated.map((i) => <InterestTile key={i.slug} i={i} variant="roxo" />)}</div>
         </section>
       )}
 
-      {start.length > 0 && (
-        <section className="mt-10">
-          <SectionTitle n="01">Comece</SectionTitle>
-          <div className="space-y-3">{start.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
-        </section>
-      )}
-      {deepen.length > 0 && (
-        <section className="mt-10">
-          <SectionTitle n="02" sub="Livros, filmes, séries, jogos e podcasts encontrados nas fontes.">Aprofunde</SectionTitle>
-          <div className="space-y-3">{deepen.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
-        </section>
-      )}
-      {offline.length > 0 && (
-        <section className="mt-10">
-          <SectionTitle n="03">Faça fora da tela</SectionTitle>
-          <div className="space-y-3">{offline.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
-        </section>
-      )}
-      {hidden > 0 && <p className="mt-4 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa ou por você.</p>}
+      <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="space-y-12 lg:col-span-8">
+          {start.length > 0 && (
+            <section>
+              <SectionTitle n="01">Comece</SectionTitle>
+              <div className="grid-items">{start.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
+            </section>
+          )}
+          {deepen.length > 0 && (
+            <section>
+              <SectionTitle n="02" sub="Livros, filmes, séries, jogos e podcasts encontrados nas fontes.">Aprofunde</SectionTitle>
+              <div className="grid-items">{deepen.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
+            </section>
+          )}
+        </div>
+        <aside className="lg:col-span-4">
+          {offline.length > 0 && (
+            <section>
+              <SectionTitle n="03">Faça fora da tela</SectionTitle>
+              <div className="grid-items lg:!grid-cols-1">{offline.map((it) => <ItemCard key={it.id} item={it} external />)}</div>
+            </section>
+          )}
+          {hidden > 0 && <p className="mt-4 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa ou por você.</p>}
+        </aside>
+      </div>
 
       {kit.related.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-16">
           <SectionTitle n="04" sub="Cada um abre um kit novo. Não tem fim, mas também não tem feed.">Puxe o fio</SectionTitle>
-          <div className="grid grid-cols-2 gap-4">{kit.related.map((t) => <TopicTile key={t} title={t} />)}</div>
+          <div className="grid-tiles">{kit.related.map((t) => <TopicTile key={t} title={t} />)}</div>
         </section>
       )}
 
-      <p className="label mt-12 text-center text-[10px] leading-relaxed text-white/40">
+      <p className="label mt-14 text-center text-[10px] leading-relaxed text-white/40">
         Fontes: Wikipedia · Wikidata · Open Library · Apple Podcasts · YouTube<br />Seleção automática de conteúdos reais. Nada é inventado.
       </p>
     </main>

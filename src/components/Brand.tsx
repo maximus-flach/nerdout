@@ -14,40 +14,43 @@ export function Glasses({ className = "h-3 w-7", color = "currentColor" }: { cla
 
 export function Logo({ size = 30 }: { size?: number }) {
   return (
-    <Link href="/" className="flex items-center gap-2" aria-label="NerdOut, início">
+    <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="NerdOut, início">
       <img src={`${base}/logo-mark.png`} alt="" width={size} height={size} className="shrink-0" style={{ height: size, width: "auto" }} />
       <span className="display text-[22px] leading-none tracking-wide">Nerd<span className="text-roxo">Out</span></span>
     </Link>
   );
 }
 
-/** fita inclinada com letreiro rolando (assinatura visual) */
+/** fita inclinada com letreiro rolando, de ponta a ponta da tela (assinatura visual) */
 export function Tape({ words, className = "" }: { words: string[]; className?: string }) {
   const row = (
     <>
       {words.map((w, i) => (
-        <span key={i} className="flex items-center gap-5">
-          <span className="display text-[22px] text-black">{w}</span>
-          <Glasses className="h-3 w-8" color="#fff" />
+        <span key={i} className="flex shrink-0 items-center gap-5 whitespace-nowrap">
+          <span className="display text-[22px] text-black md:text-[26px]">{w}</span>
+          <Glasses className="h-3 w-8 shrink-0" color="#fff" />
         </span>
       ))}
     </>
   );
   return (
-    <div className={`tape -mx-6 ${className}`} aria-hidden>
-      <div className="tape-track">{row}{row}</div>
+    <div className={`tape-wrap ${className}`} aria-hidden>
+      <div className="tape"><div className="tape-track">{row}{row}{row}</div></div>
     </div>
   );
 }
 
-export function SectionTitle({ n, children, sub }: { n?: string; children: React.ReactNode; sub?: string }) {
+export function SectionTitle({ n, children, sub, action }: { n?: string; children: React.ReactNode; sub?: string; action?: React.ReactNode }) {
   return (
-    <div className="mb-3">
-      <div className="flex items-baseline gap-3">
-        {n && <span className="label text-roxo">{n}</span>}
-        <h2 className="display text-[30px]">{children}</h2>
+    <div className="mb-4 flex items-end justify-between gap-4">
+      <div>
+        <div className="flex items-baseline gap-3">
+          {n && <span className="label text-roxo">{n}</span>}
+          <h2 className="display text-[30px] md:text-[38px]">{children}</h2>
+        </div>
+        {sub && <p className="mt-1 text-sm text-muted md:text-[15px]">{sub}</p>}
       </div>
-      {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
+      {action}
     </div>
   );
 }

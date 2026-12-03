@@ -1,0 +1,65 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAppState } from "@/lib/store";
+import { Logo } from "./Brand";
+
+const TABS = [
+  { href: "/", label: "Início", glyph: "◧" },
+  { href: "/explorar/", label: "Explorar", glyph: "⌕" },
+  { href: "/biblioteca/", label: "Biblioteca", glyph: "▤" },
+  { href: "/perfil/", label: "Perfil", glyph: "◎" },
+];
+
+function isActive(path: string, href: string) {
+  if (href === "/") return path === "/";
+  return path.startsWith(href.replace(/\/$/, "")) || (href === "/explorar/" && (path.startsWith("/tema") || path.startsWith("/interesse")));
+}
+
+/** Celular: barra fixa embaixo (alcance do polegar). Tablet/notebook: barra no topo com logo. */
+export function Nav() {
+  const path = usePathname();
+  const s = useAppState();
+  if (!s?.onboardedAt) return null;
+  return (
+    <>
+      <header className="sticky top-0 z-40 hidden border-b-2 border-white bg-black/95 backdrop-blur md:block">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-6 px-8 py-3 lg:max-w-6xl">
+          <Logo size={34} />
+          <nav aria-label="Principal">
+            <ul className="flex gap-1">
+              {TABS.map((t) => {
+                const on = isActive(path, t.href);
+                return (
+                  <li key={t.href}>
+                    <Link href={t.href} aria-current={on ? "page" : undefined}
+                      className={`label flex min-h-11 items-center gap-2 border-2 px-4 text-[12px] transition ${on ? "border-white bg-roxo text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
+                      <span aria-hidden className="text-base leading-none">{t.glyph}</span>{t.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-white bg-black pb-[env(safe-area-inset-bottom)] md:hidden">
+        <ul className="grid grid-cols-4">
+          {TABS.map((t) => {
+            const on = isActive(path, t.href);
+            return (
+              <li key={t.href} className="border-r border-white/15 last:border-r-0">
+                <Link href={t.href} aria-current={on ? "page" : undefined}
+                  className={`flex min-h-14 flex-col items-center justify-center gap-0.5 ${on ? "bg-roxo text-white" : "text-white/60"}`}>
+                  <span className="text-lg leading-none" aria-hidden>{t.glyph}</span>
+                  <span className="label text-[10px]">{t.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
+  );
+}

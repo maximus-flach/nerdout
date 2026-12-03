@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { BottomNav } from "@/components/BottomNav";
+import { Nav } from "@/components/Nav";
 import { SwRegister } from "@/components/SwRegister";
 
 const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display-face", display: "swap" });
@@ -23,8 +23,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR" className={`h-full ${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="grain min-h-full overflow-x-hidden font-sans">
-        <div className="mx-auto max-w-xl px-4 pb-32 pt-4">{children}</div>
-        <BottomNav />
+        <a href="#conteudo" className="skip label">Pular para o conteúdo</a>
+        <Nav />
+        <div id="conteudo" className="mx-auto w-full max-w-xl px-4 pb-32 pt-4 md:max-w-3xl md:px-8 md:pb-20 md:pt-10 lg:max-w-6xl">
+          {children}
+        </div>
         <SwRegister />
       </body>
     </html>

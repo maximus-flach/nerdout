@@ -15,6 +15,6 @@ export function BackButton() {
   const r = useRouter();
   return (
     <button type="button" onClick={() => (history.length > 1 ? r.back() : r.push("/"))}
-      className="label mb-4 border-2 border-white/30 px-2.5 py-1.5 text-white/80 hover:border-white">← Voltar</button>
+      className="label mb-5 min-h-11 border-2 border-white/30 px-3 text-white/80 hover:border-white">← Voltar</button>
   );
 }
