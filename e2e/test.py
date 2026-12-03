@@ -95,9 +95,13 @@ with sync_playwright() as p:
     pg.get_by_role("button", name="+ Seguir este tema").click()
     check("tema: seguir funciona", pg.get_by_role("button", name="✓ Nos meus temas").count() == 1)
     rel = pg.locator("section:has(h2:text('Puxe o fio')) a").first
-    rel_title = rel.locator("p.display").inner_text(); rel.click()
-    pg.wait_for_selector("text=Puxe o fio", timeout=45000)
-    check("puxar o fio abre outro tema", pg.locator("h1").inner_text().upper() != "FÓRMULA 1")
+    rel_title = rel.locator("p.display").text_content(); rel.click()
+    try:
+        pg.wait_for_function("() => { const h = document.querySelector('h1'); return h && h.textContent.trim().toUpperCase() !== 'FÓRMULA 1' && document.body.innerText.includes('PUXE O FIO'); }", timeout=45000)
+        moved = True
+    except Exception:
+        moved = False
+    check(f"puxar o fio abre outro tema ({rel_title} → {pg.locator('h1').text_content()})", moved)
     pg.goto(BASE + "/tema/?q=asdkjqwhezxqqq"); pg.wait_for_selector("text=Nada encontrado", timeout=30000)
     check("tema inexistente mostra estado vazio", True)
 
