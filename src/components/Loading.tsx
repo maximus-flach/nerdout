@@ -1,7 +1,20 @@
-export function Loading() {
+"use client";
+import { useRouter } from "next/navigation";
+import { Glasses } from "./Brand";
+
+export function Loading({ label = "Carregando" }: { label?: string }) {
   return (
-    <div className="space-y-3 pt-6" aria-busy="true" aria-label="Carregando">
-      {[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse rounded-2xl bg-card" />)}
+    <div className="flex flex-col items-center gap-4 py-20" aria-busy="true" aria-label={label}>
+      <Glasses className="h-6 w-16 animate-pulse" color="#8a02fc" />
+      <p className="label text-white/60">{label}…</p>
     </div>
+  );
+}
+
+export function BackButton() {
+  const r = useRouter();
+  return (
+    <button type="button" onClick={() => (history.length > 1 ? r.back() : r.push("/"))}
+      className="label mb-4 border-2 border-white/30 px-2.5 py-1.5 text-white/80 hover:border-white">← Voltar</button>
   );
 }

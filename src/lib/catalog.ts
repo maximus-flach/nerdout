@@ -1,6 +1,6 @@
 import raw from "@/data/catalog.json";
 
-export type Kind = "video" | "book" | "watch" | "activity";
+export type Kind = "video" | "book" | "watch" | "activity" | "podcast" | "game" | "read";
 export type Role = "start" | "deepen" | "offline";
 
 export interface Item {
@@ -47,31 +47,26 @@ export const getItem = (id: string) => itById.get(id);
 export const CATEGORIES = Array.from(new Set(INTERESTS.map((i) => i.category)));
 
 export const KIND_LABEL: Record<Kind, string> = {
-  video: "Vídeos",
+  video: "Vídeo",
   book: "Livro",
   watch: "Filme/Série",
-  activity: "Fora da tela",
+  activity: "Faça",
+  podcast: "Podcast",
+  game: "Jogo",
+  read: "Leitura",
 };
-export const KIND_ICON: Record<Kind, string> = { video: "▶️", book: "📚", watch: "🍿", activity: "🛠️" };
+/** marcadores tipográficos (sem emoji: a paleta é só preto, branco e roxo) */
+export const KIND_ICON: Record<Kind, string> = { video: "▶", book: "▤", watch: "◉", activity: "✶", podcast: "◖", game: "◆", read: "¶" };
 export const ROLE_LABEL: Record<Role, string> = { start: "Comece", deepen: "Aprofunde", offline: "Faça fora da tela" };
 
-export const CATEGORY_STYLE: Record<string, { emoji: string; from: string; to: string }> = {
-  "Ciência": { emoji: "🔭", from: "#2b2470", to: "#7957EF" },
-  "História": { emoji: "🏛️", from: "#4a2a12", to: "#c27a2c" },
-  "Mitologia": { emoji: "⚡", from: "#1f2d52", to: "#4f7dd9" },
-  "Humanidades": { emoji: "🧠", from: "#3b1d4a", to: "#b05cc7" },
-  "Tecnologia": { emoji: "💻", from: "#0f3b3a", to: "#22a39a" },
-  "Jogos": { emoji: "🎲", from: "#3d1630", to: "#e0457b" },
-  "Arte": { emoji: "🎨", from: "#4a1f1f", to: "#e46a4b" },
-  "Literatura": { emoji: "📖", from: "#2a2f12", to: "#93a832" },
-  "Idiomas": { emoji: "🗾", from: "#3a1220", to: "#d64561" },
-  "Mão na massa": { emoji: "🍳", from: "#3b2e0f", to: "#d9a72b" },
-  "Música": { emoji: "🎸", from: "#1c1b4a", to: "#6c63ff" },
-  "Esporte": { emoji: "🏃", from: "#123a24", to: "#3fbf6e" },
-  "Ar livre": { emoji: "🌿", from: "#163a1a", to: "#7fc94a" },
+/** cada categoria ganha um código curto, estilo etiqueta de laboratório */
+export const CATEGORY_CODE: Record<string, string> = {
+  "Ciência": "CIE", "História": "HIS", "Mitologia": "MIT", "Humanidades": "HUM", "Tecnologia": "TEC",
+  "Jogos": "JOG", "Arte": "ART", "Literatura": "LIT", "Idiomas": "IDI", "Mão na massa": "MAO",
+  "Música": "MUS", "Esporte": "ESP", "Ar livre": "LIV",
 };
-export const styleFor = (category: string) =>
-  CATEGORY_STYLE[category] ?? { emoji: "✨", from: "#202236", to: "#7957EF" };
+export const codeFor = (category: string) => CATEGORY_CODE[category] ?? "NRD";
+export const interestIndex = (slug: string) => String(INTERESTS.findIndex((i) => i.slug === slug) + 1).padStart(3, "0");
 
 /** normaliza texto para busca: minúsculas, sem acento */
 export const norm = (s: string) =>

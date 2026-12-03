@@ -1,28 +1,62 @@
 @import "tailwindcss";
 
+/* NerdOut — paleta fechada: preto, branco e roxo (#8A02FC, extraído do logo). Nada mais. */
 @theme {
-  --color-bg: #10111b;
-  --color-card: #191a28;
-  --color-card2: #202236;
-  --color-line: #2c2e46;
-  --color-roxo: #7957ef;
-  --color-verde: #b7f36b;
-  --color-txt: #f3f3f5;
-  --color-muted: #a3a4b8;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --color-bg: #000000;
+  --color-card: #0b0a0e;
+  --color-card2: #141218;
+  --color-line: rgb(255 255 255 / 0.16);
+  --color-roxo: #8a02fc;
+  --color-txt: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.62);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-face), Impact, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
-html { background: var(--color-bg); color-scheme: dark; }
+html { background: #000; color-scheme: dark; }
 body {
-  background: var(--color-bg);
-  color: var(--color-txt);
+  background: #000;
+  color: #fff;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
+::selection { background: #8a02fc; color: #fff; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .35s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .rise { animation: none; } * { transition: none !important; } }
+/* tipografia de cartaz: condensada, caixa alta */
+.display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.92; font-weight: 400; }
+.label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
+
+/* bloco "brutal": borda branca + sombra roxa dura; ao tocar, afunda na sombra */
+.brut { border: 2px solid #fff; box-shadow: 5px 5px 0 #8a02fc; transition: transform .12s ease, box-shadow .12s ease; }
+a.brut:hover, button.brut:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #8a02fc; }
+a.brut:active, button.brut:active { transform: translate(5px, 5px); box-shadow: 0 0 0 #8a02fc; }
+.brut-roxo { border: 2px solid #fff; background: #8a02fc; box-shadow: 5px 5px 0 #fff; transition: transform .12s ease, box-shadow .12s ease; }
+a.brut-roxo:active, button.brut-roxo:active { transform: translate(5px, 5px); box-shadow: 0 0 0 #fff; }
+.brut-roxo:disabled { opacity: .35; box-shadow: none; }
+
+/* duotone: qualquer imagem vira preto + roxo + branco */
+.duo { position: relative; background: #8a02fc; overflow: hidden; isolation: isolate; }
+.duo img { filter: grayscale(1) contrast(1.35) brightness(1.02); mix-blend-mode: multiply; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* fita inclinada com letreiro */
+.tape { transform: rotate(-3deg); background: #8a02fc; border-block: 2px solid #fff; overflow: hidden; white-space: nowrap; }
+.tape-track { display: inline-flex; gap: 1.25rem; align-items: center; animation: tape 40s linear infinite; padding: .5rem 0; }
+@keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* textura de grão sutil (só preto/branco) */
+.grain::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.strike { position: relative; color: rgb(255 255 255 / .42); }
+.strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 50%; height: .13em; background: #8a02fc; transform: rotate(-2deg); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .rise, .tape-track { animation: none; } * { transition: none !important; } }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+:focus-visible { outline: 3px solid #8a02fc; outline-offset: 2px; }

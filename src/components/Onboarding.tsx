@@ -1,21 +1,34 @@
 "use client";
 import { useMemo, useState } from "react";
-import { INTERESTS, CATEGORIES, searchInterests, styleFor } from "@/lib/catalog";
-import { setState, now, type AgeBand } from "@/lib/store";
+import { INTERESTS, CATEGORIES, searchInterests } from "@/lib/catalog";
+import { setState, now, type AgeBand, type TopicRef } from "@/lib/store";
+import { resolveTopic, isAdultText } from "@/lib/engine";
+import { Glasses, Tape } from "./Brand";
+
+/* eslint-disable @next/next/no-img-element */
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const AGES: { v: AgeBand; label: string }[] = [
   { v: "11-12", label: "11–12" }, { v: "13-15", label: "13–15" }, { v: "16-17", label: "16–17" }, { v: "18+", label: "18+" },
 ];
 const FORMATS = [
-  { v: "video", label: "🎬 Vídeos longos" }, { v: "book", label: "📚 Livros" },
-  { v: "watch", label: "🍿 Filmes e séries" }, { v: "activity", label: "🛠️ Mão na massa" },
+  { v: "video", label: "Vídeos longos" }, { v: "book", label: "Livros" }, { v: "watch", label: "Filmes e séries" },
+  { v: "podcast", label: "Podcasts" }, { v: "activity", label: "Mão na massa" }, { v: "game", label: "Jogos" },
 ];
 const TIMES = ["Menos de 30 min", "30 min a 1 h", "1 a 2 h", "Mais de 2 h"];
 
-function Btn({ disabled, onClick, children }: { disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
+function Next({ disabled, onClick, children }: { disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" disabled={disabled} onClick={onClick}
-      className="w-full rounded-full bg-verde py-3.5 font-bold text-bg transition disabled:opacity-40">{children}</button>
+      className="brut-roxo display w-full py-4 text-[24px] text-white">{children}</button>
+  );
+}
+function Opt({ on, onClick, children, className = "" }: { on: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={on}
+      className={`border-2 text-left font-semibold transition ${on ? "border-white bg-roxo text-white" : "border-white/35 text-white hover:border-white"} ${className}`}>
+      {children}
+    </button>
   );
 }
 
@@ -23,139 +36,145 @@ export function Onboarding() {
   const [step, setStep] = useState(0);
   const [age, setAge] = useState<AgeBand | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
+  const [topics, setTopics] = useState<TopicRef[]>([]);
   const [formats, setFormats] = useState<string[]>([]);
   const [time, setTime] = useState<string | null>(null);
   const [q, setQ] = useState("");
-  const [requested, setRequested] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
 
   const floor = age === "11-12" ? 11 : age === "13-15" ? 13 : 99;
   const available = INTERESTS.filter((i) => i.minAge <= floor);
   const results = useMemo(() => searchInterests(q).filter((i) => i.minAge <= floor), [q, floor]);
   const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+  const total = picked.length + topics.length;
+
+  async function addOpenTopic() {
+    const text = q.trim();
+    if (!text) return;
+    setBusy(true); setMsg("");
+    const r = await resolveTopic(text);
+    setBusy(false);
+    if (!r) { setMsg("Não encontrei esse assunto na Wikipedia. Tente outra palavra."); return; }
+    if (age !== "18+" && isAdultText(r.title)) { setMsg("Esse tema não está disponível para a sua idade."); return; }
+    if (!topics.some((t) => t.title === r.title)) setTopics([...topics, { title: r.title, at: now() }]);
+    setQ("");
+  }
 
   function finish() {
     setState((s) => ({
       ...s, onboardedAt: now(), ageBand: age, formats, freeTime: time,
-      interests: Object.fromEntries(picked.map((p) => [p, 1])), requested,
+      interests: Object.fromEntries(picked.map((p) => [p, 1])),
+      topics: Object.fromEntries(topics.map((t) => [t.title, t])),
       history: picked.map((slug) => ({ slug, at: now() })),
     }));
     window.scrollTo(0, 0);
   }
 
   return (
-    <div className="flex min-h-[85vh] flex-col">
+    <div className="flex min-h-[88vh] flex-col">
       <div className="mb-6 flex items-center justify-between">
-        <span className="text-xl font-extrabold tracking-tight">Nerd<span className="text-verde">Out</span></span>
-        {step > 0 && <span className="text-sm text-muted">{step}/3</span>}
+        <span className="flex items-center gap-2">
+          <img src={`${base}/logo-mark.png`} alt="" className="h-7 w-auto" />
+          <span className="display text-[22px]">Nerd<span className="text-roxo">Out</span></span>
+        </span>
+        {step > 0 && <span className="label text-white/60">Passo {step}/3</span>}
       </div>
 
       {step === 0 && (
         <div className="rise flex flex-1 flex-col">
-          <h1 className="text-[42px] font-extrabold leading-[1.02] tracking-tight">
-            <span className="text-muted line-through decoration-roxo decoration-4">Stop scrolling.</span><br />
-            <span className="text-verde">Start exploring.</span>
+          <h1 className="display text-[76px] leading-[0.86]">
+            <span className="strike">Stop</span><br /><span className="strike">scrolling.</span><br />
+            <span className="text-roxo">Start</span><br />exploring.
           </h1>
-          <p className="mt-4 text-lg text-muted">Diga do que você curte. A gente monta um <b className="text-txt">Kit de Início</b> com vídeo, livro, filme e uma atividade <b className="text-txt">longe da tela</b>.</p>
-          <ul className="mt-6 space-y-2 text-sm text-muted">
-            <li>✓ Sem feed infinito e sem autoplay</li>
-            <li>✓ Só conteúdo real e verificado</li>
-            <li>✓ Sem cadastro: seus dados ficam só neste aparelho</li>
-          </ul>
-          <div className="mt-8">
-            <p className="mb-3 font-semibold">Qual a sua idade?</p>
-            <div className="grid grid-cols-4 gap-2">
-              {AGES.map((a) => (
-                <button key={a.v} type="button" onClick={() => setAge(a.v)} aria-pressed={age === a.v}
-                  className={`rounded-xl border py-3 font-semibold ${age === a.v ? "border-roxo bg-roxo" : "border-line bg-card"}`}>{a.label}</button>
-              ))}
-            </div>
-            <p className="mt-2 text-xs text-muted">Usamos só para mostrar conteúdos adequados à sua idade (classificação indicativa).</p>
+          <p className="mt-5 text-[17px] leading-relaxed text-white/80">
+            Diga do que você curte, de <b className="text-white">qualquer assunto</b>. O NerdOut monta um <b className="text-white">Kit de Início</b> com
+            leitura, vídeo, livro, filme, podcast e uma coisa para fazer <b className="text-white">longe da tela</b>.
+          </p>
+          <Tape words={["Sem feed infinito", "Sem autoplay", "Sem cadastro", "Só conteúdo real"]} className="my-8" />
+          <p className="label mb-3 text-white/70">Qual a sua idade?</p>
+          <div className="grid grid-cols-4 gap-2">
+            {AGES.map((a) => <Opt key={a.v} on={age === a.v} onClick={() => setAge(a.v)} className="display py-3 text-center text-[22px]">{a.label}</Opt>)}
           </div>
-          <div className="mt-auto pt-8"><Btn disabled={!age} onClick={() => setStep(1)}>Começar</Btn></div>
+          <p className="mt-2 text-xs text-white/50">Só para mostrar conteúdos adequados à sua idade. Fica salvo apenas neste aparelho.</p>
+          <div className="mt-auto pt-8"><Next disabled={!age} onClick={() => setStep(1)}>Começar →</Next></div>
         </div>
       )}
 
       {step === 1 && (
         <div className="rise flex flex-1 flex-col">
-          <h2 className="text-2xl font-bold">Do que você curte?</h2>
-          <p className="mt-1 text-muted">Escolha quantos quiser. Basta 1 para começar.</p>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: espaço, Minecraft, vikings, anime…"
-            className="mt-4 w-full rounded-xl border border-line bg-card px-4 py-3 outline-none focus:border-roxo" />
+          <h2 className="display text-[44px]">Do que você curte?</h2>
+          <p className="mt-1 text-white/70">Escolha da lista ou digite <b className="text-white">qualquer coisa</b>: tubarões, Fórmula 1, samurais, K-pop…</p>
+          <div className="mt-4 flex gap-2">
+            <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addOpenTopic()}
+              placeholder="Digite um assunto" aria-label="Digite um assunto"
+              className="min-w-0 flex-1 border-2 border-white bg-black px-4 py-3 text-white outline-none placeholder:text-white/40 focus:border-roxo" />
+          </div>
           {q.trim() && (
-            <div className="mt-3 rounded-xl border border-line bg-card2 p-3">
-              {results.length ? (
-                <div className="flex flex-wrap gap-2">
-                  {results.slice(0, 8).map((i) => (
-                    <button key={i.slug} type="button" onClick={() => { setPicked(toggle(picked, i.slug)); setQ(""); }}
-                      className={`rounded-full border px-3 py-1.5 text-sm ${picked.includes(i.slug) ? "border-roxo bg-roxo" : "border-line bg-card"}`}>
-                      {styleFor(i.category).emoji} {i.name}
-                    </button>
+            <div className="mt-2 border-2 border-white/30 p-3">
+              {results.length > 0 && (
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {results.slice(0, 6).map((i) => (
+                    <Opt key={i.slug} on={picked.includes(i.slug)} onClick={() => { setPicked(toggle(picked, i.slug)); setQ(""); }} className="px-3 py-1.5 text-sm">{i.name}</Opt>
                   ))}
                 </div>
-              ) : (
-                <div className="text-sm">
-                  <p className="text-muted">Ainda não temos um kit para “{q.trim()}”.</p>
-                  <button type="button" className="mt-2 text-verde underline"
-                    onClick={() => { setRequested([...requested, q.trim()]); setQ(""); }}>Anotar este interesse no meu perfil</button>
-                </div>
               )}
+              <button type="button" onClick={addOpenTopic} disabled={busy}
+                className="label w-full border-2 border-roxo px-3 py-2.5 text-left text-white">
+                {busy ? "Procurando…" : <>+ Explorar “{q.trim()}” como tema aberto</>}
+              </button>
+              {msg && <p className="mt-2 text-sm text-white/70">{msg}</p>}
             </div>
           )}
-          {requested.length > 0 && <p className="mt-2 text-xs text-muted">Anotados: {requested.join(", ")}</p>}
-          <div className="mt-5 space-y-5">
+          {topics.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {topics.map((t) => (
+                <button key={t.title} type="button" onClick={() => setTopics(topics.filter((x) => x.title !== t.title))}
+                  className="border-2 border-white bg-roxo px-3 py-1.5 text-sm font-semibold">✓ {t.title} ×</button>
+              ))}
+            </div>
+          )}
+          <div className="mt-6 space-y-5">
             {CATEGORIES.map((c) => {
               const list = available.filter((i) => i.category === c);
               if (!list.length) return null;
               return (
                 <div key={c}>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{c}</p>
+                  <p className="label mb-2 text-white/50">{c}</p>
                   <div className="flex flex-wrap gap-2">
-                    {list.map((i) => (
-                      <button key={i.slug} type="button" onClick={() => setPicked(toggle(picked, i.slug))} aria-pressed={picked.includes(i.slug)}
-                        className={`rounded-full border px-3.5 py-2 text-sm transition ${picked.includes(i.slug) ? "border-roxo bg-roxo" : "border-line bg-card"}`}>
-                        {styleFor(i.category).emoji} {i.name}
-                      </button>
-                    ))}
+                    {list.map((i) => <Opt key={i.slug} on={picked.includes(i.slug)} onClick={() => setPicked(toggle(picked, i.slug))} className="px-3 py-1.5 text-sm">{i.name}</Opt>)}
                   </div>
                 </div>
               );
             })}
           </div>
-          <div className="sticky bottom-4 mt-8"><Btn disabled={!picked.length} onClick={() => setStep(2)}>Continuar {picked.length ? `(${picked.length})` : ""}</Btn></div>
+          <div className="sticky bottom-4 mt-8"><Next disabled={!total} onClick={() => setStep(2)}>Continuar {total ? `(${total})` : ""} →</Next></div>
         </div>
       )}
 
       {step === 2 && (
         <div className="rise flex flex-1 flex-col">
-          <h2 className="text-2xl font-bold">Como você prefere descobrir?</h2>
-          <p className="mt-1 text-muted">Isso muda a ordem das recomendações. Pode pular.</p>
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            {FORMATS.map((f) => (
-              <button key={f.v} type="button" onClick={() => setFormats(toggle(formats, f.v))} aria-pressed={formats.includes(f.v)}
-                className={`rounded-xl border px-3 py-4 text-left font-medium ${formats.includes(f.v) ? "border-roxo bg-roxo" : "border-line bg-card"}`}>{f.label}</button>
-            ))}
+          <h2 className="display text-[44px]">Como você prefere descobrir?</h2>
+          <p className="mt-1 text-white/70">Muda a ordem das recomendações. Pode pular.</p>
+          <div className="mt-6 grid grid-cols-2 gap-2">
+            {FORMATS.map((f) => <Opt key={f.v} on={formats.includes(f.v)} onClick={() => setFormats(toggle(formats, f.v))} className="px-3 py-4">{f.label}</Opt>)}
           </div>
-          <div className="mt-auto pt-8"><Btn onClick={() => setStep(3)}>Continuar</Btn></div>
+          <div className="mt-auto pt-8"><Next onClick={() => setStep(3)}>Continuar →</Next></div>
         </div>
       )}
 
       {step === 3 && (
         <div className="rise flex flex-1 flex-col">
-          <h2 className="text-2xl font-bold">Quanto tempo livre você tem por dia?</h2>
-          <p className="mt-1 text-muted">Para sugerir coisas que cabem na sua rotina.</p>
-          <div className="mt-5 space-y-2">
-            {TIMES.map((t) => (
-              <button key={t} type="button" onClick={() => setTime(t)} aria-pressed={time === t}
-                className={`w-full rounded-xl border px-4 py-3.5 text-left font-medium ${time === t ? "border-roxo bg-roxo" : "border-line bg-card"}`}>{t}</button>
-            ))}
+          <h2 className="display text-[44px]">Quanto tempo livre por dia?</h2>
+          <p className="mt-1 text-white/70">Para sugerir coisas que cabem na sua rotina.</p>
+          <div className="mt-6 space-y-2">
+            {TIMES.map((t) => <Opt key={t} on={time === t} onClick={() => setTime(t)} className="w-full px-4 py-3.5">{t}</Opt>)}
           </div>
-          <div className="mt-auto pt-8"><Btn onClick={finish}>Ver meus Kits de Início ✨</Btn></div>
+          <div className="mt-auto pt-8"><Next onClick={finish}>Ver meus kits <Glasses className="ml-1 inline h-4 w-10" /></Next></div>
         </div>
       )}
 
-      {step > 0 && (
-        <button type="button" onClick={() => setStep(step - 1)} className="mt-3 py-2 text-sm text-muted">← Voltar</button>
-      )}
+      {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="label mt-4 py-2 text-white/60">← Voltar</button>}
     </div>
   );
 }

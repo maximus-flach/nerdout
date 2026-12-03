@@ -1,16 +1,15 @@
 "use client";
 import Link from "next/link";
-import { getItem, getInterest, KIND_ICON, KIND_LABEL, styleFor } from "@/lib/catalog";
+import { getItem, getInterest, KIND_ICON, KIND_LABEL } from "@/lib/catalog";
 import { useAppState, setItemStatus, rateItem, dismissItem, undismissItem, type Status } from "@/lib/store";
 import { recommend, allowedItem } from "@/lib/reco";
 import { Cover } from "@/components/ItemCard";
-import { BackButton } from "@/components/BackButton";
-import { Loading } from "@/components/Loading";
+import { BackButton, Loading } from "@/components/Loading";
 
-const STEPS: { v: Status; label: string; icon: string }[] = [
-  { v: "saved", label: "Salvar", icon: "🔖" },
-  { v: "started", label: "Comecei", icon: "▶" },
-  { v: "done", label: "Concluí", icon: "✅" },
+const STEPS: { v: Status; label: string }[] = [
+  { v: "saved", label: "Salvar" },
+  { v: "started", label: "Comecei" },
+  { v: "done", label: "Concluí" },
 ];
 
 export function ItemView({ id }: { id: string }) {
@@ -23,84 +22,80 @@ export function ItemView({ id }: { id: string }) {
     ?? (interests[0] ? `Faz parte do Kit de Início de ${interests[0]!.name}` : "");
 
   if (!allowedItem(it, s))
-    return (<main><BackButton /><p className="text-muted">Este conteúdo não está disponível para a sua faixa de idade.</p></main>);
+    return (<main><BackButton /><p className="text-white/70">Este conteúdo não está disponível para a sua faixa de idade.</p></main>);
 
-  const cta = it.kind === "book" ? "Ver o livro na Open Library" : it.kind === "watch" ? "Saiba mais e onde assistir" : "Abrir o canal no YouTube";
+  const cta = it.kind === "book" ? "Ver o livro" : it.kind === "watch" ? "Saiba mais e onde assistir" : "Abrir o canal";
 
   return (
     <main>
       <BackButton />
-      <div className="rise flex gap-4">
-        <Cover item={it} className="h-40 w-28 shrink-0 rounded-xl shadow-2xl shadow-roxo/20" />
-        <div className="min-w-0">
-          <p className="text-xs uppercase tracking-wider text-muted">{KIND_ICON[it.kind]} {KIND_LABEL[it.kind]}</p>
-          <h1 className="mt-1 text-2xl font-extrabold leading-tight">{it.title}</h1>
-          {it.originalTitle && it.originalTitle !== it.title && <p className="text-sm text-muted">{it.originalTitle}</p>}
-          {it.creator && it.kind !== "activity" && <p className="mt-1 text-sm text-muted">{it.creator}{it.year ? ` · ${it.year}` : ""}</p>}
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-            {it.kind === "video" && <span className="rounded bg-verde/15 px-1.5 py-0.5 text-verde">Em português</span>}
-            {it.kind === "book" && (it.hasPt ? <span className="rounded bg-verde/15 px-1.5 py-0.5 text-verde">Tem edição em português</span>
-              : <span className="rounded bg-card2 px-1.5 py-0.5 text-muted">Edição em português não encontrada</span>)}
-            {it.kind === "watch" && it.classindKnown && <span className="rounded bg-card2 px-1.5 py-0.5 text-muted">Classificação: {it.classind === 0 ? "Livre" : `${it.classind} anos`}</span>}
-            {it.cost && <span className="rounded bg-card2 px-1.5 py-0.5 text-muted">Custo: {it.cost}</span>}
+      <div className="rise flex gap-5">
+        <Cover item={it} className="h-44 w-[124px] shrink-0 shadow-[6px_6px_0_#8a02fc]" />
+        <div className="min-w-0 pt-1">
+          <p className="label text-roxo">{KIND_ICON[it.kind]} {KIND_LABEL[it.kind]}</p>
+          <h1 className="display mt-2 text-[38px] leading-[0.9]">{it.title}</h1>
+          {it.originalTitle && it.originalTitle !== it.title && <p className="mt-1 text-sm text-white/60">{it.originalTitle}</p>}
+          {it.creator && it.kind !== "activity" && <p className="mt-1 text-sm text-white/70">{it.creator}{it.year ? ` · ${it.year}` : ""}</p>}
+          <div className="label mt-3 flex flex-wrap gap-1.5 text-[10px]">
+            {it.kind === "video" && <span className="border border-white px-1.5 py-0.5">Em português</span>}
+            {it.kind === "book" && <span className="border border-white/50 px-1.5 py-0.5">{it.hasPt ? "Tem edição em PT" : "Edição PT não encontrada"}</span>}
+            {it.kind === "watch" && it.classindKnown && <span className="border border-white/50 px-1.5 py-0.5">{it.classind === 0 ? "Livre" : `${it.classind} anos`}</span>}
+            {it.cost && <span className="border border-white/50 px-1.5 py-0.5">Custo {it.cost}</span>}
           </div>
         </div>
       </div>
 
-      {reason && <p className="mt-5 rounded-xl border border-verde/25 bg-verde/10 px-4 py-3 text-sm text-verde">✦ {reason}</p>}
+      {reason && <p className="mt-6 border-2 border-roxo px-4 py-3 text-sm"><span className="label mr-2 text-roxo">Por quê</span>{reason}</p>}
       {it.description && (
-        <div className="mt-4">
-          {it.kind === "book" && <p className="mb-1 text-[11px] uppercase tracking-wider text-muted">Sinopse da Open Library (no idioma original)</p>}
-          <p className="leading-relaxed text-txt/90">{it.description}</p>
+        <div className="mt-5">
+          {it.kind === "book" && <p className="label mb-1 text-[10px] text-white/50">Sinopse da Open Library (idioma original)</p>}
+          <p className="leading-relaxed text-white/85">{it.description}</p>
         </div>
       )}
 
       <div className="mt-5 flex flex-wrap gap-2">
         {interests.map((i) => (
-          <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="rounded-full border border-line bg-card px-3 py-1 text-xs">
-            {styleFor(i!.category).emoji} {i!.name}
-          </Link>
+          <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="label border-2 border-white/40 px-2.5 py-1 text-[10px]">#{i!.name}</Link>
         ))}
       </div>
 
       {it.url && (
-        <a href={it.url} target="_blank" rel="noopener noreferrer"
-          className="mt-6 block rounded-full bg-verde py-3.5 text-center font-bold text-bg">{cta} ↗</a>
+        <a href={it.url} target="_blank" rel="noopener noreferrer" className="brut-roxo display mt-7 block py-4 text-center text-[22px]">{cta} ↗</a>
       )}
 
-      <section className="mt-6">
-        <p className="mb-2 text-sm font-semibold text-muted">Onde isso está para você?</p>
+      <section className="mt-8">
+        <p className="label mb-2 text-white/60">Onde isso está para você?</p>
         <div className="grid grid-cols-3 gap-2">
           {STEPS.map((x) => (
             <button key={x.v} type="button" aria-pressed={st?.status === x.v}
               onClick={() => setItemStatus(id, st?.status === x.v ? undefined : x.v)}
-              className={`rounded-xl border py-3 text-sm font-semibold ${st?.status === x.v ? "border-roxo bg-roxo" : "border-line bg-card"}`}>
-              {x.icon} {x.label}
+              className={`display border-2 py-3 text-[18px] ${st?.status === x.v ? "border-white bg-white text-black" : "border-white/40"}`}>
+              {x.label}
             </button>
           ))}
         </div>
       </section>
 
       {(st?.status === "done" || st?.status === "started") && (
-        <section className="mt-4 rounded-2xl border border-line bg-card p-4">
-          <p className="text-sm font-semibold">Foi uma boa recomendação?</p>
-          <div className="mt-2 flex gap-2">
+        <section className="mt-4 border-2 border-white/40 p-4">
+          <p className="label text-white/70">Foi uma boa recomendação?</p>
+          <div className="mt-3 flex gap-2">
             <button type="button" onClick={() => rateItem(id, 1, it.interests)} aria-pressed={st.rating === 1}
-              className={`flex-1 rounded-xl border py-2.5 ${st.rating === 1 ? "border-verde bg-verde/20" : "border-line"}`}>👍 Curti</button>
+              className={`display flex-1 border-2 py-2.5 text-[18px] ${st.rating === 1 ? "border-white bg-roxo" : "border-white/40"}`}>Curti</button>
             <button type="button" onClick={() => rateItem(id, -1, it.interests)} aria-pressed={st.rating === -1}
-              className={`flex-1 rounded-xl border py-2.5 ${st.rating === -1 ? "border-red-400 bg-red-400/15" : "border-line"}`}>👎 Não curti</button>
+              className={`display flex-1 border-2 py-2.5 text-[18px] ${st.rating === -1 ? "border-white bg-white text-black" : "border-white/40"}`}>Não curti</button>
           </div>
         </section>
       )}
 
-      <div className="mt-6 border-t border-line pt-4 text-center">
+      <div className="mt-8 border-t-2 border-white/15 pt-5 text-center">
         {st?.dismissed ? (
-          <p className="text-sm text-muted">Ocultado das recomendações. <button type="button" className="text-verde underline" onClick={() => undismissItem(id)}>Desfazer</button></p>
+          <p className="text-sm text-white/60">Ocultado das recomendações. <button type="button" className="underline decoration-roxo decoration-2" onClick={() => undismissItem(id)}>Desfazer</button></p>
         ) : (
-          <button type="button" onClick={() => dismissItem(id)} className="text-sm text-muted underline">Não me interessa (não mostrar mais)</button>
+          <button type="button" onClick={() => dismissItem(id)} className="text-sm text-white/60 underline">Não me interessa (não mostrar mais)</button>
         )}
       </div>
-      <p className="mt-6 text-center text-[11px] text-muted">Fonte: {it.source}. O NerdOut não hospeda este conteúdo.</p>
+      <p className="label mt-8 text-center text-[10px] text-white/40">Fonte: {it.source}. O NerdOut não hospeda este conteúdo.</p>
     </main>
   );
 }

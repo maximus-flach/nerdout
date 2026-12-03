@@ -4,27 +4,32 @@
  * Formato versionado para permitir migrar para o Supabase depois.
  */
 import { useSyncExternalStore } from "react";
+import type { Item } from "./catalog";
 
 export type AgeBand = "11-12" | "13-15" | "16-17" | "18+";
 export type Status = "saved" | "started" | "done";
 
 export interface ItemState { status?: Status; rating?: 1 | -1; dismissed?: boolean; updatedAt: number }
+export interface TopicRef { title: string; qid?: string; at: number }
 export interface State {
   v: 1;
   onboardedAt: number | null;
   ageBand: AgeBand | null;
-  formats: string[]; // video | book | watch | activity
+  formats: string[]; // video | book | watch | activity | podcast
   freeTime: string | null;
   interests: Record<string, number>; // slug -> peso (1 = escolhido)
-  requested: string[]; // interesses digitados que ainda não temos
+  requested: string[]; // interesses digitados (viram temas abertos)
   items: Record<string, ItemState>;
   history: { slug: string; at: number }[]; // interesses visitados/descobertos
+  topics: Record<string, TopicRef>; // temas abertos seguidos (chave = título na Wikipedia)
+  topicHistory: { title: string; at: number }[];
+  ext: Record<string, Item>; // cópia de itens vindos de temas abertos que o usuário salvou
 }
 
 const KEY = "nerdout:v1";
 export const EMPTY: State = {
   v: 1, onboardedAt: null, ageBand: null, formats: [], freeTime: null,
-  interests: {}, requested: [], items: {}, history: [],
+  interests: {}, requested: [], items: {}, history: [], topics: {}, topicHistory: [], ext: {},
 };
 
 let cache: State | null = null;
@@ -62,8 +67,26 @@ export function useAppState(): State | null {
 // ---------- ações ----------
 export const now = () => Date.now();
 
-export function setItemStatus(id: string, status: Status | undefined) {
-  setState((s) => ({ ...s, items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: now() } } }));
+export function setItemStatus(id: string, status: Status | undefined, snapshot?: Item) {
+  setState((s) => ({
+    ...s,
+    ext: snapshot ? { ...s.ext, [id]: snapshot } : s.ext,
+    items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: now() } },
+  }));
+}
+
+export function followTopic(title: string, qid: string | undefined, on: boolean) {
+  setState((s) => {
+    const topics = { ...s.topics };
+    if (on) topics[title] = { title, qid, at: now() }; else delete topics[title];
+    return { ...s, topics };
+  });
+}
+export function visitTopic(title: string) {
+  setState((s) => {
+    if (s.topicHistory[0]?.title === title) return s;
+    return { ...s, topicHistory: [{ title, at: now() }, ...s.topicHistory.filter((h) => h.title !== title)].slice(0, 100) };
+  });
 }
 
 export function rateItem(id: string, rating: 1 | -1, interestSlugs: string[]) {
@@ -76,8 +99,8 @@ export function rateItem(id: string, rating: 1 | -1, interestSlugs: string[]) {
 }
 
 /** "Não me interessa": regra rígida, o item nunca mais é recomendado */
-export function dismissItem(id: string) {
-  setState((s) => ({ ...s, items: { ...s.items, [id]: { ...s.items[id], dismissed: true, status: undefined, updatedAt: now() } } }));
+export function dismissItem(id: string, snapshot?: Item) {
+  setState((s) => ({ ...s, ext: snapshot ? { ...s.ext, [id]: snapshot } : s.ext, items: { ...s.items, [id]: { ...s.items[id], dismissed: true, status: undefined, updatedAt: now() } } }));
 }
 export function undismissItem(id: string) {
   setState((s) => ({ ...s, items: { ...s.items, [id]: { ...s.items[id], dismissed: false, updatedAt: now() } } }));

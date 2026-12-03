@@ -6,6 +6,10 @@
 - Sem feed infinito, sem autoplay e sem notificações.
 - Recomendações determinísticas e explicáveis ("Porque você curte X"). "Não me interessa" é uma regra rígida.
 - Filtro por faixa de idade (11 a 30+): filmes sem classificação indicativa conhecida ficam ocultos para menores.
+- **Temas abertos**: qualquer assunto vira um Kit de Início gerado na hora, no navegador, a partir de fontes abertas
+  (Wikipedia PT, Wikidata, Open Library, Apple Podcasts, busca do YouTube). Nada é inventado; cache local de 7 dias.
+- Identidade visual: só preto, branco e roxo `#8A02FC`. Tipografia Anton + Instrument Sans + JetBrains Mono, blocos com
+  sombra dura, fita-letreiro inclinada e imagens em duotone roxo.
 
 ## Desenvolvimento
 ```bash

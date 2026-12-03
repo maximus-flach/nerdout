@@ -55,7 +55,7 @@ export function recommend(s: State, opts: { kinds?: Kind[]; limit?: number } = {
   return first.concat(rest).slice(0, opts.limit ?? 12);
 }
 
-const fmt = (k: Kind) => ({ video: "vídeos", book: "livros", watch: "filmes e séries", activity: "mão na massa" })[k];
+const fmt = (k: Kind) => ({ video: "vídeos", book: "livros", watch: "filmes e séries", activity: "mão na massa", podcast: "podcasts", game: "jogos", read: "leituras" })[k];
 
 /** Descoberta do dia: um interesse novo, conectado aos seus, que muda uma vez por dia */
 export function dailyDiscovery(s: State, date = new Date()): { interest: Interest; from?: Interest } | null {

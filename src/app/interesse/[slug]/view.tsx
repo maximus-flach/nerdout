@@ -1,13 +1,13 @@
 "use client";
 import { useEffect } from "react";
 import Link from "next/link";
-import { getInterest, getItem, styleFor, ROLE_LABEL, type Role } from "@/lib/catalog";
+import { getInterest, getItem, ROLE_LABEL, codeFor, interestIndex, type Role } from "@/lib/catalog";
 import { useAppState, toggleInterest, visitInterest, lessOf } from "@/lib/store";
 import { allowedItem, allowedInterest } from "@/lib/reco";
 import { ItemCard } from "@/components/ItemCard";
 import { InterestTile } from "@/components/Interest";
-import { BackButton } from "@/components/BackButton";
-import { Loading } from "@/components/Loading";
+import { BackButton, Loading } from "@/components/Loading";
+import { SectionTitle, Tape } from "@/components/Brand";
 
 const ROLES: Role[] = ["start", "deepen", "offline"];
 
@@ -16,61 +16,71 @@ export function InterestView({ slug }: { slug: string }) {
   const i = getInterest(slug)!;
   useEffect(() => { if (s?.onboardedAt) visitInterest(slug); }, [slug, s?.onboardedAt]);
   if (!s) return <Loading />;
-  const st = styleFor(i.category);
   const on = s.interests[slug] !== undefined;
   const kit = i.kit.map((k) => ({ ...k, it: getItem(k.item)! })).filter((k) => allowedItem(k.it, s));
   const hidden = i.kit.length - kit.length;
   const done = kit.filter((k) => s.items[k.it.id]?.status === "done").length;
 
   if (!allowedInterest(i, s))
-    return (<main><BackButton /><p className="text-muted">Este interesse é recomendado a partir de {i.minAge} anos.</p></main>);
+    return (<main><BackButton /><p className="text-white/70">Este interesse é recomendado a partir de {i.minAge} anos.</p></main>);
 
   return (
     <main>
       <BackButton />
-      <div className="rise relative overflow-hidden rounded-3xl p-6" style={{ background: `linear-gradient(150deg, ${st.from}, ${st.to})` }}>
-        <span className="absolute right-5 top-4 text-6xl opacity-70" aria-hidden>{st.emoji}</span>
-        <p className="text-xs font-semibold uppercase tracking-wider text-white/75">{i.category} · Kit de Início</p>
-        <h1 className="mt-1 max-w-[80%] text-3xl font-extrabold leading-tight text-white">{i.name}</h1>
-        <p className="mt-2 text-white/90">{i.why}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+      <section className="rise brut-roxo relative p-5">
+        <div className="label flex justify-between text-[10px]">
+          <span className="text-black">Kit de Início · Nº {interestIndex(slug)}</span>
+          <span>{codeFor(i.category)} / {i.category}</span>
+        </div>
+        <h1 className="display mt-4 text-[56px] leading-[0.86]">{i.name}</h1>
+        <p className="mt-3 text-[17px] leading-snug">{i.why}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => toggleInterest(slug)}
-            className={`rounded-full px-4 py-2 text-sm font-bold ${on ? "bg-white/20 text-white" : "bg-verde text-bg"}`}>
+            className={`display border-2 border-white px-4 py-2 text-[18px] ${on ? "bg-black text-white" : "bg-white text-black"}`}>
             {on ? "✓ Nos meus interesses" : "+ Adicionar aos interesses"}
           </button>
-          {on && <button type="button" onClick={() => lessOf(slug)} className="rounded-full bg-black/20 px-3 py-2 text-xs text-white/85">Menos disso</button>}
+          {on && <button type="button" onClick={() => lessOf(slug)} className="label border-2 border-white/60 px-3 py-2.5 text-[10px]">Menos disso</button>}
         </div>
         {kit.length > 0 && (
           <div className="mt-5">
-            <div className="h-1.5 overflow-hidden rounded-full bg-black/25">
-              <div className="h-full rounded-full bg-verde transition-all" style={{ width: `${(done / kit.length) * 100}%` }} />
+            <div className="flex h-3 border-2 border-white bg-black">
+              <div className="h-full bg-white transition-all" style={{ width: `${(done / kit.length) * 100}%` }} />
             </div>
-            <p className="mt-1.5 text-xs text-white/80">{done} de {kit.length} concluídos</p>
+            <p className="label mt-1.5 text-[10px]">{done} de {kit.length} concluídos</p>
           </div>
         )}
-      </div>
+      </section>
 
-      {ROLES.map((role) => {
+      {ROLES.map((role, idx) => {
         const list = kit.filter((k) => k.role === role);
         if (!list.length) return null;
         return (
-          <section key={role} className="mt-6">
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted">{ROLE_LABEL[role]}</h2>
-            <div className="space-y-2">{list.map((k) => <ItemCard key={k.it.id} item={k.it} />)}</div>
+          <section key={role} className="mt-10">
+            <SectionTitle n={`0${idx + 1}`}>{ROLE_LABEL[role]}</SectionTitle>
+            <div className="space-y-3">{list.map((k) => <ItemCard key={k.it.id} item={k.it} />)}</div>
           </section>
         );
       })}
-      {hidden > 0 && <p className="mt-3 text-xs text-muted">{hidden} item(ns) ocultado(s) por classificação indicativa.</p>}
+      {hidden > 0 && <p className="mt-3 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa.</p>}
 
-      <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold">Se você curtir isso, explore…</h2>
-        <div className="grid grid-cols-2 gap-3">
+      <section className="mt-10">
+        <Link href={`/tema/?q=${encodeURIComponent(i.name.replace(/\s*\(.*\)$/, ""))}`} className="brut flex items-center justify-between bg-black p-4">
+          <span><span className="label block text-roxo">Quer mais?</span><span className="display text-[24px]">Abrir o tema completo</span></span>
+          <span className="display text-[28px]">→</span>
+        </Link>
+      </section>
+
+      <Tape words={i.related.map((r) => getInterest(r)?.name ?? r)} className="my-12" />
+
+      <section>
+        <SectionTitle n="04">Se curtir, explore</SectionTitle>
+        <div className="grid grid-cols-2 gap-4">
           {i.related.map(getInterest).filter((r) => r && allowedInterest(r, s)).map((r) => <InterestTile key={r!.slug} i={r!} />)}
         </div>
       </section>
 
       {!s.onboardedAt && (
-        <Link href="/" className="mt-8 block rounded-full bg-verde py-3.5 text-center font-bold text-bg">Montar meus Kits de Início</Link>
+        <Link href="/" className="brut-roxo display mt-10 block py-4 text-center text-[22px]">Montar meus kits →</Link>
       )}
     </main>
   );

@@ -1,17 +1,35 @@
 "use client";
 import Link from "next/link";
-import { styleFor, type Interest } from "@/lib/catalog";
+import { codeFor, interestIndex, type Interest } from "@/lib/catalog";
 import { useAppState, toggleInterest } from "@/lib/store";
 
-export function InterestTile({ i, note }: { i: Interest; note?: string }) {
-  const st = styleFor(i.category);
+/** bloco-etiqueta de um interesse: número de série + código + nome em letra de cartaz */
+export function InterestTile({ i, note, variant = "dark" }: { i: Interest; note?: string; variant?: "dark" | "roxo" }) {
+  const roxo = variant === "roxo";
   return (
     <Link href={`/interesse/${i.slug}/`}
-      className="rise relative flex min-h-28 flex-col justify-end overflow-hidden rounded-2xl p-3.5 transition active:scale-[.98]"
-      style={{ background: `linear-gradient(150deg, ${st.from}, ${st.to})` }}>
-      <span className="absolute right-3 top-2 text-3xl opacity-80" aria-hidden>{st.emoji}</span>
-      {note && <span className="mb-1 text-[11px] font-medium text-white/80">{note}</span>}
-      <span className="font-bold leading-tight text-white">{i.name}</span>
+      className={`rise ${roxo ? "brut-roxo" : "brut bg-black"} relative flex min-h-[124px] flex-col justify-between p-3`}>
+      <div className="label flex justify-between text-[10px]">
+        <span className={roxo ? "text-black" : "text-roxo"}>Nº {interestIndex(i.slug)}</span>
+        <span className="text-white/60">{codeFor(i.category)}</span>
+      </div>
+      <div>
+        {note && <p className={`mb-1 text-[11px] leading-tight ${roxo ? "text-white" : "text-white/60"}`}>{note}</p>}
+        <p className="display text-[26px] leading-[0.95]">{i.name}</p>
+      </div>
+    </Link>
+  );
+}
+
+/** tema aberto (gerado na hora a partir da Wikipedia) */
+export function TopicTile({ title, note }: { title: string; note?: string }) {
+  return (
+    <Link href={`/tema/?q=${encodeURIComponent(title)}`} className="rise brut relative flex min-h-[110px] flex-col justify-between bg-black p-3">
+      <span className="label text-[10px] text-roxo">Tema aberto</span>
+      <div>
+        {note && <p className="mb-1 text-[11px] leading-tight text-white/60">{note}</p>}
+        <p className="display text-[24px] leading-[0.95]">{title}</p>
+      </div>
     </Link>
   );
 }
@@ -21,8 +39,8 @@ export function InterestChip({ i }: { i: Interest }) {
   const on = !!s && s.interests[i.slug] !== undefined;
   return (
     <button type="button" onClick={() => toggleInterest(i.slug)} aria-pressed={on}
-      className={`rounded-full border px-3.5 py-2 text-sm transition ${on ? "border-roxo bg-roxo text-white" : "border-line bg-card text-txt"}`}>
-      {styleFor(i.category).emoji} {i.name}
+      className={`border-2 px-3 py-1.5 text-sm font-medium transition ${on ? "border-roxo bg-roxo text-white" : "border-white/40 text-white"}`}>
+      {on ? "✓ " : "+ "}{i.name}
     </button>
   );
 }

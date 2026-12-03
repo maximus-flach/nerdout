@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { useAppState } from "@/lib/store";
 
 const TABS = [
-  { href: "/", label: "Início", icon: "🏠" },
-  { href: "/explorar/", label: "Explorar", icon: "🧭" },
-  { href: "/biblioteca/", label: "Biblioteca", icon: "📚" },
-  { href: "/perfil/", label: "Perfil", icon: "👤" },
+  { href: "/", label: "Início", glyph: "◧" },
+  { href: "/explorar/", label: "Explorar", glyph: "⌕" },
+  { href: "/biblioteca/", label: "Biblioteca", glyph: "▤" },
+  { href: "/perfil/", label: "Perfil", glyph: "◎" },
 ];
 
 export function BottomNav() {
@@ -15,15 +15,16 @@ export function BottomNav() {
   const s = useAppState();
   if (!s?.onboardedAt) return null;
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
-      <ul className="mx-auto flex max-w-xl justify-around">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-white bg-black pb-[env(safe-area-inset-bottom)]">
+      <ul className="mx-auto grid max-w-xl grid-cols-4">
         {TABS.map((t) => {
-          const active = t.href === "/" ? path === "/" : path.startsWith(t.href.replace(/\/$/, ""));
+          const active = t.href === "/" ? path === "/" : path.startsWith(t.href.replace(/\/$/, "")) || (t.href === "/explorar/" && path.startsWith("/tema"));
           return (
-            <li key={t.href}>
-              <Link href={t.href} className={`flex flex-col items-center gap-0.5 px-4 py-2.5 text-xs ${active ? "text-verde" : "text-muted"}`}
-                aria-current={active ? "page" : undefined}>
-                <span className="text-xl leading-none" aria-hidden>{t.icon}</span>{t.label}
+            <li key={t.href} className="border-r border-white/15 last:border-r-0">
+              <Link href={t.href} aria-current={active ? "page" : undefined}
+                className={`flex flex-col items-center gap-0.5 py-2.5 ${active ? "bg-roxo text-white" : "text-white/60"}`}>
+                <span className="text-lg leading-none" aria-hidden>{t.glyph}</span>
+                <span className="label text-[10px]">{t.label}</span>
               </Link>
             </li>
           );
