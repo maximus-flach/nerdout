@@ -123,7 +123,7 @@ export default function Perfil() {
         </div>
         {confirm && <p role="status" className="mt-4 text-sm font-semibold">{acc.session
           ? "Isso limpa este aparelho e sai da conta aqui. A cópia salva na conta continua lá e só volta se você entrar de novo. Para apagá-la, use Ver conta → Excluir conta."
-          : "Isso limpa interesses, biblioteca, diário e patente deste aparelho. Não dá para desfazer; baixe seus dados antes se quiser guardar."}</p>}
+          : "Isso limpa interesses, biblioteca, diário e conquistas deste aparelho. Não dá para desfazer; baixe seus dados antes se quiser guardar."}</p>}
       </section>
 
       <BackupRestore />

@@ -5,7 +5,7 @@ export default function About() {
     <main className="max-w-2xl space-y-6">
       <h1 className="display text-5xl md:text-7xl">O NerdOut é <span className="text-roxo-claro">gratuito</span></h1>
       <section className="painel space-y-4 p-5 md:p-8">
-        <p>Todos os kits, o mapa, o guia, a biblioteca e as patentes estão abertos para todo mundo, sem anúncios.</p>
+        <p>Todos os kits, o mapa, o guia, a biblioteca e as conquistas estão abertos para todo mundo, sem anúncios.</p>
         <p>A conta é opcional e serve só para guardar seu progresso e usar em outros aparelhos.</p>
         <Link href="/" className="btn-tinta cheio">Começar a explorar</Link>
       </section>

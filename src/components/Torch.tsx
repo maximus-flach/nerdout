@@ -38,21 +38,21 @@ export function TorchPanel({ s, full = false }: { s: State; full?: boolean }) {
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">{d.lit ? "Tocha acesa hoje" : "Tocha apagada: marque algo como feito hoje para acender"}</p>
           <h2 className={`display mt-1 text-roxo ${full ? "text-[48px] md:text-[72px]" : "text-[40px]"}`}>{d.rank.name}</h2>
-          <p className="mt-1">{plural(d.days)} com algo feito{d.next ? `. ${d.missing === 1 ? "Falta" : "Faltam"} ${plural(d.missing)} para ${d.next.name}.` : ". Patente máxima."}</p>
-          <div role="progressbar" aria-label={d.next ? `Progresso até ${d.next.name}` : "Patente máxima"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(d.progress * 100)}
+          <p className="mt-1">{plural(d.days)} com algo feito{d.next ? `. ${d.missing === 1 ? "Falta" : "Faltam"} ${plural(d.missing)} para ${d.next.name}.` : ". Jornada completa."}</p>
+          <div role="progressbar" aria-label={d.next ? `Progresso até ${d.next.name}` : "Jornada completa"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(d.progress * 100)}
             className="mt-3 h-3 max-w-md bg-tinta/15"><div className="h-full bg-roxo" style={{ width: `${d.progress * 100}%` }} /></div>
         </div>
       </div>
       {full && (
         <>
-          <ol aria-label="Patentes" className="mt-6 grid grid-cols-2 gap-x-6 sm:grid-cols-5">
+          <ol aria-label="Jornada da Curiosidade" className="mt-6 grid grid-cols-2 gap-x-6 sm:grid-cols-5">
             {RANKS.map((r) => (
               <li key={r.name} aria-current={r === d.rank ? "step" : undefined} className={`border-t-4 py-2 ${d.days >= r.days ? "border-roxo font-semibold" : "border-tinta/20"}`}>
                 {r.name}<span className="block text-sm font-normal">{r.days ? plural(r.days) : "Começo"}</span>
               </li>
             ))}
           </ol>
-          <p className="mt-4 max-w-[65ch] text-sm">Cada dia conta uma vez, e ficar dias sem marcar não tira patente. O NerdOut não verifica o que você fez longe da tela: vale o que você registra.</p>
+          <p className="mt-4 max-w-[65ch] text-sm">Cada dia conta uma vez, e ficar dias sem marcar não apaga suas conquistas. O NerdOut não verifica o que você fez longe da tela: vale o que você registra.</p>
         </>
       )}
     </section>

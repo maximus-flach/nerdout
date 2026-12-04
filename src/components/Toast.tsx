@@ -37,9 +37,9 @@ function Done({ t, s, it }: { t: ToastMsg; s: State; it: Item }) {
     <div className="rise painel flex items-center gap-4 p-4">
       <Torch lit burst className="h-24 w-16" />
       <div className="min-w-0 flex-1">
-        <p className="display text-[26px] text-roxo">{promoted ? `Nova patente: ${d.rank.name}` : before.lit ? "Mais uma feita hoje" : "Tocha acesa!"}</p>
+        <p className="display text-[26px] text-roxo">{promoted ? `Nova conquista: ${d.rank.name}` : before.lit ? "Mais uma feita hoje" : "Tocha acesa!"}</p>
         <p className="line-clamp-2 text-sm"><b>{statusWords(it.kind).done}</b> {it.title}</p>
-        <p className="mt-1 text-sm">{d.days} {d.days === 1 ? "dia" : "dias"} de disciplina · {d.rank.name}</p>
+        <p className="mt-1 text-sm">{d.days} {d.days === 1 ? "dia" : "dias"} de exploração · {d.rank.name}</p>
       </div>
       <button type="button" onClick={undoLast} className="min-h-11 shrink-0 self-end font-semibold underline">Desfazer</button>
     </div>

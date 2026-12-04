@@ -2,9 +2,9 @@
 import type { LogEntry } from "./store";
 
 export const RANKS = [
-  { name: "Recruta", days: 0 }, { name: "Cadete", days: 3 }, { name: "Soldado", days: 7 }, { name: "Cabo", days: 14 },
-  { name: "Sargento", days: 30 }, { name: "Tenente", days: 60 }, { name: "Capitão", days: 100 }, { name: "Major", days: 180 },
-  { name: "Coronel", days: 270 }, { name: "General", days: 365 },
+  { name: "Centelha", days: 0 }, { name: "Curioso", days: 3 }, { name: "Explorador", days: 7 }, { name: "Desbravador", days: 14 },
+  { name: "Investigador", days: 30 }, { name: "Conector", days: 60 }, { name: "Inventor", days: 100 }, { name: "Pioneiro", days: 180 },
+  { name: "Farol", days: 270 }, { name: "Lenda NerdOut", days: 365 },
 ];
 
 export function localDay(at: number): string {

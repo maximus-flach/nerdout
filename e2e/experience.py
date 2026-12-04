@@ -86,17 +86,17 @@ def kit(b):
 def torch(b):
     past = [{"id": f"x{i}", "status": "done", "at": NOW - (i + 1) * DAY} for i in range(2)]
     pg = page_for(b, state(log=past)); pg.goto(BASE + "/"); panel = pg.get_by_role("region", name="Disciplina"); live = pg.locator("div[role=status][aria-live=polite]")
-    lit = panel.locator("svg[data-lit]"); expect(lit).to_have_attribute("data-lit", "false"); expect(panel).to_contain_text("Recruta"); expect(panel).to_contain_text("Falta 1 dia para Cadete")
+    lit = panel.locator("svg[data-lit]"); expect(lit).to_have_attribute("data-lit", "false"); expect(panel).to_contain_text("Centelha"); expect(panel).to_contain_text("Falta 1 dia para Curioso")
     acts = pg.get_by_role("region", name="Faça hoje, fora da tela").locator(".rise"); first = acts.first
     for n in ["Vou fazer", "Comecei"]:
         first.get_by_role("button", name=n).click(); expect(live).to_contain_text("Desfazer"); expect(live.locator("svg")).to_have_count(0); expect(lit).to_have_attribute("data-lit", "false")
     pg.goto(BASE + "/interesse/xadrez/"); pg.locator("h1").wait_for(); pg.goto(BASE + "/"); expect(lit).to_have_attribute("data-lit", "false")
     first.get_by_role("button", name="Fiz!").click()
-    expect(live).to_contain_text("Nova patente: Cadete"); expect(live.locator(".torch-burst .torch-flame")).to_have_count(1)
+    expect(live).to_contain_text("Nova conquista: Curioso"); expect(live.locator(".torch-burst .torch-flame")).to_have_count(1)
     assert pg.evaluate("getComputedStyle(document.querySelector('.torch-burst .torch-flame')).animationIterationCount") == "1, 2"
     expect(lit).to_have_attribute("data-lit", "true"); expect(panel).to_contain_text("3 dias com algo feito")
     pg.wait_for_timeout(900); pg.screenshot(path=OUT + "/tocha.png")
-    live.get_by_role("button", name="Desfazer").click(); expect(lit).to_have_attribute("data-lit", "false"); expect(panel).to_contain_text("2 dias com algo feito"); expect(panel).to_contain_text("Recruta")
+    live.get_by_role("button", name="Desfazer").click(); expect(lit).to_have_attribute("data-lit", "false"); expect(panel).to_contain_text("2 dias com algo feito"); expect(panel).to_contain_text("Centelha")
     # duas no mesmo dia contam um dia; desmarcar cada uma devolve a patente
     pg.goto(BASE + "/fazer/"); cards = pg.locator("main .rise"); cards.first.wait_for(); ids = []
     for _ in range(2):

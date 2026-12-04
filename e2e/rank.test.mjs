@@ -26,7 +26,7 @@ test("patentes nos limites e sem punição por pausa", () => {
     assert.equal(discipline(days(r.days)).rank.name, r.name);
     if (i) assert.equal(discipline(days(r.days - 1)).rank.name, RANKS[i - 1].name);
   }
-  assert.equal(discipline([done("2026-09-01T12:00:00Z"), done("2026-05-01T12:00:00Z"), done("2026-01-01T12:00:00Z")]).rank.name, "Cadete");
+  assert.equal(discipline([done("2026-09-01T12:00:00Z"), done("2026-05-01T12:00:00Z"), done("2026-01-01T12:00:00Z")]).rank.name, "Curioso");
   assert.equal(discipline(days(400)).next, undefined);
   assert.equal(discipline(days(5)).progress, 0.5);
 });
