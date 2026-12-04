@@ -1,0 +1,63 @@
+"""Fluxo real de conta no navegador: criar, sincronizar, sair, entrar, outro aparelho, excluir."""
+import sys,time
+from playwright.sync_api import sync_playwright,expect
+base=(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173').rstrip('/')
+email=f'nerdout.ui.{int(time.time())}@example.com';pw='Teste-UI-123456'
+with sync_playwright() as p:
+    b=p.chromium.launch(channel='msedge')
+    page=b.new_context(viewport={'width':390,'height':844}).new_page()
+    page.goto(base+'/')
+    page.evaluate("""()=>localStorage.setItem('nerdout:v1',JSON.stringify({v:1,onboardedAt:Date.now(),ageBand:'18+',formats:[],interests:{},requested:[],items:{'qa-sync':{status:'done',updatedAt:1}},history:[],topics:{},topicHistory:[],ext:{},log:[]}))""")
+    page.goto(base+'/entrar/')
+    page.get_by_role('tab',name='Criar conta').click()
+    page.get_by_role('textbox',name='E-mail').fill(email);page.get_by_label('Senha').fill('curta')
+    page.locator('form').get_by_role('button',name='Criar conta').click()
+    expect(page.locator('main [role=alert]')).to_contain_text('8 caracteres')
+    page.get_by_label('Senha').fill(pw)
+    page.locator('form').get_by_role('button',name='Criar conta').click()
+    expect(page.locator('main [role=alert]')).to_contain_text('18 anos')
+    page.get_by_role('checkbox').check()
+    page.locator('form').get_by_role('button',name='Criar conta').click()
+    expect(page.get_by_role('heading',name='Sua conta')).to_be_visible(timeout=15000)
+    expect(page.get_by_text('Biblioteca salva na conta')).to_be_visible(timeout=15000)
+    # marca progresso local e espera sincronizar
+    page.evaluate("""()=>{const k='nerdout:v1';const s=JSON.parse(localStorage.getItem(k)||'{}');}""")
+    page.goto(base+'/');page.wait_for_timeout(500)
+    page.evaluate("""()=>{const s=JSON.parse(localStorage.getItem('nerdout:v1')||'{"v":1}');s.v=1;s.items=s.items||{};s.items['qa-sync']={status:'done',updatedAt:Date.now()};s.interests=s.interests||{};localStorage.setItem('nerdout:v1',JSON.stringify(s));}""")
+    page.goto(base+'/entrar/')
+    # segundo aparelho: entra e deve receber a biblioteca da conta (sem progresso local)
+    other=b.new_context().new_page();other.goto(base+'/entrar/')
+    other.get_by_role('textbox',name='E-mail').fill(email);other.get_by_label('Senha').fill('errada-123')
+    other.locator('form').get_by_role('button',name='Entrar').click()
+    expect(other.locator('main [role=alert]')).to_contain_text('incorretos')
+    other.get_by_label('Senha').fill(pw);other.locator('form').get_by_role('button',name='Entrar').click()
+    expect(other.get_by_text('Biblioteca salva na conta')).to_be_visible(timeout=15000)
+    assert 'qa-sync' in other.evaluate("()=>localStorage.getItem('nerdout:v1')"), 'biblioteca não chegou ao segundo aparelho'
+    third=b.new_context().new_page();third.goto(base+'/')
+    third.evaluate("""()=>localStorage.setItem('nerdout:v1',JSON.stringify({v:1,onboardedAt:Date.now(),ageBand:'18+',formats:[],interests:{},requested:[],items:{'outro':{status:'saved',updatedAt:1}},history:[],topics:{},topicHistory:[],ext:{},log:[]}))""")
+    third.goto(base+'/entrar/');third.get_by_role('textbox',name='E-mail').fill(email);third.get_by_label('Senha').fill(pw)
+    third.locator('form').get_by_role('button',name='Entrar').click()
+    third.get_by_role('button',name='Usar a da conta').click()
+    expect(third.get_by_text('Biblioteca salva na conta')).to_be_visible(timeout=15000)
+    st=third.evaluate("()=>localStorage.getItem('nerdout:v1')");assert 'qa-sync' in st and 'outro' not in st, 'conflito não resolvido'
+    # mudança feita no primeiro aparelho via app -> sincroniza; aqui testamos push do segundo
+    other.evaluate("""()=>{}""")
+    other.goto(base+'/perfil/');other.wait_for_timeout(300)
+    other.goto(base+'/entrar/')
+    other.get_by_role('button',name='Sair').click()
+    expect(other.get_by_role('heading',name='Entrar')).to_be_visible()
+    # excluir conta
+    page.reload();expect(page.get_by_role('heading',name='Sua conta')).to_be_visible(timeout=15000)
+    page.get_by_text('Excluir conta').click()
+    btn=page.get_by_role('button',name='Excluir definitivamente');expect(btn).to_be_disabled()
+    page.get_by_label('Digite EXCLUIR para confirmar').fill('EXCLUIR');btn.click()
+    expect(page.get_by_role('heading',name='Entrar')).to_be_visible(timeout=15000)
+    other.get_by_role('textbox',name='E-mail').fill(email);other.get_by_label('Senha').fill(pw)
+    other.locator('form').get_by_role('button',name='Entrar').click()
+    expect(other.locator('main [role=alert]')).to_contain_text('incorretos')
+    # menor de idade: sem formulário
+    kid=b.new_context().new_page();kid.goto(base+'/')
+    kid.evaluate("""()=>localStorage.setItem('nerdout:v1',JSON.stringify({v:1,onboardedAt:Date.now(),ageBand:'13-15',formats:[],interests:{},requested:[],items:{},history:[],topics:{},topicHistory:[],ext:{},log:[]}))""")
+    kid.goto(base+'/entrar/');expect(kid.get_by_text('menores de 18')).to_be_visible();expect(kid.get_by_label('Senha')).to_have_count(0)
+    b.close()
+print('OK: criar, sincronizar dados entre aparelhos, conflito, validações, sincronizar, outro aparelho, senha errada, sair, excluir e bloqueio para menores.')

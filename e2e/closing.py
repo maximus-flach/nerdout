@@ -21,6 +21,6 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Confirmar restauração').click()
  expect(page.get_by_text('Backup restaurado neste aparelho.')).to_be_visible()
  page.goto(base+'/planos/');expect(page.get_by_role('heading',name='NerdOut Premium')).to_be_visible()
- page.goto(base+'/entrar/');expect(page.get_by_text('Login ainda não ativado',exact=False)).to_be_visible()
+ page.goto(base+'/entrar/');expect(page.get_by_role('heading',name='Entrar')).to_be_visible();expect(page.get_by_label('Senha')).to_be_visible()
  b.close()
 print('OK: filtros combinados, ficha, backup e estados honestos de planos/login.')

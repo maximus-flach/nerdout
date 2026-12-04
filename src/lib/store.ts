@@ -209,6 +209,20 @@ export function restoreBackup(text: string): void {
   listeners.forEach(l => l());
 }
 
+/** Ouvinte de mudanças locais (usado pela sincronização da conta). */
+export function onLocalChange(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; }
+export function currentState(): State { return load(); }
+/** Substitui o estado do aparelho pela cópia da própria conta (já autenticada). */
+export function replaceFromCloud(payload: unknown) {
+  const normalized = normalizeState(payload);
+  try { localStorage.setItem(KEY, JSON.stringify(normalized)); } catch {}
+  cache = normalized;
+  listeners.forEach((l) => l());
+}
+export function hasLocalProgress(s: State = load()) {
+  return !!s.onboardedAt || Object.keys(s.items).length > 0 || Object.keys(s.interests).length > 0;
+}
+
 export function exportData(): string {
   return JSON.stringify(load(), null, 2);
 }

@@ -3,6 +3,7 @@ import { Anton, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { SwRegister } from "@/components/SwRegister";
+import { AccountSync } from "@/components/AccountSync";
 import { Toast } from "@/components/Toast";
 
 const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display-face", display: "swap" });
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </div>
         <Toast />
         <SwRegister />
+        <AccountSync />
       </body>
     </html>
   );

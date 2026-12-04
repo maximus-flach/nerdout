@@ -1,2 +1,105 @@
-import Link from 'next/link';
-export default function Login(){return <main className="max-w-2xl space-y-5"><h1 className="display text-5xl">Entrar no NerdOut</h1><p role="status">Login ainda não ativado: falta conectar um provedor de autenticação e o armazenamento seguro de contas.</p><p>Você pode continuar como visitante. O progresso fica neste aparelho. Nenhum e-mail ou senha será solicitado enquanto a autenticação real não estiver configurada.</p><Link className="brut-roxo inline-flex min-h-12 items-center px-4" href="/">Continuar como visitante</Link><Link className="block min-h-11 underline" href="/perfil/">Baixar ou restaurar backup</Link><p className="text-sm text-white/70">Contas e sincronização não serão simuladas por um nome salvo no navegador. A configuração do provedor também precisa incluir recuperação, exclusão de conta e proteção dos dados de menores.</p></main>}
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { deleteAccount, resolveConflict, signIn, signOut, signUp, useAccount } from "@/lib/account";
+import { useAppState } from "@/lib/store";
+
+const field = "w-full min-h-12 border border-white/60 bg-black px-3 text-white focus:outline focus:outline-2 focus:outline-[#8a02fc]";
+
+export default function Login() {
+  const acc = useAccount();
+  const s = useAppState();
+  const [mode, setMode] = useState<"in" | "up">("in");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [adult, setAdult] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState("");
+
+  const minor = s?.ageBand && s.ageBand !== "18+";
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); setErr(null); setMsg(null);
+    if (mode === "up" && password.length < 8) { setErr("A senha precisa ter pelo menos 8 caracteres."); return; }
+    if (mode === "up" && !adult) { setErr("Por enquanto, contas são só para maiores de 18 anos."); return; }
+    setBusy(true);
+    try {
+      if (mode === "up") { const r = await signUp(email.trim(), password); if (r.needsConfirmation) setMsg("Conta criada. Abra o link que enviamos ao seu e-mail para ativar."); }
+      else await signIn(email.trim(), password);
+      setPassword("");
+    } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
+  }
+
+  if (!acc.ready) return <main><p role="status">Verificando conta…</p></main>;
+
+  if (acc.session) {
+    const sync = { off: "Desligada", syncing: "Sincronizando…", synced: "Biblioteca salva na conta", error: acc.error ?? "Erro", conflict: "Escolha qual biblioteca manter" }[acc.sync];
+    return (
+      <main className="max-w-2xl space-y-6">
+        <h1 className="display text-5xl">Sua conta</h1>
+        <p>Conectado como <strong className="break-all">{acc.session.user.email}</strong></p>
+        <p role="status" className="brut p-4">Sincronização: {sync}{acc.cloudAt && acc.sync === "synced" ? ` · ${new Date(acc.cloudAt).toLocaleString("pt-BR")}` : ""}</p>
+        {acc.sync === "conflict" && (
+          <section aria-label="Conflito de biblioteca" className="brut space-y-3 p-5">
+            <p>Este aparelho e sua conta têm bibliotecas diferentes. Qual você quer manter? A outra será substituída.</p>
+            <div className="flex flex-wrap gap-3">
+              <button className="brut-roxo min-h-12 px-4" onClick={() => void resolveConflict("cloud")}>Usar a da conta</button>
+              <button className="brut min-h-12 px-4" onClick={() => void resolveConflict("device")}>Usar a deste aparelho</button>
+            </div>
+            <p className="text-sm text-white/70">Dica: antes de escolher, você pode baixar um backup no Perfil.</p>
+          </section>
+        )}
+        <div className="flex flex-wrap gap-3">
+          <Link href="/" className="brut-roxo inline-flex min-h-12 items-center px-4">Voltar ao app</Link>
+          <button className="brut min-h-12 px-4" onClick={() => void signOut()}>Sair</button>
+        </div>
+        <details className="brut p-5">
+          <summary className="min-h-11 cursor-pointer">Excluir conta</summary>
+          <p className="mt-3">Apaga a conta e a biblioteca salva nela. O que está neste aparelho continua aqui até você limpar no Perfil.</p>
+          <label className="mt-3 block">Digite EXCLUIR para confirmar
+            <input className={field} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
+          </label>
+          <button disabled={confirmDelete !== "EXCLUIR" || busy} className="mt-3 min-h-12 border border-white px-4 disabled:opacity-40"
+            onClick={async () => { setBusy(true); try { await deleteAccount(); setMsg("Conta excluída."); } catch (x) { setErr((x as Error).message); } finally { setBusy(false); } }}>
+            Excluir definitivamente
+          </button>
+        </details>
+        {err && <p role="alert">{err}</p>}
+      </main>
+    );
+  }
+
+  return (
+    <main className="max-w-xl space-y-6">
+      <h1 className="display text-5xl">{mode === "in" ? "Entrar" : "Criar conta"}</h1>
+      <p>A conta guarda sua biblioteca, interesses e progresso para usar em outros aparelhos. Sem ela, tudo continua funcionando neste aparelho.</p>
+      {msg && <p role="status">{msg}</p>}
+      {minor ? (
+        <p role="status" className="brut p-4">Contas ainda não estão disponíveis para menores de 18 anos. Seu progresso fica salvo neste aparelho e você pode baixar um backup no Perfil.</p>
+      ) : (
+        <>
+          <div role="tablist" className="flex gap-2">
+            <button role="tab" aria-selected={mode === "in"} className={`min-h-12 px-4 ${mode === "in" ? "brut-roxo" : "brut"}`} onClick={() => { setMode("in"); setErr(null); }}>Entrar</button>
+            <button role="tab" aria-selected={mode === "up"} className={`min-h-12 px-4 ${mode === "up" ? "brut-roxo" : "brut"}`} onClick={() => { setMode("up"); setErr(null); }}>Criar conta</button>
+          </div>
+          <form onSubmit={submit} className="space-y-4" noValidate>
+            <label className="block">E-mail<input className={field} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+            <label className="block">Senha<input className={field} type="password" autoComplete={mode === "up" ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+            {mode === "up" && (
+              <label className="flex min-h-11 items-start gap-3">
+                <input type="checkbox" className="mt-1 h-5 w-5" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
+                <span>Tenho 18 anos ou mais e concordo que o NerdOut guarde meu e-mail e minha biblioteca para sincronizar. Posso excluir tudo quando quiser.</span>
+              </label>
+            )}
+            <button disabled={busy} className="brut-roxo min-h-12 w-full px-4 disabled:opacity-50">{busy ? "Aguarde…" : mode === "in" ? "Entrar" : "Criar conta"}</button>
+          </form>
+          {err && <p role="alert">{err}</p>}
+          <p className="text-sm text-white/70">Esqueceu a senha? A recuperação por e-mail ainda está sendo configurada. Enquanto isso, seu progresso não se perde: ele continua neste aparelho.</p>
+        </>
+      )}
+      <Link className="inline-flex min-h-11 items-center underline" href="/">Continuar sem conta</Link>
+    </main>
+  );
+}
