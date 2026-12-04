@@ -135,7 +135,7 @@ export function VideoCard({ item, className = "" }: { item: Item; className?: st
 /** canal do YouTube */
 export function ChannelCard({ item, className = "" }: { item: Item; className?: string }) {
   return (
-    <div className={`rise brut flex flex-col items-center gap-2 bg-black p-3 text-center ${className}`}>
+    <div className={`rise brut flex flex-col items-center gap-2 bg-card p-3 text-center ${className}`}>
       <CardLink item={item} className="flex flex-col items-center gap-2">
         <Art item={item} rounded className="h-20 w-20" />
         <h3 className="line-clamp-2 text-[14px] font-semibold leading-tight">{item.title}</h3>
@@ -153,7 +153,7 @@ export function ActivityCard({ item, reason, topic }: { item: Item; reason?: str
   const [open, setOpen] = useState(false);
   const picks = open && s ? workshopPicks(s, item.interests[0], item) : [];
   return (
-    <div className={`rise flex h-full flex-col gap-3 border-2 p-4 ${done ? "border-white/40 bg-card2" : "brut bg-black"}`}>
+    <div className={`rise flex h-full flex-col gap-3 border-2 p-4 ${done ? "border-white/40 bg-card2" : "brut bg-card"}`}>
       <div className="label flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
         <span className="text-roxo-claro">✶ Fora da tela</span>
         {item.duration && <span className="text-white/70">◷ {item.duration}</span>}
@@ -186,7 +186,7 @@ export function ItemTile({ item, reason, className }: { item: Item; reason?: str
 /** leitura (verbete da Wikipedia etc.) */
 export function ReadCard({ item }: { item: Item }) {
   return (
-    <div className="rise brut flex h-full flex-col gap-2 bg-black p-4">
+    <div className="rise brut flex h-full flex-col gap-2 bg-card p-4">
       <p className="label text-[10px] text-roxo-claro">¶ {item.creator ?? "Leitura"}</p>
       <CardLink item={item} className="flex min-h-11 items-center"><h3 className="text-[16px] font-semibold leading-snug underline decoration-roxo decoration-2 underline-offset-4">{item.title}</h3></CardLink>
       {item.description && <p className="line-clamp-4 text-[13px] text-white/70">{item.description}</p>}
@@ -198,7 +198,7 @@ export function ReadCard({ item }: { item: Item }) {
 /** linha compacta (para "em andamento", biblioteca etc.) */
 export function ItemRow({ item, sub }: { item: Item; sub?: string }) {
   return (
-    <div className="rise brut flex h-full items-center gap-3 bg-black p-2.5">
+    <div className="rise brut flex h-full items-center gap-3 bg-card p-2.5">
       <CardLink item={item} className="shrink-0">
         <Art item={item} rounded={item.kind === "channel"} className={item.kind === "video" ? "aspect-video w-24" : item.kind === "podcast" || item.kind === "channel" ? "h-16 w-16" : "h-20 w-14"} />
       </CardLink>

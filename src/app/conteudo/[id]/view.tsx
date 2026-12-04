@@ -68,7 +68,7 @@ export function ItemView({ id }: { id: string }) {
           </section>
 
           {it.url && (
-            <a href={it.url} target="_blank" rel="noopener noreferrer" className="brut display mt-5 inline-flex min-h-12 items-center bg-black px-6 text-[20px]">{ctaFor(it)} ↗</a>
+            <a href={it.url} target="_blank" rel="noopener noreferrer" className="brut display mt-5 inline-flex min-h-12 items-center bg-card px-6 text-[20px]">{ctaFor(it)} ↗</a>
           )}
           {it.olUrl && <a href={it.olUrl} target="_blank" rel="noopener noreferrer" className="label ml-3 inline-flex min-h-12 items-center text-[10px] text-white/70 underline">Open Library ↗</a>}
         </div>

@@ -8,10 +8,10 @@ export function InterestTile({ i, note, variant = "dark", big }: { i: Interest; 
   const roxo = variant === "roxo";
   return (
     <Link href={`/interesse/${i.slug}/`}
-      className={`rise ${roxo ? "brut-roxo" : "brut bg-black"} relative flex h-full flex-col justify-between gap-3 p-3 md:p-4 ${big ? "min-h-[170px] md:min-h-[210px]" : "min-h-[124px] md:min-h-[140px]"}`}>
+      className={`rise ${roxo ? "brut-roxo" : "brut bg-card"} relative flex h-full flex-col justify-between gap-3 p-3 md:p-4 ${big ? "min-h-[170px] md:min-h-[210px]" : "min-h-[124px] md:min-h-[140px]"}`}>
       <div className="label flex justify-between text-[10px]">
-        <span className={roxo ? "text-black" : "text-roxo-claro"}>Nº {interestIndex(i.slug)}</span>
-        <span className="text-white/60">{codeFor(i.category)}</span>
+        <span className={roxo ? "text-white" : "text-roxo-claro"}>Nº {interestIndex(i.slug)}</span>
+        <span className={roxo ? "text-white" : "text-white/60"}>{codeFor(i.category)}</span>
       </div>
       <div>
         {note && <p className={`mb-1 text-[11px] leading-tight md:text-[12px] ${roxo ? "text-white" : "text-white/60"}`}>{note}</p>}
@@ -24,7 +24,7 @@ export function InterestTile({ i, note, variant = "dark", big }: { i: Interest; 
 /** tema aberto (gerado na hora a partir de fontes abertas) */
 export function TopicTile({ title, note }: { title: string; note?: string }) {
   return (
-    <Link href={`/tema/?q=${encodeURIComponent(title)}`} className="rise brut relative flex h-full min-h-[110px] flex-col justify-between gap-3 bg-black p-3 md:min-h-[132px] md:p-4">
+    <Link href={`/tema/?q=${encodeURIComponent(title)}`} className="rise brut relative flex h-full min-h-[110px] flex-col justify-between gap-3 bg-card p-3 md:min-h-[132px] md:p-4">
       <span className="label text-[10px] text-roxo-claro">Tema aberto</span>
       <div>
         {note && <p className="mb-1 text-[11px] leading-tight text-white/60">{note}</p>}

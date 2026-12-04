@@ -1,14 +1,18 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import Link from "next/link";
-import { getInterest, getItem, codeFor, interestIndex, SECTIONS } from "@/lib/catalog";
+import { getInterest, getItem, codeFor, interestIndex, statusWords, KIND_LABEL, SECTIONS, type Item, type Kind } from "@/lib/catalog";
 import { useAppState, toggleInterest, visitInterest, lessOf } from "@/lib/store";
-import { allowedItem, allowedInterest } from "@/lib/reco";
+import { allowedItem, allowedInterest, coverItems } from "@/lib/reco";
+import { Art } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
 import { InterestTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
 import { SectionTitle, Tape } from "@/components/Brand";
 import { workshopPicks } from "@/lib/workshop";
+
+/** inclinação e desnível de cada capa da colagem */
+const TILT = [[-7, 10], [4, -4], [-3, 8], [7, -2]];
 
 export function InterestView({ slug }: { slug: string }) {
   const s = useAppState();
@@ -29,6 +33,17 @@ export function InterestView({ slug }: { slug: string }) {
   const started = ids.filter((id) => s.items[id]?.status === "started").length;
   const hidden = secs.reduce((a, x) => a + x.hidden, 0);
   const picks = workshopPicks(s, slug);
+  const covers = coverItems(i, s, 4);
+  const items = secs.flatMap((x) => x.items);
+  const firstOf = (...kinds: Kind[]) => {
+    const list = items.filter((it) => kinds.includes(it.kind));
+    return list.find((it) => it.image && !it.image.startsWith("art/")) ?? list[0];
+  };
+  const steps = [
+    { title: "Desperte a curiosidade", item: firstOf("video", "film", "series", "podcast") ?? firstOf("read") },
+    { title: "Faça com as mãos", item: picks[0] ?? firstOf("activity") },
+    { title: "Vá mais fundo", item: firstOf("book", "game") },
+  ].filter((x): x is { title: string; item: Item } => !!x.item);
 
   return (
     <main>
@@ -38,6 +53,8 @@ export function InterestView({ slug }: { slug: string }) {
           <span className="text-white">Kit de Início · Nº {interestIndex(slug)}</span>
           <span>{codeFor(i.category)} / {i.category}</span>
         </div>
+        <div className={covers.length ? "grid min-w-0 items-center gap-x-10 lg:grid-cols-2" : ""}>
+        <div className="min-w-0">
         <h1 className="display mt-4 text-[56px] leading-[0.86] md:text-[84px] lg:text-[104px]">{i.name}</h1>
         <p className="mt-3 max-w-[60ch] text-[17px] leading-snug md:text-[20px]">{i.why}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -53,15 +70,50 @@ export function InterestView({ slug }: { slug: string }) {
           </div>
           <p className="label mt-1.5 text-[10px]">{done} feitos · {started} em andamento · {ids.length} no kit</p>
         </div>
+        </div>
+        {covers.length > 0 && (
+          <div role="group" aria-label="Destaques do kit" className="collage mt-6 min-w-0 lg:mt-0">
+            {covers.map((it, n) => (
+              <Link key={it.id} href={`/conteudo/${it.id}/`} aria-label={`${KIND_LABEL[it.kind]}: ${it.title}`} style={{ "--i": n, "--r": `${TILT[n][0]}deg`, "--dy": `${TILT[n][1]}px` } as CSSProperties}>
+                <Art item={it} className="aspect-[2/3] w-full shadow-[0_10px_24px_rgb(29_24_48/.45)]" />
+              </Link>
+            ))}
+          </div>
+        )}
+        </div>
         {/* atalhos para as seções */}
         <nav aria-label="Seções do kit" className="no-scrollbar -mx-1 mt-6 flex gap-2 overflow-x-auto px-1 md:flex-wrap">
           {secs.map((x) => (
-            <a key={x.key} href={`#${x.key}`} className="label flex min-h-10 shrink-0 items-center border-2 border-white/70 bg-black/30 px-3 text-[10px] hover:bg-black">
+            <a key={x.key} href={`#${x.key}`} className="label flex min-h-10 shrink-0 items-center border-2 border-white/70 bg-black/30 px-3 text-[10px] hover:bg-card">
               {x.short} <span className="ml-1.5 opacity-70">{x.items.length}</span>
             </a>
           ))}
         </nav>
       </section>
+
+      {steps.length > 0 && (
+        <section aria-label="Primeiros passos" className="painel mt-10 p-5 md:p-8">
+          <h2 className="display text-[34px] md:text-[48px]">Primeiros passos</h2>
+          <ol className="mt-5 grid gap-6 md:grid-cols-3">
+            {steps.map(({ title, item }, n) => (
+              <li key={item.id} className="rise" style={{ animationDelay: `${n * 0.12}s` }}>
+                <Link href={`/conteudo/${item.id}/`} className="group grid h-full grid-cols-[112px_1fr] gap-x-4 md:grid-cols-1 md:content-start">
+                  <Art item={item} className="aspect-square w-full transition group-hover:-translate-y-1 md:aspect-[16/10]" />
+                  <div className="min-w-0 md:mt-3">
+                    <p className="display text-[22px] text-roxo">{n + 1}. {title}</p>
+                    <p className="mt-1 line-clamp-3 font-semibold leading-snug group-hover:underline">{item.title}</p>
+                    <p className="mt-1 text-sm">{s.items[item.id]?.status === "done" ? `✓ ${statusWords(item.kind).done}` : [KIND_LABEL[item.kind], item.duration ?? (item.minutes ? `${item.minutes} min` : "")].filter(Boolean).join(" · ")}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={`/trilha/?tema=${slug}`} className="btn-tinta cheio">Seguir a trilha introdutória</Link>
+            <Link href={`/mapa/?foco=${slug}`} className="btn-tinta">Ver no mapa de interesses</Link>
+          </div>
+        </section>
+      )}
 
       {picks.length > 0 && <section className="mt-10"><SectionRail kind="activity" title="Seleção de IA para começar" sub="Atividades deste tema, ordenadas por afinidade e variedade." items={picks} initial={3} /></section>}
       <div className="mt-12 space-y-14">
@@ -73,10 +125,7 @@ export function InterestView({ slug }: { slug: string }) {
       {hidden > 0 && <p className="mt-4 text-xs text-white/50">{hidden} item(ns) ocultado(s) pela classificação indicativa ou por você.</p>}
 
       <section className="mt-14">
-        <Link href={`/trilha/?tema=${slug}`} className="brut-roxo inline-flex min-h-12 items-center px-5">Começar uma trilha introdutória →</Link>
-      </section>
-      <section className="mt-14">
-        <Link href={`/tema/?q=${encodeURIComponent(i.name.replace(/\s*\(.*\)$/, ""))}`} className="brut flex min-h-16 items-center justify-between bg-black p-4 md:p-6">
+        <Link href={`/tema/?q=${encodeURIComponent(i.name.replace(/\s*\(.*\)$/, ""))}`} className="brut flex min-h-16 items-center justify-between bg-card p-4 md:p-6">
           <span><span className="label block text-roxo-claro">Quer ainda mais?</span><span className="display text-[24px]">Abrir o tema completo</span></span>
           <span className="display text-[28px]">→</span>
         </Link>

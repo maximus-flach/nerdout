@@ -40,8 +40,8 @@ export default function Guide() {
     <p className="max-w-xl text-white/80">Conte o que você gostaria de explorar. O guia busca temas pelo sentido da frase e sugere um ponto de partida do catálogo. Não é um chatbot de respostas livres.</p>
     <form onSubmit={ask} className="grid max-w-xl gap-3">
       <label htmlFor="guide-query">O que despertou sua curiosidade?</label>
-      <input id="guide-query" maxLength={240} value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Como os seres vivos viram fósseis?" className="min-h-12 border-2 border-white bg-black px-3" />
-      <label>O que quer fazer agora?<select aria-label="O que quer fazer agora?" value={goal} onChange={e=>setGoal(e.target.value)} className="mt-2 block min-h-12 w-full border border-white/50 bg-black px-3"><option value="">Escolha um formato</option><option value="activity">Praticar fora da tela</option><option value="book">Ler um livro</option><option value="video">Assistir a um vídeo</option><option value="game">Jogar</option><option value="podcast">Ouvir um podcast</option></select></label>
+      <input id="guide-query" maxLength={240} value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Como os seres vivos viram fósseis?" className="min-h-12 border-2 border-white bg-card px-3" />
+      <label>O que quer fazer agora?<select aria-label="O que quer fazer agora?" value={goal} onChange={e=>setGoal(e.target.value)} className="mt-2 block min-h-12 w-full border border-white/50 bg-card px-3"><option value="">Escolha um formato</option><option value="activity">Praticar fora da tela</option><option value="book">Ler um livro</option><option value="video">Assistir a um vídeo</option><option value="game">Jogar</option><option value="podcast">Ouvir um podcast</option></select></label>
       <p className="text-sm text-white/70">A frase é processada no aparelho. O primeiro uso baixa um modelo grande, cerca de 120 MB. Prefira Wi-Fi e evite digitar dados pessoais.</p>
       <button disabled={!query.trim() || !goal || !profile || status === 'loading'} className="brut-roxo min-h-12 px-4 font-bold" type="submit">Buscar com IA</button>
       <Link href="/explorar/" className="inline-flex min-h-11 items-center underline">Explorar sem baixar o modelo →</Link>
@@ -51,7 +51,7 @@ export default function Guide() {
     {(status === 'error' || status === 'done' && !results.length) && <Link href="/explorar/" className="underline">Ir para Explorar</Link>}
     <div className="grid gap-6 md:grid-cols-3">{results.map(({topic, item}) => <section key={topic.slug} className="space-y-4 border border-white/40 p-4">
       <h2 className="display break-words text-2xl">{topic.name}</h2><p className="text-sm">{topic.why}</p><Link href={`/interesse/${topic.slug}/`} className="inline-flex min-h-11 items-center underline">Abrir kit →</Link>
-      {item && <ItemTile item={item} />}
+      {item && <div><ItemTile item={item} /></div>}
       <button type="button" className="block min-h-11 text-sm underline" onClick={() => {
         setState(s => ({...s, guideFeedback: {...s.guideFeedback, [topic.slug]: Date.now()}}));
         setResults([]); setStatus('idle'); setFeedback(true);

@@ -1,13 +1,17 @@
 "use client";
 import { useState } from "react";
 import { INTERESTS, CATALOG_DATE, ITEMS } from "@/lib/catalog";
-import { useAppState, setState, exportData, resetAll, followTopic, type AgeBand } from "@/lib/store";
+import { useAppState, setState, exportData, followTopic, type AgeBand } from "@/lib/store";
+import { resetDevice, useAccount } from "@/lib/account";
 import { stats, allowedInterest } from "@/lib/reco";
 import { InterestChip } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
 import { BackupRestore } from '@/components/BackupRestore';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { SectionTitle } from "@/components/Brand";
+import { AccountBar } from "@/components/AccountBar";
+import { TorchPanel } from "@/components/Torch";
 
 const FORMATS = [
   { v: "video", label: "Vídeos" }, { v: "book", label: "Livros" }, { v: "film", label: "Filmes" }, { v: "series", label: "Séries e docs" },
@@ -17,7 +21,7 @@ const AGES: AgeBand[] = ["11-12", "13-15", "16-17", "18+"];
 
 function Stat({ n, label, big }: { n: number; label: string; big?: boolean }) {
   return (
-    <div className={`${big ? "brut-roxo col-span-2 md:row-span-2 md:flex md:flex-col md:justify-end" : "border-2 border-white/40"} p-4 md:p-5`}>
+    <div className={`${big ? "brut-roxo col-span-2 md:row-span-2 md:flex md:flex-col md:justify-end" : "bg-card2"} p-4 md:p-5`}>
       <p className={`display ${big ? "text-[96px]" : "text-[44px]"} leading-none`}>{String(n).padStart(big ? 3 : 2, "0")}</p>
       <p className="label mt-1 text-[10px]">{label}</p>
     </div>
@@ -27,6 +31,8 @@ function Stat({ n, label, big }: { n: number; label: string; big?: boolean }) {
 export default function Perfil() {
   const s = useAppState();
   const [confirm, setConfirm] = useState(false);
+  const router = useRouter();
+  const acc = useAccount();
   if (!s) return <Loading />;
   const st = stats(s);
 
@@ -43,6 +49,11 @@ export default function Perfil() {
   return (
     <main className="space-y-12">
       <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Per<span className="text-roxo-claro">fil</span></h1>
+      <div className="space-y-4">
+        <AccountBar />
+        <Link href="/mapa/" className="flex min-h-14 items-center justify-between gap-4 bg-card2 px-4 font-semibold hover:bg-roxo md:px-6"><span>Mapa de interesses: veja como seus assuntos se conectam</span><span aria-hidden>→</span></Link>
+      </div>
+      <TorchPanel s={s} full />
 
       <section>
         <SectionTitle n="01" sub="Aqui não contamos tempo de tela. Contamos o que você começou e fez.">Seu progresso</SectionTitle>
@@ -96,23 +107,25 @@ export default function Perfil() {
         </div>
       </section>
 
-      <section className="max-w-3xl border-2 border-white p-5 md:p-8">
+      <section className="painel max-w-3xl p-5 md:p-8">
         <h2 className="display text-[30px]">Privacidade</h2>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">
-          Sem cadastro. Seu perfil fica <b className="text-white">só neste aparelho</b>: nada é enviado para servidores do NerdOut e não usamos
-          rastreadores nem anúncios. Ao abrir um tema, o app consulta diretamente Wikipedia, Wikidata, Apple Books e Apple Podcasts. Se você limpar os dados do navegador, o perfil é apagado.
+        <p className="mt-2 text-sm leading-relaxed">
+          {acc.session ? <>Você está conectado: seu perfil fica neste aparelho e uma cópia fica <b>na sua conta</b>.</> : <>Sem conta, seu perfil fica <b>só neste aparelho</b> e nada é enviado para servidores do NerdOut.</>} Não usamos
+          rastreadores nem anúncios. Ao abrir um tema, o app consulta diretamente Wikipedia, Wikidata, Apple Books e Apple Podcasts. Se você limpar os dados do navegador, o perfil deste aparelho é apagado.
         </p>
         <div className="mt-5 flex flex-col gap-3 md:flex-row">
-          <button type="button" onClick={download} className="brut display min-h-12 bg-black px-6 text-[18px]">Baixar meus dados</button>
+          <button type="button" onClick={download} className="btn-tinta cheio">Baixar meus dados</button>
           {!confirm ? (
-            <button type="button" onClick={() => setConfirm(true)} className="label min-h-12 border-2 border-white/30 px-6 text-white/70 hover:border-white">Apagar tudo e recomeçar</button>
+            <button type="button" onClick={() => setConfirm(true)} className="btn-tinta">Apagar tudo e recomeçar</button>
           ) : (
-            <button type="button" onClick={() => { resetAll(); setConfirm(false); }} className="display min-h-12 border-2 border-white bg-white px-6 text-[18px] text-black">Confirmar: apagar todos os meus dados</button>
+            <button type="button" onClick={() => { resetDevice(); setConfirm(false); router.replace("/"); }} className="btn-tinta bg-tinta text-white">Confirmar: apagar todos os meus dados</button>
           )}
         </div>
+        {confirm && <p role="status" className="mt-4 text-sm font-semibold">{acc.session
+          ? "Isso limpa este aparelho e sai da conta aqui. A cópia salva na conta continua lá e só volta se você entrar de novo. Para apagá-la, use Ver conta → Excluir conta."
+          : "Isso limpa interesses, biblioteca, diário e patente deste aparelho. Não dá para desfazer; baixe seus dados antes se quiser guardar."}</p>}
       </section>
 
-      <div className="flex flex-wrap gap-3"><Link href="/entrar/" className="brut inline-flex min-h-12 items-center px-4">Conta: entrar ou sincronizar</Link><Link href="/planos/" className="inline-flex min-h-12 items-center px-4 underline">Planos Free e Premium</Link><Link href="/mapa/" className="inline-flex min-h-12 items-center px-4 underline">Mapa de interesses</Link></div>
       <BackupRestore />
       <footer className="label pb-4 text-center text-[10px] leading-relaxed text-white/60">
         NerdOut beta · {INTERESTS.length} kits · {ITEMS.length} conteúdos verificados · curadoria de {new Date(CATALOG_DATE + "T12:00:00").toLocaleDateString("pt-BR")}<br />

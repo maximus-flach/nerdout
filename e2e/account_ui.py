@@ -71,6 +71,6 @@ with sync_playwright() as p:
     assert '"ageBand":"11-12"' in kid.evaluate("()=>localStorage.getItem('nerdout:v1')"), 'faixa não aplicada aos filtros'
     kid.get_by_text('Excluir conta').click();kid.get_by_label('Digite EXCLUIR para confirmar').fill('EXCLUIR')
     kid.get_by_role('button',name='Excluir definitivamente').click()
-    expect(kid.get_by_role('status')).to_have_text('Conta excluída.',timeout=15000)
+    expect(kid.get_by_text('Conta excluída.',exact=True)).to_be_visible(timeout=15000)
     b.close()
 print('OK: criar, sincronizar dados entre aparelhos, conflito, validações, sincronizar, outro aparelho, senha errada, sair, excluir e conta de 11 anos com autorização do responsável.')

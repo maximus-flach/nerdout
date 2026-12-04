@@ -76,7 +76,7 @@ function Tema() {
           <p className="mt-5 line-clamp-6 max-w-[65ch] leading-relaxed text-white/85 md:text-[17px]">{kit.extract}</p>
           <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
             <button type="button" onClick={() => followTopic(kit.title, kit.qid, !following)}
-              className={`${following ? "brut bg-black" : "brut-roxo"} display min-h-12 flex-1 px-6 py-3 text-[20px] md:flex-none`}>
+              className={`${following ? "brut bg-card" : "brut-roxo"} display min-h-12 flex-1 px-6 py-3 text-[20px] md:flex-none`}>
               {following ? "✓ Nos meus temas" : "+ Seguir este tema"}
             </button>
             <a href={kit.url} target="_blank" rel="noopener noreferrer" className="label flex min-h-12 items-center justify-center border-2 border-white/40 px-4 hover:border-white">Ler na Wikipedia ↗</a>

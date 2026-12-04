@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
-/* NerdOut — a INTERFACE usa só preto, branco e roxo (#8A02FC, do logo).
+/* NerdOut — a INTERFACE usa roxo (#8A02FC, do logo) sobre ardósia, com painéis creme para descansar a vista.
    O conteúdo (capas de livros, fotos, pôsteres) aparece com as cores originais. */
 @theme {
-  --color-bg: #000000;
-  --color-card: #0b0a0e;
-  --color-card2: #141218;
+  --color-bg: #16141f;      /* ardósia: fundo geral */
+  --color-card: #211e2d;    /* cartões, campos e barras */
+  --color-card2: #2a2638;   /* superfícies em destaque discreto */
+  --color-creme: #f6f0e4;   /* painéis claros (classe .painel) */
+  --color-tinta: #1d1830;   /* texto sobre creme: contraste 15:1 */
   --color-line: rgb(255 255 255 / 0.16);
   --color-roxo: #8a02fc;
-  --color-roxo-claro: #b66dff; /* roxo para TEXTO sobre preto: contraste 6,6:1 (AA) */
+  --color-roxo-claro: #b66dff; /* roxo para TEXTO sobre ardósia: 4,6:1 ou mais (AA); sobre creme use roxo */
   --color-txt: #ffffff;
   --color-muted: rgb(255 255 255 / 0.62);
   --font-sans: var(--font-body), system-ui, sans-serif;
@@ -16,9 +18,9 @@
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
-html { background: #000; color-scheme: dark; scroll-padding-top: 88px; }
+html { background: var(--color-bg); color-scheme: dark; scroll-padding-top: 88px; }
 body {
-  background: #000;
+  background: var(--color-bg);
   color: #fff;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -41,6 +43,37 @@ body {
 }
 a.brut:active, button.brut:active { transform: translate(5px, 5px); box-shadow: 0 0 0 #8a02fc; }
 a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translate(5px, 5px); box-shadow: 0 0 0 #fff; }
+
+/* painel claro: superfície própria, com botões próprios (.btn-tinta); não herda nem altera os .brut */
+.painel { background: var(--color-creme); color: var(--color-tinta); border: 2px solid var(--color-creme); box-shadow: 5px 5px 0 #8a02fc; }
+.painel :focus-visible { outline-color: #8a02fc; }
+.btn-tinta { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border: 2px solid var(--color-tinta); padding-inline: 1.25rem; font-weight: 600; color: var(--color-tinta); transition: background .12s ease, color .12s ease; }
+.btn-tinta.cheio { background: #8a02fc; border-color: #8a02fc; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .btn-tinta:hover { background: var(--color-tinta); color: #fff; } }
+
+/* tocha: acende uma vez e para (sem laço, sem piscar) */
+.torch-burst .torch-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: torch-ignite .8s cubic-bezier(.2,.9,.3,1.2) both, torch-sway 1.1s ease-in-out .8s 2; }
+.torch-spark { opacity: 0; }
+.torch-burst .torch-spark { animation: torch-spark 1s ease-out calc(.15s + var(--i) * .05s) both; }
+@keyframes torch-ignite { from { transform: scale(.1, 0); } 60% { transform: scale(1.12, 1.18); } to { transform: none; } }
+@keyframes torch-sway { 0%, 100% { transform: none; } 30% { transform: skewX(-5deg) scaleY(1.05); } 70% { transform: skewX(5deg) scaleY(.97); } }
+@keyframes torch-spark { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+
+/* mapa: linhas se desenham e os temas aparecem em sequência */
+.map-edge { stroke-dasharray: 1; animation: map-draw .7s ease-out calc(var(--i, 0) * .05s) both; }
+.map-node { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); animation: map-pop .45s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * .05s) both; }
+.map-node > :first-child { transition: transform .2s ease; }
+@media (hover: hover) and (pointer: fine) { a.map-node:hover > :first-child { transform: translateY(-4px) rotate(-1.5deg); } }
+@keyframes map-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes map-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.8); } to { opacity: 1; transform: translate(-50%, -50%); } }
+
+/* colagem do kit: capas originais distribuídas como cartas */
+.collage { display: flex; justify-content: center; padding: .75rem .5rem; }
+.collage > * { width: 27%; margin-inline: -1.2%; rotate: var(--r); translate: 0 var(--dy); animation: deal .6s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .09s) both; transition: rotate .2s ease, translate .2s ease; }
+@media (min-width: 1024px) { .collage > * { width: 33%; margin-inline: -4.5%; } }
+.collage > *:focus-visible { z-index: 2; }
+@media (hover: hover) and (pointer: fine) { .collage > *:hover { rotate: 0deg; translate: 0 -8px; z-index: 2; } }
+@keyframes deal { from { opacity: 0; transform: translateY(48px) scale(.9); } to { opacity: 1; transform: none; } }
 
 /* grades responsivas reutilizáveis */
 .grid-tiles { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -94,11 +127,11 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .rise, .tape-track:not([data-play-reduced="true"]) { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rise, .torch-burst .torch-flame, .torch-burst .torch-spark, .map-edge, .map-node, .collage > *, .tape-track:not([data-play-reduced="true"]) { animation: none; } * { transition: none !important; } }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-:focus-visible { outline: 3px solid #8a02fc; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #b66dff; outline-offset: 3px; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; }
 @media print {
   html, body { background: white !important; color: black !important; }

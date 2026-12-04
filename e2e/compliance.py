@@ -23,7 +23,7 @@ with sync_playwright() as p:
     page.keyboard.press('Tab');assert page.evaluate("document.activeElement.tagName")=='SELECT','idade não alcançável por Tab'
     page.keyboard.press('Tab');assert page.evaluate("document.activeElement.type")=='checkbox','aceite não alcançável por Tab'
     # axe-core
-    for path in ['/','/explorar/','/fazer/','/biblioteca/','/perfil/','/entrar/','/planos/','/legal/privacidade/','/guia/','/interesse/astronomia/']:
+    for path in ['/','/explorar/','/fazer/','/biblioteca/','/perfil/','/entrar/','/planos/','/mapa/','/legal/privacidade/','/guia/','/interesse/astronomia/']:
         page.goto(base+path);page.wait_for_timeout(1200);page.add_script_tag(content=AXE)
         res=page.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});return r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' | '))}")
         if res: fails.append(f'{path}: {res}')
@@ -31,5 +31,5 @@ with sync_playwright() as p:
     tr=[u for u in reqs if any(t in u for t in TRACKERS)]
     if tr: fails.append('rastreadores: '+str(tr[:3]))
     b.close()
-print('\n'.join(fails) if fails else 'OK: 6 documentos legais, aviso, rodapé, teclado, WCAG AA (axe) em 10 telas, sem iframes nem rastreadores.')
+print('\n'.join(fails) if fails else 'OK: 6 documentos legais, aviso, rodapé, teclado, WCAG AA (axe) em 11 telas, sem iframes nem rastreadores.')
 sys.exit(1 if fails else 0)

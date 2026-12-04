@@ -1,2 +1,15 @@
-import Link from 'next/link';
-export default function Plans(){return <main className="space-y-8"><h1 className="display text-5xl">Descubra. Depois, aprofunde.</h1><p>A proposta comercial está registrada abaixo. O beta atual continua gratuito e sem anúncios. Não há cobrança ou desbloqueio Premium ativo.</p><div className="grid gap-6 md:grid-cols-2"><section className="brut space-y-4 p-5"><h2 className="display text-3xl">NerdOut Free</h2><p className="text-2xl">R$ 0</p><p>Descubra novos interesses.</p><ul className="list-inside list-disc"><li>Perfil de interesses e favoritos locais</li><li>Exploração de hobbies e atividades</li><li>Estatísticas e diário</li><li>Guia semântico opcional</li><li>Backup e ficha sem tela</li></ul><p className="text-sm">Limite proposto de cinco recomendações por dia ainda não aplicado ao beta. Comunidade não está disponível.</p><Link href="/" className="inline-flex min-h-12 items-center underline">Usar gratuitamente →</Link></section><section className="brut-roxo space-y-4 p-5"><h2 className="display text-3xl">NerdOut Premium</h2><p className="text-2xl">Proposta: R$ 29,90/mês</p><p>Proposta anual: R$ 239,90, cobrança anual. Preços sujeitos à validação.</p><p>Transforme interesses em habilidades.</p><ul className="list-inside list-disc"><li>Trilhas adaptadas a objetivo, rotina e orçamento</li><li>Mapa avançado e conexões explicadas</li><li>Mentor generativo com limites de uso</li><li>Desafios e relatórios de evolução</li></ul><p className="font-bold">Em planejamento — não é possível assinar agora.</p></section></div><p>Não vamos prometer “ilimitado” para uma IA com custo por uso, nem cobrar por funcionalidades ainda indisponíveis. O guia semântico atual não é o mentor generativo proposto.</p><Link href="/perfil/" className="inline-flex min-h-11 items-center underline">Voltar ao perfil</Link></main>}
+import Link from "next/link";
+
+export default function About() {
+  return (
+    <main className="max-w-2xl space-y-6">
+      <h1 className="display text-5xl md:text-7xl">O NerdOut é <span className="text-roxo-claro">gratuito</span></h1>
+      <section className="painel space-y-4 p-5 md:p-8">
+        <p>Todos os kits, o mapa, o guia, a biblioteca e as patentes estão abertos para todo mundo, sem anúncios.</p>
+        <p>A conta é opcional e serve só para guardar seu progresso e usar em outros aparelhos.</p>
+        <Link href="/" className="btn-tinta cheio">Começar a explorar</Link>
+      </section>
+      <Link href="/perfil/" className="inline-flex min-h-11 items-center underline">Voltar ao perfil</Link>
+    </main>
+  );
+}

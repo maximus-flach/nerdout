@@ -10,12 +10,15 @@ def ui_colors(pg):
       for (const el of document.querySelectorAll('body *')) { const r = el.getBoundingClientRect(); if (!r.width || !r.height || el.tagName === 'IMG') continue;
         const cs = getComputedStyle(el); for (const c of [cs.color, cs.backgroundColor, cs.borderTopColor]) out.add(c); }
       return [...out]; }""")
+# superfícies da marca (globals.css): ardósia, cartão, cartão 2, creme, tinta
+SURFACES = {(22, 20, 31), (33, 30, 45), (42, 38, 56), (246, 240, 228), (29, 24, 48)}
 def palette_bad(colors):
     bad = []
     for c in colors:
         m = re.match(r"rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)", c)
         if not m or float(m.group(4) or 1) == 0: continue
         r, g, b = (float(x) for x in m.groups()[:3])
+        if (r, g, b) in SURFACES: continue
         if not ((abs(r-g) < 14 and abs(g-b) < 14) or (abs(r-138) < 6 and g < 8 and abs(b-252) < 6) or (abs(r-182) < 6 and abs(g-109) < 6 and abs(b-255) < 6) or (b > r > g and g < 30)): bad.append(c)
     return bad
 def labels(pg): return pg.locator("main section[aria-label]").evaluate_all("els => els.map(e => e.getAttribute('aria-label'))")
@@ -28,7 +31,7 @@ with sync_playwright() as p:
 
     # ---------- onboarding ----------
     pg.goto(BASE + "/"); pg.wait_for_selector("text=exploring.")
-    check("paleta da interface: só preto/branco/roxo", not palette_bad(ui_colors(pg)))
+    check("paleta da interface: roxo, branco e superfícies da marca", not palette_bad(ui_colors(pg)))
     pg.get_by_role("button", name="18+").click(); pg.get_by_role("button", name="Começar →").click()
     for n in ["Astronomia", "Minecraft", "Xadrez"]:
         pg.locator(f"button[aria-pressed]:has-text('{n}')").first.click()

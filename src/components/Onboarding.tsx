@@ -1,9 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { INTERESTS, CATEGORIES, searchInterests } from "@/lib/catalog";
 import { setState, now, type AgeBand, type TopicRef } from "@/lib/store";
 import { resolveTopic, isAdultText } from "@/lib/engine";
+import { useAccount } from "@/lib/account";
 import { Glasses, Tape } from "./Brand";
+import { AccountLink } from "./AccountBar";
 
 /* eslint-disable @next/next/no-img-element */
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -33,6 +36,7 @@ function Opt({ on, onClick, children, className = "" }: { on: boolean; onClick: 
 }
 
 export function Onboarding() {
+  const acc = useAccount();
   const [step, setStep] = useState(0);
   const [age, setAge] = useState<AgeBand | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
@@ -78,7 +82,7 @@ export function Onboarding() {
           <img src={`${base}/logo-mark.png`} alt="" className="h-7 w-auto" />
           <span className="display text-[22px]">Nerd<span className="text-roxo-claro">Out</span></span>
         </span>
-        {step > 0 && <span className="label text-white/60">Passo {step}/3</span>}
+        {step > 0 ? <span className="label text-white/60">Passo {step}/3</span> : <AccountLink />}
       </div>
 
       {step === 0 && (
@@ -91,13 +95,16 @@ export function Onboarding() {
             Diga do que você curte, de <b className="text-white">qualquer assunto</b>. O NerdOut monta um <b className="text-white">Kit de Início</b> com
             vídeos, livros, filmes, séries, jogos, podcasts e desafios para fazer <b className="text-white">longe da tela</b>.
           </p>
-          <Tape words={["Sem feed infinito", "Sem autoplay", "Sem cadastro", "Só conteúdo real"]} className="my-8" />
+          <Tape words={["Sem feed infinito", "Sem autoplay", "Conta opcional", "Só conteúdo real"]} className="my-8" />
           <p className="label mb-3 text-white/70">Qual a sua idade?</p>
           <div className="grid grid-cols-4 gap-2">
-            {AGES.map((a) => <Opt key={a.v} on={age === a.v} onClick={() => setAge(a.v)} className="display py-3 text-center text-[22px]">{a.label}</Opt>)}
+            {AGES.map((a) => <Opt key={a.v} on={age === a.v} onClick={() => setAge(a.v)} className="display py-3 !text-center text-[22px]">{a.label}</Opt>)}
           </div>
-          <p className="mt-2 text-xs text-white/50">Só para mostrar conteúdos adequados à sua idade. Fica salvo apenas neste aparelho.</p>
-          <div className="mt-auto pt-8"><Next disabled={!age} onClick={() => setStep(1)}>Começar →</Next></div>
+          <p className="mt-2 text-xs text-white/50">Só para mostrar conteúdos adequados à sua idade. {acc.session ? "Fica neste aparelho e na sua conta." : "Fica salvo só neste aparelho, a menos que você crie uma conta."}</p>
+          <div className="mt-auto pt-8"><Next disabled={!age} onClick={() => setStep(1)}>Começar →</Next>
+            {acc.ready && !acc.session && <Link href="/entrar/" className="mt-4 flex min-h-12 items-center justify-center border-2 border-white/60 px-4 text-center font-semibold hover:border-white">Já tenho conta: entrar e recuperar meu progresso</Link>}
+            {acc.session && <p role="status" className="mt-4 text-center text-sm text-white/75">Você já está conectado. Depois destas perguntas, seu perfil será salvo na conta.</p>}
+          </div>
         </div>
       )}
 
@@ -108,7 +115,7 @@ export function Onboarding() {
           <div className="mt-4 flex gap-2">
             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addOpenTopic()}
               placeholder="Digite um assunto" aria-label="Digite um assunto"
-              className="min-h-12 min-w-0 flex-1 border-2 border-white bg-black px-4 text-white outline-none placeholder:text-white/60 focus:border-roxo" />
+              className="min-h-12 min-w-0 flex-1 border-2 border-white bg-card px-4 text-white outline-none placeholder:text-white/60 focus:border-roxo" />
           </div>
           {q.trim() && (
             <div className="mt-2 border-2 border-white/30 p-3">

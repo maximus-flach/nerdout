@@ -21,10 +21,11 @@ function isActive(path: string, href: string) {
 export function Nav() {
   const path = usePathname();
   const s = useAppState();
-  if (!s?.onboardedAt) return null;
+  // sem perfil, só o onboarding (em /) fica sem menu; nas outras telas ele é a única saída
+  if (!s || (!s.onboardedAt && path === "/")) return null;
   return (
     <>
-      <header className="sticky top-0 z-40 hidden border-b-2 border-white bg-black/95 backdrop-blur md:block">
+      <header className="sticky top-0 z-40 hidden border-b border-white/25 bg-bg/95 backdrop-blur md:block">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-6 px-8 py-3 lg:max-w-6xl">
           <Logo size={34} />
           <nav aria-label="Principal">
@@ -45,7 +46,7 @@ export function Nav() {
         </div>
       </header>
 
-      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-white bg-black pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/25 bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
         <ul className="grid grid-cols-5">
           {TABS.map((t) => {
             const on = isActive(path, t.href);
@@ -54,7 +55,7 @@ export function Nav() {
                 <Link href={t.href} aria-current={on ? "page" : undefined}
                   className={`flex min-h-14 flex-col items-center justify-center gap-0.5 ${on ? "bg-roxo text-white" : "text-white/60"}`}>
                   <span className="text-lg leading-none" aria-hidden>{t.glyph}</span>
-                  <span className="label text-[9px]">{t.label}</span>
+                  <span className="label" style={{ fontSize: 10, letterSpacing: 0 }}>{t.label}</span>
                 </Link>
               </li>
             );

@@ -74,14 +74,14 @@ export default function Fazer() {
 
       <div className="mt-10">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: cozinhar, desenhar, ao ar livre…" aria-label="Buscar atividades"
-          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-black px-4 text-white outline-none placeholder:text-white/60 focus:border-white" />
+          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-card px-4 text-white outline-none placeholder:text-white/60 focus:border-white" />
         <div className="mb-4 grid max-w-xl gap-3 sm:grid-cols-2">
-          <label>Tempo disponível<select aria-label="Tempo disponível" value={minutes} onChange={e=>setMinutes(e.target.value)} className="mt-1 block min-h-12 w-full border border-white/50 bg-black px-3"><option value="">Qualquer duração</option><option value="10">Até 10 minutos</option><option value="20">Até 20 minutos</option><option value="30">Até 30 minutos</option><option value="60">Até uma hora</option></select></label>
-          <label>Materiais disponíveis<input aria-label="Materiais disponíveis" value={materials} onChange={e=>setMaterials(e.target.value)} placeholder="Ex.: papel" className="mt-1 block min-h-12 w-full border border-white/50 bg-black px-3" /></label>
+          <label>Tempo disponível<select aria-label="Tempo disponível" value={minutes} onChange={e=>setMinutes(e.target.value)} className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3"><option value="">Qualquer duração</option><option value="10">Até 10 minutos</option><option value="20">Até 20 minutos</option><option value="30">Até 30 minutos</option><option value="60">Até uma hora</option></select></label>
+          <label>Materiais disponíveis<input aria-label="Materiais disponíveis" value={materials} onChange={e=>setMaterials(e.target.value)} placeholder="Ex.: papel" className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3" /></label>
         </div>
         <p className="mb-3 text-sm text-white/65">O filtro de materiais só encontra atividades com materiais descritos; confira a lista completa antes de começar.</p>
         <label className="mb-3 flex max-w-xl flex-wrap items-center gap-2 text-sm">Tipo de atividade
-          <select value={style} onChange={e => setStyle(e.target.value)} className="min-h-11 border border-white/50 bg-black px-3">
+          <select value={style} onChange={e => setStyle(e.target.value)} className="min-h-11 border border-white/50 bg-card px-3">
             <option value="">Todos os tipos</option>
             {Object.entries(STYLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>

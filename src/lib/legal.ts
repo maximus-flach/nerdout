@@ -1,5 +1,5 @@
 /** Documentos legais do NerdOut. Atualize VERSION ao mudar o texto (fica registrado no consentimento). */
-export const LEGAL_VERSION = "2026-12-04";
+export const LEGAL_VERSION = "2026-12-04.2";
 export const CONTACT = "maximusflach@gmail.com";
 export const OPERATOR = "Maximus Flach (pessoa física, fundador do NerdOut)";
 
@@ -72,14 +72,9 @@ export const DOCS: Doc[] = [
   },
   {
     slug: "reembolso", title: "Política de reembolso",
-    intro: "Hoje o NerdOut é 100% gratuito: nada é vendido no app.",
+    intro: "O NerdOut é gratuito: nada é vendido no app e nenhum dado de pagamento é pedido.",
     blocks: [
-      { h: "Quando houver plano pago", li: [
-        "Direito de arrependimento: 7 dias após a compra, com reembolso integral (CDC art. 49).",
-        "Cancelamento a qualquer momento, sem multa; o acesso continua até o fim do período pago.",
-        "Cobrança indevida ou em duplicidade é devolvida integralmente.",
-        "Preço, renovação automática e forma de cancelar serão mostrados antes do pagamento.",
-      ] },
+      { h: "Não há o que reembolsar", p: ["Como não existe cobrança, não existe reembolso a pedir. Se você vir uma cobrança em nome do NerdOut, ela não partiu de nós: avise pelo contato abaixo."] },
       { h: "Contato", p: [CONTACT] },
     ],
   },
@@ -102,7 +97,7 @@ export const DOCS: Doc[] = [
     slug: "sobre", title: "Sobre e créditos",
     intro: "Quem faz o NerdOut e de onde vêm imagens e dados.",
     blocks: [
-      { h: "Responsável", p: [`${OPERATOR}. Contato: ${CONTACT}. Projeto independente em fase beta, sem CNPJ até o início de vendas.`] },
+      { h: "Responsável", p: [`${OPERATOR}. Contato: ${CONTACT}. Projeto independente em fase beta, sem CNPJ.`] },
       { h: "Imagens", li: [
         "Capas de livros, podcasts e filmes: Apple Books/Podcasts, Open Library e Wikipedia, exibidas para identificar a obra (uso informativo). Os direitos pertencem aos respectivos titulares.",
         "Fotos da Wikimedia Commons seguem as licenças indicadas na página de cada arquivo (crédito exibido no detalhe do item).",

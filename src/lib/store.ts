@@ -5,6 +5,7 @@
  */
 import { useSyncExternalStore } from "react";
 import type { Item } from "./catalog";
+import { trimLog } from "./rank";
 
 export type AgeBand = "11-12" | "13-15" | "16-17" | "18+";
 export type Status = "saved" | "started" | "done";
@@ -39,7 +40,7 @@ export const EMPTY: State = {
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
-function normalizeState(input: unknown): State {
+export function normalizeState(input: unknown): State {
   const s = input && typeof input === 'object' && !Array.isArray(input) ? input as Record<string, unknown> : {};
   const record = (v: unknown): Record<string, unknown> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {};
   const array = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
@@ -101,21 +102,24 @@ export function setItemStatus(id: string, status: Status | undefined, snapshot?:
   if (previous.items[id]?.status === status) return;
   const at = now();
   const entry = status ? { id, status, at } : null;
+  // desmarcar "feito" retira também o registro (e o dia de disciplina) daquela conclusão
+  const before = previous.items[id];
+  const removed = before?.status === "done" ? previous.log.find((e) => e.id === id && e.status === "done" && e.at === before.doneAt) : undefined;
   setState((s) => ({
     ...s,
-    log: entry ? [entry, ...s.log].slice(0, 500) : s.log,
+    log: trimLog([...(entry ? [entry] : []), ...s.log.filter((e) => e !== removed)]),
     ext: snapshot ? { ...s.ext, [id]: snapshot } : s.ext,
     items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: at, doneAt: status === "done" ? at : undefined } },
   }));
-  if (status) toast(id, status, at, previous.items[id]); else clearToast();
+  if (status) toast({ id, status, at, previous: before, removed }); else clearToast();
 }
 
 // ---------- aviso rápido com "desfazer" ----------
-export interface ToastMsg { id: string; status: Status; at: number; previous?: ItemState }
+export interface ToastMsg { id: string; status: Status; at: number; previous?: ItemState; removed?: LogEntry }
 let lastToast: ToastMsg | null = null;
 const toastListeners = new Set<() => void>();
-function toast(id: string, status: Status, at: number, previous?: ItemState) {
-  lastToast = { id, status, at, previous };
+function toast(t: ToastMsg) {
+  lastToast = t;
   toastListeners.forEach((l) => l());
 }
 export function useToast(): ToastMsg | null {
@@ -130,10 +134,14 @@ export function undoLast() {
   const t = lastToast;
   if (!t) return;
   setState((s) => {
-    if (s.items[t.id]?.updatedAt !== t.at) return s;
+    const mine = (e: LogEntry) => e.id === t.id && e.at === t.at && e.status === t.status;
+    const current = s.items[t.id];
+    // avaliar (Curti) muda updatedAt, por isso a conferência é pelo status e pelo registro
+    if (current?.status !== t.status || !s.log.some(mine)) return s;
     const items = { ...s.items };
-    if (t.previous) items[t.id] = t.previous; else delete items[t.id];
-    return { ...s, items, log: s.log.filter((e) => e.id !== t.id || e.at !== t.at || e.status !== t.status) };
+    if (t.previous || current.rating) items[t.id] = { ...(t.previous ?? { updatedAt: now() }), rating: current.rating }; else delete items[t.id];
+    const log = s.log.filter((e) => !mine(e));
+    return { ...s, items, log: t.removed ? [...log, t.removed].sort((a, b) => b.at - a.at) : log };
   });
   clearToast();
 }
@@ -229,6 +237,7 @@ export function exportData(): string {
 export function resetAll() {
   try { localStorage.removeItem(KEY); } catch {}
   cache = EMPTY;
+  clearToast();
   listeners.forEach((l) => l());
 }
 

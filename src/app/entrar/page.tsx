@@ -1,16 +1,18 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { deleteAccount, resolveConflict, signIn, signOut, signUp, useAccount } from "@/lib/account";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { deleteAccount, resolveConflict, signIn, signOut, signUp, syncText, useAccount } from "@/lib/account";
 import { setState, useAppState, type AgeBand } from "@/lib/store";
 import { LEGAL_VERSION } from "@/lib/legal";
 
-const field = "w-full min-h-12 border border-white/60 bg-black px-3 text-white focus:outline focus:outline-2 focus:outline-[#8a02fc]";
+const field = "w-full min-h-12 border border-white/60 bg-card px-3 text-white focus:outline focus:outline-2 focus:outline-roxo-claro";
 
-export default function Login() {
+function Login() {
+  const params = useSearchParams();
   const acc = useAccount();
   const s = useAppState();
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const [mode, setMode] = useState<"in" | "up">(params.get("modo") === "criar" ? "up" : "in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agree, setAgree] = useState(false);
@@ -43,12 +45,11 @@ export default function Login() {
   if (!acc.ready) return <main><p role="status">Verificando conta…</p></main>;
 
   if (acc.session) {
-    const sync = { off: "Desligada", syncing: "Sincronizando…", synced: "Biblioteca salva na conta", error: acc.error ?? "Erro", conflict: "Escolha qual biblioteca manter" }[acc.sync];
     return (
       <main className="max-w-2xl space-y-6">
         <h1 className="display text-5xl">Sua conta</h1>
         <p>Conectado como <strong className="break-all">{acc.session.user.email}</strong></p>
-        <p role="status" className="brut p-4">Sincronização: {sync}{acc.cloudAt && acc.sync === "synced" ? ` · ${new Date(acc.cloudAt).toLocaleString("pt-BR")}` : ""}</p>
+        <p role="status" className="brut p-4">Sincronização: {syncText(acc)}{acc.cloudAt && acc.sync === "synced" ? ` · ${new Date(acc.cloudAt).toLocaleString("pt-BR")}` : ""}</p>
         {acc.sync === "conflict" && (
           <section aria-label="Conflito de biblioteca" className="brut space-y-3 p-5">
             <p>Este aparelho e sua conta têm bibliotecas diferentes. Qual você quer manter? A outra será substituída.</p>
@@ -124,3 +125,5 @@ export default function Login() {
     </main>
   );
 }
+
+export default function Page() { return <Suspense fallback={<main><p role="status">Verificando conta…</p></main>}><Login /></Suspense>; }

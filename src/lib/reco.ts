@@ -15,6 +15,16 @@ export function allowedInterest(i: Interest, s: State): boolean {
   return i.minAge <= ageFloor(s.ageBand);
 }
 
+/** imagens reais do catálogo que representam um interesse, variando o tipo; ilustrações NerdOut só completam */
+export function coverItems(i: Interest, s: State, limit: number): Item[] {
+  const own = (it: Item) => Number(it.image!.startsWith("art/"));
+  const kinds: Kind[] = ["film", "book", "game", "series", "video", "podcast", "activity", "read"];
+  const ranked = kinds.flatMap((k) => (i.sections[k] ?? []).map(getItem)
+    .filter((it): it is Item => !!it?.image && allowedItem(it, s) && !s.items[it.id]?.dismissed).map((it, n) => ({ it, n })))
+    .sort((a, b) => own(a.it) - own(b.it) || a.n - b.n);
+  return [...new Map(ranked.map(({ it }) => [it.image, it])).values()].slice(0, limit);
+}
+
 export interface Reco { item: Item; score: number; reason: string; via: string }
 
 /** formatos escolhidos no onboarding -> tipos de item */

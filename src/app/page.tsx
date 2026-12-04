@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useAppState } from "@/lib/store";
 import { getInterest, interestIndex, SECTIONS, type Kind } from "@/lib/catalog";
-import { recommend, dailyDiscovery, suggestedInterests, stats, findAny, allowedItem } from "@/lib/reco";
+import { recommend, dailyDiscovery, suggestedInterests, findAny, allowedItem } from "@/lib/reco";
 import { Onboarding } from "@/components/Onboarding";
 import { ActivityCard, ItemRow } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
@@ -10,6 +10,8 @@ import { InterestTile, TopicTile } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
 import { Logo, Tape, SectionTitle } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
+import { AccountBar } from "@/components/AccountBar";
+import { TorchPanel } from "@/components/Torch";
 
 const ROWS: { kinds: Kind[]; title: string; key: "video" | "book" | "film" | "series" | "game" | "podcast" | "channel" }[] = [
   { kinds: ["video"], title: "Para assistir hoje", key: "video" },
@@ -26,7 +28,6 @@ export default function Home() {
   if (!s) return <Loading />;
   if (!s.onboardedAt) return <Onboarding />;
 
-  const st = stats(s);
   const daily = dailyDiscovery(s);
   const sugg = suggestedInterests(s, 5).filter((x) => x.i.slug !== daily?.interest.slug).slice(0, 4);
   const inProgress = Object.entries(s.items).filter(([, v]) => v.status === "started")
@@ -44,18 +45,19 @@ export default function Home() {
 
   return (
     <main className="space-y-12 md:space-y-16">
-      <header className="flex items-center justify-between md:hidden">
-        <Logo />
-        <Link href="/perfil/" className="label flex min-h-11 items-center border-2 border-white px-2" title="Descobertas iniciadas">
-          Descobertas&nbsp;<span className="text-roxo-claro">{String(st.discoveries).padStart(3, "0")}</span>
-        </Link>
-      </header>
+      <div className="space-y-4">
+        <header className="md:hidden"><Logo /></header>
+        <AccountBar />
+      </div>
 
       <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
         <div className="min-w-0">
           <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo-claro">explorar</span> hoje?</h1>
           <div className="mt-6 max-w-2xl"><SearchBox /></div>
-          <Link href="/guia/" className="mt-4 inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-roxo">✦ Guia com IA — encontre por onde começar</Link>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/guia/" className="inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-white">✦ Guia com IA: por onde começar</Link>
+            <Link href="/mapa/" className="inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-white">Mapa de interesses</Link>
+          </div>
         </div>
         {daily && (
           <div>
@@ -65,7 +67,9 @@ export default function Home() {
         )}
       </section>
 
-      <Tape words={tapeWords.length ? tapeWords : ["Sem feed infinito", "Sem autoplay", "Sem cadastro", "Só conteúdo real"]} />
+      <TorchPanel s={s} />
+
+      <Tape words={tapeWords.length ? tapeWords : ["Sem feed infinito", "Sem autoplay", "Conta opcional", "Só conteúdo real"]} />
 
       {s.ageBand === '18+' && <Link href="/piloto/" className="inline-flex min-h-11 items-center underline">Participar do piloto de 7 dias →</Link>}
       {inProgress.length > 0 && (
@@ -93,7 +97,7 @@ export default function Home() {
               const ids = Object.values(i!.sections).flat();
               const done = ids.filter((id) => s.items[id]?.status === "done").length;
               return (
-                <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut flex w-60 flex-col gap-3 bg-black p-4">
+                <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut flex w-60 flex-col gap-3 bg-card p-4">
                   <span className="label text-roxo-claro">Nº {interestIndex(i!.slug)}</span>
                   <p className="display text-[28px] leading-[0.95]">{i!.name}</p>
                   <p className="label text-[10px] text-white/60">{SECTIONS.filter((x) => i!.sections[x.key]?.length).map((x) => `${i!.sections[x.key].length} ${x.short}`).slice(0, 4).join(" · ")}</p>
@@ -121,9 +125,9 @@ export default function Home() {
         </section>
       )}
 
-      <section className="border-2 border-white p-6 text-center md:p-10">
+      <section className="painel p-6 text-center md:p-10">
         <p className="display text-[40px] leading-none md:text-[56px]">Por hoje é isso.</p>
-        <p className="mt-3 text-sm text-white/70 md:text-base">Escolha uma coisa acima e vá fazer. O NerdOut funciona melhor fechado.</p>
+        <p className="mt-3 text-sm md:text-base">Escolha uma coisa acima e vá fazer. O NerdOut funciona melhor fechado.</p>
       </section>
     </main>
   );

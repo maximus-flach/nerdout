@@ -6,7 +6,14 @@
  */
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud } from "./store";
+import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud, resetAll, EMPTY, normalizeState } from "./store";
+
+// jsonb rearranges object keys. Equality must compare values, not insertion order.
+const stable = (value: unknown): string => JSON.stringify(value, (_key, v) => v && typeof v === "object" && !Array.isArray(v)
+  ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v);
+const OWNER = "nerdout:owner";
+function localOwner(): string | null { try { return localStorage.getItem(OWNER); } catch { return null; } }
+function markOwner(id: string) { try { localStorage.setItem(OWNER, id); } catch {} }
 
 export const SUPABASE_URL = "https://rzelhrnqraeosbdhnwka.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_kpCziwJCODdEvnVu5GYJXg_miT5x_CK";
@@ -26,16 +33,19 @@ let pending: unknown = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let stopLocal: (() => void) | null = null;
 let started = false;
+let leaving = false; // reset em curso: nenhuma resposta atrasada pode religar a conta
 
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
   const sb = supabase();
-  sb.auth.getSession().then(({ data }) => { emit({ ready: true, session: data.session }); if (data.session) void attach(); });
+  sb.auth.getSession().then(({ data }) => { if (leaving) return; emit({ ready: true, session: data.session }); if (data.session) void attach(); });
   sb.auth.onAuthStateChange((_e, session) => {
+    if (leaving && session) return;
+    leaving = false;
     const changed = session?.user.id !== account.session?.user.id;
     emit({ ready: true, session });
-    if (!session) { detach(); emit({ sync: "off" }); } else if (changed) void attach();
+    if (!session) { detach(); emit({ sync: "off" }); } else if (changed) { detach(); void attach(); }
   });
 }
 
@@ -47,10 +57,13 @@ async function push() {
   const s = account.session; if (!s) return;
   emit({ sync: "syncing" });
   const { error } = await supabase().from("nerdout_library").upsert({ user_id: s.user.id, payload: currentState(), updated_at: new Date().toISOString() });
+  if (account.session?.user.id !== s.user.id) return;
+  if (!error) markOwner(s.user.id);
   emit(error ? { sync: "error", error: "Não foi possível salvar na conta. Seu progresso continua neste aparelho." } : { sync: "synced", error: null, cloudAt: new Date().toISOString() });
 }
 
-function watchLocal() {
+function watchLocal(userId: string) {
+  if (account.session?.user.id !== userId) return;
   stopLocal?.();
   stopLocal = onLocalChange(() => { if (timer) clearTimeout(timer); timer = setTimeout(() => void push(), 1500); });
 }
@@ -60,11 +73,18 @@ async function attach() {
   const s = account.session; if (!s) return;
   emit({ sync: "syncing" });
   const { data, error } = await supabase().from("nerdout_library").select("payload,updated_at").eq("user_id", s.user.id).maybeSingle();
+  if (account.session?.user.id !== s.user.id) return; // saiu, trocou de conta ou apagou tudo enquanto a leitura corria
   if (error) { emit({ sync: "error", error: "Não foi possível ler sua biblioteca na conta." }); return; }
-  if (!data) { await push(); watchLocal(); return; }
+  const owner = localOwner();
+  if (owner && owner !== s.user.id) {
+    pending = data?.payload ?? EMPTY;
+    emit({ sync: "conflict", cloudAt: data?.updated_at ?? null });
+    return; // a shared device must never silently import another account's library
+  }
+  if (!data) { await push(); watchLocal(s.user.id); return; }
   const local = currentState();
-  if (!hasLocalProgress(local) || JSON.stringify(local) === JSON.stringify(data.payload)) {
-    replaceFromCloud(data.payload); emit({ sync: "synced", cloudAt: data.updated_at }); watchLocal(); return;
+  if (!hasLocalProgress(local) || stable(normalizeState(local)) === stable(normalizeState(data.payload))) {
+    replaceFromCloud(data.payload); markOwner(s.user.id); emit({ sync: "synced", cloudAt: data.updated_at }); watchLocal(s.user.id); return;
   }
   pending = data.payload;
   emit({ sync: "conflict", cloudAt: data.updated_at });
@@ -72,11 +92,16 @@ async function attach() {
 
 /** Resolve o conflito entre este aparelho e a conta. */
 export async function resolveConflict(use: "cloud" | "device") {
+  const s = account.session; if (!s) return;
   if (use === "cloud" && pending) replaceFromCloud(pending);
   pending = null;
   await push();
-  watchLocal();
+  watchLocal(s.user.id);
 }
+
+/** texto honesto do estado da sincronização (home, onboarding e tela da conta) */
+export const syncText = (a: AccountState) =>
+  ({ off: "Desligada", syncing: "Sincronizando…", synced: "Biblioteca salva na conta", error: a.error ?? "Erro ao sincronizar", conflict: "Escolha qual biblioteca manter" })[a.sync];
 
 const origin = () => window.location.origin + (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/entrar/";
 
@@ -90,6 +115,19 @@ export async function signIn(email: string, password: string) {
   if (error) throw new Error(translate(error.message));
 }
 export async function signOut() { detach(); await supabase().auth.signOut(); }
+/**
+ * "Apagar tudo e recomeçar": limpa só este aparelho e sai da conta nele.
+ * A cópia na conta não é alterada nem baixada de novo; volta apenas se a pessoa entrar outra vez.
+ */
+export function resetDevice() {
+  leaving = true;
+  detach();
+  emit({ session: null, sync: "off", cloudAt: null, error: null });
+  resetAll();
+  // remove a sessão antes de chamar a biblioteca: não pode depender de rede nem sobreviver a um recarregamento
+  try { localStorage.removeItem("nerdout:auth"); localStorage.removeItem(OWNER); } catch {}
+  void supabase().auth.signOut({ scope: "local" }).catch(() => {}).finally(() => { leaving = false; });
+}
 export async function deleteAccount() {
   const { error } = await supabase().rpc("delete_my_account");
   if (error) throw new Error("Não foi possível excluir a conta agora.");
