@@ -32,11 +32,11 @@ export default function Biblioteca() {
 
   return (
     <main>
-      <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Biblio<span className="text-roxo">teca</span></h1>
+      <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Biblio<span className="text-roxo-claro">teca</span></h1>
       <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="tablist">
         {TABS.map((t) => (
           <button key={t.k} type="button" role="tab" aria-selected={tab === t.k} onClick={() => setTab(t.k)} className={pill(tab === t.k)}>
-            {t.label} <span className="opacity-70">{String(count(t.k)).padStart(2, "0")}</span>
+            {t.label} <span>{String(count(t.k)).padStart(2, "0")}</span>
           </button>
         ))}
       </div>
@@ -71,7 +71,7 @@ export default function Biblioteca() {
                 if (!it) return null;
                 return (
                   <li key={e.id + e.at} className="flex min-h-12 items-center justify-between gap-3 px-4 py-3">
-                    <span className="min-w-0"><span className="label mr-2 text-[10px] text-roxo">{WORD[e.status]}</span><span className="font-semibold">{it.title}</span></span>
+                    <span className="min-w-0"><span className="label mr-2 text-[10px] text-roxo-claro">{WORD[e.status]}</span><span className="font-semibold">{it.title}</span></span>
                     <span className="label shrink-0 text-[10px] text-white/60">{new Date(e.at).toLocaleDateString("pt-BR")}</span>
                   </li>
                 );

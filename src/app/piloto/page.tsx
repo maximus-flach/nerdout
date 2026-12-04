@@ -23,7 +23,7 @@ export default function Pilot() {
   const button = 'brut-roxo inline-flex min-h-12 items-center px-4 font-bold';
   return <main className="max-w-2xl space-y-6">
     <Link href="/" className="inline-flex min-h-11 items-center underline">← Início</Link>
-    <h1 className="display text-5xl">Piloto de <span className="text-roxo">7 dias</span></h1>
+    <h1 className="display text-5xl">Piloto de <span className="text-roxo-claro">7 dias</span></h1>
     <p>Experimente pelo menos uma coisa. Use os botões Comecei, Terminei ou Fiz! nos cards. Ao final, veja o que você começou ou fez — não medimos tempo de tela.</p>
     <p>Participação voluntária, para adultos nesta etapa. Nada é enviado automaticamente. O relatório exportado só tem contagens, sem nomes, títulos, buscas ou identificador. Compartilhe-o apenas se quiser.</p>
     {!s.onboardedAt ? <Link href="/" className={button}>Configurar meu perfil</Link> : s.ageBand !== '18+' ? <p>O piloto experimental está disponível apenas para perfis adultos.</p> : !start ? <button className={button} onClick={() => setState(st=>({...st,pilotStartedAt:Date.now()}))}>Iniciar piloto</button> : <section aria-label="Resultado do piloto" className="brut space-y-4 p-5">

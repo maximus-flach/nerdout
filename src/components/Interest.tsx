@@ -10,7 +10,7 @@ export function InterestTile({ i, note, variant = "dark", big }: { i: Interest; 
     <Link href={`/interesse/${i.slug}/`}
       className={`rise ${roxo ? "brut-roxo" : "brut bg-black"} relative flex h-full flex-col justify-between gap-3 p-3 md:p-4 ${big ? "min-h-[170px] md:min-h-[210px]" : "min-h-[124px] md:min-h-[140px]"}`}>
       <div className="label flex justify-between text-[10px]">
-        <span className={roxo ? "text-black" : "text-roxo"}>Nº {interestIndex(i.slug)}</span>
+        <span className={roxo ? "text-black" : "text-roxo-claro"}>Nº {interestIndex(i.slug)}</span>
         <span className="text-white/60">{codeFor(i.category)}</span>
       </div>
       <div>
@@ -25,7 +25,7 @@ export function InterestTile({ i, note, variant = "dark", big }: { i: Interest; 
 export function TopicTile({ title, note }: { title: string; note?: string }) {
   return (
     <Link href={`/tema/?q=${encodeURIComponent(title)}`} className="rise brut relative flex h-full min-h-[110px] flex-col justify-between gap-3 bg-black p-3 md:min-h-[132px] md:p-4">
-      <span className="label text-[10px] text-roxo">Tema aberto</span>
+      <span className="label text-[10px] text-roxo-claro">Tema aberto</span>
       <div>
         {note && <p className="mb-1 text-[11px] leading-tight text-white/60">{note}</p>}
         <p className="display break-words text-[22px] leading-[0.95] md:text-[24px]">{title}</p>

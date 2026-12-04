@@ -36,7 +36,7 @@ export default function Guide() {
   }
   return <main className="space-y-6">
     <Link className="inline-flex min-h-11 items-center underline" href="/">← Início</Link>
-    <h1 className="display text-5xl md:text-7xl">Guia <span className="text-roxo">com IA</span></h1>
+    <h1 className="display text-5xl md:text-7xl">Guia <span className="text-roxo-claro">com IA</span></h1>
     <p className="max-w-xl text-white/80">Conte o que você gostaria de explorar. O guia busca temas pelo sentido da frase e sugere um ponto de partida do catálogo. Não é um chatbot de respostas livres.</p>
     <form onSubmit={ask} className="grid max-w-xl gap-3">
       <label htmlFor="guide-query">O que despertou sua curiosidade?</label>

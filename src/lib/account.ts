@@ -80,8 +80,8 @@ export async function resolveConflict(use: "cloud" | "device") {
 
 const origin = () => window.location.origin + (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/entrar/";
 
-export async function signUp(email: string, password: string) {
-  const { data, error } = await supabase().auth.signUp({ email, password, options: { emailRedirectTo: origin() } });
+export async function signUp(email: string, password: string, meta: { age_band: string; consent_version: string; consent_at: string; guardian_consent: boolean }) {
+  const { data, error } = await supabase().auth.signUp({ email, password, options: { emailRedirectTo: origin(), data: meta } });
   if (error) throw new Error(translate(error.message));
   return { needsConfirmation: !data.session };
 }

@@ -23,7 +23,7 @@ export default function Explorar() {
 
   return (
     <main>
-      <h1 className="display text-[64px] leading-[0.86] md:text-[96px] lg:text-[120px]">Explorar<br /><span className="text-roxo">qualquer coisa</span></h1>
+      <h1 className="display text-[64px] leading-[0.86] md:text-[96px] lg:text-[120px]">Explorar<br /><span className="text-roxo-claro">qualquer coisa</span></h1>
       <p className="mt-3 max-w-[60ch] text-white/70 md:text-[17px]">
         {INTERESTS.length} kits montados à mão e uma busca que monta um kit novo para qualquer assunto, na hora.
       </p>
@@ -32,7 +32,7 @@ export default function Explorar() {
       <section className="mt-12">
         <SectionTitle n="A" sub="Kits completos: vídeos, livros, filmes, séries, jogos, podcasts e mão na massa.">Kits da curadoria</SectionTitle>
         <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filtrar kits e títulos (ex.: vikings, Hobbit, xadrez)" aria-label="Filtrar kits"
-          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-black px-4 text-white outline-none placeholder:text-white/40 focus:border-white" />
+          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-black px-4 text-white outline-none placeholder:text-white/60 focus:border-white" />
         <div className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           <button type="button" className={pill(!cat)} onClick={() => setCat(null)}>Todos</button>
           {CATEGORIES.map((c) => <button key={c} type="button" className={pill(cat === c)} onClick={() => setCat(c)}>{c}</button>)}

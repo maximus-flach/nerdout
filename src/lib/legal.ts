@@ -1,0 +1,117 @@
+/** Documentos legais do NerdOut. Atualize VERSION ao mudar o texto (fica registrado no consentimento). */
+export const LEGAL_VERSION = "2026-12-04";
+export const CONTACT = "maximusflach@gmail.com";
+export const OPERATOR = "Maximus Flach (pessoa física, fundador do NerdOut)";
+
+type Block = { h?: string; p?: string[]; li?: string[] };
+export interface Doc { slug: string; title: string; intro: string; blocks: Block[] }
+
+export const DOCS: Doc[] = [
+  {
+    slug: "privacidade", title: "Política de privacidade",
+    intro: "Como o NerdOut trata seus dados pessoais, em linguagem direta, conforme a LGPD (Lei 13.709/2018).",
+    blocks: [
+      { h: "Quem é o responsável", p: [`Controlador: ${OPERATOR}. Contato e encarregado de dados: ${CONTACT}.`] },
+      { h: "Sem conta (padrão)", p: ["Tudo o que você escolhe — idade aproximada (faixa), interesses, itens salvos, progresso — fica só no armazenamento local do seu navegador. Não enviamos isso a nenhum servidor nosso."] },
+      { h: "Com conta (opcional)", li: [
+        "E-mail e senha (a senha é guardada com hash pelo Supabase; nós não a vemos).",
+        "Faixa de idade, data e versão dos termos aceitos (prova do consentimento).",
+        "Cópia da sua biblioteca, interesses e progresso, para sincronizar entre aparelhos.",
+      ], p: ["Base legal: consentimento (art. 7º, I) e execução do serviço que você pediu (art. 7º, V). Para menores, ver a seção abaixo."] },
+      { h: "O que não fazemos", li: [
+        "Não usamos analytics, pixels de anúncio nem rastreamento entre sites.",
+        "Não vendemos nem compartilhamos dados para publicidade.",
+        "Não pedimos nome, telefone, CPF, endereço, localização ou data de nascimento completa.",
+      ] },
+      { h: "Crianças e adolescentes", p: [
+        "O NerdOut é usado por pessoas a partir de 11 anos. Tratamos dados de crianças e adolescentes no seu melhor interesse (LGPD art. 14 e Lei 15.211/2025 — ECA Digital).",
+        "Contas de menores de 13 anos só são criadas com consentimento declarado de pai, mãe ou responsável. Entre 13 e 17 anos, pedimos que o responsável esteja ciente. Conteúdos sem classificação indicativa e canais do YouTube não revisados ficam ocultos para menores de 18.",
+        "A autorização abaixo é uma declaração no formulário, não verificação da identidade ou da responsabilidade parental. Esse mecanismo ainda precisa de revisão e reforço antes de uma divulgação ampla para crianças. Se você é responsável e quer acessar ou apagar os dados de um menor, escreva para o contato acima.",
+      ] },
+      { h: "Operadores e terceiros", li: [
+        "Supabase (contas e banco de dados; servidores nos EUA). Há transferência internacional; as garantias contratuais aplicáveis e sua adequação às regras da ANPD ainda precisam ser formalmente revisadas pelo responsável.",
+        "GitHub Pages (hospedagem do site; recebe o endereço IP ao carregar as páginas).",
+        "Imagens e buscas vêm diretamente de Wikipedia/Wikimedia, Wikidata, Open Library, Apple (Livros/Podcasts) e YouTube (miniaturas). Ao exibir essas imagens, seu navegador se conecta a esses serviços, que recebem seu IP.",
+        "O guia com IA baixa um modelo de linguagem do Hugging Face e roda no seu aparelho; o texto que você digita no guia não é enviado a nós.",
+      ] },
+      { h: "Seus direitos", p: ["Você pode acessar, corrigir, exportar (Perfil → backup) e apagar seus dados. A conta pode ser excluída a qualquer momento em Entrar → Excluir conta, o que apaga também a biblioteca sincronizada. Dúvidas ou pedidos: " + CONTACT + ". Você também pode reclamar à ANPD."] },
+      { h: "Retenção e segurança", p: ["Mantemos os dados da conta enquanto ela existir. Cada conta só acessa a própria linha no banco (Row Level Security), e o tráfego é cifrado (HTTPS). Nenhum sistema é 100% seguro; se houver incidente relevante, avisaremos os afetados e a ANPD."] },
+    ],
+  },
+  {
+    slug: "termos", title: "Termos de uso",
+    intro: "Regras para usar o NerdOut. Ao criar uma conta você concorda com elas.",
+    blocks: [
+      { h: "O serviço", p: ["O NerdOut recomenda livros, filmes, séries, jogos, vídeos, podcasts e atividades fora da tela. É um projeto em fase beta, gratuito, oferecido como está; pode mudar ou sair do ar."] },
+      { h: "Conteúdo de terceiros", p: ["Títulos, capas e links pertencem aos seus autores e plataformas. O NerdOut não hospeda esses conteúdos, não é afiliado a eles e não garante que continuem disponíveis. Ao abrir um link você passa a seguir as regras daquele site."] },
+      { h: "Atividades práticas", p: ["As atividades mão na massa são sugestões gerais. Use bom senso, equipamento de proteção e supervisão de um adulto quando houver ferramentas, calor, água, altura ou eletricidade. Você é responsável por como realiza cada atividade."] },
+      { h: "Conta", li: [
+        "Use um e-mail seu e uma senha só sua; você responde pelo que acontece na sua conta.",
+        "Menores de 13 anos precisam de autorização do responsável; entre 13 e 17, o responsável deve estar ciente.",
+        "Podemos suspender contas usadas para abuso, fraude ou ataques ao serviço.",
+      ] },
+      { h: "Recomendações", p: ["Recomendações são feitas por curadoria e por um modelo de IA que só escolhe e explica itens reais do catálogo; elas podem errar. Não exibimos avaliações, notas ou depoimentos inventados, e não há recomendações patrocinadas. Se algum dia houver, virão identificadas como patrocínio."] },
+      { h: "Responsabilidade", p: ["Nada nestes termos limita direitos garantidos pelo Código de Defesa do Consumidor. Lei aplicável: brasileira. Foro: o do domicílio do usuário consumidor."] },
+      { h: "Contato", p: [`${OPERATOR} — ${CONTACT}.`] },
+    ],
+  },
+  {
+    slug: "cookies", title: "Política de cookies e armazenamento",
+    intro: "O NerdOut não usa cookies de rastreamento nem de publicidade.",
+    blocks: [
+      { h: "O que guardamos no seu navegador", li: [
+        "nerdout:v1 — seus interesses, biblioteca e progresso (essencial; é o próprio app).",
+        "nerdout:auth — sessão da conta, se você entrar (essencial para manter o login).",
+        "nerdout:aviso — lembra que você já viu o aviso de armazenamento.",
+        "Cache do app (service worker) e do modelo de IA do guia — para funcionar offline e mais rápido.",
+      ] },
+      { h: "Por que não pedimos 'aceitar cookies'", p: ["Tudo acima é estritamente necessário para o serviço que você pediu; não há cookies opcionais para aceitar ou recusar. Se um dia adicionarmos medição de uso, ela só será ligada com sua escolha explícita."] },
+      { h: "Sites de terceiros", p: ["Imagens de Wikipedia, Apple, Open Library e YouTube são carregadas diretamente desses serviços. Não incorporamos players nem iframes. Ao abrir um link externo, valem os cookies daquele site."] },
+      { h: "Como apagar", p: ["Perfil → Apagar meus dados, ou limpe os dados do site nas configurações do navegador."] },
+    ],
+  },
+  {
+    slug: "reembolso", title: "Política de reembolso",
+    intro: "Hoje o NerdOut é 100% gratuito: nada é vendido no app.",
+    blocks: [
+      { h: "Quando houver plano pago", li: [
+        "Direito de arrependimento: 7 dias após a compra, com reembolso integral (CDC art. 49).",
+        "Cancelamento a qualquer momento, sem multa; o acesso continua até o fim do período pago.",
+        "Cobrança indevida ou em duplicidade é devolvida integralmente.",
+        "Preço, renovação automática e forma de cancelar serão mostrados antes do pagamento.",
+      ] },
+      { h: "Contato", p: [CONTACT] },
+    ],
+  },
+  {
+    slug: "acessibilidade", title: "Acessibilidade",
+    intro: "Queremos que o NerdOut funcione para todo mundo (Lei 13.146/2015 — LBI, e WCAG 2.1 nível AA como referência).",
+    blocks: [
+      { h: "O que já fazemos", li: [
+        "Navegação completa por teclado e link “Pular para o conteúdo”.",
+        "Foco visível, alvos de toque de no mínimo 44 px e contraste de texto AA.",
+        "Texto alternativo nas capas; capas substitutas são identificadas como “não é a capa oficial”.",
+        "Respeito a “reduzir movimento” do sistema; a faixa animada pode ser pausada.",
+        "Layout para celular, tablet e computador, com zoom do navegador permitido.",
+      ] },
+      { h: "Limitações conhecidas", li: ["Descrições de algumas capas vêm das fontes originais e podem ser genéricas.", "Links externos levam a sites cuja acessibilidade não controlamos."] },
+      { h: "Encontrou uma barreira?", p: [`Escreva para ${CONTACT}. Respondemos e corrigimos o quanto antes.`] },
+    ],
+  },
+  {
+    slug: "sobre", title: "Sobre e créditos",
+    intro: "Quem faz o NerdOut e de onde vêm imagens e dados.",
+    blocks: [
+      { h: "Responsável", p: [`${OPERATOR}. Contato: ${CONTACT}. Projeto independente em fase beta, sem CNPJ até o início de vendas.`] },
+      { h: "Imagens", li: [
+        "Capas de livros, podcasts e filmes: Apple Books/Podcasts, Open Library e Wikipedia, exibidas para identificar a obra (uso informativo). Os direitos pertencem aos respectivos titulares.",
+        "Fotos da Wikimedia Commons seguem as licenças indicadas na página de cada arquivo (crédito exibido no detalhe do item).",
+        "Miniaturas do YouTube são fornecidas pela própria plataforma.",
+        "Arte substituta é marcada como “não é a capa oficial”.",
+        "Titulares que quiserem remover uma imagem: " + CONTACT + ".",
+      ] },
+      { h: "Dados", p: ["Wikidata (CC0), Wikipedia (CC BY-SA), Open Library, catálogos públicos da Apple e do YouTube."] },
+    ],
+  },
+];
+export const getDoc = (slug: string) => DOCS.find((d) => d.slug === slug);

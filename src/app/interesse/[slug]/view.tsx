@@ -35,7 +35,7 @@ export function InterestView({ slug }: { slug: string }) {
       <BackButton />
       <section className="rise brut-roxo relative p-5 md:p-8 lg:p-10">
         <div className="label flex justify-between text-[10px]">
-          <span className="text-black">Kit de Início · Nº {interestIndex(slug)}</span>
+          <span className="text-white">Kit de Início · Nº {interestIndex(slug)}</span>
           <span>{codeFor(i.category)} / {i.category}</span>
         </div>
         <h1 className="display mt-4 text-[56px] leading-[0.86] md:text-[84px] lg:text-[104px]">{i.name}</h1>
@@ -77,7 +77,7 @@ export function InterestView({ slug }: { slug: string }) {
       </section>
       <section className="mt-14">
         <Link href={`/tema/?q=${encodeURIComponent(i.name.replace(/\s*\(.*\)$/, ""))}`} className="brut flex min-h-16 items-center justify-between bg-black p-4 md:p-6">
-          <span><span className="label block text-roxo">Quer ainda mais?</span><span className="display text-[24px]">Abrir o tema completo</span></span>
+          <span><span className="label block text-roxo-claro">Quer ainda mais?</span><span className="display text-[24px]">Abrir o tema completo</span></span>
           <span className="display text-[28px]">→</span>
         </Link>
       </section>

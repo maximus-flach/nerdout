@@ -47,13 +47,13 @@ export default function Home() {
       <header className="flex items-center justify-between md:hidden">
         <Logo />
         <Link href="/perfil/" className="label flex min-h-11 items-center border-2 border-white px-2" title="Descobertas iniciadas">
-          Descobertas&nbsp;<span className="text-roxo">{String(st.discoveries).padStart(3, "0")}</span>
+          Descobertas&nbsp;<span className="text-roxo-claro">{String(st.discoveries).padStart(3, "0")}</span>
         </Link>
       </header>
 
       <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
         <div className="min-w-0">
-          <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo">explorar</span> hoje?</h1>
+          <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo-claro">explorar</span> hoje?</h1>
           <div className="mt-6 max-w-2xl"><SearchBox /></div>
           <Link href="/guia/" className="mt-4 inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-roxo">✦ Guia com IA — encontre por onde começar</Link>
         </div>
@@ -94,7 +94,7 @@ export default function Home() {
               const done = ids.filter((id) => s.items[id]?.status === "done").length;
               return (
                 <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut flex w-60 flex-col gap-3 bg-black p-4">
-                  <span className="label text-roxo">Nº {interestIndex(i!.slug)}</span>
+                  <span className="label text-roxo-claro">Nº {interestIndex(i!.slug)}</span>
                   <p className="display text-[28px] leading-[0.95]">{i!.name}</p>
                   <p className="label text-[10px] text-white/60">{SECTIONS.filter((x) => i!.sections[x.key]?.length).map((x) => `${i!.sections[x.key].length} ${x.short}`).slice(0, 4).join(" · ")}</p>
                   <div className="mt-auto">

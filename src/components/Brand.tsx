@@ -18,7 +18,7 @@ export function Logo({ size = 30 }: { size?: number }) {
   return (
     <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="NerdOut, início">
       <img src={`${base}/logo-mark.png`} alt="" width={size} height={size} className="shrink-0" style={{ height: size, width: "auto" }} />
-      <span className="display text-[22px] leading-none tracking-wide">Nerd<span className="text-roxo">Out</span></span>
+      <span className="display text-[22px] leading-none tracking-wide">Nerd<span className="text-roxo-claro">Out</span></span>
     </Link>
   );
 }
@@ -33,7 +33,7 @@ export function Tape({ words, className = "" }: { words: string[]; className?: s
     <div className="tape-segment">
       {labels.map((w, i) => (
         <span key={i} className="flex shrink-0 items-center gap-5 whitespace-nowrap">
-          <span className="display text-[22px] text-black md:text-[26px]">{w}</span>
+          <span className="display text-[22px] text-white md:text-[26px]">{w}</span>
           <Glasses className="h-3 w-8 shrink-0" color="#fff" />
         </span>
       ))}
@@ -59,7 +59,7 @@ export function SectionTitle({ n, children, sub, action }: { n?: string; childre
     <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
       <div className="min-w-0">
         <div className="flex items-baseline gap-3">
-          {n && <span className="label text-roxo">{n}</span>}
+          {n && <span className="label text-roxo-claro">{n}</span>}
           <h2 className="display text-[30px] md:text-[38px]">{children}</h2>
         </div>
         {sub && <p className="mt-1 text-sm text-muted md:text-[15px]">{sub}</p>}

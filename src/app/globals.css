@@ -8,6 +8,7 @@
   --color-card2: #141218;
   --color-line: rgb(255 255 255 / 0.16);
   --color-roxo: #8a02fc;
+  --color-roxo-claro: #b66dff; /* roxo para TEXTO sobre preto: contraste 6,6:1 (AA) */
   --color-txt: #ffffff;
   --color-muted: rgb(255 255 255 / 0.62);
   --font-sans: var(--font-body), system-ui, sans-serif;

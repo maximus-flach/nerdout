@@ -42,7 +42,7 @@ export default function Perfil() {
 
   return (
     <main className="space-y-12">
-      <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Per<span className="text-roxo">fil</span></h1>
+      <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Per<span className="text-roxo-claro">fil</span></h1>
 
       <section>
         <SectionTitle n="01" sub="Aqui não contamos tempo de tela. Contamos o que você começou e fez.">Seu progresso</SectionTitle>
@@ -114,7 +114,7 @@ export default function Perfil() {
 
       <div className="flex flex-wrap gap-3"><Link href="/entrar/" className="brut inline-flex min-h-12 items-center px-4">Conta: entrar ou sincronizar</Link><Link href="/planos/" className="inline-flex min-h-12 items-center px-4 underline">Planos Free e Premium</Link><Link href="/mapa/" className="inline-flex min-h-12 items-center px-4 underline">Mapa de interesses</Link></div>
       <BackupRestore />
-      <footer className="label pb-4 text-center text-[10px] leading-relaxed text-white/40">
+      <footer className="label pb-4 text-center text-[10px] leading-relaxed text-white/60">
         NerdOut beta · {INTERESTS.length} kits · {ITEMS.length} conteúdos verificados · curadoria de {new Date(CATALOG_DATE + "T12:00:00").toLocaleDateString("pt-BR")}<br />
         Livros: Apple Books / Open Library · Filmes, séries e jogos: Wikipedia / Wikidata · Vídeos e canais: YouTube · Podcasts: Apple<br />
         Idade: classificação indicativa (ClassInd) quando disponível; senão, indicação da curadoria NerdOut.

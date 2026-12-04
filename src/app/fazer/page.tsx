@@ -62,7 +62,7 @@ export default function Fazer() {
 
   return (
     <main>
-      <h1 className="display text-[60px] leading-[0.86] md:text-[96px]">Fora<br />da <span className="text-roxo">tela</span></h1>
+      <h1 className="display text-[60px] leading-[0.86] md:text-[96px]">Fora<br />da <span className="text-roxo-claro">tela</span></h1>
       <p className="mt-3 max-w-[60ch] text-white/75 md:text-[17px]">
         {ACTIVITIES.length} desafios reais para fazer com as mãos, o corpo e a cabeça. Escolha um, faça e toque em <b className="text-white">Fiz!</b>
       </p>
@@ -74,7 +74,7 @@ export default function Fazer() {
 
       <div className="mt-10">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: cozinhar, desenhar, ao ar livre…" aria-label="Buscar atividades"
-          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-black px-4 text-white outline-none placeholder:text-white/40 focus:border-white" />
+          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-black px-4 text-white outline-none placeholder:text-white/60 focus:border-white" />
         <div className="mb-4 grid max-w-xl gap-3 sm:grid-cols-2">
           <label>Tempo disponível<select aria-label="Tempo disponível" value={minutes} onChange={e=>setMinutes(e.target.value)} className="mt-1 block min-h-12 w-full border border-white/50 bg-black px-3"><option value="">Qualquer duração</option><option value="10">Até 10 minutos</option><option value="20">Até 20 minutos</option><option value="30">Até 30 minutos</option><option value="60">Até uma hora</option></select></label>
           <label>Materiais disponíveis<input aria-label="Materiais disponíveis" value={materials} onChange={e=>setMaterials(e.target.value)} placeholder="Ex.: papel" className="mt-1 block min-h-12 w-full border border-white/50 bg-black px-3" /></label>

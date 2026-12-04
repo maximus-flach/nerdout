@@ -71,7 +71,7 @@ function Tema() {
       <BackButton />
       <section className="rise grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="min-w-0">
-          <div className="label flex items-center gap-2 text-roxo"><Glasses className="h-3 w-8" color="#8a02fc" /> Tema aberto · kit gerado de fontes abertas</div>
+          <div className="label flex items-center gap-2 text-roxo-claro"><Glasses className="h-3 w-8" color="#8a02fc" /> Tema aberto · kit gerado de fontes abertas</div>
           <h1 className="display mt-2 break-words text-[56px] leading-[0.86] md:text-[80px] lg:text-[96px]">{kit.title}</h1>
           <p className="mt-5 line-clamp-6 max-w-[65ch] leading-relaxed text-white/85 md:text-[17px]">{kit.extract}</p>
           <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
@@ -125,7 +125,7 @@ function Tema() {
         </section>
       )}
 
-      <p className="label mt-14 text-center text-[10px] leading-relaxed text-white/40">
+      <p className="label mt-14 text-center text-[10px] leading-relaxed text-white/60">
         Fontes: Wikipedia · Wikidata · Apple Books · Apple Podcasts · YouTube<br />Seleção automática de conteúdos reais. Nada é inventado.
       </p>
     </main>

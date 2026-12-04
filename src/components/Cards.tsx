@@ -30,7 +30,7 @@ export function Art({ item, className = "", rounded = false }: { item: Item; cla
 
 /** link do card: itens do catálogo abrem a página de detalhe; itens de temas abertos abrem a fonte */
 function CardLink({ item, className, children }: { item: Item; className?: string; children: React.ReactNode }) {
-  if (getItem(item.id)) return <Link href={`/conteudo/${item.id}/`} className={className}>{children}</Link>;
+  if (getItem(item.id)) return <Link href={`/conteudo/${item.id}/`} aria-label={item.title} className={className}>{children}</Link>;
   if (item.url) return <a href={item.url} target="_blank" rel="noopener noreferrer" className={className}>{children}<span className="sr-only"> (abre em nova aba)</span></a>;
   return <div className={className}>{children}</div>;
 }
@@ -104,7 +104,7 @@ export function PosterCard({ item, reason, className = "" }: { item: Item; reaso
         <Art item={item} className={`${square ? "aspect-square" : "aspect-[2/3]"} w-full shadow-[5px_5px_0_#8a02fc] transition group-hover:-translate-y-0.5`} />
       </CardLink>
       <CardLink item={item} className="min-h-[52px]">
-        <p className="label text-[9px] text-roxo">{item.format ?? KIND_LABEL[item.kind]}{item.year ? ` · ${item.year}` : ""}</p>
+        <p className="label text-[9px] text-roxo-claro">{item.format ?? KIND_LABEL[item.kind]}{item.year ? ` · ${item.year}` : ""}</p>
         <h3 className="line-clamp-2 text-[14px] font-semibold leading-tight">{item.title}</h3>
         {item.creator && item.kind === "book" && <p className="truncate text-[12px] text-muted">{item.creator}</p>}
         {reason && <p className="mt-0.5 line-clamp-2 text-[11px] text-white/60">→ {reason}</p>}
@@ -155,7 +155,7 @@ export function ActivityCard({ item, reason, topic }: { item: Item; reason?: str
   return (
     <div className={`rise flex h-full flex-col gap-3 border-2 p-4 ${done ? "border-white/40 bg-card2" : "brut bg-black"}`}>
       <div className="label flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
-        <span className="text-roxo">✶ Fora da tela</span>
+        <span className="text-roxo-claro">✶ Fora da tela</span>
         {item.duration && <span className="text-white/70">◷ {item.duration}</span>}
         {item.cost && <span className="text-white/70">{item.cost}</span>}
       </div>
@@ -187,7 +187,7 @@ export function ItemTile({ item, reason, className }: { item: Item; reason?: str
 export function ReadCard({ item }: { item: Item }) {
   return (
     <div className="rise brut flex h-full flex-col gap-2 bg-black p-4">
-      <p className="label text-[10px] text-roxo">¶ {item.creator ?? "Leitura"}</p>
+      <p className="label text-[10px] text-roxo-claro">¶ {item.creator ?? "Leitura"}</p>
       <CardLink item={item} className="flex min-h-11 items-center"><h3 className="text-[16px] font-semibold leading-snug underline decoration-roxo decoration-2 underline-offset-4">{item.title}</h3></CardLink>
       {item.description && <p className="line-clamp-4 text-[13px] text-white/70">{item.description}</p>}
       <div className="mt-auto"><QuickStatus item={item} /></div>
@@ -203,7 +203,7 @@ export function ItemRow({ item, sub }: { item: Item; sub?: string }) {
         <Art item={item} rounded={item.kind === "channel"} className={item.kind === "video" ? "aspect-video w-24" : item.kind === "podcast" || item.kind === "channel" ? "h-16 w-16" : "h-20 w-14"} />
       </CardLink>
       <CardLink item={item} className="min-w-0 flex-1">
-        <p className="label text-[9px] text-roxo">{KIND_ICON[item.kind]} {item.format ?? KIND_LABEL[item.kind]}</p>
+        <p className="label text-[9px] text-roxo-claro">{KIND_ICON[item.kind]} {item.format ?? KIND_LABEL[item.kind]}</p>
         <h3 className="line-clamp-2 text-[14px] font-semibold leading-tight">{item.title}</h3>
         {sub && <p className="truncate text-[12px] text-muted">{sub}</p>}
       </CardLink>

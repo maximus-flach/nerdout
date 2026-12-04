@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { deleteAccount, resolveConflict, signIn, signOut, signUp, useAccount } from "@/lib/account";
-import { useAppState } from "@/lib/store";
+import { setState, useAppState, type AgeBand } from "@/lib/store";
+import { LEGAL_VERSION } from "@/lib/legal";
 
 const field = "w-full min-h-12 border border-white/60 bg-black px-3 text-white focus:outline focus:outline-2 focus:outline-[#8a02fc]";
 
@@ -12,21 +13,28 @@ export default function Login() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [adult, setAdult] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [guardian, setGuardian] = useState(false);
+  const [band, setBand] = useState<AgeBand | "">("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState("");
 
-  const minor = s?.ageBand && s.ageBand !== "18+";
+  const age = (band || s?.ageBand || "") as AgeBand | "";
+  const child = age === "11-12";
+  const teen = age === "13-15" || age === "16-17";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setErr(null); setMsg(null);
     if (mode === "up" && password.length < 8) { setErr("A senha precisa ter pelo menos 8 caracteres."); return; }
-    if (mode === "up" && !adult) { setErr("Por enquanto, contas são só para maiores de 18 anos."); return; }
+    if (mode === "up" && !age) { setErr("Escolha sua idade."); return; }
+    if (mode === "up" && !agree) { setErr("Para criar a conta, aceite os termos e a política de privacidade."); return; }
+    if (mode === "up" && (child || teen) && !guardian) { setErr(child ? "Menores de 13 anos precisam da autorização de um responsável." : "Seu responsável precisa estar ciente da conta."); return; }
     setBusy(true);
     try {
-      if (mode === "up") { const r = await signUp(email.trim(), password); if (r.needsConfirmation) setMsg("Conta criada. Abra o link que enviamos ao seu e-mail para ativar."); }
+      if (mode === "up") { if (!s?.ageBand) setState((x) => ({ ...x, ageBand: age as AgeBand }));
+        const r = await signUp(email.trim(), password, { age_band: age, consent_version: LEGAL_VERSION, consent_at: new Date().toISOString(), guardian_consent: child || teen ? guardian : false }); if (r.needsConfirmation) setMsg("Conta criada. Abra o link que enviamos ao seu e-mail para ativar."); }
       else await signIn(email.trim(), password);
       setPassword("");
     } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
@@ -76,9 +84,6 @@ export default function Login() {
       <h1 className="display text-5xl">{mode === "in" ? "Entrar" : "Criar conta"}</h1>
       <p>A conta guarda sua biblioteca, interesses e progresso para usar em outros aparelhos. Sem ela, tudo continua funcionando neste aparelho.</p>
       {msg && <p role="status">{msg}</p>}
-      {minor ? (
-        <p role="status" className="brut p-4">Contas ainda não estão disponíveis para menores de 18 anos. Seu progresso fica salvo neste aparelho e você pode baixar um backup no Perfil.</p>
-      ) : (
         <>
           <div role="tablist" className="flex gap-2">
             <button role="tab" aria-selected={mode === "in"} className={`min-h-12 px-4 ${mode === "in" ? "brut-roxo" : "brut"}`} onClick={() => { setMode("in"); setErr(null); }}>Entrar</button>
@@ -88,17 +93,33 @@ export default function Login() {
             <label className="block">E-mail<input className={field} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
             <label className="block">Senha<input className={field} type="password" autoComplete={mode === "up" ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
             {mode === "up" && (
-              <label className="flex min-h-11 items-start gap-3">
-                <input type="checkbox" className="mt-1 h-5 w-5" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-                <span>Tenho 18 anos ou mais e concordo que o NerdOut guarde meu e-mail e minha biblioteca para sincronizar. Posso excluir tudo quando quiser.</span>
-              </label>
+              <>
+                <label className="block">Sua idade
+                  <select className={field} value={age} onChange={(e) => { setBand(e.target.value as AgeBand); setGuardian(false); }}>
+                    <option value="">Escolha</option>
+                    <option value="11-12">11 a 12 anos</option>
+                    <option value="13-15">13 a 15 anos</option>
+                    <option value="16-17">16 a 17 anos</option>
+                    <option value="18+">18 anos ou mais</option>
+                  </select>
+                </label>
+                <label className="flex min-h-11 items-start gap-3">
+                  <input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                  <span>Li e aceito os <Link className="underline" href="/legal/termos/">termos de uso</Link> e a <Link className="underline" href="/legal/privacidade/">política de privacidade</Link>. O NerdOut guarda só meu e-mail, minha faixa de idade e minha biblioteca, e posso excluir tudo quando quiser.</span>
+                </label>
+                {(child || teen) && (
+                  <label className="flex min-h-11 items-start gap-3">
+                    <input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={guardian} onChange={(e) => setGuardian(e.target.checked)} />
+                    <span>{child ? "Sou pai, mãe ou responsável e autorizo a criação desta conta." : "Meu pai, mãe ou responsável sabe que estou criando esta conta."}</span>
+                  </label>
+                )}
+              </>
             )}
             <button disabled={busy} className="brut-roxo min-h-12 w-full px-4 disabled:opacity-50">{busy ? "Aguarde…" : mode === "in" ? "Entrar" : "Criar conta"}</button>
           </form>
           {err && <p role="alert">{err}</p>}
           <p className="text-sm text-white/70">Esqueceu a senha? A recuperação por e-mail ainda está sendo configurada. Enquanto isso, seu progresso não se perde: ele continua neste aparelho.</p>
         </>
-      )}
       <Link className="inline-flex min-h-11 items-center underline" href="/">Continuar sem conta</Link>
     </main>
   );

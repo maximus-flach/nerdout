@@ -76,7 +76,7 @@ export function Onboarding() {
       <div className="mb-6 flex items-center justify-between">
         <span className="flex items-center gap-2">
           <img src={`${base}/logo-mark.png`} alt="" className="h-7 w-auto" />
-          <span className="display text-[22px]">Nerd<span className="text-roxo">Out</span></span>
+          <span className="display text-[22px]">Nerd<span className="text-roxo-claro">Out</span></span>
         </span>
         {step > 0 && <span className="label text-white/60">Passo {step}/3</span>}
       </div>
@@ -85,7 +85,7 @@ export function Onboarding() {
         <div className="rise flex flex-1 flex-col">
           <h1 className="display text-[76px] leading-[0.86] md:text-[120px]">
             <span className="strike">Stop</span><br /><span className="strike">scrolling.</span><br />
-            <span className="text-roxo">Start</span><br />exploring.
+            <span className="text-roxo-claro">Start</span><br />exploring.
           </h1>
           <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-white/80 md:text-[19px]">
             Diga do que você curte, de <b className="text-white">qualquer assunto</b>. O NerdOut monta um <b className="text-white">Kit de Início</b> com
@@ -108,7 +108,7 @@ export function Onboarding() {
           <div className="mt-4 flex gap-2">
             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addOpenTopic()}
               placeholder="Digite um assunto" aria-label="Digite um assunto"
-              className="min-h-12 min-w-0 flex-1 border-2 border-white bg-black px-4 text-white outline-none placeholder:text-white/40 focus:border-roxo" />
+              className="min-h-12 min-w-0 flex-1 border-2 border-white bg-black px-4 text-white outline-none placeholder:text-white/60 focus:border-roxo" />
           </div>
           {q.trim() && (
             <div className="mt-2 border-2 border-white/30 p-3">

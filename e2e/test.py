@@ -16,7 +16,7 @@ def palette_bad(colors):
         m = re.match(r"rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)", c)
         if not m or float(m.group(4) or 1) == 0: continue
         r, g, b = (float(x) for x in m.groups()[:3])
-        if not ((abs(r-g) < 14 and abs(g-b) < 14) or (abs(r-138) < 6 and g < 8 and abs(b-252) < 6) or (b > r > g and g < 30)): bad.append(c)
+        if not ((abs(r-g) < 14 and abs(g-b) < 14) or (abs(r-138) < 6 and g < 8 and abs(b-252) < 6) or (abs(r-182) < 6 and abs(g-109) < 6 and abs(b-255) < 6) or (b > r > g and g < 30)): bad.append(c)
     return bad
 def labels(pg): return pg.locator("main section[aria-label]").evaluate_all("els => els.map(e => e.getAttribute('aria-label'))")
 

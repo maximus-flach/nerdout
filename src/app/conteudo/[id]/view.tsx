@@ -36,7 +36,7 @@ export function ItemView({ id }: { id: string }) {
             className={`${wide ? "aspect-video w-full max-w-3xl" : tall ? "aspect-[2/3] w-full" : "aspect-square w-full"} shadow-[6px_6px_0_#8a02fc]`} />
         )}
         <div className={`min-w-0 ${it.kind === "activity" ? "col-span-full" : ""}`}>
-          <p className="label text-roxo">{it.format ?? KIND_LABEL[it.kind]}{it.year ? ` · ${it.year}` : ""}</p>
+          <p className="label text-roxo-claro">{it.format ?? KIND_LABEL[it.kind]}{it.year ? ` · ${it.year}` : ""}</p>
           <h1 className="display mt-2 break-words text-[34px] leading-[0.92] md:text-[56px] lg:text-[68px]">{it.title}</h1>
           {it.originalTitle && it.originalTitle !== it.title && <p className="mt-1 text-sm text-white/60">{it.originalTitle}</p>}
           {it.creator && it.kind !== "activity" && <p className="mt-1 text-sm text-white/75">{it.creator}</p>}
@@ -52,7 +52,7 @@ export function ItemView({ id }: { id: string }) {
             {it.genres?.map((g) => <span key={g} className="border border-white/30 px-1.5 py-0.5 text-white/70">{g}</span>)}
           </div>
 
-          {reason && <p className="mt-5 border-2 border-roxo px-4 py-3 text-sm"><span className="label mr-2 text-roxo">Por quê</span>{reason}</p>}
+          {reason && <p className="mt-5 border-2 border-roxo px-4 py-3 text-sm"><span className="label mr-2 text-roxo-claro">Por quê</span>{reason}</p>}
 
           {/* progresso: o mais visível da página */}
           <section className="mt-5" aria-label="Seu progresso">
@@ -112,7 +112,7 @@ export function ItemView({ id }: { id: string }) {
         )}
       </div>
       {it.imageLabel && <p className="mt-8 text-sm text-white/70">{it.imageCredit ? <a href={it.imageCredit} target="_blank" rel="noopener noreferrer" className="underline">{it.imageLabel} ↗</a> : `${it.imageLabel} · não é a capa oficial`}</p>}
-      <p className="label mt-8 text-[10px] text-white/40">Fonte: {it.source}{it.ageSource ? ` · Idade: ${it.ageSource}` : ""}. O NerdOut não hospeda este conteúdo.</p>
+      <p className="label mt-8 text-[10px] text-white/60">Fonte: {it.source}{it.ageSource ? ` · Idade: ${it.ageSource}` : ""}. O NerdOut não hospeda este conteúdo.</p>
     </main>
   );
 }
