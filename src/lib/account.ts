@@ -6,7 +6,8 @@
  */
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud, resetAll, EMPTY, normalizeState } from "./store";
+import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud, resetAll, EMPTY, normalizeState, onDoneChange } from "./store";
+
 
 // jsonb rearranges object keys. Equality must compare values, not insertion order.
 const stable = (value: unknown): string => JSON.stringify(value, (_key, v) => v && typeof v === "object" && !Array.isArray(v)
@@ -34,6 +35,12 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 let stopLocal: (() => void) | null = null;
 let started = false;
 let leaving = false; // reset em curso: nenhuma resposta atrasada pode religar a conta
+
+// XP só por ação explícita do usuário; falhas não bloqueiam o progresso local.
+onDoneChange((id, done) => {
+  if (!account.session) return;
+  void supabase().rpc("nerdout_social", { op: done ? "complete" : "undo_complete", args: { item_id: id } }).then(() => {}, () => {});
+});
 
 function start() {
   if (started || typeof window === "undefined") return;

@@ -51,6 +51,7 @@ export default function Perfil() {
       <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Per<span className="text-roxo-claro">fil</span></h1>
       <div className="space-y-4">
         <AccountBar />
+        <Link href="/comunidade/" className="brut-roxo inline-flex min-h-12 items-center px-5">Meu perfil social, pessoas e ranking →</Link>
         <Link href="/mapa/" className="flex min-h-14 items-center justify-between gap-4 bg-card2 px-4 font-semibold hover:bg-roxo md:px-6"><span>Mapa de interesses: veja como seus assuntos se conectam</span><span aria-hidden>→</span></Link>
       </div>
       <TorchPanel s={s} full />

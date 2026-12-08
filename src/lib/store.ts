@@ -112,6 +112,7 @@ export function setItemStatus(id: string, status: Status | undefined, snapshot?:
     items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: at, doneAt: status === "done" ? at : undefined } },
   }));
   if (status) toast({ id, status, at, previous: before, removed }); else clearToast();
+  if (status === "done") doneHook?.(id, true); else if (before?.status === "done") doneHook?.(id, false);
 }
 
 // ---------- aviso rápido com "desfazer" ----------
@@ -141,6 +142,7 @@ export function undoLast() {
     const items = { ...s.items };
     if (t.previous || current.rating) items[t.id] = { ...(t.previous ?? { updatedAt: now() }), rating: current.rating }; else delete items[t.id];
     const log = s.log.filter((e) => !mine(e));
+    if (t.status === "done") doneHook?.(t.id, false);
     return { ...s, items, log: t.removed ? [...log, t.removed].sort((a, b) => b.at - a.at) : log };
   });
   clearToast();
@@ -218,6 +220,9 @@ export function restoreBackup(text: string): void {
 }
 
 /** Ouvinte de mudanças locais (usado pela sincronização da conta). */
+type DoneHook = (id: string, done: boolean) => void;
+let doneHook: DoneHook | null = null;
+export function onDoneChange(fn: DoneHook | null) { doneHook = fn; }
 export function onLocalChange(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; }
 export function currentState(): State { return load(); }
 /** Substitui o estado do aparelho pela cópia da própria conta (já autenticada). */
