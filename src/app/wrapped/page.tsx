@@ -1,44 +1,14 @@
 "use client";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { Suspense, useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { getItem, getInterest } from "@/lib/catalog";
-import { useAppState, type State } from "@/lib/store";
+import { useAppState } from "@/lib/store";
+import { useSearchParams } from "next/navigation";
+import { wrappedOf, COLORS, type Period, type W } from "@/lib/wrapped";
 import { useAccount, supabase } from "@/lib/account";
-import { localDay } from "@/lib/rank";
 import { CountUp } from "@/components/SocialFx";
 import { Loading } from "@/components/Loading";
 
-type Period = "mes" | "mes-passado" | "ano";
-const COLORS = ["#8a02fc", "#ffb21d", "#3ccf7a", "#2aabee"];
-const minutesOf = (d?: string) => (d && /^(\d+) min/.test(d) ? parseInt(d) : d && /^(\d+) h/.test(d) ? 60 * parseInt(d) : 0);
 
-function range(p: Period, now = new Date()) {
-  if (p === "ano") return { from: new Date(now.getFullYear(), 0, 1), to: new Date(now.getFullYear() + 1, 0, 1), label: `Seu ${now.getFullYear()}` };
-  const m = p === "mes" ? now.getMonth() : now.getMonth() - 1;
-  const from = new Date(now.getFullYear(), m, 1), to = new Date(now.getFullYear(), m + 1, 1);
-  return { from, to, label: from.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) };
-}
-
-/** Números reais do período, a partir do diário de concluídos. Nada inventado. */
-function wrappedOf(s: State, p: Period) {
-  const { from, to, label } = range(p);
-  const inside = s.log.filter((e) => e.status === "done" && e.at >= from.getTime() && e.at < to.getTime());
-  const ids = Array.from(new Set(inside.map((e) => e.id))).filter((id) => s.items[id]?.status === "done");
-  const items = ids.map((id) => getItem(id) ?? s.ext[id]).filter(Boolean) as NonNullable<ReturnType<typeof getItem>>[];
-  const minutes = items.reduce((t, it) => t + (it.kind === "activity" ? minutesOf(it.duration) : it.minutes ?? 0), 0);
-  const universes = new Set(items.flatMap((it) => it.interests));
-  const byCat = new Map<string, number>();
-  items.forEach((it) => { const c = getInterest(it.interests[0])?.category; if (c) byCat.set(c, (byCat.get(c) ?? 0) + 1); });
-  const top = [...byCat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
-  const sum = [...byCat.values()].reduce((t, n) => t + n, 0) || 1;
-  return {
-    label, done: items.length, activities: items.filter((i) => i.kind === "activity").length,
-    hours: Math.round(minutes / 6) / 10, universes: universes.size,
-    days: new Set(inside.map((e) => localDay(e.at))).size,
-    top: top.map(([name, n]) => ({ name, pct: Math.round((n / sum) * 100) })),
-  };
-}
-type W = ReturnType<typeof wrappedOf>;
 
 async function drawCard(w: W, friends: number | null): Promise<Blob> {
   await document.fonts?.ready;
@@ -71,10 +41,11 @@ async function drawCard(w: W, friends: number | null): Promise<Blob> {
   return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("Falha ao gerar a imagem."))), "image/png"));
 }
 
-export default function Wrapped() {
+function WrappedView() {
+  const params = useSearchParams();
   const s = useAppState();
   const acc = useAccount();
-  const [p, setP] = useState<Period>("mes");
+  const [p, setP] = useState<Period>((["mes", "mes-passado", "ano"].includes(params.get("p") ?? "") ? params.get("p") : "mes") as Period);
   const [friends, setFriends] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -142,3 +113,5 @@ export default function Wrapped() {
     </main>
   );
 }
+
+export default function Wrapped() { return <Suspense fallback={<Loading />}><WrappedView /></Suspense>; }

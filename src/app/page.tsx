@@ -8,7 +8,7 @@ import { ActivityCard, ItemRow } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
 import { InterestTile, TopicTile } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
-import { Logo, Tape, SectionTitle } from "@/components/Brand";
+import { Logo, SectionTitle } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
 import { AccountBar } from "@/components/AccountBar";
 import { TorchPanel } from "@/components/Torch";
@@ -35,7 +35,6 @@ export default function Home() {
   const acts = recommend(s, { kinds: ["activity"], limit: 4 });
   const mine = Object.keys(s.interests).map(getInterest).filter(Boolean);
   const topics = Object.values(s.topics).sort((a, b) => b.at - a.at);
-  const tapeWords = [...mine.map((i) => i!.name), ...topics.map((t) => t.title)];
   // fileiras por tipo, na ordem dos formatos preferidos
   const pref = (k: string) => (s.formats.some((f) => f === k || (f === "watch" && (k === "film" || k === "series"))) ? 0 : 1);
   const rows = ROWS.map((r) => ({ ...r, recos: recommend(s, { kinds: r.kinds, limit: r.key === "video" ? 6 : 12 }) }))
@@ -68,8 +67,6 @@ export default function Home() {
       </section>
 
       <TorchPanel s={s} />
-
-      <Tape words={tapeWords.length ? tapeWords : ["Sem feed infinito", "Sem autoplay", "Conta opcional", "Só conteúdo real"]} />
 
       {s.ageBand === '18+' && <Link href="/piloto/" className="inline-flex min-h-11 items-center underline">Participar do piloto de 7 dias →</Link>}
       {inProgress.length > 0 && (

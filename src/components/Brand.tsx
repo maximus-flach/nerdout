@@ -1,6 +1,5 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
 import Link from "next/link";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -23,10 +22,8 @@ export function Logo({ size = 30 }: { size?: number }) {
   );
 }
 
-/** fita inclinada com letreiro rolando, de ponta a ponta da tela (assinatura visual) */
+/** fita inclinada com letreiro rolando, de ponta a ponta da tela (assinatura visual, só na entrada) */
 export function Tape({ words, className = "" }: { words: string[]; className?: string }) {
-  const [paused, setPaused] = useState(false);
-  const [playReduced, setPlayReduced] = useState(false);
   if (!words.length) return null;
   const labels = Array.from({ length: Math.max(1, Math.ceil(12 / words.length)) }, () => words).flat();
   const row = (
@@ -41,15 +38,7 @@ export function Tape({ words, className = "" }: { words: string[]; className?: s
   );
   return (
     <div className={`tape-wrap ${className}`}>
-      <div className="tape" aria-hidden><div className="tape-track" data-paused={paused} data-play-reduced={playReduced}>{row}{row}</div></div>
-      <div className="tape-control mx-auto flex max-w-6xl justify-end px-4 pt-2">
-        <button type="button" className="label min-h-11 px-2 text-white/70 hover:text-white" onClick={() => setPaused(!paused)}>
-          {paused ? "Retomar faixa" : "Pausar faixa"}
-        </button>
-      </div>
-      <div className="tape-reduced-control mx-auto flex max-w-6xl justify-end px-4 pt-2">
-        <button type="button" className="label min-h-11 px-2 text-white/70" onClick={() => { setPlayReduced(!playReduced); setPaused(false); }}>{playReduced ? 'Pausar faixa' : 'Animar faixa'}</button>
-      </div>
+      <div className="tape" aria-hidden><div className="tape-track">{row}{row}</div></div>
     </div>
   );
 }

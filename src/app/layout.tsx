@@ -5,6 +5,7 @@ import { Nav } from "@/components/Nav";
 import { SwRegister } from "@/components/SwRegister";
 import { AccountSync } from "@/components/AccountSync";
 import { Toast } from "@/components/Toast";
+import { WrappedPopup } from "@/components/WrappedPopup";
 import { LegalFooter, StorageNotice } from "@/components/Legal";
 
 const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display-face", display: "swap" });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="grain min-h-full overflow-x-hidden font-sans">
         <a href="#conteudo" className="skip label">Pular para o conteúdo</a>
         <Nav />
+        <WrappedPopup />
         <div id="conteudo" className="mx-auto w-full max-w-xl px-4 pb-32 pt-4 md:max-w-3xl md:px-8 md:pb-20 md:pt-10 lg:max-w-6xl">
           <StorageNotice />
           {children}

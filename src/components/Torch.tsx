@@ -6,7 +6,7 @@ import { TorchAnim, rankIndex, type TorchMode } from "./TorchFx";
 
 /** tocha vetorial; `burst` toca a animação de acender uma única vez */
 export function Torch({ lit, burst = false, className = "h-24 w-16", rank = 0 }: { lit: boolean; burst?: boolean; className?: string; rank?: number }) {
-  return <TorchAnim mode={lit ? (burst ? "ignite" : "idle") : "sleep"} rank={rank} className={className} />;
+  return <TorchAnim mode={lit ? (burst ? "ignite" : "idle") : "low"} rank={rank} className={className} />;
 }
 
 const MEMO = "nerdout:torch";
@@ -14,7 +14,7 @@ const MILESTONES = [7, 30, 100, 365];
 /** Escolhe a animação da tocha pelo estado real; momentos especiais tocam uma vez por dia. */
 export function useTorchMode(d: ReturnType<typeof discipline>): TorchMode {
   const rank = rankIndex(d.rank.name);
-  const calm: TorchMode = d.lit ? "idle" : d.streak > 0 ? "low" : "sleep";
+  const calm: TorchMode = d.lit ? "idle" : "low";
   const [mode, setMode] = useState<TorchMode>(calm);
   useEffect(() => {
     const today = new Date().toDateString();
@@ -30,7 +30,7 @@ export function useTorchMode(d: ReturnType<typeof discipline>): TorchMode {
     const next = special && !shown.includes(special) ? special : null;
     try { localStorage.setItem(MEMO, JSON.stringify({ day: today, rank, streak: d.streak, lit: d.lit, shown: next ? [...shown, next] : shown })); } catch {}
     const t = setTimeout(() => setMode(next ?? calm), 0);
-    const back = next && next !== "out" ? setTimeout(() => setMode(calm), 3200) : null;
+    const back = next ? setTimeout(() => setMode(calm), 3200) : null;
     return () => { clearTimeout(t); if (back) clearTimeout(back); };
   }, [d.lit, d.streak, d.days, rank, calm]);
   return mode;

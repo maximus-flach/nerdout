@@ -1,115 +1,175 @@
 "use client";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import { supabase, useAccount } from "@/lib/account";
 import { useAppState } from "@/lib/store";
-import { buildRoom, ROOM_OBJECTS, DUO_OBJECT, type Unlocked } from "@/lib/universe";
+import { buildRoom, ROOM_OBJECTS, DUO_OBJECT } from "@/lib/universe";
+import { CATS, DEF, DEFS, DEFAULT_LAYOUT, FLOORS, WALLS, ROOM, clampFloor, sanitize, type Cat, type Layout, type Placed } from "@/lib/room3d";
 
-const INK = "#1d1830", CREAM = "#f6f0e4", PURPLE = "#8a02fc";
-const s = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+const Room3D = dynamic(() => import("./Room3D").then((m) => m.Room3D), { ssr: false, loading: () => <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Montando o quarto…</span></div> });
+const LOCAL = "nerdout:room";
+const btn = "inline-flex min-h-11 items-center justify-center border-2 border-white/50 px-3 text-sm font-semibold disabled:opacity-40";
+let seq = 0;
+const uid = () => `o${Date.now().toString(36)}${(seq++).toString(36)}`;
 
-/** casas do tabuleiro em perspectiva (interpolação entre os 4 cantos) */
-const BOARD = (() => {
-  const P = (u: number, v: number) => { const xl = -38 + 12 * v, xr = 38 - 12 * v; return [xl + (xr - xl) * u, -18 * v] as const; };
-  const out: ReactNode[] = [];
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2) {
-    const q = [P(c / 4, r / 4), P((c + 1) / 4, r / 4), P((c + 1) / 4, (r + 1) / 4), P(c / 4, (r + 1) / 4)];
-    out.push(<path key={`${r}${c}`} d={`M${q.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}z`} fill={INK} />);
-  }
-  return out;
-})();
-/** desenhos dos objetos (estilo NerdOut: contorno grosso, cores chapadas); origem = base do objeto */
-const ART: Record<string, ReactNode> = {
-  livro: <g><rect x="-22" y="-34" width="11" height="34" fill={PURPLE} {...s} /><rect x="-11" y="-30" width="9" height="30" fill="#ffb21d" {...s} /><rect x="-2" y="-36" width="12" height="36" fill="#3ccf7a" {...s} /><rect x="10" y="-28" width="12" height="28" fill={CREAM} {...s} transform="rotate(12 16 0)" /></g>,
-  violao: <g transform="rotate(-14)"><rect x="-4" y="-78" width="8" height="40" fill="#8a5a2b" {...s} /><rect x="-7" y="-88" width="14" height="12" fill={INK} /><ellipse cx="0" cy="-30" rx="15" ry="13" fill="#ffb21d" {...s} /><ellipse cx="0" cy="-10" rx="19" ry="15" fill="#ffb21d" {...s} /><circle cx="0" cy="-22" r="5" fill={INK} /></g>,
-  telescopio: <g transform="scale(1.35)"><path d="M-14 0l14-28 14 28M0-28v28" fill="none" stroke="#e0a458" strokeWidth="3" strokeLinecap="round" /><g transform="rotate(-32 0 -32)"><rect x="-26" y="-40" width="50" height="14" rx="3" fill={CREAM} {...s} /><rect x="-30" y="-38" width="6" height="10" fill={PURPLE} {...s} /><rect x="22" y="-42" width="9" height="18" rx="2" fill={PURPLE} {...s} /></g></g>,
-  computador: <g><rect x="-30" y="-42" width="60" height="38" rx="3" fill={INK} {...s} /><rect x="-25" y="-37" width="50" height="28" fill="#2aabee" /><path d="M-18-30h14M-18-24h22M-18-18h10" stroke={CREAM} strokeWidth="2.5" className="room-code" /><path d="M-8-4h16l4 4h-24z" fill={CREAM} {...s} /></g>,
-  artefato: <g><path d="M-12 0c-4-10 0-18 4-22h16c4 4 8 12 4 22z" fill="#e0a458" {...s} /><path d="M-8-22c0-6 16-6 16 0" fill="#e0a458" {...s} /><path d="M-9-10h18" stroke={INK} strokeWidth="2" /><path d="M-6-14l3 3 3-3 3 3 3-3" fill="none" stroke={INK} strokeWidth="1.6" /></g>,
-  tsuru: <g className="room-bob"><path d="M-22-8l18-6 6-14 4 14 18 4-20 6-6 4z" fill={CREAM} {...s} /><path d="M-4-14l6 10" stroke={INK} strokeWidth="1.6" /></g>,
-  tabuleiro: <g><path d="M-38 0l12-18h52L38 0z" fill={CREAM} {...s} />{BOARD}<path d="M-38 0l12-18h52L38 0z" fill="none" {...s} /><path d="M10-14v-10m-4 0h8" stroke={INK} strokeWidth="3" /><circle cx="10" cy="-27" r="4" fill={PURPLE} {...s} /></g>,
-  camera: <g><rect x="-18" y="-24" width="36" height="24" rx="3" fill={INK} {...s} /><rect x="-8" y="-29" width="12" height="6" fill={INK} /><circle cx="2" cy="-12" r="8" fill={CREAM} {...s} /><circle cx="2" cy="-12" r="3.5" fill={PURPLE} /><circle cx="-12" cy="-19" r="2" fill="#ffb21d" className="room-flash" /></g>,
-  planta: <g><path d="M-12 0l-3-20h30l-3 20z" fill="#e0a458" {...s} /><g className="room-sway"><path d="M0-20c-2-14-16-18-20-30 12 0 20 10 20 30zM0-20c2-16 14-22 20-34-14 2-20 14-20 34zM0-20v-34" fill="#3ccf7a" {...s} /></g></g>,
-  trofeu: <g><path d="M-14-36h28c0 16-6 22-14 22s-14-6-14-22z" fill="#ffcb3d" {...s} /><path d="M-14-30c-10 0-10 10 0 10M14-30c10 0 10 10 0 10" fill="none" {...s} /><path d="M-3-14h6v8h6v6h-18v-6h6z" fill="#ffcb3d" {...s} /><path d="M0-31l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill={PURPLE} /></g>,
-  medalha: <g className="room-swing"><path d="M-8-44l8 16 8-16" fill="none" stroke={PURPLE} strokeWidth="5" /><circle cx="0" cy="-18" r="11" fill="#ffcb3d" {...s} /><path d="M-4-18h8M0-22v8" stroke={INK} strokeWidth="2.5" /></g>,
-};
-/** onde cada objeto fica no quarto (viewBox 400×250) */
-const SLOT: Record<string, [number, number, number?]> = {
-  livro: [52, 92], trofeu: [104, 92], tsuru: [146, 90], artefato: [188, 92],
-  computador: [218, 158], camera: [286, 158], violao: [52, 214], telescopio: [336, 214],
-  planta: [372, 236], tabuleiro: [140, 236], medalha: [112, 50],
-};
-
-function RoomScene({ unlocked, onPick, picked }: { unlocked: Unlocked[]; onPick: (k: string) => void; picked?: string }) {
-  const got = new Set(unlocked.map((u) => u.key));
-  const all = [...ROOM_OBJECTS.map((o) => ({ key: o.key, name: o.name, goal: o.goal })), DUO_OBJECT];
-  return (
-    <svg viewBox="0 0 400 250" className="room block w-full" role="group" aria-label="Quarto">
-      <rect width="400" height="250" fill="#2a2638" />
-      <rect width="400" height="172" fill="#322c47" />
-      <path d="M0 172h400v78H0z" fill="#4a3a2e" /><path d="M0 172h400" stroke={INK} strokeWidth="3" />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M${i * 64} 172l${-30 + i * 10} 78`} stroke="#3b2e24" strokeWidth="2" />)}
-      <ellipse cx="150" cy="232" rx="78" ry="14" fill={PURPLE} opacity=".35" />
-      <g><rect x="252" y="26" width="96" height="74" fill="#14112a" stroke={CREAM} strokeWidth="4" /><path d="M300 26v74M252 63h96" stroke={CREAM} strokeWidth="3" />
-        {[[264, 40], [286, 52], [320, 36], [336, 74], [272, 84], [312, 88]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.8" fill="#fff" className="room-star" style={{ "--i": i } as CSSProperties} />)}
-        <circle cx="330" cy="48" r="8" fill="#ffe9a8" /></g>
-      <rect x="30" y="92" width="182" height="8" fill="#8a5a2b" stroke={INK} strokeWidth="2.5" />
-      <path d="M190 158h120v6H190zM198 164v54M302 164v54" fill="#8a5a2b" stroke={INK} strokeWidth="2.5" />
-      {all.map((o, i) => {
-        const [x, y] = SLOT[o.key];
-        const on = got.has(o.key);
-        return (
-          <g key={o.key} transform={`translate(${x} ${y})`}>
-            <g className={`room-obj ${on ? "room-on" : "room-off"} ${picked === o.key ? "room-picked" : ""}`} style={{ "--i": i } as CSSProperties}
-              role="button" tabIndex={0} aria-label={on ? `${o.name}: ver experiências` : `${o.name} bloqueado: ${o.goal}`} aria-pressed={picked === o.key}
-              onClick={() => onPick(o.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(o.key); } }}>
-              <rect x="-34" y="-60" width="68" height="64" fill="transparent" />
-              {on ? ART[o.key] : <g><circle cx="0" cy="-16" r="14" fill="none" stroke={CREAM} strokeOpacity=".5" strokeWidth="2" strokeDasharray="4 4" /><text x="0" y="-11" textAnchor="middle" fontSize="14" fontWeight="700" fill={CREAM} opacity=".6">?</text></g>}
-            </g>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-/** quarto completo com painel de detalhes; `handle` = visitar outra pessoa */
-export function Room({ handle, title, demo = false }: { handle?: string; title?: string; demo?: boolean }) {
+/** quarto 3D: o dono decora; visitantes (com autorização) só olham e tocam nos objetos */
+export function Room({ handle, title }: { handle?: string; title?: string }) {
   const local = useAppState();
   const acc = useAccount();
-  const [remote, setRemote] = useState<{ allowed: boolean; done?: { id: string; at?: number }[]; quests_done?: number } | null>(null);
-  const [picked, setPicked] = useState<string>();
+  const [remote, setRemote] = useState<{ allowed: boolean; done?: { id: string; at?: number }[]; quests_done?: number; layout?: unknown } | null>(null);
+  const [layout, setLayout] = useState<Layout | null>(null);
+  const [sel, setSel] = useState<string | null>(null);
+  const [edit, setEdit] = useState(false);
+  const [cat, setCat] = useState<Cat>("conquistas");
+  const [saved, setSaved] = useState<"" | "salvando" | "salvo" | "local">("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     let alive = true;
-    if (!handle && !acc.session) return;
-    supabase().rpc("nerdout_room", handle ? { handle } : {}).then(({ data }) => { if (alive) setRemote(data ?? { allowed: false }); });
+    if (!handle && !acc.session) { const t = setTimeout(() => { let raw: unknown = null; try { raw = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch {} setLayout(raw ? sanitize(raw) : DEFAULT_LAYOUT); }, 0); return () => clearTimeout(t); }
+    supabase().rpc("nerdout_room", handle ? { handle } : {}).then(({ data }) => {
+      if (!alive) return; setRemote(data ?? { allowed: false });
+      let raw: unknown = data?.layout ?? null;
+      if (!handle && !raw) { try { raw = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch {} }
+      setLayout(raw ? sanitize(raw) : DEFAULT_LAYOUT);
+    });
     return () => { alive = false; };
   }, [handle, acc.session]);
+
+  const done = useMemo(() => handle ? remote?.done ?? [] : Object.entries(local?.items ?? {}).filter(([, v]) => v.status === "done").map(([id, v]) => ({ id, at: v.doneAt })), [handle, remote, local]);
+  const room = useMemo(() => buildRoom(done, remote?.quests_done ?? 0), [done, remote]);
+  const unlocked = useMemo(() => new Set(room.unlocked.map((u) => u.key)), [room]);
+  const shown = useMemo(() => layout ? { ...layout, items: layout.items.filter((p) => !DEF[p.t]?.unlock || unlocked.has(DEF[p.t].unlock!)) } : null, [layout, unlocked]);
+
+  const persist = useCallback((l: Layout) => {
+    try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch {}
+    if (timer.current) clearTimeout(timer.current);
+    if (!acc.session) { setSaved("local"); return; }
+    setSaved("salvando");
+    timer.current = setTimeout(() => { supabase().rpc("nerdout_room_save", { layout: l }).then(({ error }) => setSaved(error ? "local" : "salvo")); }, 700);
+  }, [acc.session]);
+  const update = (fn: (l: Layout) => Layout) => setLayout((cur) => { if (!cur) return cur; const next = fn(cur); persist(next); return next; });
+  const patch = (id: string, p: Partial<Placed>) => update((l) => ({ ...l, items: l.items.map((i) => (i.id === id ? { ...i, ...p } : i)) }));
+
   if (handle && (!remote || !remote.allowed)) return null;
-  if (demo) return <section aria-label="Quarto completo (demonstração)" className="space-y-3"><div className="room-frame overflow-hidden border-2 border-white shadow-[6px_6px_0_#8a02fc]"><RoomScene unlocked={[...ROOM_OBJECTS, DUO_OBJECT].map((o) => ({ key: o.key, name: o.name, goal: o.goal, items: [] }))} onPick={() => {}} /></div></section>;
-  const done = handle ? remote!.done ?? [] : Object.entries(local?.items ?? {}).filter(([, v]) => v.status === "done").map(([id, v]) => ({ id, at: v.doneAt }));
-  const room = buildRoom(done, (handle ? remote?.quests_done : remote?.quests_done) ?? 0);
-  const total = ROOM_OBJECTS.length + 1;
-  const sel = room.unlocked.find((u) => u.key === picked);
-  const lockedSel = !sel && picked ? [...ROOM_OBJECTS, DUO_OBJECT].find((o) => o.key === picked) : undefined;
+  if (!shown) return <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Carregando quarto…</span></div>;
+  const owner = !handle;
+  const sp = shown.items.find((i) => i.id === sel);
+  const sd = sp ? DEF[sp.t] : null;
+  const reason = sd?.unlock ? room.unlocked.find((u) => u.key === sd.unlock) : null;
+  const placedTypes = new Set(shown.items.map((i) => i.t));
+
+  const add = (t: string) => {
+    const d = DEF[t]; const id = uid();
+    let item: Placed;
+    if (d.wall) item = { id, t, x: 0, z: 0, r: 0, c: 0, w: "b", y: t === "janela" ? 1.6 : 1.9 };
+    else { const [x, z] = clampFloor(d, ((shown.items.length * 0.37) % 2) - 1, ((shown.items.length * 0.61) % 2) - .5, 0); item = { id, t, x, z, r: 0, c: 0 }; }
+    update((l) => ({ ...l, items: [...l.items, item] })); setSel(id);
+  };
+  const catalog = DEFS.filter((d) => d.cat === cat);
+  const lockedMeta = (k: string) => [...ROOM_OBJECTS, DUO_OBJECT].find((o) => o.key === k);
+  const nudge = (dx: number, dz: number) => {
+    if (!sp || !sd) return;
+    if (sd.wall) patch(sp.id, { x: Math.max(-ROOM / 2 + .6, Math.min(ROOM / 2 - .6, sp.x + dx)) });
+    else { const [x, z] = clampFloor(sd, sp.x + dx, sp.z + dz, sp.r); patch(sp.id, { x, z }); }
+  };
+  const swatch = (on: boolean) => ({ borderColor: on ? "#fff" : "transparent", boxShadow: on ? "0 0 0 3px #8a02fc" : undefined });
+
   return (
     <section aria-label={title ?? "Meu Universo"} className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 className="display text-[32px] leading-none md:text-[40px]">{title ?? "Meu Universo"}</h2>
-        <p className="label text-[11px] text-white/70">{room.unlocked.length}/{total} objetos</p>
+        <div>
+          <h2 className="display text-[32px] leading-none md:text-[40px]">{title ?? "Meu Universo"}</h2>
+          <p className="label mt-1 text-[11px] text-white/70">{room.unlocked.length}/{ROOM_OBJECTS.length + 1} conquistas · {shown.items.length} objetos no quarto</p>
+        </div>
+        {owner && <button type="button" onClick={() => { setEdit((v) => !v); setSel(null); }} className={edit ? "brut min-h-11 bg-white px-4 font-semibold text-black" : "brut-roxo min-h-11 px-4 font-semibold"}>{edit ? "✓ Terminar" : "✎ Decorar quarto"}</button>}
       </div>
-      <div className="room-frame overflow-hidden border-2 border-white shadow-[6px_6px_0_#8a02fc]">
-        <RoomScene unlocked={room.unlocked} picked={picked} onPick={(k) => setPicked(picked === k ? undefined : k)} />
-      </div>
-      <div className="min-h-[72px]" aria-live="polite">
-        {sel ? (
-          <div className="sx-swap border-2 border-white/40 bg-card p-4">
-            <p className="display text-[24px] leading-none">{sel.name}</p>
-            <p className="mt-1 text-sm text-white/70">{sel.goal}</p>
-            <ul className="mt-2 space-y-1 text-sm">{sel.items.slice(0, 5).map((x, i) => <li key={x.id || i}>✓ {x.title}{x.at ? <span className="text-white/55"> · {new Date(x.at).toLocaleDateString("pt-BR")}</span> : null}</li>)}</ul>
-            {sel.items.length > 5 && <p className="mt-1 text-xs text-white/60">+{sel.items.length - 5} experiências</p>}
+
+      <div className={edit ? "grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]" : ""}>
+        <div className="min-w-0 space-y-3">
+          <div className="room-frame relative overflow-hidden border-2 border-white bg-[radial-gradient(circle_at_50%_30%,#3a3350,#1d1a28)] shadow-[6px_6px_0_#8a02fc]">
+            <Room3D layout={shown} editable={edit} selected={sel} onSelect={setSel} onMove={patch} />
+            <p className="label pointer-events-none absolute bottom-2 left-3 text-[10px] text-white/70">{edit ? (sel ? "Arraste o objeto selecionado para mover" : "Toque num objeto para editar") : "Arraste para girar · toque nos objetos"}</p>
+            {edit && saved && <p className="label absolute right-3 top-2 text-[10px] text-white/80">{saved === "salvando" ? "Salvando…" : saved === "salvo" ? "✓ Salvo na conta" : "✓ Salvo neste aparelho"}</p>}
           </div>
-        ) : lockedSel ? (
-          <p className="sx-swap border-2 border-dashed border-white/40 p-4 text-sm"><b>{lockedSel.name}</b> ainda bloqueado. Para desbloquear: {lockedSel.goal.toLowerCase()}.</p>
-        ) : <p className="text-sm text-white/65">{handle ? "Toque nos objetos para ver o que essa pessoa já fez." : "Cada objeto aparece quando você conclui algo da área. Toque para ver as experiências."}</p>}
+
+          <div aria-live="polite">
+            {!edit && shown.items.some((i) => DEF[i.t].unlock) && (
+              <div className="no-scrollbar mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Conquistas no quarto">
+                {shown.items.filter((i) => DEF[i.t].unlock).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 shrink-0 border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>★ {DEF[i.t].name}</button>)}
+              </div>
+            )}
+            {sp && sd && !edit && (
+              <div className="sx-swap border-2 border-white/40 bg-card p-4">
+                <p className="label text-[10px] text-roxo-claro">{sd.unlock ? "Conquista" : "Escolhido para decorar"}</p>
+                <p className="display text-[26px] leading-none">{sd.name}</p>
+                {reason ? <>
+                  <p className="mt-1 text-sm text-white/75">Está aqui porque: {reason.goal.toLowerCase()}.</p>
+                  <ul className="mt-2 space-y-1 text-sm">{reason.items.slice(0, 6).map((x, i) => <li key={x.id || i}>✓ {x.title}{x.at ? <span className="text-white/55"> · {new Date(x.at).toLocaleDateString("pt-BR")}</span> : null}</li>)}</ul>
+                  {reason.items.length > 6 && <p className="mt-1 text-xs text-white/60">+{reason.items.length - 6} experiências</p>}
+                </> : <p className="mt-1 text-sm text-white/70">{owner ? "Você colocou este objeto para deixar o quarto com a sua cara." : "Decoração escolhida pela pessoa."}</p>}
+              </div>
+            )}
+            {!sp && !edit && <p className="text-sm text-white/65">{owner ? "Objetos de conquista aparecem no catálogo quando você conclui algo da área. Você escolhe o que entra no quarto." : "Toque nos objetos para ver o que essa pessoa já fez."}</p>}
+          </div>
+        </div>
+
+        {edit && (
+          <aside className="min-w-0 space-y-4" aria-label="Decorar">
+            {sp && sd ? (
+              <section className="sx-swap space-y-3 border-2 border-white bg-card p-4" aria-label="Objeto selecionado">
+                <div className="flex items-center justify-between"><p className="display text-[24px] leading-none">{sd.name}</p><button type="button" className="min-h-11 px-2 underline" onClick={() => setSel(null)}>fechar</button></div>
+                {sd.colors.length > 1 && <div className="flex flex-wrap gap-2" role="group" aria-label="Cor">{sd.colors.map((c, i) => <button key={c} type="button" aria-label={`Cor ${i + 1}`} aria-pressed={(sp.c ?? 0) === i} onClick={() => patch(sp.id, { c: i })} className="h-11 w-11 border-2" style={{ background: c, ...swatch((sp.c ?? 0) === i) }} />)}</div>}
+                <div className="grid grid-cols-2 gap-2">
+                  {!sd.wall && <button type="button" className={btn} onClick={() => { const r = (sp.r + 1) % 4; const [x, z] = clampFloor(sd, sp.x, sp.z, r); patch(sp.id, { r, x, z }); }}>↻ Girar</button>}
+                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { w: sp.w === "l" ? "b" : "l" })}>⇄ Outra parede</button>}
+                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(2.7, (sp.y ?? 1.8) + .1) })}>▲ Subir</button>}
+                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(.9, (sp.y ?? 1.8) - .1) })}>▼ Descer</button>}
+                  {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(1.2, (sp.y ?? 0) + .05) })}>▲ Elevar</button>}
+                  {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(0, (sp.y ?? 0) - .05) })}>▼ Baixar</button>}
+                  {!sd.unlock && <button type="button" className={btn} onClick={() => { const id = uid(); update((l) => ({ ...l, items: [...l.items, { ...sp, id, x: sp.x + .3, z: sp.z + .3 }] })); setSel(id); }}>⧉ Duplicar</button>}
+                  <button type="button" className={btn + " border-[#ff5d8f] text-[#ff9ab8]"} onClick={() => { update((l) => ({ ...l, items: l.items.filter((i) => i.id !== sp.id) })); setSel(null); }}>✕ Tirar do quarto</button>
+                </div>
+                <div className="grid grid-cols-3 gap-2" role="group" aria-label="Mover">
+                  <span /><button type="button" className={btn} aria-label="Mover para trás" disabled={!!sd.wall} onClick={() => nudge(0, -.2)}>↑</button><span />
+                  <button type="button" className={btn} aria-label="Mover para a esquerda" onClick={() => nudge(-.2, 0)}>←</button>
+                  <button type="button" className={btn} aria-label="Mover para a frente" disabled={!!sd.wall} onClick={() => nudge(0, .2)}>↓</button>
+                  <button type="button" className={btn} aria-label="Mover para a direita" onClick={() => nudge(.2, 0)}>→</button>
+                </div>
+              </section>
+            ) : (
+              <section className="space-y-3 border-2 border-white bg-card p-4" aria-label="Catálogo">
+                <div className="no-scrollbar flex gap-1 overflow-x-auto" role="tablist">{CATS.map(([k, n]) => <button key={k} role="tab" aria-selected={cat === k} type="button" onClick={() => setCat(k)} className={`label min-h-11 shrink-0 border-2 px-2.5 text-[10px] ${cat === k ? "border-white bg-roxo" : "border-white/30"}`}>{n}</button>)}</div>
+                <div className="grid grid-cols-3 gap-2">
+                  {catalog.map((d, i) => {
+                    const locked = !!d.unlock && !unlocked.has(d.unlock);
+                    const isIn = !!d.unlock && placedTypes.has(d.t);
+                    return (
+                      <button key={d.t} type="button" disabled={locked || isIn} onClick={() => add(d.t)} aria-label={locked ? `${d.name} bloqueado` : `Adicionar ${d.name}`}
+                        className="sx-person flex min-h-[86px] flex-col items-center justify-center gap-1 border-2 border-white/25 p-1.5 text-center text-[11px] leading-tight disabled:opacity-45" style={{ "--i": i } as CSSProperties}>
+                        <span className="grid h-9 w-9 place-items-center border-2 border-white/60 text-base" style={{ background: locked ? "transparent" : d.colors[0] }}>{locked ? "🔒" : isIn ? "✓" : ""}</span>
+                        <span>{d.name}</span>
+                        {locked && <span className="text-[9px] text-white/60">{lockedMeta(d.unlock!)?.goal}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+                {cat === "conquistas" && <p className="text-xs text-white/60">Conquistas aparecem quando você conclui algo da área. Colocar no quarto é opcional.</p>}
+              </section>
+            )}
+            <section className="space-y-3 border-2 border-white/40 p-4" aria-label="Ambiente">
+              <p className="display text-[22px] leading-none">Ambiente</p>
+              <div><p className="label mb-1 text-[10px]">Parede</p><div className="flex flex-wrap gap-2">{WALLS.map((c) => <button key={c} type="button" aria-label={`Parede ${c}`} aria-pressed={shown.wall === c} onClick={() => update((l) => ({ ...l, wall: c }))} className="h-10 w-10 border-2" style={{ background: c, ...swatch(shown.wall === c) }} />)}</div>
+                <div className="mt-2 flex gap-1">{(["tijolo", "liso", "listras"] as const).map((t) => <button key={t} type="button" aria-pressed={shown.wallTex === t} onClick={() => update((l) => ({ ...l, wallTex: t }))} className={`label min-h-10 flex-1 border-2 text-[10px] ${shown.wallTex === t ? "border-white bg-roxo" : "border-white/30"}`}>{t}</button>)}</div></div>
+              <div><p className="label mb-1 text-[10px]">Piso</p><div className="flex flex-wrap gap-2">{FLOORS.map((c) => <button key={c} type="button" aria-label={`Piso ${c}`} aria-pressed={shown.floor === c} onClick={() => update((l) => ({ ...l, floor: c }))} className="h-10 w-10 border-2" style={{ background: c, ...swatch(shown.floor === c) }} />)}</div>
+                <div className="mt-2 flex gap-1">{(["madeira", "liso", "xadrez"] as const).map((t) => <button key={t} type="button" aria-pressed={shown.floorTex === t} onClick={() => update((l) => ({ ...l, floorTex: t }))} className={`label min-h-10 flex-1 border-2 text-[10px] ${shown.floorTex === t ? "border-white bg-roxo" : "border-white/30"}`}>{t}</button>)}</div></div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={btn} onClick={() => { if (confirm("Tirar todos os objetos do quarto?")) { update((l) => ({ ...l, items: [] })); setSel(null); } }}>Esvaziar</button>
+                <button type="button" className={btn} onClick={() => { if (confirm("Voltar ao quarto inicial?")) { update(() => DEFAULT_LAYOUT); setSel(null); } }}>Quarto inicial</button>
+              </div>
+            </section>
+          </aside>
+        )}
       </div>
     </section>
   );
