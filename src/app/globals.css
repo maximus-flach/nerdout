@@ -188,7 +188,40 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .sx-orbit span:nth-child(2)::after { background: #ffb21d; }
 @keyframes sx-spin { to { transform: rotate(360deg); } }
 
+/* avatares animados (SVG próprios) */
+.av * { transform-box: fill-box; }
+.av-spin-slow { transform-origin: 50px 50px; transform-box: view-box; animation: sx-spin 9s linear infinite; }
+.av-ring { animation: av-ring 3s ease-in-out infinite; transform-origin: center; }
+@keyframes av-ring { 50% { transform: rotate(-8deg); } }
+.av-bob { animation: av-bob 2.4s ease-in-out infinite; }
+@keyframes av-bob { 50% { transform: translateY(-5px); } }
+.av-flame { transform-origin: 50% 0; animation: av-flame .25s ease-in-out infinite alternate; }
+@keyframes av-flame { to { transform: scaleY(1.35); } }
+.av-page { transform-origin: 0 50%; animation: av-page 3s ease-in-out infinite; }
+@keyframes av-page { 0%, 60%, 100% { transform: none; } 75% { transform: scaleX(.2); } }
+.av-sparkle { animation: sx-twinkle 1.6s ease-in-out infinite; }
+.av-wiggle { transform-origin: center; animation: av-wiggle 2.2s ease-in-out infinite; }
+@keyframes av-wiggle { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-7deg); } 86% { transform: rotate(6deg); } 94% { transform: rotate(-3deg); } }
+.av-blink { animation: av-blink 1.2s steps(1) infinite; } .av-blink2 { animation: av-blink 1.2s steps(1) .6s infinite; }
+@keyframes av-blink { 50% { opacity: .25; } }
+.av-strum { transform-origin: center; animation: av-wiggle 1.8s ease-in-out infinite; }
+.av-notes { animation: av-notes 1.8s ease-out infinite; }
+@keyframes av-notes { from { transform: translate(0, 6px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(6px, -14px); opacity: 0; } }
+.av-bounce { animation: av-bounce .9s cubic-bezier(.5,0,.5,1) infinite alternate; }
+@keyframes av-bounce { from { transform: translateY(-16px) rotate(-20deg); } to { transform: translateY(18px) rotate(20deg); } }
+.av-shadow { transform-origin: center; animation: av-shadow .9s cubic-bezier(.5,0,.5,1) infinite alternate; }
+@keyframes av-shadow { from { transform: scale(.5); opacity: .4; } to { transform: none; opacity: 1; } }
+.av-electron { offset-rotate: 0deg; animation: av-orbit 2.1s linear var(--d) infinite; }
+@keyframes av-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.av-photo { animation: sx-pop .45s cubic-bezier(.2,.9,.3,1.4) both; }
+.av-pick { border: 2px solid transparent; padding: 4px; border-radius: 9999px; transition: transform .15s, border-color .15s; }
+.av-pick[aria-pressed="true"] { border-color: #fff; transform: scale(1.08); box-shadow: 0 0 0 3px #8a02fc; }
+@media (hover: hover) and (pointer: fine) { .av-pick:hover { transform: scale(1.1) rotate(-4deg); } }
+.live-dot { width: 8px; height: 8px; border-radius: 9999px; background: #3ccf7a; animation: av-blink 1.4s steps(1) infinite; }
+.sx-swap { animation: sx-pop .35s cubic-bezier(.2,.9,.3,1.4); }
+
 @media (prefers-reduced-motion: reduce) {
+  [class*="av-"] { animation: none !important; }
   .sx-draw, .sx-star, .sx-twinkle, .sx-cover::after, .sx-comet, .sx-tile, .sx-flame, .sx-bolt, .sx-needle, .sx-meter > span, .sx-card, .sx-invited, .sx-node-on, .sx-spark, .sx-link-rope, .sx-envelope, .sx-share, .sx-person, .sx-orbit span { animation: none !important; }
   .sx-comet, .sx-spark { display: none; }
 }

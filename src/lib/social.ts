@@ -1,9 +1,9 @@
 "use client";
 import { supabase } from './account';
 export type Args = Record<string, string | number | boolean | null>;
-export interface Theme {background:string;foreground:string;accent:string;cover:string}
+export interface Theme {background:string;foreground:string;accent:string;cover:string;avatar?:string}
 export interface SharedItem {id:string;title:string;kind:string;status:string}
-export interface SocialProfile {username:string;display_name:string;bio:string;interests:string[];visibility:'private'|'public';searchable:boolean;show_progress:boolean;theme:Theme;library:SharedItem[];owner:boolean;share_formats?:string[];hidden_items?:string[];username_change_available_at?:string}
+export interface SocialProfile {username:string;display_name:string;bio:string;interests:string[];visibility:'private'|'public';searchable:boolean;show_progress:boolean;theme:Theme;library:SharedItem[];owner:boolean;avatar_path?:string|null;can_upload?:boolean;share_formats?:string[];hidden_items?:string[];username_change_available_at?:string}
 export interface Score {xp:number;days:number;streak:number;lit:boolean;rank:string;rules:string}
 export interface SocialStatus {approved:boolean;admin:boolean}
 export interface Relationship {incoming:string|null;outgoing:string|null;blocked:boolean;mutual:boolean}
@@ -27,7 +27,7 @@ export async function searchProfiles(term:string):Promise<SocialProfile[]>{
 }
 export const FORMATS=[['book','Livros'],['film','Filmes'],['series','Séries'],['game','Jogos'],['video','Vídeos'],['podcast','Podcasts'],['activity','Atividades'],['channel','Canais'],['read','Leituras']] as const;
 export const STATUS_LABEL:Record<string,string>={saved:'Salvos',started:'Em andamento',done:'Concluídos'};
-export const DEFAULT_THEME:Theme={background:'#17151e',foreground:'#ffffff',accent:'#8a02fc',cover:'stars'};
+export const DEFAULT_THEME:Theme={background:'#17151e',foreground:'#ffffff',accent:'#8a02fc',cover:'stars',avatar:'constellation'};
 export function profileLink(username:string){return window.location.origin+(process.env.NEXT_PUBLIC_BASE_PATH??'')+'/u/?nome='+encodeURIComponent(username);}
 
 /** Ensure custom text remains legible even if the owner picks low-contrast colors. */
