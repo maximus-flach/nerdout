@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="520" viewBox="0 0 1140 520"><rect id="fundo" width="1140" height="520" fill="#16141f"/><text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#f6f0e4">Tocha NerdOut — camadas e quadros-chave</text>
+<g transform="translate(20 50) scale(2.2)"><g id="tocha-base">
+  <g id="tocha-base-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="tocha-base-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="tocha-base-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="tocha-base-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="tocha-base-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="tocha-base-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="20" y="290" font-family="sans-serif" font-size="12" fill="#f6f0e4">base (editar aqui)</text>
+<g transform="translate(200 60) scale(1.2)"><g id="quadro-acender-1">
+  <g id="quadro-acender-1-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="quadro-acender-1-chama" transform="translate(32 45) scale(0.2) translate(-32 -45)"><path id="quadro-acender-1-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="quadro-acender-1-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="quadro-acender-1-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-acender-1-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="200" y="195" font-family="sans-serif" font-size="11" fill="#f6f0e4">acender-1</text>
+<g transform="translate(310 60) scale(1.2)"><g id="quadro-acender-2">
+  <g id="quadro-acender-2-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="quadro-acender-2-chama" transform="translate(32 45) scale(1.15) translate(-32 -45)"><path id="quadro-acender-2-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="quadro-acender-2-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="quadro-acender-2-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-acender-2-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  <g id="quadro-acender-2-faiscas" fill="#b66dff"><circle cx="11.2" cy="8" r="3"/><circle cx="20.799999999999997" cy="-1.5999999999999979" r="2"/><circle cx="32" cy="-6.399999999999999" r="3"/><circle cx="44" cy="-0.3999999999999986" r="2"/><circle cx="53.6" cy="9.2" r="3"/><circle cx="7.199999999999999" cy="20" r="2"/><circle cx="56.8" cy="21.2" r="3"/></g>
+</g></g><text x="310" y="195" font-family="sans-serif" font-size="11" fill="#f6f0e4">acender-2</text>
+<g transform="translate(420 60) scale(1.2)"><g id="quadro-chama-viva">
+  <g id="quadro-chama-viva-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="quadro-chama-viva-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="quadro-chama-viva-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="quadro-chama-viva-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="quadro-chama-viva-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-chama-viva-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="420" y="195" font-family="sans-serif" font-size="11" fill="#f6f0e4">chama-viva</text>
+<g transform="translate(530 60) scale(1.2)"><g id="quadro-quase-apagando">
+  <g id="quadro-quase-apagando-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  <g id="quadro-quase-apagando-brasas"><ellipse cx="32" cy="45" rx="11" ry="3" fill="#8a02fc" opacity="1"/></g>
+  <g id="quadro-quase-apagando-chama" transform="translate(32 45) scale(0.5) translate(-32 -45)"><path id="quadro-quase-apagando-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="quadro-quase-apagando-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="quadro-quase-apagando-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-quase-apagando-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="530" y="195" font-family="sans-serif" font-size="11" fill="#f6f0e4">quase-apagando</text>
+<g transform="translate(640 60) scale(1.2)"><g id="quadro-apagar-1">
+  <g id="quadro-apagar-1-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  <g id="quadro-apagar-1-brasas"><ellipse cx="32" cy="45" rx="11" ry="3" fill="#8a02fc" opacity="1"/></g>
+  <g id="quadro-apagar-1-chama" transform="translate(32 45) scale(0.6) translate(-32 -45)"><path id="quadro-apagar-1-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="quadro-apagar-1-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="quadro-apagar-1-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-apagar-1-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="640" y="195" font-family="sans-serif" font-size="11" fill="#f6f0e4">apagar-1</text>
+<g transform="translate(200 210) scale(1.2)"><g id="quadro-apagar-2">
+  <g id="quadro-apagar-2-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  <g id="quadro-apagar-2-brasas"><ellipse cx="32" cy="45" rx="11" ry="3" fill="#8a02fc" opacity="0.4"/></g>
+  <path id="quadro-apagar-2-contorno" d="M32 12c3 9 12 13 12 22 0 5-4 8-12 8s-12-3-12-8c0-9 9-13 12-22Z" fill="none" stroke="#1d1830" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>
+  <g id="quadro-apagar-2-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  <g id="quadro-apagar-2-fumaca" fill="#9a94ad" opacity=".7"><circle cx="30" cy="30" r="5"/><circle cx="34" cy="20" r="7"/><circle cx="31" cy="8" r="9" opacity=".5"/></g>
+  
+</g></g><text x="200" y="345" font-family="sans-serif" font-size="11" fill="#f6f0e4">apagar-2</text>
+<g transform="translate(310 210) scale(1.2)"><g id="quadro-reacender-1">
+  <g id="quadro-reacender-1-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  <g id="quadro-reacender-1-brasas"><ellipse cx="32" cy="45" rx="11" ry="3" fill="#8a02fc" opacity="1"/></g>
+  <path id="quadro-reacender-1-contorno" d="M32 12c3 9 12 13 12 22 0 5-4 8-12 8s-12-3-12-8c0-9 9-13 12-22Z" fill="none" stroke="#1d1830" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>
+  <g id="quadro-reacender-1-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  <g id="quadro-reacender-1-faiscas" fill="#b66dff"><circle cx="11.2" cy="8" r="3"/><circle cx="20.799999999999997" cy="-1.5999999999999979" r="2"/><circle cx="32" cy="-6.399999999999999" r="3"/><circle cx="44" cy="-0.3999999999999986" r="2"/><circle cx="53.6" cy="9.2" r="3"/><circle cx="7.199999999999999" cy="20" r="2"/><circle cx="56.8" cy="21.2" r="3"/></g>
+</g></g><text x="310" y="345" font-family="sans-serif" font-size="11" fill="#f6f0e4">reacender-1</text>
+<g transform="translate(420 210) scale(1.2)"><g id="quadro-faiscas">
+  <g id="quadro-faiscas-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="quadro-faiscas-chama" transform="translate(32 45) scale(1.3) translate(-32 -45)"><path id="quadro-faiscas-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="quadro-faiscas-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="quadro-faiscas-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-faiscas-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  <g id="quadro-faiscas-faiscas" fill="#b66dff"><circle cx="11.2" cy="8" r="3"/><circle cx="20.799999999999997" cy="-1.5999999999999979" r="2"/><circle cx="32" cy="-6.399999999999999" r="3"/><circle cx="44" cy="-0.3999999999999986" r="2"/><circle cx="53.6" cy="9.2" r="3"/><circle cx="7.199999999999999" cy="20" r="2"/><circle cx="56.8" cy="21.2" r="3"/></g>
+</g></g><text x="420" y="345" font-family="sans-serif" font-size="11" fill="#f6f0e4">faiscas</text>
+<g transform="translate(530 210) scale(1.2)"><g id="quadro-subir-de-nivel">
+  <g id="quadro-subir-de-nivel-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="quadro-subir-de-nivel-chama" transform="translate(32 45) scale(1.2) translate(-32 -45)"><path id="quadro-subir-de-nivel-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#6d3bff"/><path id="quadro-subir-de-nivel-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#8fb4ff"/><path id="quadro-subir-de-nivel-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="quadro-subir-de-nivel-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  <g id="quadro-subir-de-nivel-faiscas" fill="#8fb4ff"><circle cx="11.2" cy="8" r="3"/><circle cx="20.799999999999997" cy="-1.5999999999999979" r="2"/><circle cx="32" cy="-6.399999999999999" r="3"/><circle cx="44" cy="-0.3999999999999986" r="2"/><circle cx="53.6" cy="9.2" r="3"/><circle cx="7.199999999999999" cy="20" r="2"/><circle cx="56.8" cy="21.2" r="3"/></g>
+</g></g><text x="530" y="345" font-family="sans-serif" font-size="11" fill="#f6f0e4">subir-de-nivel</text>
+<g transform="translate(640 210) scale(1.2)"><g id="quadro-dormindo">
+  <g id="quadro-dormindo-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <path id="quadro-dormindo-contorno" d="M32 12c3 9 12 13 12 22 0 5-4 8-12 8s-12-3-12-8c0-9 9-13 12-22Z" fill="none" stroke="#1d1830" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>
+  <g id="quadro-dormindo-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="640" y="345" font-family="sans-serif" font-size="11" fill="#f6f0e4">dormindo</text>
+<g transform="translate(20 380)"><g id="nivel-1">
+  <g id="nivel-1-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-1-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-1-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#8a02fc"/><path id="nivel-1-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b66dff"/><path id="nivel-1-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-1-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="20" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Centelha</text>
+<g transform="translate(130 380)"><g id="nivel-2">
+  <g id="nivel-2-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-2-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-2-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#9b2cff"/><path id="nivel-2-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#c98bff"/><path id="nivel-2-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-2-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="130" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Curioso</text>
+<g transform="translate(240 380)"><g id="nivel-3">
+  <g id="nivel-3-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-3-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-3-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#6d3bff"/><path id="nivel-3-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#8fb4ff"/><path id="nivel-3-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-3-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="240" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Explorador</text>
+<g transform="translate(350 380)"><g id="nivel-4">
+  <g id="nivel-4-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-4-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-4-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#3f6bff"/><path id="nivel-4-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#7fd3ff"/><path id="nivel-4-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-4-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="350" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Desbravador</text>
+<g transform="translate(460 380)"><g id="nivel-5">
+  <g id="nivel-5-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-5-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-5-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#1fa5c9"/><path id="nivel-5-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#7ff0d8"/><path id="nivel-5-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-5-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="460" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Investigador</text>
+<g transform="translate(570 380)"><g id="nivel-6">
+  <g id="nivel-6-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-6-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-6-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#21b36b"/><path id="nivel-6-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#b8f56d"/><path id="nivel-6-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-6-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="570" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Conector</text>
+<g transform="translate(680 380)"><g id="nivel-7">
+  <g id="nivel-7-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-7-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-7-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#e0b100"/><path id="nivel-7-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#ffe066"/><path id="nivel-7-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#fffbe6"/></g>
+  <g id="nivel-7-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="680" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Inventor</text>
+<g transform="translate(790 380)"><g id="nivel-8">
+  <g id="nivel-8-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-8-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-8-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#ff8a00"/><path id="nivel-8-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#ffc24d"/><path id="nivel-8-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#fff4d6"/></g>
+  <g id="nivel-8-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="790" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Pioneiro</text>
+<g transform="translate(900 380)"><g id="nivel-9">
+  <g id="nivel-9-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-9-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-9-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#ff4d2e"/><path id="nivel-9-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#ffa04d"/><path id="nivel-9-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#fff0d6"/></g>
+  <g id="nivel-9-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="900" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Farol</text>
+<g transform="translate(1010 380)"><g id="nivel-10">
+  <g id="nivel-10-cabo"><path d="M25 54h14l-4 40h-6z" fill="#4b0a86"/><path d="M27 66h10M28 76h8" stroke="#b66dff" stroke-width="2.5"/></g>
+  
+  <g id="nivel-10-chama" transform="translate(32 45) scale(1) translate(-32 -45)"><path id="nivel-10-chama-externa" d="M32 2c3 11 17 17 17 30 0 8-7 13-17 13s-17-5-17-13c0-7 5-10 7-17 3 3 4 5 5 8 4-6 6-12 5-21Z" fill="#ffb21d"/><path id="nivel-10-chama-interna" d="M33 17c2 7 9 10 9 18 0 6-4 9-10 9s-10-4-10-9c0-4 3-6 4-10l4 4c2-4 3-7 3-12Z" fill="#fff0a0"/><path id="nivel-10-nucleo" d="M32 29c1 4 5 5 5 10 0 3-2 5-5 5s-5-2-5-5c0-4 4-6 5-10Z" fill="#ffffff"/></g>
+  <g id="nivel-10-copa"><path d="M16 44h32l-5 13H21z" fill="#8a02fc" stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"/></g>
+  
+  
+</g></g><text x="1010" y="492" font-family="sans-serif" font-size="11" fill="#f6f0e4">Lenda NerdOut</text></svg>

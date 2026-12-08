@@ -1,7 +1,7 @@
 "use client";
 import { supabase } from './account';
 export type Args = Record<string, string | number | boolean | null>;
-export interface Theme {background:string;foreground:string;accent:string;cover:string;avatar?:string}
+export interface Theme {background:string;foreground:string;accent:string;cover:string;avatar?:string;room?:'public'|'private'}
 export interface SharedItem {id:string;title:string;kind:string;status:string}
 export interface SocialProfile {username:string;display_name:string;bio:string;interests:string[];visibility:'private'|'public';searchable:boolean;show_progress:boolean;theme:Theme;library:SharedItem[];owner:boolean;avatar_path?:string|null;can_upload?:boolean;share_formats?:string[];hidden_items?:string[];username_change_available_at?:string}
 export interface Score {xp:number;days:number;streak:number;lit:boolean;rank:string;rules:string}

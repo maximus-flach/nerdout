@@ -251,6 +251,90 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
   .sx-comet, .sx-spark { display: none; }
 }
 
+/* Meu Universo (quarto) */
+.room-obj { cursor: pointer; transform-box: fill-box; transform-origin: 50% 100%; outline: none; }
+.room-on { animation: room-pop .5s cubic-bezier(.2,.9,.3,1.5) calc(.15s + var(--i) * .07s) both; }
+@keyframes room-pop { from { transform: scale(0) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .room-on:hover { animation: room-wiggle .5s ease; } }
+@keyframes room-wiggle { 30% { transform: rotate(-5deg) scale(1.06); } 70% { transform: rotate(4deg) scale(1.06); } }
+.room-obj:focus-visible, .room-picked { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #b66dff); }
+.room-off { opacity: .8; }
+.room-star { animation: sx-twinkle 2.6s ease-in-out calc(var(--i) * -.5s) infinite; }
+.room-bob { animation: av-bob 3s ease-in-out infinite; }
+.room-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: av-ring 4s ease-in-out infinite; }
+.room-swing { transform-box: fill-box; transform-origin: 50% 0; animation: av-ring 3s ease-in-out infinite; }
+.room-flash { animation: av-blink 2.4s steps(1) infinite; }
+.room-code { stroke-dasharray: 30; animation: room-type 2.5s steps(6) infinite; }
+@keyframes room-type { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+
+/* Wrapped */
+.wr-card { position: relative; overflow: hidden; border: 2px solid #fff; background: radial-gradient(circle at 80% 10%, #8a02fc 0, transparent 45%), #16141f; box-shadow: 8px 8px 0 #8a02fc; }
+.wr-bar > span { display: block; height: 100%; background: var(--c, #8a02fc); width: var(--w); animation: sx-fill 1.2s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i) * .15s) both; }
+.wr-in { animation: rise .6s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * .12s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .room-on, .room-star, .room-bob, .room-sway, .room-swing, .room-flash, .room-code, .wr-bar > span, .wr-in { animation: none !important; }
+}
+
+/* tocha animada (TorchFx): camadas tf-*, um modo por classe */
+.tf * { transform-box: fill-box; }
+.tf-flame, .tf-outer, .tf-inner, .tf-core { transform-origin: 50% 100%; }
+.tf-handle, .tf-cup { transform-origin: 50% 100%; }
+.tf-smoke circle, .tf-sparks circle { opacity: 0; }
+.tf-embers { opacity: 0; }
+.tf-outer, .tf-inner { transition: fill .6s ease; }
+/* chama viva: três camadas oscilam em ritmos diferentes */
+.tf-idle .tf-outer, .tf-ignite .tf-outer, .tf-relight .tf-outer, .tf-sparks .tf-outer, .tf-levelup .tf-outer { animation: tf-sway 1.8s ease-in-out infinite; }
+.tf-idle .tf-inner, .tf-ignite .tf-inner, .tf-relight .tf-inner, .tf-sparks .tf-inner, .tf-levelup .tf-inner { animation: tf-sway 1.3s ease-in-out -.4s infinite reverse; }
+.tf-idle .tf-core, .tf-ignite .tf-core, .tf-relight .tf-core, .tf-sparks .tf-core, .tf-levelup .tf-core { animation: tf-pulse 1s ease-in-out infinite; }
+@keyframes tf-sway { 0%, 100% { transform: none; } 30% { transform: skewX(-6deg) scaleY(1.05); } 70% { transform: skewX(5deg) scaleY(.96); } }
+@keyframes tf-pulse { 50% { transform: scale(.85, 1.1); } }
+/* acender */
+.tf-ignite .tf-flame { animation: tf-ignite .9s cubic-bezier(.2,.9,.3,1.25) both; }
+@keyframes tf-ignite { from { transform: scale(.05, 0); opacity: 0; } 55% { transform: scale(1.15, 1.25); opacity: 1; } to { transform: none; } }
+.tf-ignite .tf-sparks circle { animation: tf-spark 1s ease-out calc(.25s + var(--i) * .04s) both; }
+@keyframes tf-spark { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+/* quase apagando */
+.tf-low .tf-flame { animation: tf-low 2.4s ease-in-out infinite; }
+.tf-low .tf-inner, .tf-low .tf-core { animation: tf-flicker 1.2s steps(2) infinite; }
+@keyframes tf-low { 0%, 100% { transform: scale(.55, .45); } 40% { transform: scale(.6, .55); } 70% { transform: scale(.45, .35); } }
+@keyframes tf-flicker { 50% { opacity: .35; } }
+.tf-low .tf-embers { opacity: 1; animation: tf-flicker 1.6s ease-in-out infinite; }
+/* apagar com fumaça */
+.tf-out .tf-flame { animation: tf-die 1.2s ease-in both; }
+@keyframes tf-die { 0% { transform: none; } 40% { transform: scale(1.05, .7); } 100% { transform: scale(.1, 0); opacity: 0; } }
+.tf-out .tf-smoke circle { animation: tf-smoke 2.6s ease-out calc(1s + var(--i) * .35s) 2 both; }
+@keyframes tf-smoke { from { opacity: .8; transform: translate(0, 0) scale(.6); } to { opacity: 0; transform: translate(calc(var(--i) * 4px - 4px), -38px) scale(2.2); } }
+.tf-out .tf-embers { opacity: 1; animation: tf-cool 2.5s ease-out 1s both; }
+@keyframes tf-cool { to { opacity: 0; } }
+/* reacender: brasa pisca, faísca, chama volta maior */
+.tf-relight .tf-embers { animation: tf-cool .6s ease-out reverse both, tf-flicker .3s steps(2) 3; opacity: 1; }
+.tf-relight .tf-flame { animation: tf-ignite 1s cubic-bezier(.2,.9,.3,1.25) .7s both; }
+.tf-relight .tf-sparks circle { animation: tf-spark .7s ease-out calc(.5s + var(--i) * .03s) both; }
+/* explosão de faíscas (marcos) */
+.tf-sparks .tf-flame { animation: tf-boom .7s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes tf-boom { 40% { transform: scale(1.35, 1.4); } }
+.tf-sparks .tf-sparks circle { animation: tf-spark 1.2s ease-out calc(var(--i) * .05s) 3 both; }
+/* subir de nível: cor anterior -> nova, cresce */
+.tf-levelup .tf-outer { animation: tf-recolor1 1.6s ease both, tf-sway 1.8s ease-in-out 1.6s infinite; }
+.tf-levelup .tf-inner { animation: tf-recolor2 1.6s ease both, tf-sway 1.3s ease-in-out 1.6s infinite reverse; }
+.tf-levelup .tf-flame { animation: tf-grow 1.6s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes tf-recolor1 { from { fill: var(--p1); } to { fill: var(--f1); } }
+@keyframes tf-recolor2 { from { fill: var(--p2); } to { fill: var(--f2); } }
+@keyframes tf-grow { 0% { transform: scale(.8); } 60% { transform: scale(1.3, 1.35); } to { transform: scale(1.1); } }
+.tf-levelup .tf-sparks circle { animation: tf-spark 1s ease-out calc(.8s + var(--i) * .04s) both; }
+/* dormindo */
+.tf-sleep { color: currentColor; transform-origin: 50% 100%; animation: tf-rock 3.2s ease-in-out infinite; }
+@keyframes tf-rock { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.tf-zz text { animation: tf-float 2.4s ease-in-out infinite; }
+.tf-zz text + text { animation-delay: .6s; }
+@keyframes tf-float { 0% { opacity: 0; transform: translate(0, 4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(4px, -6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tf *, .tf { animation: none !important; }
+  .tf-low .tf-flame { transform: scale(.55, .45); }
+  .tf-out .tf-flame { opacity: 0; }
+}
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 :focus-visible { outline: 3px solid #b66dff; outline-offset: 3px; }
