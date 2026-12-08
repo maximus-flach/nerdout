@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SectionTitle } from "@/components/Brand";
 import { AccountBar } from "@/components/AccountBar";
-import { MyProfile } from "@/components/Social";
+import { MyProfile, PeopleSidebar } from "@/components/Social";
 
 const FORMATS = [
   { v: "video", label: "Vídeos" }, { v: "book", label: "Livros" }, { v: "film", label: "Filmes" }, { v: "series", label: "Séries e docs" },
@@ -47,12 +47,15 @@ export default function Perfil() {
   const pill = (on: boolean) => `min-h-12 border-2 px-3 text-left text-sm font-semibold transition ${on ? "border-white bg-roxo" : "border-white/35 hover:border-white"}`;
 
   return (
-    <main className="space-y-12">
+    <main className="grid gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1">
       <h1 className={acc.session ? "sr-only" : "display text-[64px] leading-[0.86] md:text-[96px]"}>Per<span className="text-roxo-claro">fil</span></h1>
       <MyProfile />
+      </div>
+      <div className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1"><PeopleSidebar /></div>
+      <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-2">
       <div className="space-y-4">
         <AccountBar />
-        <Link href="/comunidade/" className="brut-roxo inline-flex min-h-12 items-center px-5">Missões em dupla e pessoas →</Link>
         <Link href="/mapa/" className="flex min-h-14 items-center justify-between gap-4 bg-card2 px-4 font-semibold hover:bg-roxo md:px-6"><span>Mapa de interesses: veja como seus assuntos se conectam</span><span aria-hidden>→</span></Link>
       </div>
 
@@ -133,6 +136,7 @@ export default function Perfil() {
         Livros: Apple Books / Open Library · Filmes, séries e jogos: Wikipedia / Wikidata · Vídeos e canais: YouTube · Podcasts: Apple<br />
         Idade: classificação indicativa (ClassInd) quando disponível; senão, indicação da curadoria NerdOut.
       </footer>
+      </div>
     </main>
   );
 }

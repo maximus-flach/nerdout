@@ -8,13 +8,14 @@ const TABS = [
   { href: "/", label: "Início", glyph: "◧" },
   { href: "/explorar/", label: "Explorar", glyph: "⌕" },
   { href: "/fazer/", label: "Fazer", glyph: "✶" },
+  { href: "/missoes/", label: "Missões", glyph: "☄" },
   { href: "/biblioteca/", label: "Biblioteca", glyph: "▤" },
   { href: "/perfil/", label: "Perfil", glyph: "◎" },
 ];
 
 function isActive(path: string, href: string) {
   if (href === "/") return path === "/";
-  return path.startsWith(href.replace(/\/$/, "")) || (href === "/explorar/" && (path.startsWith("/tema") || path.startsWith("/interesse")));
+  return path.startsWith(href.replace(/\/$/, "")) || (href === "/missoes/" && path.startsWith("/comunidade")) || (href === "/explorar/" && (path.startsWith("/tema") || path.startsWith("/interesse")));
 }
 
 /** Celular: barra fixa embaixo (alcance do polegar). Tablet/notebook: barra no topo com logo. */
@@ -47,7 +48,7 @@ export function Nav() {
       </header>
 
       <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/25 bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-6">
           {TABS.map((t) => {
             const on = isActive(path, t.href);
             return (

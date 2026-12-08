@@ -220,6 +220,10 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .live-dot { width: 8px; height: 8px; border-radius: 9999px; background: #3ccf7a; animation: av-blink 1.4s steps(1) infinite; }
 .sx-swap { animation: sx-pop .35s cubic-bezier(.2,.9,.3,1.4); }
 
+.sx-compact { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: .75rem; align-items: center; }
+.sx-compact > :first-child { grid-row: span 4; }
+.sx-compact > * { min-width: 0; text-align: left; overflow-wrap: anywhere; }
+
 /* atividades */
 .act-card { border: 2px solid #fff; background: var(--color-card); box-shadow: 5px 5px 0 #8a02fc; transition: transform .15s ease, box-shadow .15s ease; overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .act-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #8a02fc; } }
