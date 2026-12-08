@@ -1,5 +1,6 @@
 import { INTERESTS, ITEMS, getInterest, getItem, type Interest, type Item, type Kind } from "./catalog";
 import { ageFloor, type State } from "./store";
+import { discipline } from "./rank";
 
 /** item pode ser mostrado para a faixa etária? (classificação indicativa ou indicação da curadoria) */
 export function allowedItem(it: Item, s: State): boolean {
@@ -129,9 +130,7 @@ export function stats(s: State) {
   const by = (st: string) => vals.filter(([, v]) => v.status === st).length;
   const doneOf = (k: Kind) => vals.filter(([id, v]) => v.status === "done" && findAny(s, id)?.kind === k).length;
   const weekAgo = Date.now() - 7 * 86400000;
-  const days = new Set(s.log.filter((e) => e.status !== "saved").map((e) => new Date(e.at).toDateString()));
-  let streak = 0;
-  for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate() - 1)) streak++;
+  const streak = discipline(s.log).streak;
   return {
     saved: by("saved"), started: by("started"), done: by("done"),
     // métrica norte: descobertas iniciadas (começou ou concluiu)

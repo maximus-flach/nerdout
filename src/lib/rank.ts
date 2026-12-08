@@ -20,10 +20,26 @@ export function discipline(log: LogEntry[], now = Date.now()) {
   const index = RANKS.findLastIndex((r) => days >= r.days);
   const rank = RANKS[index], next = RANKS[index + 1];
   return {
-    days, rank, next, lit: set.has(localDay(now)),
+    days, rank, next, lit: set.has(localDay(now)), streak: streakOf(set, now),
     missing: next ? next.days - days : 0,
     progress: next ? (days - rank.days) / (next.days - rank.days) : 1,
   };
+}
+
+/** Ofensiva: dias seguidos com algo FEITO. Continua viva até o fim de hoje se ontem teve algo feito. */
+export function streakOf(set: Set<string>, now = Date.now()): number {
+  const d = new Date(now);
+  if (!set.has(localDay(d.getTime()))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (set.has(localDay(d.getTime()))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/** Placar único (mesma regra do servidor em nerdout_social_score): 20 XP por conteúdo concluído. */
+export function scoreOf(log: LogEntry[], items: Record<string, { status?: string }>, now = Date.now()) {
+  const d = discipline(log, now);
+  const xp = 20 * Object.values(items).filter((v) => v?.status === "done").length;
+  return { xp, days: d.days, streak: d.streak, lit: d.lit, rank: d.rank.name, next: d.next, missing: d.missing, progress: d.progress };
 }
 
 /** Limita o diário sem apagar dias conquistados: dos registros antigos, guarda um "feito" por dia. */

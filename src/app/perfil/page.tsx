@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SectionTitle } from "@/components/Brand";
 import { AccountBar } from "@/components/AccountBar";
-import { TorchPanel } from "@/components/Torch";
+import { MyProfile } from "@/components/Social";
 
 const FORMATS = [
   { v: "video", label: "Vídeos" }, { v: "book", label: "Livros" }, { v: "film", label: "Filmes" }, { v: "series", label: "Séries e docs" },
@@ -48,20 +48,20 @@ export default function Perfil() {
 
   return (
     <main className="space-y-12">
-      <h1 className="display text-[64px] leading-[0.86] md:text-[96px]">Per<span className="text-roxo-claro">fil</span></h1>
+      <h1 className={acc.session ? "sr-only" : "display text-[64px] leading-[0.86] md:text-[96px]"}>Per<span className="text-roxo-claro">fil</span></h1>
+      <MyProfile />
       <div className="space-y-4">
         <AccountBar />
-        <Link href="/comunidade/" className="brut-roxo inline-flex min-h-12 items-center px-5">Meu perfil social, pessoas e ranking →</Link>
+        <Link href="/comunidade/" className="brut-roxo inline-flex min-h-12 items-center px-5">Missões em dupla e pessoas →</Link>
         <Link href="/mapa/" className="flex min-h-14 items-center justify-between gap-4 bg-card2 px-4 font-semibold hover:bg-roxo md:px-6"><span>Mapa de interesses: veja como seus assuntos se conectam</span><span aria-hidden>→</span></Link>
       </div>
-      <TorchPanel s={s} full />
 
       <section>
         <SectionTitle n="01" sub="Aqui não contamos tempo de tela. Contamos o que você começou e fez.">Seu progresso</SectionTitle>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           <Stat n={st.discoveries} label="Descobertas iniciadas" big />
           <Stat n={st.activitiesDone} label="Feitas fora da tela" />
-          <Stat n={st.streak} label="Dias seguidos" />
+          <Stat n={st.streak} label="Dias de ofensiva" />
           <Stat n={st.booksDone} label="Livros lidos" />
           <Stat n={st.watched} label="Filmes, séries e vídeos" />
           <Stat n={st.gamesDone} label="Jogos" />

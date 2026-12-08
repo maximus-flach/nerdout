@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
+import {RANKS} from '@/lib/rank';
 
 /** Deterministic PRNG from a string so each @ gets its own constellation. */
 function seeded(text:string){let h=2166136261;for(const c of text){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000;};}
@@ -40,11 +41,11 @@ export function StatTile({icon,value,label,hot=false,i=0,children}:{icon:ReactNo
  return <div className={'sx-tile '+(hot?'sx-tile-hot':'')} style={{'--i':i}as CSSProperties}><div className="flex items-center gap-3">{icon}<div className="min-w-0"><p className="display text-3xl leading-none">{value}</p><p className="label mt-1 opacity-80">{label}</p></div></div>{children}</div>;
 }
 
-const RANKS:[string,number][]=[['Centelha',0],['Curioso',60],['Explorador',140],['Desbravador',280],['Investigador',600],['Conector',1200],['Inventor',2000],['Pioneiro',3600],['Farol',5400],['Lenda NerdOut',7300]];
-export function RankMeter({xp}:{xp:number}){
- const idx=RANKS.findLastIndex(([,t])=>xp>=t);const next=RANKS[idx+1];const base=RANKS[idx][1];
- const pct=next?Math.round((xp-base)/(next[1]-base)*100):100;
- return <div className="mt-3 space-y-1"><div className="sx-meter" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progresso até o próximo nível"><span style={{'--w':pct+'%'}as CSSProperties}/></div><p className="text-xs opacity-75">{next?`${next[1]-xp} XP para ${next[0]}`:'Nível máximo'}</p></div>;
+/** Level meter by days with something done — same thresholds as lib/rank.ts. */
+export function RankMeter({days}:{days:number}){
+ const idx=RANKS.findLastIndex(r=>days>=r.days);const next=RANKS[idx+1];const base=RANKS[idx].days;
+ const pct=next?Math.round((days-base)/(next.days-base)*100):100;const left=next?next.days-days:0;
+ return <div className="mt-3 space-y-1"><div className="sx-meter" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progresso até o próximo nível"><span style={{'--w':pct+'%'}as CSSProperties}/></div><p className="text-xs opacity-75">{next?`${left} ${left===1?'dia':'dias'} para ${next.name}`:'Nível máximo'}</p></div>;
 }
 
 /** Quest progress as a trail of stars: each completion lights one. */
