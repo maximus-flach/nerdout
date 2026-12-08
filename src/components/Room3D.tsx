@@ -85,6 +85,14 @@ function build(p: Placed): G {
     case "c-camera": { [0, 2.1, 4.2].forEach((a) => { const l = box(g, .025, 1.1, .025, "#16141f", Math.cos(a) * .18, 0, Math.sin(a) * .18); l.rotation.set(Math.sin(a) * .16, 0, -Math.cos(a) * .16); }); box(g, .3, .2, .15, c, 0, 1.1, 0); cyl(g, .07, .07, .12, "#16141f", 0, 1.13, .12).rotation.x = Math.PI / 2; const fl = sph(g, .025, mat("#fff", { emissive: "#fff", emissiveIntensity: 0 }), -.1, 1.27, .05); fl.userData.flash = true; break; }
     case "c-planta": cyl(g, .28, .2, .5, "#c2563b", 0, 0, 0); leaves(g, c, .5, 11, 1); break;
     case "c-trofeu": box(g, .4, .9, .4, "#2b2833", 0, 0, 0); { const t = new THREE.Group(); t.userData.spin = true; t.position.y = .9; box(t, .18, .05, .18, c, 0, 0, 0); cyl(t, .03, .03, .1, c, 0, .05, 0); cyl(t, .12, .06, .18, mat(c, { metalness: .6, roughness: .3 }), 0, .15, 0); g.add(t); } break;
+    case "m-book": { const b = new THREE.Group(); b.rotation.z = .12; box(b, .06, .3, .22, c, 0, 0, 0); box(b, .065, .26, .2, "#f6f0e4", .002, .02, .005); g.add(b); box(g, .25, .02, .22, "#8a5a2b", .05, 0, 0); break; }
+    case "m-film": { box(g, .32, .2, .04, c, 0, 0, 0); const top = box(g, .32, .05, .04, "#f6f0e4", 0, .2, 0); top.rotation.z = .25; top.userData.clap = true; for (let i = 0; i < 4; i++) box(g, .04, .051, .041, c, -.12 + i * .08, .2, 0).rotation.z = .25; break; }
+    case "m-series": { box(g, .42, .3, .3, c, 0, .06, 0); box(g, .3, .22, .01, mat("#1b2a4a", { emissive: "#7fd3ff", emissiveIntensity: .5 }), -.03, .1, .15).userData.screen = true; [[-.15, .13], [.15, .13], [-.15, -.13], [.15, -.13]].forEach(([x, z]) => box(g, .03, .06, .03, "#2b2833", x, 0, z)); cyl(g, .01, .01, .18, "#555", -.1, .36, 0).rotation.z = .5; cyl(g, .01, .01, .18, "#555", .06, .36, 0).rotation.z = -.5; break; }
+    case "m-game": { const k = new THREE.Group(); k.userData.bob = true; k.userData.bobY = .05; box(k, .3, .06, .14, c, 0, 0, 0); sph(k, .07, c, -.14, .03, .02); sph(k, .07, c, .14, .03, .02); sph(k, .018, "#ff5d8f", .1, .07, 0); sph(k, .018, "#2aabee", .14, .07, -.03); box(k, .06, .02, .02, "#16141f", -.1, .065, 0); g.add(k); break; }
+    case "m-podcast": cyl(g, .1, .12, .03, "#2b2833", 0, 0, 0); cyl(g, .012, .012, .25, "#555", 0, .03, 0); sph(g, .07, c, 0, .35, 0, 1, 1.3, 1); cyl(g, .072, .072, .03, "#8a02fc", 0, .3, 0); break;
+    case "m-video": { box(g, .42, .02, .3, c, 0, 0, 0); const sc = box(g, .42, .28, .02, c, 0, .02, -.14); sc.rotation.x = -.2; box(g, .38, .24, .005, mat("#0c1d33", { emissive: "#ff5d5d", emissiveIntensity: .6 }), 0, .05, -.125).userData.screen = true; break; }
+    case "m-read": { const r = cyl(g, .05, .05, .34, c, 0, .05, 0); r.rotation.z = Math.PI / 2; r.position.set(0, .05, 0); box(g, .26, .005, .16, c, 0, .005, .08); break; }
+    case "m-activity": { cyl(g, .12, .11, .22, mat("#cfe9ff", { transparent: true, opacity: .45, roughness: .1 }), 0, 0, 0); cyl(g, .125, .125, .04, "#8a5a2b", 0, .22, 0); for (let i = 0; i < 5; i++) { const st = sph(g, .03, mat(c, { emissive: c, emissiveIntensity: .8 }), Math.cos(i * 1.3) * .06, .05 + i * .03, Math.sin(i * 1.3) * .06); st.userData.twinkle = i; } break; }
     case "c-medalha": { const m = new THREE.Group(); m.userData.swing = true; box(m, .04, .25, .01, "#8a02fc", -.04, -.25, 0).rotation.z = .3; box(m, .04, .25, .01, "#8a02fc", .04, -.25, 0).rotation.z = -.3; const disc = cyl(m, .1, .1, .03, mat(c, { metalness: .7, roughness: .25 }), 0, -.36, 0, 24); disc.rotation.x = Math.PI / 2; disc.position.set(0, -.3, .02); g.add(m); break; }
   }
   return g;
@@ -139,7 +147,14 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
     };
     const buildObjs = (l: Layout) => {
       objs.clear();
-      for (const p of l.items) { if (!DEF[p.t]) continue; const o = build(p); o.userData.id = p.id; placeObj(o, p); objs.add(o); }
+      for (const p of l.items) {
+        if (!DEF[p.t]) continue; const o = build(p); o.userData.id = p.id;
+        // área de toque invisível do tamanho do objeto (objetos finos ficam fáceis de clicar)
+        const bb = new THREE.Box3().setFromObject(o); const sz = bb.getSize(new THREE.Vector3()), ctr = bb.getCenter(new THREE.Vector3());
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(Math.max(sz.x, .25), Math.max(sz.y, .04), Math.max(sz.z, .25)), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.copy(ctr); hit.userData.hit = true; o.add(hit);
+        placeObj(o, p); objs.add(o);
+      }
       refreshSel();
     };
     const refreshSel = () => { const o = objs.children.find((c) => c.userData.id === sel); outline.visible = !!o; if (o) outline.setFromObject(o); };
@@ -183,14 +198,15 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
 
     const ro = new ResizeObserver(() => { const w = el.clientWidth; if (!w) return; const h = Math.min(w * .72, window.innerHeight * .7); renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); });
     ro.observe(el);
-    let raf = 0; const clock = new THREE.Clock();
+    let raf = 0, frame = 0; const clock = new THREE.Clock();
     const loop = () => {
       const t = clock.getElapsedTime();
       objs.traverse((o) => {
         const u = o.userData;
         if (u.sway) o.rotation.z = Math.sin(t * 1.2 + o.id) * .05;
         if (u.spin) o.rotation.y = t * .6;
-        if (u.bob) o.position.y = .62 + Math.sin(t * 2) * .03;
+        if (u.bob) o.position.y = (u.bobY ?? .62) + Math.sin(t * 2) * .03;
+        if (u.clap) o.rotation.z = .25 + Math.max(0, Math.sin(t * 2)) * .3;
         if (u.swing) o.rotation.z = Math.sin(t * 1.5) * .12;
         if (u.breathe) o.scale.y = 1 + Math.sin(t * 2.2) * .03;
         if (u.wag) o.rotation.z = Math.sin(t * 3) * .4;
@@ -202,7 +218,13 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
         if (u.flash) ((o as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = (t % 4) < .12 ? 3 : 0;
       });
       if (outline.visible) { const o = objs.children.find((c) => c.userData.id === sel); if (o) outline.setFromObject(o); }
-      ctl.update(); renderer.render(scene, cam); raf = requestAnimationFrame(loop);
+      ctl.update(); renderer.render(scene, cam);
+      if (++frame % 30 === 0) { // posições na tela (para testes automáticos e leitores de tela futuros)
+        const out: Record<string, [number, number]> = {}; const v = new THREE.Vector3(); const r = renderer.domElement.getBoundingClientRect();
+        objs.children.forEach((o) => { new THREE.Box3().setFromObject(o).getCenter(v); v.project(cam); out[o.userData.id] = [Math.round((v.x + 1) / 2 * r.width), Math.round((1 - v.y) / 2 * r.height)]; });
+        el.dataset.objs = JSON.stringify(out);
+      }
+      raf = requestAnimationFrame(loop);
     };
     loop();
     return () => { cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); renderer.dispose(); scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); const mm = m.material as THREE.MeshStandardMaterial | undefined; mm?.map?.dispose(); mm?.dispose?.(); }); el.removeChild(renderer.domElement); api.current = null; };

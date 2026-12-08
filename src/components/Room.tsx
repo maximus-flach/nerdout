@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import { supabase, useAccount } from "@/lib/account";
 import { useAppState } from "@/lib/store";
 import { buildRoom, ROOM_OBJECTS, DUO_OBJECT } from "@/lib/universe";
-import { CATS, DEF, DEFS, DEFAULT_LAYOUT, FLOORS, WALLS, ROOM, clampFloor, sanitize, type Cat, type Layout, type Placed } from "@/lib/room3d";
+import { CATS, DEF, DEFS, DEFAULT_LAYOUT, FLOORS, WALLS, ROOM, clampFloor, sanitize, memoryType, type Cat, type Layout, type Placed } from "@/lib/room3d";
+import { getItem, getInterest, KIND_LABEL } from "@/lib/catalog";
 
 const Room3D = dynamic(() => import("./Room3D").then((m) => m.Room3D), { ssr: false, loading: () => <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Montando o quarto…</span></div> });
 const LOCAL = "nerdout:room";
@@ -20,7 +21,7 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const [layout, setLayout] = useState<Layout | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [edit, setEdit] = useState(false);
-  const [cat, setCat] = useState<Cat>("conquistas");
+  const [cat, setCat] = useState<Cat>("memorias");
   const [saved, setSaved] = useState<"" | "salvando" | "salvo" | "local">("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -39,7 +40,9 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const done = useMemo(() => handle ? remote?.done ?? [] : Object.entries(local?.items ?? {}).filter(([, v]) => v.status === "done").map(([id, v]) => ({ id, at: v.doneAt })), [handle, remote, local]);
   const room = useMemo(() => buildRoom(done, remote?.quests_done ?? 0), [done, remote]);
   const unlocked = useMemo(() => new Set(room.unlocked.map((u) => u.key)), [room]);
-  const shown = useMemo(() => layout ? { ...layout, items: layout.items.filter((p) => !DEF[p.t]?.unlock || unlocked.has(DEF[p.t].unlock!)) } : null, [layout, unlocked]);
+  const doneIds = useMemo(() => new Map(done.map((d) => [d.id, d.at])), [done]);
+  const shown = useMemo(() => layout ? { ...layout, items: layout.items.filter((p) => (!DEF[p.t]?.unlock || unlocked.has(DEF[p.t].unlock!)) && (DEF[p.t]?.cat !== "memorias" || (!!p.ref && doneIds.has(p.ref)))) } : null, [layout, unlocked, doneIds]);
+  const memories = useMemo(() => done.map((d) => ({ d, it: getItem(d.id) })).filter((x) => !!x.it).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0)), [done]);
 
   const persist = useCallback((l: Layout) => {
     try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch {}
@@ -57,6 +60,9 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const sp = shown.items.find((i) => i.id === sel);
   const sd = sp ? DEF[sp.t] : null;
   const reason = sd?.unlock ? room.unlocked.find((u) => u.key === sd.unlock) : null;
+  const memItem = sd?.cat === "memorias" && sp?.ref ? getItem(sp.ref) : undefined;
+  const memAt = sp?.ref ? doneIds.get(sp.ref) : undefined;
+  const placedRefs = new Set(shown.items.map((i) => i.ref).filter(Boolean));
   const placedTypes = new Set(shown.items.map((i) => i.t));
 
   const add = (t: string) => {
@@ -65,6 +71,11 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
     if (d.wall) item = { id, t, x: 0, z: 0, r: 0, c: 0, w: "b", y: t === "janela" ? 1.6 : 1.9 };
     else { const [x, z] = clampFloor(d, ((shown.items.length * 0.37) % 2) - 1, ((shown.items.length * 0.61) % 2) - .5, 0); item = { id, t, x, z, r: 0, c: 0 }; }
     update((l) => ({ ...l, items: [...l.items, item] })); setSel(id);
+  };
+  const addMemory = (ref: string, kind: string) => {
+    const t = memoryType(kind); const d = DEF[t]; const id = uid(); const n = shown.items.length;
+    const [x, z] = clampFloor(d, ((n * 0.37) % 2) - 1, ((n * 0.61) % 2) - .5, 0);
+    update((l) => ({ ...l, items: [...l.items, { id, t, ref, x, z, r: 0, c: n % d.colors.length }] })); setSel(id);
   };
   const catalog = DEFS.filter((d) => d.cat === cat);
   const lockedMeta = (k: string) => [...ROOM_OBJECTS, DUO_OBJECT].find((o) => o.key === k);
@@ -94,16 +105,20 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
           </div>
 
           <div aria-live="polite">
-            {!edit && shown.items.some((i) => DEF[i.t].unlock) && (
+            {!edit && shown.items.some((i) => DEF[i.t].unlock || i.ref) && (
               <div className="no-scrollbar mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Conquistas no quarto">
-                {shown.items.filter((i) => DEF[i.t].unlock).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 shrink-0 border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>★ {DEF[i.t].name}</button>)}
+                {shown.items.filter((i) => DEF[i.t].unlock || i.ref).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 max-w-[220px] shrink-0 truncate border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>{i.ref ? "◆" : "★"} {i.ref ? getItem(i.ref)?.title ?? DEF[i.t].name : DEF[i.t].name}</button>)}
               </div>
             )}
             {sp && sd && !edit && (
               <div className="sx-swap border-2 border-white/40 bg-card p-4">
-                <p className="label text-[10px] text-roxo-claro">{sd.unlock ? "Conquista" : "Escolhido para decorar"}</p>
-                <p className="display text-[26px] leading-none">{sd.name}</p>
-                {reason ? <>
+                <p className="label text-[10px] text-roxo-claro">{sd.unlock ? "Conquista" : memItem ? `Lembrança · ${KIND_LABEL[memItem.kind]}` : "Escolhido para decorar"}</p>
+                <p className="display text-[26px] leading-none">{memItem ? memItem.title : sd.name}</p>
+                {memItem ? <>
+                  <p className="mt-1 text-sm text-white/75">Está aqui porque {owner ? "você concluiu" : "essa pessoa concluiu"} {memItem.kind === "activity" ? "esta atividade" : "este conteúdo"}{memAt ? ` em ${new Date(memAt).toLocaleDateString("pt-BR")}` : ""}.</p>
+                  <p className="mt-1 text-sm text-white/60">{memItem.interests.map((i) => getInterest(i)?.name).filter(Boolean).join(" · ")}</p>
+                  <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/conteudo/${encodeURIComponent(memItem.id)}/`} className="mt-2 inline-flex min-h-11 items-center underline">Ver {memItem.kind === "activity" ? "a atividade" : "o conteúdo"} →</a>
+                </> : reason ? <>
                   <p className="mt-1 text-sm text-white/75">Está aqui porque: {reason.goal.toLowerCase()}.</p>
                   <ul className="mt-2 space-y-1 text-sm">{reason.items.slice(0, 6).map((x, i) => <li key={x.id || i}>✓ {x.title}{x.at ? <span className="text-white/55"> · {new Date(x.at).toLocaleDateString("pt-BR")}</span> : null}</li>)}</ul>
                   {reason.items.length > 6 && <p className="mt-1 text-xs text-white/60">+{reason.items.length - 6} experiências</p>}
@@ -118,7 +133,7 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
           <aside className="min-w-0 space-y-4" aria-label="Decorar">
             {sp && sd ? (
               <section className="sx-swap space-y-3 border-2 border-white bg-card p-4" aria-label="Objeto selecionado">
-                <div className="flex items-center justify-between"><p className="display text-[24px] leading-none">{sd.name}</p><button type="button" className="min-h-11 px-2 underline" onClick={() => setSel(null)}>fechar</button></div>
+                <div className="flex items-center justify-between"><p className="display text-[24px] leading-none">{memItem ? memItem.title : sd.name}</p><button type="button" className="min-h-11 px-2 underline" onClick={() => setSel(null)}>fechar</button></div>
                 {sd.colors.length > 1 && <div className="flex flex-wrap gap-2" role="group" aria-label="Cor">{sd.colors.map((c, i) => <button key={c} type="button" aria-label={`Cor ${i + 1}`} aria-pressed={(sp.c ?? 0) === i} onClick={() => patch(sp.id, { c: i })} className="h-11 w-11 border-2" style={{ background: c, ...swatch((sp.c ?? 0) === i) }} />)}</div>}
                 <div className="grid grid-cols-2 gap-2">
                   {!sd.wall && <button type="button" className={btn} onClick={() => { const r = (sp.r + 1) % 4; const [x, z] = clampFloor(sd, sp.x, sp.z, r); patch(sp.id, { r, x, z }); }}>↻ Girar</button>}
@@ -127,7 +142,7 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
                   {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(.9, (sp.y ?? 1.8) - .1) })}>▼ Descer</button>}
                   {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(1.2, (sp.y ?? 0) + .05) })}>▲ Elevar</button>}
                   {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(0, (sp.y ?? 0) - .05) })}>▼ Baixar</button>}
-                  {!sd.unlock && <button type="button" className={btn} onClick={() => { const id = uid(); update((l) => ({ ...l, items: [...l.items, { ...sp, id, x: sp.x + .3, z: sp.z + .3 }] })); setSel(id); }}>⧉ Duplicar</button>}
+                  {!sd.unlock && !sp.ref && <button type="button" className={btn} onClick={() => { const id = uid(); update((l) => ({ ...l, items: [...l.items, { ...sp, id, x: sp.x + .3, z: sp.z + .3 }] })); setSel(id); }}>⧉ Duplicar</button>}
                   <button type="button" className={btn + " border-[#ff5d8f] text-[#ff9ab8]"} onClick={() => { update((l) => ({ ...l, items: l.items.filter((i) => i.id !== sp.id) })); setSel(null); }}>✕ Tirar do quarto</button>
                 </div>
                 <div className="grid grid-cols-3 gap-2" role="group" aria-label="Mover">
@@ -140,7 +155,15 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
             ) : (
               <section className="space-y-3 border-2 border-white bg-card p-4" aria-label="Catálogo">
                 <div className="no-scrollbar flex gap-1 overflow-x-auto" role="tablist">{CATS.map(([k, n]) => <button key={k} role="tab" aria-selected={cat === k} type="button" onClick={() => setCat(k)} className={`label min-h-11 shrink-0 border-2 px-2.5 text-[10px] ${cat === k ? "border-white bg-roxo" : "border-white/30"}`}>{n}</button>)}</div>
-                <div className="grid grid-cols-3 gap-2">
+                {cat === "memorias" ? (
+                  memories.length ? <ul className="max-h-[360px] space-y-2 overflow-y-auto pr-1">{memories.map(({ d, it }, i) => {
+                    const isIn = placedRefs.has(d.id); const md = DEF[memoryType(it!.kind)];
+                    return <li key={d.id}><button type="button" disabled={isIn} onClick={() => addMemory(d.id, it!.kind)} aria-label={isIn ? `${it!.title} já está no quarto` : `Colocar no quarto: ${it!.title}`} className="sx-person flex min-h-12 w-full items-center gap-3 border-2 border-white/25 p-2 text-left text-[12px] leading-tight disabled:opacity-50" style={{ "--i": i } as CSSProperties}>
+                      <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-white/60 text-sm" style={{ background: md.colors[0] }}>{isIn ? "✓" : "+"}</span>
+                      <span className="min-w-0"><b className="line-clamp-2 block">{it!.title}</b><span className="text-white/60">{md.name}{d.at ? ` · ${new Date(d.at).toLocaleDateString("pt-BR")}` : ""}</span></span>
+                    </button></li>;
+                  })}</ul> : <p className="text-sm text-white/65">Quando você concluir algo (livro, filme, jogo, atividade…), ele vira um objeto que você pode colocar aqui.</p>
+                ) : <div className="grid grid-cols-3 gap-2">
                   {catalog.map((d, i) => {
                     const locked = !!d.unlock && !unlocked.has(d.unlock);
                     const isIn = !!d.unlock && placedTypes.has(d.t);
@@ -153,7 +176,7 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
                       </button>
                     );
                   })}
-                </div>
+                </div>}
                 {cat === "conquistas" && <p className="text-xs text-white/60">Conquistas aparecem quando você conclui algo da área. Colocar no quarto é opcional.</p>}
               </section>
             )}
