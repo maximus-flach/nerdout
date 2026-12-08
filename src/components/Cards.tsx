@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { KIND_ICON, KIND_LABEL, statusWords, getItem, type Item } from "@/lib/catalog";
 import { useAppState, setItemStatus, type Status } from "@/lib/store";
-import { STYLES, workshopPicks } from "@/lib/workshop";
+import { ActivityTile } from "./ActivityCards";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const src = (u: string) => (u.startsWith("http") ? u : `${base}/${u}`);
@@ -146,32 +146,9 @@ export function ChannelCard({ item, className = "" }: { item: Item; className?: 
   );
 }
 
-/** atividade fora da tela: texto grande, custo/tempo e "Fiz!" em destaque */
-export function ActivityCard({ item, reason, topic }: { item: Item; reason?: string; topic?: string }) {
-  const s = useAppState();
-  const done = s?.items[item.id]?.status === "done";
-  const [open, setOpen] = useState(false);
-  const picks = open && s ? workshopPicks(s, item.interests[0], item) : [];
-  return (
-    <div className={`rise flex h-full flex-col gap-3 border-2 p-4 ${done ? "border-white/40 bg-card2" : "brut bg-card"}`}>
-      <div className="label flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
-        <span className="text-roxo-claro">✶ Fora da tela</span>
-        {item.duration && <span className="text-white/70">◷ {item.duration}</span>}
-        {item.cost && <span className="text-white/70">{item.cost}</span>}
-      </div>
-      <div className="flex items-start gap-3"><Art item={item} className="h-14 w-14 shrink-0" /><p className={`text-[15px] font-semibold leading-snug ${done ? "text-white/60 line-through decoration-roxo decoration-2" : ""}`}>{item.title}</p></div>
-      {(topic || reason) && <p className="text-[12px] text-white/60">{topic ? `#${topic}` : `→ ${reason}`}</p>}
-      {item.activityStyle && <p className="label text-white/65">{STYLES[item.activityStyle]}</p>}
-      <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="min-h-11 self-start text-sm underline">{open ? 'Fechar ideia' : 'Ver ideia'}</button>
-      <Link href={`/ficha/?id=${encodeURIComponent(item.id)}`} className="inline-flex min-h-11 items-center self-start text-sm underline">Ficha sem tela</Link>
-      {open && <div className="space-y-3 border-t border-white/20 pt-3 text-sm">
-        {item.materials && <p><b>Materiais:</b> {item.materials}</p>}
-        {item.description && <p>{item.description}</p>}
-        {picks.length > 0 ? <div><p className="font-bold">Próximas ideias escolhidas pela IA</p><ul className="mt-1 space-y-1">{picks.map(p => <li key={p.id}><Link href={`/conteudo/${p.id}/`} className="flex min-h-11 items-center underline">{p.title} →</Link></li>)}</ul></div> : <p>Sem outra sugestão do mesmo tema por enquanto.</p>}
-      </div>}
-      <div className="mt-auto"><QuickStatus item={item} /></div>
-    </div>
-  );
+/** atividade fora da tela: card enxuto (detalhes, ficha e progresso ficam na página da atividade) */
+export function ActivityCard({ item, reason }: { item: Item; reason?: string; topic?: string }) {
+  return <ActivityTile item={item} reason={reason} />;
 }
 
 /** escolhe o card certo para o tipo */

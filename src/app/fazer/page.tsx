@@ -1,9 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { ACTIVITIES, getInterest, CATEGORIES, norm } from "@/lib/catalog";
 import { useAppState } from "@/lib/store";
-import { allowedItem, stats } from "@/lib/reco";
-import { ActivityCard } from "@/components/Cards";
+import { allowedItem, recommend, stats } from "@/lib/reco";
+import { useAccount } from "@/lib/account";
+import { dailyChallenge, shortTitle, categoryOf, topicOf } from "@/lib/activities";
+import { ActivityTile, ActivityArt } from "@/components/ActivityCards";
 import { Loading } from "@/components/Loading";
 import { SectionTitle } from "@/components/Brand";
 import { STYLES } from "@/lib/workshop";
@@ -17,28 +20,31 @@ const FILTERS = [
   { k: "free", label: "Grátis" },
   { k: "quick", label: "Até 30 min" },
   { k: "mine", label: "Dos meus interesses" },
-  { k: "todo", label: "Vou fazer" },
+  { k: "todo", label: "Salvas" },
   { k: "done", label: "Já fiz" },
 ] as const;
 type F = (typeof FILTERS)[number]["k"];
+const PAGE = 24;
 
 export default function Fazer() {
   const s = useAppState();
+  const acc = useAccount();
   const [f, setF] = useState<F>("all");
   const [cat, setCat] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [style, setStyle] = useState("");
-  const [minutes, setMinutes] = useState('');
-  const [materials, setMaterials] = useState('');
+  const [minutes, setMinutes] = useState("");
+  const [materials, setMaterials] = useState("");
+  const [shown, setShown] = useState(PAGE);
   const list = useMemo(() => {
     if (!s) return [];
     return ACTIVITIES.filter((a) => allowedItem(a, s))
       .filter((a) => !s.items[a.id]?.dismissed)
       .filter((a) => !minutes || minutesOf(a.duration) <= Number(minutes))
-      .filter((a) => !materials.trim() || !!a.materials && norm(a.materials).includes(norm(materials.trim())))
+      .filter((a) => !materials.trim() || (!!a.materials && norm(a.materials).includes(norm(materials.trim()))))
       .filter((a) => !style || a.activityStyle === style)
       .filter((a) => !cat || a.interests.some((i) => getInterest(i)?.category === cat))
-      .filter((a) => !q.trim() || norm(a.title + " " + a.interests.map((i) => getInterest(i)?.name).join(" ")).includes(norm(q)))
+      .filter((a) => !q.trim() || norm(a.title + " " + shortTitle(a) + " " + a.interests.map((i) => getInterest(i)?.name).join(" ")).includes(norm(q)))
       .filter((a) => {
         const st = s.items[a.id]?.status;
         switch (f) {
@@ -58,50 +64,95 @@ export default function Fazer() {
   }, [s, f, cat, q, style, minutes, materials]);
   if (!s) return <Loading />;
   const st = stats(s);
+  const daily = dailyChallenge(s, acc.session?.user.id ?? "");
+  const forYou = recommend(s, { kinds: ["activity"], limit: 9 }).filter((r) => r.item.id !== daily?.id).slice(0, 8);
+  const advanced = [minutes, materials, style].filter(Boolean).length;
   const pill = (on: boolean) => `label min-h-11 shrink-0 border-2 px-3.5 text-[11px] transition ${on ? "border-white bg-roxo" : "border-white/35 hover:border-white"}`;
+  const reset = () => setShown(PAGE);
 
   return (
-    <main>
-      <h1 className="display text-[60px] leading-[0.86] md:text-[96px]">Fora<br />da <span className="text-roxo-claro">tela</span></h1>
-      <p className="mt-3 max-w-[60ch] text-white/75 md:text-[17px]">
-        {ACTIVITIES.length} desafios reais para fazer com as mãos, o corpo e a cabeça. Escolha um, faça e toque em <b className="text-white">Fiz!</b>
-      </p>
-      <div className="mt-6 grid max-w-xl grid-cols-3 gap-3">
-        <div className="brut-roxo p-3"><p className="display text-[40px] leading-none">{String(st.activitiesDone).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Feitas</p></div>
-        <div className="border-2 border-white/40 p-3"><p className="display text-[40px] leading-none">{String(st.week).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Registros na semana</p></div>
-        <div className="border-2 border-white/40 p-3"><p className="display text-[40px] leading-none">{String(st.streak).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Dias seguidos</p></div>
-      </div>
+    <main className="space-y-12">
+      <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <h1 className="display text-[60px] leading-[0.86] md:text-[96px]">Fora<br />da <span className="text-roxo-claro">tela</span></h1>
+          <p className="mt-3 max-w-[52ch] text-white/75 md:text-[17px]">{ACTIVITIES.length} desafios para fazer com as mãos, o corpo e a cabeça.</p>
+        </div>
+        <div className="grid max-w-md grid-cols-3 gap-3">
+          <div className="brut-roxo p-3"><p className="display text-[36px] leading-none">{String(st.activitiesDone).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Feitas</p></div>
+          <div className="border-2 border-white/40 p-3"><p className="display text-[36px] leading-none">{String(st.week).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Na semana</p></div>
+          <div className="border-2 border-white/40 p-3"><p className="display text-[36px] leading-none">{String(st.streak).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Ofensiva</p></div>
+        </div>
+      </header>
 
-      <div className="mt-10">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: cozinhar, desenhar, ao ar livre…" aria-label="Buscar atividades"
-          className="mb-3 min-h-12 w-full max-w-xl border-2 border-white/35 bg-card px-4 text-white outline-none placeholder:text-white/60 focus:border-white" />
-        <div className="mb-4 grid max-w-xl gap-3 sm:grid-cols-2">
-          <label>Tempo disponível<select aria-label="Tempo disponível" value={minutes} onChange={e=>setMinutes(e.target.value)} className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3"><option value="">Qualquer duração</option><option value="10">Até 10 minutos</option><option value="20">Até 20 minutos</option><option value="30">Até 30 minutos</option><option value="60">Até uma hora</option></select></label>
-          <label>Materiais disponíveis<input aria-label="Materiais disponíveis" value={materials} onChange={e=>setMaterials(e.target.value)} placeholder="Ex.: papel" className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3" /></label>
-        </div>
-        <p className="mb-3 text-sm text-white/65">O filtro de materiais só encontra atividades com materiais descritos; confira a lista completa antes de começar.</p>
-        <label className="mb-3 flex max-w-xl flex-wrap items-center gap-2 text-sm">Tipo de atividade
-          <select value={style} onChange={e => setStyle(e.target.value)} className="min-h-11 border border-white/50 bg-card px-3">
-            <option value="">Todos os tipos</option>
-            {Object.entries(STYLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </select>
-        </label>
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filtros">
-          {FILTERS.map((x) => <button key={x.k} type="button" aria-pressed={f === x.k} className={pill(f === x.k)} onClick={() => setF(x.k)}>{x.label}</button>)}
-        </div>
-        <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Categorias">
-          <button type="button" className={pill(!cat)} onClick={() => setCat(null)}>Todas as áreas</button>
-          {CATEGORIES.map((c) => <button key={c} type="button" aria-pressed={cat === c} className={pill(cat === c)} onClick={() => setCat(cat === c ? null : c)}>{c}</button>)}
-        </div>
-      </div>
-
-      <section className="mt-8">
-        <SectionTitle sub={`${list.length} atividade(s)`}>{FILTERS.find((x) => x.k === f)!.label}</SectionTitle>
-        {list.length ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {list.map((a) => <ActivityCard key={a.id} item={a} topic={getInterest(a.interests[0])?.name} />)}
+      {daily && (
+        <section aria-label="Desafio do dia" className="act-daily rise grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <Link href={`/conteudo/${encodeURIComponent(daily.id)}/`} className="act-hero block h-full overflow-hidden border-b-2 border-tinta md:border-b-0 md:border-r-2" tabIndex={-1} aria-hidden>
+            <ActivityArt item={daily} className="md:aspect-auto md:h-full object-cover" />
+          </Link>
+          <div className="flex flex-col gap-3 p-5 md:p-7">
+            <span className="act-daily-badge label self-start text-[11px]">✶ Desafio do dia</span>
+            <p className="label text-[10px] text-roxo">{categoryOf(daily)} · {topicOf(daily)}</p>
+            <h2 className="display text-[40px] leading-[0.9] md:text-[56px]">{shortTitle(daily)}</h2>
+            <p className="text-sm">{daily.title}</p>
+            <div className="label flex flex-wrap gap-1.5 text-[10px]">
+              {daily.duration && <span className="border border-tinta px-1.5 py-0.5">◷ {daily.duration}</span>}
+              {daily.cost && <span className="border border-tinta px-1.5 py-0.5">{daily.cost}</span>}
+            </div>
+            <Link href={`/conteudo/${encodeURIComponent(daily.id)}/`} className="btn-tinta cheio mt-auto self-start">Aceitar o desafio →</Link>
+            <p className="text-xs opacity-70">Escolhido para você hoje. Amanhã tem outro.</p>
           </div>
-        ) : <p className="border-2 border-dashed border-white/30 p-8 text-center text-sm text-white/60">Nada com esses filtros.</p>}
+        </section>
+      )}
+
+      {forYou.length > 0 && (
+        <section>
+          <SectionTitle n="01" sub="A partir dos seus interesses.">Pra você</SectionTitle>
+          <div className="act-rail -mx-1">{forYou.map((r) => <ActivityTile key={r.item.id} item={r.item} reason={getInterest(r.via)?.name} />)}</div>
+        </section>
+      )}
+
+      <section>
+        <SectionTitle n="02" sub={`${list.length} atividade(s)`}>Todas as atividades</SectionTitle>
+        <div className="space-y-3">
+          <input type="search" value={q} onChange={(e) => { setQ(e.target.value); reset(); }} placeholder="Buscar: cozinhar, desenhar, ao ar livre…" aria-label="Buscar atividades"
+            className="min-h-12 w-full max-w-xl border-2 border-white/35 bg-card px-4 text-white outline-none placeholder:text-white/60 focus:border-white" />
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filtros">
+            {FILTERS.map((x) => <button key={x.k} type="button" aria-pressed={f === x.k} className={pill(f === x.k)} onClick={() => { setF(x.k); reset(); }}>{x.label}</button>)}
+          </div>
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Categorias">
+            <button type="button" className={pill(!cat)} onClick={() => { setCat(null); reset(); }}>Todas as áreas</button>
+            {CATEGORIES.map((c) => <button key={c} type="button" aria-pressed={cat === c} className={pill(cat === c)} onClick={() => { setCat(cat === c ? null : c); reset(); }}>{c}</button>)}
+          </div>
+          <details className="act-filters max-w-xl border-2 border-white/30">
+            <summary className="flex min-h-12 cursor-pointer items-center justify-between px-4 font-semibold">
+              <span>Filtros avançados{advanced ? ` · ${advanced} ativo(s)` : ""}</span><span className="act-chev" aria-hidden>▾</span>
+            </summary>
+            <div className="space-y-3 border-t-2 border-white/20 p-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label>Tempo disponível<select value={minutes} onChange={(e) => { setMinutes(e.target.value); reset(); }} className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3"><option value="">Qualquer duração</option><option value="10">Até 10 minutos</option><option value="20">Até 20 minutos</option><option value="30">Até 30 minutos</option><option value="60">Até uma hora</option></select></label>
+                <label>Materiais disponíveis<input value={materials} onChange={(e) => { setMaterials(e.target.value); reset(); }} placeholder="Ex.: papel" className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3" /></label>
+              </div>
+              <label className="block">Tipo de atividade
+                <select value={style} onChange={(e) => { setStyle(e.target.value); reset(); }} className="mt-1 block min-h-12 w-full border border-white/50 bg-card px-3">
+                  <option value="">Todos os tipos</option>
+                  {Object.entries(STYLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
+              <p className="text-sm text-white/65">O filtro de materiais só encontra atividades com materiais descritos.</p>
+              {advanced > 0 && <button type="button" className="min-h-11 text-sm underline" onClick={() => { setMinutes(""); setMaterials(""); setStyle(""); reset(); }}>Limpar filtros avançados</button>}
+            </div>
+          </details>
+        </div>
+        <div className="mt-6">
+          {list.length ? (
+            <>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {list.slice(0, shown).map((a) => <ActivityTile key={a.id} item={a} />)}
+              </div>
+              {shown < list.length && <button type="button" onClick={() => setShown((n) => n + PAGE)} className="brut mt-8 min-h-12 w-full bg-card font-semibold md:w-auto md:px-10">Mostrar mais ({list.length - shown})</button>}
+            </>
+          ) : <p className="border-2 border-dashed border-white/30 p-8 text-center text-sm text-white/60">Nada com esses filtros.</p>}
+        </div>
       </section>
     </main>
   );

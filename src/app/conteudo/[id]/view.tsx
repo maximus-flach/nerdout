@@ -6,7 +6,9 @@ import { reasonFor, allowedItem } from "@/lib/reco";
 import { Art, fmtNum } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
 import { BackButton, Loading } from "@/components/Loading";
-import { workshopPicks } from "@/lib/workshop";
+import { workshopPicks, STYLES } from "@/lib/workshop";
+import { ActivityArt } from "@/components/ActivityCards";
+import { shortTitle, categoryOf } from "@/lib/activities";
 
 const PLURAL: Record<string, string> = { video: "vídeos", channel: "canais", book: "livros", film: "filmes", series: "séries", game: "jogos", podcast: "podcasts", activity: "atividades", read: "leituras" };
 
@@ -35,9 +37,10 @@ export function ItemView({ id }: { id: string }) {
           <Art item={it} rounded={it.kind === "channel"}
             className={`${wide ? "aspect-video w-full max-w-3xl" : tall ? "aspect-[2/3] w-full" : "aspect-square w-full"} shadow-[6px_6px_0_#8a02fc]`} />
         )}
+        {it.kind === "activity" && <div className="act-hero col-span-full w-full max-w-3xl overflow-hidden border-2 border-white shadow-[6px_6px_0_#8a02fc]"><ActivityArt item={it} /></div>}
         <div className={`min-w-0 ${it.kind === "activity" ? "col-span-full" : ""}`}>
-          <p className="label text-roxo-claro">{it.format ?? KIND_LABEL[it.kind]}{it.year ? ` · ${it.year}` : ""}</p>
-          <h1 className="display mt-2 break-words text-[34px] leading-[0.92] md:text-[56px] lg:text-[68px]">{it.title}</h1>
+          <p className="label text-roxo-claro">{it.kind === "activity" ? `${categoryOf(it)} · ${interests[0]?.name ?? ""}` : (it.format ?? KIND_LABEL[it.kind])}{it.year ? ` · ${it.year}` : ""}</p>
+          <h1 className="display mt-2 break-words text-[34px] leading-[0.92] md:text-[56px] lg:text-[68px]">{it.kind === "activity" ? shortTitle(it) : it.title}</h1>
           {it.originalTitle && it.originalTitle !== it.title && <p className="mt-1 text-sm text-white/60">{it.originalTitle}</p>}
           {it.creator && it.kind !== "activity" && <p className="mt-1 text-sm text-white/75">{it.creator}</p>}
           <div className="label mt-3 flex flex-wrap gap-1.5 text-[10px]">
@@ -74,9 +77,21 @@ export function ItemView({ id }: { id: string }) {
         </div>
       </div>
 
-      {it.description && (
+      {it.kind === "activity" && (
+        <section className="painel mt-10 max-w-3xl space-y-4 p-5 md:p-7" aria-label="Como fazer">
+          <h2 className="display text-[30px]">Como fazer</h2>
+          <p className="text-[17px] font-semibold leading-snug md:text-[19px]">{it.title}</p>
+          {it.materials && <p><b>Materiais:</b> {it.materials}</p>}
+          {it.description && <p className="leading-relaxed">{it.description}</p>}
+          {it.activityStyle && <p className="label text-[10px]">Tipo: {STYLES[it.activityStyle]}</p>}
+          {s.ageBand !== "18+" && <p className="text-sm">Combine com um responsável antes de usar ferramentas, cozinhar ou sair de casa.</p>}
+          <Link href={`/ficha/?id=${encodeURIComponent(it.id)}`} className="btn-tinta">Ficha sem tela para imprimir</Link>
+        </section>
+      )}
+
+      {it.description && it.kind !== "activity" && (
         <section className="mt-10 max-w-3xl">
-          <p className="label mb-2 text-[10px] text-white/50">{it.kind === "book" ? "Sinopse" : it.kind === "channel" ? "Sobre o canal" : it.kind === "activity" ? "" : "Sobre"} · {it.source}</p>
+          <p className="label mb-2 text-[10px] text-white/50">{it.kind === "book" ? "Sinopse" : it.kind === "channel" ? "Sobre o canal" : "Sobre"} · {it.source}</p>
           {it.materials && <p className="mb-2"><b>Materiais:</b> {it.materials}</p>}
           <p className="leading-relaxed text-white/85 md:text-[17px]">{it.description}</p>
         </section>

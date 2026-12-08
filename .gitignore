@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# pranchas brutas das ilustracoes (so as WebP recortadas vao para o repo)
+/scripts/atividades/entrada/*
+!/scripts/atividades/entrada/.gitkeep

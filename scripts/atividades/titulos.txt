@@ -1,0 +1,305 @@
+astronomia-0|Caça aos planetas a olho nu
+astronomia-1|Foto da Lua pelo binóculo
+astronomia-2|Relógio de sol de palito
+astronomia-3|Diário das fases da Lua
+astronomia-4|Noite no observatório
+exploracao-espacial-0|Foguete de canudo
+exploracao-espacial-1|Aviste a Estação Espacial
+exploracao-espacial-2|Paraquedas de papel
+fisica-0|O copo que não molha
+fisica-1|Quem o ímã atrai?
+fisica-2|O jogo das sombras
+fisica-3|Periscópio de caixa de leite
+quimica-0|Repolho que detecta ácido
+quimica-1|Cristais no barbante
+quimica-2|Lâmpada de lava caseira
+matematica-0|Uma semana de sudoku
+matematica-1|O limite das 7 dobras
+matematica-2|Espiral de Fibonacci
+matematica-3|A fita de Möbius
+biologia-0|Censo da vida no quarteirão
+biologia-1|Terrário no pote
+biologia-2|Espião de formigas
+oceanos-0|Dia no aquário
+oceanos-1|Caçada às conchas
+oceanos-2|Cartaz pelas praias
+geologia-0|Coleção de rochas
+geologia-1|Vulcão de argila
+geologia-2|Mapa dos terremotos
+paleontologia-0|Museu dos dinossauros
+paleontologia-1|Fóssil de gesso
+paleontologia-2|Dino com base científica
+corpo-humano-0|O ritmo do coração
+corpo-humano-1|Estetoscópio de funil
+corpo-humano-2|Esqueleto de memória
+neurociencia-0|Palácio da memória
+neurociencia-1|Experimento do sono
+neurociencia-2|Escrever com a outra mão
+observacao-aves-0|Manhã de passarinhos
+observacao-aves-1|Comedouro na janela
+observacao-aves-2|Sua primeira ave no WikiAves
+imperio-romano-0|Mapa do Império Romano
+imperio-romano-1|Seu nome em números romanos
+imperio-romano-2|Ponte romana de papelão
+grecia-antiga-0|Olimpíadas no quintal
+grecia-antiga-1|Máscara de teatro grego
+grecia-antiga-2|Reconte um mito grego
+egito-antigo-0|Seu nome em hieróglifos
+egito-antigo-1|Papiro de papel kraft
+egito-antigo-2|Pirâmide de açúcar
+idade-media-0|Planta de castelo
+idade-media-1|Ponte levadiça que funciona
+idade-media-2|Caligrafia gótica
+mitologia-nordica-0|Seu nome em runas
+mitologia-nordica-1|Um conto nórdico por noite
+mitologia-nordica-2|Escudo viking
+mitologia-grega-0|Árvore dos deuses do Olimpo
+mitologia-grega-1|Invente um monstro mítico
+mitologia-grega-2|Ícaro em 6 quadrinhos
+historia-brasil-0|Quem dá nome à sua rua?
+historia-brasil-1|Entrevista com o bairro
+historia-brasil-2|Museu da sua cidade
+segunda-guerra-0|Mapa de 1942
+segunda-guerra-1|Memórias da família
+segunda-guerra-2|Resposta a um soldado
+japao-samurais-0|Dez tsurus seguidos
+japao-samurais-1|Seu nome em katakana
+japao-samurais-2|Onigiri em família
+arqueologia-0|Escavação na caixa de areia
+arqueologia-1|Visita arqueológica
+arqueologia-2|Cápsula do tempo
+geopolitica-0|Mapa-múndi de memória
+geopolitica-1|Prato de um país sorteado
+geopolitica-2|Uma notícia, três países
+filosofia-0|Diário de perguntas difíceis
+filosofia-1|Café filosófico
+filosofia-2|Um dia estoico
+psicologia-0|Troque o vídeo curto
+psicologia-1|Uma hora sem celular
+psicologia-2|Três coisas boas
+financas-0|Raio-x dos seus gastos
+financas-1|Cofrinho com objetivo
+financas-2|Caça à economia
+economia-0|Detetive da inflação
+economia-1|Banco Imobiliário analisado
+empreendedorismo-0|Sua primeira venda
+empreendedorismo-1|Sua ideia em uma frase
+debate-0|Explique em 2 minutos
+debate-1|Defenda o outro lado
+debate-2|Seminário em casa
+programacao-0|Programa contra a chatice
+programacao-1|Jogo de adivinhação no Scratch
+programacao-2|O algoritmo do sanduíche
+inteligencia-artificial-0|Ensine uma IA a reconhecer
+inteligencia-artificial-1|As regras do robô
+ciberseguranca-0|Mensagem em cifra de César
+ciberseguranca-1|Senhas blindadas em casa
+ciberseguranca-2|Capture a bandeira
+dev-jogos-0|Jogo em um fim de semana
+dev-jogos-1|Crie um jogo de tabuleiro
+dev-jogos-2|Fase de plataforma no papel
+robotica-0|Circuito no Tinkercad
+robotica-1|Robô desenhista
+robotica-2|Projete um robô doméstico
+engenharia-0|Ponte de palitos
+engenharia-1|Carrinho a balão
+engenharia-2|O segredo da descarga
+impressao-3d-0|Chaveiro em 3D
+impressao-3d-1|Ache um FabLab
+aviacao-0|Campeonato de aviões de papel
+aviacao-1|Radar de aviões ao vivo
+aviacao-2|Mirante do aeroporto
+minecraft-0|Sua cidade no Minecraft
+minecraft-1|Do jogo para o LEGO
+minecraft-2|Planta no papel quadriculado
+xadrez-0|Xadrez cara a cara
+xadrez-1|Do Lichess ao tabuleiro
+xadrez-2|Reviva uma partida histórica
+jogos-tabuleiro-0|Noite de jogos
+jogos-tabuleiro-1|Invente uma regra
+jogos-tabuleiro-2|Ensine um jogo
+rpg-de-mesa-0|Primeira aventura de RPG
+rpg-de-mesa-1|Crie um personagem
+rpg-de-mesa-2|Mapa de masmorra
+cubo-magico-0|Resolva o cubo inteiro
+cubo-magico-1|Sua média no cronômetro
+cubo-magico-2|Mil peças em família
+pokemon-colecao-0|Fichário da coleção
+pokemon-colecao-1|Primeiro torneio
+pokemon-colecao-2|Desenhe sua carta
+arquitetura-0|Fachada em perspectiva
+arquitetura-1|Maquete da sua casa
+arquitetura-2|Safári de estilos
+desenho-0|30 dias, 30 objetos
+desenho-1|Cinco mãos
+desenho-2|Desenho cego
+desenho-3|Retratos de 1 minuto
+pintura-0|Um céu, três horas
+pintura-1|Paleta das primárias
+pintura-2|Dia de museu de arte
+manga-0|Tirinha de 4 quadros
+manga-1|Seu rosto em mangá
+manga-2|Sessão Ghibli
+quadrinhos-0|Seu primeiro gibi
+quadrinhos-1|HQ nacional na gibiteca
+design-grafico-0|Redesenhe um logo
+design-grafico-1|Cartaz com 2 cores
+fotografia-0|Caminhada fotográfica
+fotografia-1|A mesma janela, 14 dias
+fotografia-2|Mural das melhores fotos
+cinema-0|Curta de 1 minuto sem falas
+cinema-1|Refaça uma cena famosa
+cinema-2|Filme no mudo
+animacao-0|Stop motion de massinha
+animacao-1|Flipbook no caderno
+grafite-0|Sua tag no caderno
+grafite-1|Rota dos murais
+origami-0|Tsuru e sapo saltador
+origami-1|Móbile de tsurus
+origami-2|Caixa de origami
+modelismo-0|Diorama na caixa de sapato
+modelismo-1|Miniatura em 3 camadas
+lego-0|LEGO de uma cor só
+lego-1|Veículo em 15 minutos
+teatro-0|Cena de filme ao vivo
+teatro-1|Improviso "sim, e…"
+teatro-2|Noite de teatro
+escrita-criativa-0|15 minutos sem apagar
+escrita-criativa-1|Conto de 100 palavras
+escrita-criativa-2|Carta para o futuro
+poesia-0|Haicai do dia
+poesia-1|Poema em voz alta
+poesia-2|Sarau ou slam
+literatura-brasileira-0|Um conto de Machado
+literatura-brasileira-1|Autor do seu estado
+fantasia-0|20 páginas por noite
+fantasia-1|Mapa do mundo do livro
+fantasia-2|Invente um idioma
+ficcao-cientifica-0|Sua cidade em 2126
+ficcao-cientifica-1|Previsões que viraram reais
+misterio-0|Detetive em casa
+misterio-1|Resolva antes de Sherlock
+terror-0|Lenda urbana no escuro
+terror-1|Terror no seu quarto
+idiomas-0|Hiragana em 2 semanas
+idiomas-1|Série no idioma original
+idiomas-2|Casa bilíngue em post-its
+culinaria-0|Chef da semana
+culinaria-1|Arroz soltinho de cor
+culinaria-2|Sabor de outro estado
+culinaria-3|Receita da avó
+confeitaria-0|Bolo de caneca
+confeitaria-1|Laboratório de cookies
+confeitaria-2|Seis cupcakes temáticos
+fermentacao-0|Seu primeiro pão
+fermentacao-1|Levain em 7 dias
+fermentacao-2|Iogurte caseiro
+jardinagem-0|Horta na garrafa PET
+jardinagem-1|Feijão no algodão
+jardinagem-2|Replante a cebolinha
+jardinagem-3|Composteira de baldes
+aquarismo-0|Maquete de aquário
+aquarismo-1|Espécies do aquário
+aquarismo-2|Ciclo do nitrogênio
+marcenaria-0|Caixa de pallet
+marcenaria-1|Restaure a madeira
+marcenaria-2|Comedouro de pássaros
+costura-croche-0|Pulseira de crochê
+costura-croche-1|Botão e remendo
+costura-croche-2|Cachecol de tricô
+magica-0|Truque de cartas
+magica-1|A moeda que some
+violao-0|Quatro acordes, uma música
+violao-1|21 dias de violão
+bateria-0|Bateria de baldes
+bateria-1|Palmas no metrônomo
+canto-0|Aquecimento vocal
+canto-1|Gravação à capela
+canto-2|Entre no coral
+producao-musical-0|Beat de 30 segundos
+producao-musical-1|A batida da sua casa
+musica-rap-0|Rimas do seu bairro
+musica-rap-1|Batalha de rima
+danca-0|Coreografia completa
+danca-1|Aula de dança grátis
+k-pop-0|Hangul em uma semana
+k-pop-1|Refrão coreografado
+k-pop-2|Kimbap ou tteokbokki
+corrida-0|Do zero aos 5 km
+corrida-1|Seu tempo no 1 km
+corrida-2|Sua primeira corrida de rua
+caminhada-0|Trilha curta
+caminhada-1|Parque novo
+caminhada-2|Caminhada sem fones
+acampamento-0|Cinco nós essenciais
+acampamento-1|Acampamento na sala
+acampamento-2|Conheça os escoteiros
+primeiros-socorros-0|Aula de primeiros socorros
+primeiros-socorros-1|Kit de primeiros socorros
+primeiros-socorros-2|Números de emergência
+ciclismo-0|Troque a câmara de ar
+ciclismo-1|Pedal até um lugar novo
+ciclismo-2|Revisão da bike
+skate-0|Remar e frear
+skate-1|Ollie no gramado
+futebol-0|Recorde de embaixadinhas
+futebol-1|Tática no papel
+futebol-2|Pelada com os amigos
+formula-1-0|Corrida de kart
+formula-1-1|Carrinho de papelão
+formula-1-2|Interlagos de memória
+artes-marciais-0|Aula de luta grátis
+artes-marciais-1|Etiqueta do tatame
+meditacao-0|Sete dias de respiração
+meditacao-1|Ioga ao acordar
+meditacao-2|Caminhada dos sons
+mergulho-0|Aula de natação
+mergulho-1|Primeiro snorkel
+viagens-0|Viagem dos sonhos no papel
+viagens-1|Turista na sua cidade
+viagens-2|GeoGuessr com atlas
+oficina-educacao-1|Explique em 3 quadros
+oficina-educacao-2|Dominó de perguntas
+oficina-educacao-3|Instruções simples
+oficina-educacao-4|Duas formas de revisar
+oficina-educacao-5|Mini-oficina de 5 minutos
+oficina-educacao-6|Bingo de vocabulário
+oficina-psicanalise-1|Linha do tempo da psicanálise
+oficina-psicanalise-2|Tese, exemplo e evidência
+oficina-psicanalise-3|Duas leituras de uma cena
+oficina-psicanalise-4|Glossário com fontes
+oficina-psicanalise-5|Até onde vai a interpretação
+oficina-cartografia-1|Seu quarto em escala
+oficina-cartografia-2|Mapa do caminho
+oficina-cartografia-3|Mapa do tesouro
+oficina-cartografia-4|Um caminho, duas escalas
+oficina-encadernacao-1|Minilivro sanfona
+oficina-encadernacao-2|Caderno de capa reciclada
+oficina-encadernacao-3|Capa fina x capa grossa
+oficina-encadernacao-4|Portfólio-envelope
+oficina-ceramica-1|Pote de beliscão
+oficina-ceramica-2|Biblioteca de texturas
+oficina-ceramica-3|Paisagem em relevo
+oficina-ceramica-4|O perfil de um vaso
+oficina-astronomia-1|Calendário da Lua
+oficina-paleontologia-1|Fósseis na massinha
+oficina-geologia-1|Camadas no pote
+oficina-matematica-1|Jogo das estimativas
+oficina-xadrez-1|Final só com peões
+oficina-origami-1|Três dobras, um papel
+oficina-origami-2|Envelope sem cola
+oficina-fotografia-1|Exposição sem câmera
+oficina-desenho-1|Desenhe pelas sombras
+oficina-culinaria-1|Aromas sem fogão
+oficina-jardinagem-1|Mapa da luz na janela
+oficina-observacao-aves-1|Silhuetas de aves
+oficina-design-grafico-1|Nova placa da biblioteca
+oficina-literatura-brasileira-1|Roda de um parágrafo
+oficina-musica-rap-1|Quatro versos na palma
+oficina-viagens-1|Passeio sem GPS
+oficina-lego-1|Uma forma, três alturas
+oficina-debate-1|Os dois lados
+oficina-escrita-criativa-1|Troque o narrador
+oficina-idiomas-1|Cartões da casa
+oficina-cinema-1|Storyboard em 6 quadros
+oficina-arquitetura-1|Estruturas de papel
