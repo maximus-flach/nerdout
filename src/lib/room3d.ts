@@ -1,5 +1,6 @@
 /** Meu Universo 3D: catálogo de objetos, layout padrão e validação. */
 import { ROOM_OBJECTS, DUO_OBJECT } from "./universe";
+import { MEM } from "./memories";
 
 export type Cat = "memorias" | "moveis" | "conforto" | "decoracao" | "parede" | "conquistas";
 export interface Def {
@@ -52,29 +53,23 @@ export const DEFS: Def[] = [
     size: ({ livro: [1, .4], violao: [.5, .4], telescopio: [.7, .7], computador: [.7, .5], artefato: [.45, .45], tsuru: [.3, .3], tabuleiro: [.8, .8], camera: [.5, .5], planta: [.7, .7], trofeu: [.4, .4] } as Record<string, [number, number]>)[o.key] ?? [.5, .5],
     colors: ({ livro: ["#8a02fc", "#ffb21d"], violao: ["#e0a458", "#c2563b", "#16141f"], telescopio: ["#f6f0e4", "#8a02fc"], computador: ["#16141f", "#f6f0e4"], artefato: ["#e0a458", "#2aabee"], tsuru: ["#f6f0e4", "#ff5d8f", "#8a02fc"], tabuleiro: ["#8a5a2b", "#16141f"], camera: ["#16141f", "#c2563b"], planta: ["#3ccf7a", "#2f9e5b"], trofeu: ["#ffcb3d", "#c0c0c8"] } as Record<string, string[]>)[o.key] ?? ["#f6f0e4"],
   })),
-  // lembranças: um objeto para CADA coisa concluída (ref = id do item)
-  { t: "m-book", name: "Livro lido", cat: "memorias", size: [.3, .25], colors: ["#8a02fc", "#ffb21d", "#3ccf7a", "#2aabee", "#c2563b"] },
-  { t: "m-film", name: "Claquete do filme", cat: "memorias", size: [.35, .25], colors: ["#16141f", "#8a02fc"] },
-  { t: "m-series", name: "TV retrô da série", cat: "memorias", size: [.45, .35], colors: ["#e0a458", "#2aabee", "#ff5d8f"] },
-  { t: "m-game", name: "Controle do jogo", cat: "memorias", size: [.35, .25], colors: ["#2b2833", "#8a02fc", "#f6f0e4"] },
-  { t: "m-podcast", name: "Microfone do podcast", cat: "memorias", size: [.25, .25], colors: ["#16141f", "#c0c0c8"] },
-  { t: "m-video", name: "Notebook do vídeo", cat: "memorias", size: [.45, .35], colors: ["#c0c0c8", "#16141f"] },
-  { t: "m-read", name: "Pergaminho da leitura", cat: "memorias", size: [.35, .2], colors: ["#f6f0e4", "#e8d6a8"] },
-  { t: "m-activity", name: "Pote da atividade", cat: "memorias", size: [.3, .3], colors: ["#3ccf7a", "#ffb21d", "#8a02fc", "#ff5d8f", "#2aabee"] },
+  // lembranças temáticas: um objeto para CADA coisa concluída (ref = id do item)
+  ...Object.entries(MEM).map(([k, v]): Def => ({ t: "m-" + k, name: v.name, cat: "memorias", size: v.size ?? [.4, .4], colors: v.colors })),
   { t: "c-" + DUO_OBJECT.key, name: DUO_OBJECT.name, cat: "conquistas", unlock: DUO_OBJECT.key, wall: true, size: [.4, .05], colors: ["#ffcb3d"] },
 ];
 export const DEF = Object.fromEntries(DEFS.map((d) => [d.t, d])) as Record<string, Def>;
 
 export interface Placed { id: string; t: string; ref?: string; x: number; z: number; r: number; c?: number; w?: "b" | "l"; y?: number }
-export interface Layout { v: 1; wall: string; wallTex: "tijolo" | "liso" | "listras"; floor: string; floorTex: "madeira" | "liso" | "xadrez"; items: Placed[] }
+export interface Layout { v: 1; wall: string; wallTex: "tijolo" | "liso" | "listras"; floor: string; floorTex: "madeira" | "liso" | "xadrez"; mood: "dia" | "noite"; led: string; items: Placed[] }
 
 export const WALLS = ["#e9b9a0", "#f6f0e4", "#2a2638", "#c9d8e8", "#d7e8cf", "#f3d38a", "#e8c6e8"];
 export const FLOORS = ["#a5683f", "#d1a77a", "#5b3d2b", "#cfc6b8", "#3b3a44"];
+export const LEDS = ["#b66dff", "#ff2e7a", "#2aabee", "#3ccf7a", "#ff8a00"];
 export const ROOM = 6; // lado do quarto (m)
 const H = ROOM / 2;
 
 export const DEFAULT_LAYOUT: Layout = {
-  v: 1, wall: WALLS[0], wallTex: "tijolo", floor: FLOORS[0], floorTex: "madeira",
+  v: 1, wall: WALLS[0], wallTex: "tijolo", floor: FLOORS[0], floorTex: "madeira", mood: "dia", led: "#b66dff",
   items: [
     { id: "d1", t: "tapete", x: .3, z: .4, r: 0, c: 0 },
     { id: "d2", t: "cama", x: .9, z: -1.7, r: 0, c: 0 },
@@ -88,6 +83,11 @@ export const DEFAULT_LAYOUT: Layout = {
     { id: "d10", t: "vaso", x: -2.5, z: -2.5, r: 0, c: 1 },
     { id: "d11", t: "janela", x: 0, z: 0, r: 0, c: 0, w: "l", y: 1.6 },
     { id: "d12", t: "quadro", x: 1, z: 0, r: 0, c: 0, w: "b", y: 1.9 },
+    { id: "d13", t: "estante", x: -2.75, z: 1.6, r: 1, c: 0 },
+    { id: "d14", t: "prateleira", x: -1.2, z: 0, r: 0, c: 0, w: "b", y: 1.7 },
+    { id: "d15", t: "luzinhas", x: .6, z: 0, r: 0, c: 0, w: "b", y: 2.7 },
+    { id: "d16", t: "pufe", x: 1.6, z: 1.6, r: 0, c: 1 },
+    { id: "d17", t: "caixas", x: -2.55, z: -.9, r: 1, c: 0, y: .78 },
   ],
 };
 
@@ -105,10 +105,9 @@ export function sanitize(raw: unknown): Layout {
   return {
     v: 1, wall: hex(l.wall, DEFAULT_LAYOUT.wall), floor: hex(l.floor, DEFAULT_LAYOUT.floor),
     wallTex: (["tijolo", "liso", "listras"] as const).includes(l.wallTex as never) ? l.wallTex! : "tijolo",
+    mood: l.mood === "noite" ? "noite" : "dia", led: hex(l.led, "#b66dff"),
     floorTex: (["madeira", "liso", "xadrez"] as const).includes(l.floorTex as never) ? l.floorTex! : "madeira",
     items: items.map((p) => ({ id: String(p.id).slice(0, 24), t: p.t, ...(typeof p.ref === "string" ? { ref: p.ref.slice(0, 60) } : {}), x: +p.x, z: +p.z, r: ((Math.round(+p.r || 0) % 4) + 4) % 4, c: Math.max(0, Math.min(DEF[p.t].colors.length - 1, Math.round(+(p.c ?? 0)))), ...(p.w === "b" || p.w === "l" ? { w: p.w } : {}), ...(Number.isFinite(p.y) ? { y: Math.max(0, Math.min(2.6, +p.y!)) } : {}) })),
   };
 }
 
-/** tipo de lembrança para um item concluído */
-export const memoryType = (kind: string) => ({ book: "m-book", film: "m-film", series: "m-series", game: "m-game", podcast: "m-podcast", video: "m-video", channel: "m-video", read: "m-read", activity: "m-activity" } as Record<string, string>)[kind] ?? "m-activity";

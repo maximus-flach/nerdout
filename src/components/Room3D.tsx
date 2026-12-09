@@ -6,33 +6,11 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { DEF, ROOM, clampFloor, type Layout, type Placed } from "@/lib/room3d";
 
 const H = ROOM / 2, WALL_H = 3;
-type G = THREE.Group;
-const mat = (c: string, o: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, metalness: 0, ...o });
-function box(g: G, w: number, h: number, d: number, c: string | THREE.Material, x = 0, y = 0, z = 0) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === "string" ? mat(c) : c); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); return m;
-}
-function cyl(g: G, rt: number, rb: number, h: number, c: string | THREE.Material, x = 0, y = 0, z = 0, seg = 20) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof c === "string" ? mat(c) : c); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); return m;
-}
-function sph(g: G, r: number, c: string | THREE.Material, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) {
-  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), typeof c === "string" ? mat(c) : c); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; g.add(m); return m;
-}
-function leaves(g: G, c: string, y: number, n = 7, len = .5) {
-  const leaf = new THREE.Group(); leaf.userData.sway = true;
-  for (let i = 0; i < n; i++) {
-    const l = new THREE.Mesh(new THREE.SphereGeometry(.5, 10, 8), mat(c)); l.scale.set(.09, len, .22);
-    const a = (i / n) * Math.PI * 2; l.position.set(Math.cos(a) * .12, y + len * .45, Math.sin(a) * .12); l.rotation.set(Math.sin(a) * .7, a, Math.cos(a) * .7); l.castShadow = true; leaf.add(l);
-  }
-  g.add(leaf); return leaf;
-}
-function canvasTex(draw: (g: CanvasRenderingContext2D, s: number) => void, rep = 1, s = 256) {
-  const c = document.createElement("canvas"); c.width = c.height = s; draw(c.getContext("2d")!, s);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-const shade = (hex: string, k: number) => { const c = new THREE.Color(hex); c.offsetHSL(0, 0, k); return "#" + c.getHexString(); };
-
+import { mat, box, cyl, sph, leaves, canvasTex, shade, type G } from "./r3d";
+import { buildMem } from "./r3dMem";
 /** desenha cada tipo de objeto; origem no chão, frente para +z */
 function build(p: Placed): G {
+  if (p.t.startsWith("m-")) { const d0 = DEF[p.t]; return buildMem(p.t.slice(2), d0.colors[p.c ?? 0] ?? d0.colors[0]); }
   const g = new THREE.Group(); const d = DEF[p.t]; const c = d.colors[p.c ?? 0] ?? d.colors[0]; const dark = "#2b2833", wood = "#8a5a2b", cream = "#f6f0e4";
   switch (p.t) {
     case "cama": box(g, 1.6, .25, 2.1, dark, 0, .12, 0); box(g, 1.55, .22, 2, "#f2efe9", 0, .37, 0); box(g, 1.6, .9, .12, c, 0, 0, -1.02); box(g, 1.57, .12, 1.3, c, 0, .58, .35); box(g, .6, .14, .38, "#7b8fb0", -.4, .58, -.72); box(g, .6, .14, .38, "#7b8fb0", .4, .58, -.72); [[-.7, .95], [.7, .95], [-.7, -.95], [.7, -.95]].forEach(([x, z]) => cyl(g, .03, .03, .12, dark, x, 0, z)); break;
@@ -119,10 +97,11 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)); renderer.setSize(w0, w0 * .72); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
     el.appendChild(renderer.domElement); renderer.domElement.style.touchAction = "none";
     const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(32, 1 / .72, .1, 100); cam.position.set(8.2, 6.4, 8.2);
-    const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, .8, 0); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 7; ctl.maxDistance = 18; ctl.minPolarAngle = .5; ctl.maxPolarAngle = 1.3; ctl.minAzimuthAngle = -.15; ctl.maxAzimuthAngle = Math.PI / 2 + .15; ctl.autoRotate = false;
-    scene.add(new THREE.HemisphereLight("#fff6ea", "#6a5a7a", 1.1));
-    const sun = new THREE.DirectionalLight("#fff1dc", 2.2); sun.position.set(5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(sun);
+    const VIEW = 9.6; const cam = new THREE.OrthographicCamera(-VIEW / 2, VIEW / 2, VIEW * .36, -VIEW * .36, .1, 100); cam.position.set(10, 8.4, 10); cam.zoom = 1;
+    const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, .8, 0); ctl.enableDamping = true; ctl.enablePan = false; ctl.minZoom = .8; ctl.maxZoom = 2.2; ctl.minPolarAngle = .5; ctl.maxPolarAngle = 1.3; ctl.minAzimuthAngle = -.15; ctl.maxAzimuthAngle = Math.PI / 2 + .15; ctl.autoRotate = false;
+    const hemi = new THREE.HemisphereLight("#fff6ea", "#6a5a7a", 1.1); scene.add(hemi);
+    const fill = new THREE.PointLight("#b66dff", 0, 9, 1.5); fill.position.set(-1.5, 2.6, -1.5); scene.add(fill);
+    const sun = new THREE.DirectionalLight("#fff1dc", 2.2); sun.position.set(5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.bias = -.0005; Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(sun);
     const shell = new THREE.Group(); scene.add(shell); const objs = new THREE.Group(); scene.add(objs);
     const outline = new THREE.BoxHelper(new THREE.Object3D(), "#b66dff"); outline.visible = false; scene.add(outline);
     let current: Layout | null = null; let sel: string | null = null;
@@ -137,13 +116,28 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
       wallTex.repeat.set(3, 1.5);
       const floorTex = canvasTex((x, s) => {
         x.fillStyle = l.floor; x.fillRect(0, 0, s, s);
-        if (l.floorTex === "madeira") for (let i = 0; i < 8; i++) { x.fillStyle = shade(l.floor, ((i * 5) % 3 - 1) * .04); x.fillRect(i * 32, 0, 30, s); x.fillStyle = shade(l.floor, -.1); x.fillRect(i * 32, (i * 70) % s, 30, 2); }
+        if (l.floorTex === "madeira") for (let i = 0; i < 8; i++) { x.fillStyle = shade(l.floor, ((i * 5) % 3 - 1) * .035); x.fillRect(i * 32, 0, 31, s); x.fillStyle = shade(l.floor, -.16); x.fillRect(i * 32 + 31, 0, 1, s); x.fillRect(i * 32, (i * 70) % s, 31, 1); x.fillRect(i * 32, (i * 70 + 128) % s, 31, 1); x.globalAlpha = .08; x.fillStyle = "#000"; for (let k = 0; k < 6; k++) x.fillRect(i * 32 + 4 + k * 4, 0, 1, s); x.globalAlpha = 1; }
         if (l.floorTex === "xadrez") for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) { x.fillStyle = shade(l.floor, -.15); x.fillRect(i * 64, j * 64, 64, 64); }
       }, 3);
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(ROOM, .2, ROOM), mat("#fff", { map: floorTex })); floor.position.y = -.1; floor.receiveShadow = true; floor.name = "floor"; shell.add(floor);
-      const wm = mat("#fff", { map: wallTex });
-      const back = new THREE.Mesh(new THREE.BoxGeometry(ROOM + .2, WALL_H, .2), wm); back.position.set(-.1, WALL_H / 2, -H - .1); back.receiveShadow = true; back.name = "wall-b"; shell.add(back);
-      const left = new THREE.Mesh(new THREE.BoxGeometry(.2, WALL_H, ROOM), wm); left.position.set(-H - .1, WALL_H / 2, 0); left.receiveShadow = true; left.name = "wall-l"; shell.add(left);
+      const T = .28;
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(ROOM + T + .5, .25, ROOM + T + .5), mat(l.mood === "noite" ? "#2a2638" : "#ece6f6")); plinth.position.set(-T / 2, -.47, -T / 2); plinth.receiveShadow = true; shell.add(plinth);
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(ROOM + T, .35, ROOM + T), [mat(shade(l.floor, -.18)), mat(shade(l.floor, -.18)), mat("#fff", { map: floorTex }), mat(shade(l.floor, -.25)), mat(shade(l.floor, -.12)), mat(shade(l.floor, -.12))]);
+      slab.position.set(-T / 2, -.175, -T / 2); slab.receiveShadow = true; slab.name = "floor"; shell.add(slab);
+      floorTex.repeat.set(3.2, 3.2);
+      const wm = mat("#fff", { map: wallTex }); const edge = mat(shade(l.wall, -.12)); const trim = mat(l.mood === "noite" ? "#3a2d4a" : "#b07a4a");
+      const back = new THREE.Mesh(new THREE.BoxGeometry(ROOM + T, WALL_H, T), [edge, edge, edge, edge, wm, edge]); back.position.set(-T / 2, WALL_H / 2, -H - T / 2); back.receiveShadow = true; back.castShadow = true; back.name = "wall-b"; shell.add(back);
+      const left = new THREE.Mesh(new THREE.BoxGeometry(T, WALL_H, ROOM), [wm, edge, edge, edge, edge, edge]); left.position.set(-H - T / 2, WALL_H / 2, 0); left.receiveShadow = true; left.castShadow = true; left.name = "wall-l"; shell.add(left);
+      const capB = new THREE.Mesh(new THREE.BoxGeometry(ROOM + T + .06, .1, T + .06), trim); capB.position.set(-T / 2, WALL_H + .05, -H - T / 2); shell.add(capB);
+      const capL = new THREE.Mesh(new THREE.BoxGeometry(T + .06, .1, ROOM + .06), trim); capL.position.set(-H - T / 2, WALL_H + .05, .03); shell.add(capL);
+      const skB = new THREE.Mesh(new THREE.BoxGeometry(ROOM, .12, .03), mat("#f6f0e4")); skB.position.set(0, .06, -H + .015); shell.add(skB);
+      const skL = new THREE.Mesh(new THREE.BoxGeometry(.03, .12, ROOM), mat("#f6f0e4")); skL.position.set(-H + .015, .06, 0); shell.add(skL);
+      if (l.mood === "noite") {
+        const led = mat(l.led, { emissive: l.led, emissiveIntensity: 2 });
+        const stripB = new THREE.Mesh(new THREE.BoxGeometry(ROOM, .03, .03), led); stripB.position.set(0, WALL_H - .08, -H + .03); stripB.name = "led"; shell.add(stripB);
+        const stripL = new THREE.Mesh(new THREE.BoxGeometry(.03, .03, ROOM), led); stripL.position.set(-H + .03, WALL_H - .08, 0); stripL.name = "led"; shell.add(stripL);
+      }
+      hemi.intensity = l.mood === "noite" ? .35 : 1.1; sun.intensity = l.mood === "noite" ? .35 : 2.2; sun.color.set(l.mood === "noite" ? "#9db4ff" : "#fff1dc");
+      fill.color.set(l.led); fill.intensity = l.mood === "noite" ? 9 : 0;
     };
     const buildObjs = (l: Layout) => {
       objs.clear();
@@ -159,7 +153,7 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
     };
     const refreshSel = () => { const o = objs.children.find((c) => c.userData.id === sel); outline.visible = !!o; if (o) outline.setFromObject(o); };
     api.current = {
-      setLayout(l) { if (!current || current.wall !== l.wall || current.floor !== l.floor || current.wallTex !== l.wallTex || current.floorTex !== l.floorTex) buildShell(l); buildObjs(l); current = l; },
+      setLayout(l) { if (!current || current.wall !== l.wall || current.floor !== l.floor || current.wallTex !== l.wallTex || current.floorTex !== l.floorTex || current.mood !== l.mood || current.led !== l.led) buildShell(l); buildObjs(l); current = l; },
       setSelected(id) { sel = id; refreshSel(); },
     };
 
@@ -196,7 +190,7 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
     };
     renderer.domElement.addEventListener("pointerdown", down); renderer.domElement.addEventListener("pointermove", move); renderer.domElement.addEventListener("pointerup", up);
 
-    const ro = new ResizeObserver(() => { const w = el.clientWidth; if (!w) return; const h = Math.min(w * .72, window.innerHeight * .7); renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); });
+    const ro = new ResizeObserver(() => { const w = el.clientWidth; if (!w) return; const h = Math.min(w * .72, window.innerHeight * .7); renderer.setSize(w, h); const a = w / h; cam.left = -VIEW * a / 2 * .72; cam.right = VIEW * a / 2 * .72; cam.top = VIEW * .36; cam.bottom = -VIEW * .36; cam.updateProjectionMatrix(); });
     ro.observe(el);
     let raf = 0, frame = 0; const clock = new THREE.Clock();
     const loop = () => {
@@ -206,6 +200,19 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
         if (u.sway) o.rotation.z = Math.sin(t * 1.2 + o.id) * .05;
         if (u.spin) o.rotation.y = t * .6;
         if (u.bob) o.position.y = (u.bobY ?? .62) + Math.sin(t * 2) * .03;
+        if (u.roll) o.rotation.x = t * .8;
+        if (u.rise !== undefined) { const k = ((t * .6 + u.rise * .33) % 1); o.position.y = .34 + k * .25; o.scale.setScalar(1 - k * .6); }
+        if (u.glow) ((o as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = .3 + Math.sin(t * 2) * .2;
+        if (u.pulse) o.scale.setScalar(1 + Math.sin(t * 3) * .03);
+        if (u.hop) o.position.y = .16 + Math.max(0, Math.sin(t * 4)) * .04;
+        if (u.blink) o.scale.y = (t % 3) < .12 ? .1 : 1;
+        if (u.coin) { const k = (t * .5) % 1; o.position.y = .3 - k * .06; o.rotation.y = t * 4; }
+        if (u.spinZ) o.rotation.z = t * .8;
+        if (u.bank) { o.rotation.x = Math.sin(t) * .25; o.position.y = .22 + Math.sin(t * 1.3) * .02; }
+        if (u.tumble) { o.rotation.x = t * .7; o.rotation.y = t * .5; }
+        if (u.flicker) o.scale.setScalar(.9 + Math.sin(t * 13) * .1);
+        if (u.swim) { o.position.x = Math.sin(t * .8) * .12; o.rotation.y = Math.cos(t * .8) > 0 ? 0 : Math.PI; }
+        if (u.wheel) o.rotation.z = -t * 2;
         if (u.clap) o.rotation.z = .25 + Math.max(0, Math.sin(t * 2)) * .3;
         if (u.swing) o.rotation.z = Math.sin(t * 1.5) * .12;
         if (u.breathe) o.scale.y = 1 + Math.sin(t * 2.2) * .03;
@@ -217,6 +224,7 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
         if (u.screen) ((o as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = .5 + Math.sin(t * 1.7) * .15;
         if (u.flash) ((o as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = (t % 4) < .12 ? 3 : 0;
       });
+      shell.children.forEach((o) => { if (o.name === "led") ((o as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = 1.6 + Math.sin(t * 1.5) * .4; });
       if (outline.visible) { const o = objs.children.find((c) => c.userData.id === sel); if (o) outline.setFromObject(o); }
       ctl.update(); renderer.render(scene, cam);
       if (++frame % 30 === 0) { // posições na tela (para testes automáticos e leitores de tela futuros)
@@ -227,7 +235,7 @@ export function Room3D({ layout, editable, selected, onSelect, onMove, className
       raf = requestAnimationFrame(loop);
     };
     loop();
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); renderer.dispose(); scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); const mm = m.material as THREE.MeshStandardMaterial | undefined; mm?.map?.dispose(); mm?.dispose?.(); }); el.removeChild(renderer.domElement); api.current = null; };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); renderer.dispose(); scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose?.(); const list = (Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) as THREE.MeshStandardMaterial[]; list.forEach((mm) => { mm.map?.dispose?.(); mm.dispose?.(); }); }); el.removeChild(renderer.domElement); api.current = null; };
   }, []);
 
   useEffect(() => { api.current?.setLayout(layout); }, [layout]);
