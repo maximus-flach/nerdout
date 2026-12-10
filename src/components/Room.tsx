@@ -4,15 +4,21 @@ import dynamic from "next/dynamic";
 import { supabase, useAccount } from "@/lib/account";
 import { useAppState } from "@/lib/store";
 import { buildRoom, ROOM_OBJECTS, DUO_OBJECT } from "@/lib/universe";
-import { CATS, DEF, DEFS, DEFAULT_LAYOUT, FLOORS, WALLS, LEDS, ROOM, clampFloor, sanitize, type Cat, type Layout, type Placed } from "@/lib/room3d";
+import { CATS, DEF, DEFS, DEFAULT_LAYOUT, ENVS, FLOORS, FLOOR_TEX, LEDS, MAX_ITEMS, MOODS, ROOM, WALLS, WALL_TEX, clampFloor, sanitize, spotFor, type Cat, type Def, type Layout, type Placed } from "@/lib/room3d";
 import { getItem, getInterest, KIND_LABEL } from "@/lib/catalog";
 import { memoryCandidates, memoryReason, memoryTopic } from "@/lib/memories";
+import { RoomThumb } from "./RoomThumb";
 
 const Room3D = dynamic(() => import("./Room3D").then((m) => m.Room3D), { ssr: false, loading: () => <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Montando o quarto…</span></div> });
 const LOCAL = "nerdout:room";
 const btn = "inline-flex min-h-11 items-center justify-center border-2 border-white/50 px-3 text-sm font-semibold disabled:opacity-40";
+const chip = (on: boolean) => `label min-h-10 border-2 px-2.5 text-[10px] ${on ? "border-white bg-roxo" : "border-white/30"}`;
 let seq = 0;
 const uid = () => `o${Date.now().toString(36)}${(seq++).toString(36)}`;
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+type Filter = "tudo" | "chao" | "parede" | "mesa";
+const FILTERS: [Filter, string][] = [["tudo", "Tudo"], ["chao", "Chão"], ["parede", "Parede"], ["mesa", "Em cima de móveis"]];
+const fits = (d: Def, f: Filter) => f === "tudo" || (f === "parede" ? !!d.wall : f === "mesa" ? !!d.top : !d.wall && !d.top);
 
 /** quarto 3D: o dono decora; visitantes (com autorização) só olham e tocam nos objetos */
 export function Room({ handle, title }: { handle?: string; title?: string }) {
@@ -20,10 +26,14 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const acc = useAccount();
   const [remote, setRemote] = useState<{ allowed: boolean; done?: { id: string; at?: number }[]; quests_done?: number; layout?: unknown } | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
+  const [hist, setHist] = useState<{ past: Layout[]; future: Layout[] }>({ past: [], future: [] });
   const [sel, setSel] = useState<string | null>(null);
   const [edit, setEdit] = useState(false);
   const [cat, setCat] = useState<Cat>("memorias");
+  const [q, setQ] = useState("");
+  const [filter, setFilter] = useState<Filter>("tudo");
   const [saved, setSaved] = useState<"" | "salvando" | "salvo" | "local">("");
+  const [note, setNote] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -42,6 +52,7 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const room = useMemo(() => buildRoom(done, remote?.quests_done ?? 0), [done, remote]);
   const unlocked = useMemo(() => new Set(room.unlocked.map((u) => u.key)), [room]);
   const doneIds = useMemo(() => new Map(done.map((d) => [d.id, d.at])), [done]);
+  // só aparece o que foi conquistado de verdade: conquista desbloqueada e lembrança de item concluído
   const shown = useMemo(() => layout ? { ...layout, items: layout.items.filter((p) => (!DEF[p.t]?.unlock || unlocked.has(DEF[p.t].unlock!)) && (DEF[p.t]?.cat !== "memorias" || (!!p.ref && doneIds.has(p.ref)))) } : null, [layout, unlocked, doneIds]);
   const memories = useMemo(() => done.map((d) => ({ d, it: getItem(d.id) })).filter((x) => !!x.it).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0)), [done]);
 
@@ -52,11 +63,25 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
     setSaved("salvando");
     timer.current = setTimeout(() => { supabase().rpc("nerdout_room_save", { layout: l }).then(({ error }) => setSaved(error ? "local" : "salvo")); }, 700);
   }, [acc.session]);
-  const update = (fn: (l: Layout) => Layout) => setLayout((cur) => { if (!cur) return cur; const next = fn(cur); persist(next); return next; });
+  const commit = (next: Layout) => { if (!layout) return; setHist((h) => ({ past: [...h.past.slice(-49), layout], future: [] })); setLayout(next); persist(next); };
+  const update = (fn: (l: Layout) => Layout) => { if (layout) commit(fn(layout)); };
   const patch = (id: string, p: Partial<Placed>) => update((l) => ({ ...l, items: l.items.map((i) => (i.id === id ? { ...i, ...p } : i)) }));
+  const undo = () => { const prev = hist.past[hist.past.length - 1]; if (!prev || !layout) return; setHist({ past: hist.past.slice(0, -1), future: [layout, ...hist.future] }); setLayout(prev); persist(prev); };
+  const redo = () => { const next = hist.future[0]; if (!next || !layout) return; setHist({ past: [...hist.past, layout], future: hist.future.slice(1) }); setLayout(next); persist(next); };
+  const remove = (id: string) => { update((l) => ({ ...l, items: l.items.filter((i) => i.id !== id) })); setSel(null); };
+  const keys = useRef({ undo, redo, remove, sel, edit }); useEffect(() => { keys.current = { undo, redo, remove, sel, edit }; });
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const k = keys.current; if (!k.edit || (e.target as HTMLElement)?.closest?.("input,textarea")) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) k.redo(); else k.undo(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); k.redo(); }
+      else if ((e.key === "Delete" || e.key === "Backspace") && k.sel) { e.preventDefault(); k.remove(k.sel); }
+    };
+    window.addEventListener("keydown", on); return () => window.removeEventListener("keydown", on);
+  }, []);
 
   if (handle && (!remote || !remote.allowed)) return null;
-  if (!shown) return <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Carregando quarto…</span></div>;
+  if (!shown || !layout) return <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Carregando quarto…</span></div>;
   const owner = !handle;
   const sp = shown.items.find((i) => i.id === sel);
   const sd = sp ? DEF[sp.t] : null;
@@ -65,20 +90,13 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const memAt = sp?.ref ? doneIds.get(sp.ref) : undefined;
   const placedRefs = new Set(shown.items.map((i) => i.ref).filter(Boolean));
   const placedTypes = new Set(shown.items.map((i) => i.t));
+  const full = layout.items.length >= MAX_ITEMS;
 
-  const add = (t: string) => {
-    const d = DEF[t]; const id = uid();
-    let item: Placed;
-    if (d.wall) item = { id, t, x: 0, z: 0, r: 0, c: 0, w: "b", y: t === "janela" ? 1.6 : 1.9 };
-    else { const [x, z] = clampFloor(d, ((shown.items.length * 0.37) % 2) - 1, ((shown.items.length * 0.61) % 2) - .5, 0); item = { id, t, x, z, r: 0, c: 0 }; }
-    update((l) => ({ ...l, items: [...l.items, item] })); setSel(id);
-  };
-  const addMemory = (ref: string, key: string) => {
-    const t = "m-" + key; const d = DEF[t]; const id = uid(); const n = shown.items.length;
-    const [x, z] = clampFloor(d, ((n * 0.37) % 2) - 1, ((n * 0.61) % 2) - .5, 0);
-    update((l) => ({ ...l, items: [...l.items, { id, t, ref, x, z, r: 0, c: n % d.colors.length }] })); setSel(id);
-  };
-  const catalog = DEFS.filter((d) => d.cat === cat);
+  const addItem = (item: Placed) => { if (full) { setNote(`O quarto comporta até ${MAX_ITEMS} objetos. Tire algum para colocar outro.`); return; } setNote(""); update((l) => ({ ...l, items: [...l.items, item] })); setSel(item.id); };
+  const add = (t: string) => { const d = DEF[t]; addItem(d.wall ? { id: uid(), t, x: 0, z: 0, r: 0, c: 0, w: "b", y: d.y ?? 1.9 } : { id: uid(), t, r: 0, c: 0, ...spotFor(layout.items, d) }); };
+  const addMemory = (ref: string, key: string) => { const t = "m-" + key; const d = DEF[t]; addItem({ id: uid(), t, ref, r: 0, c: layout.items.length % d.colors.length, ...spotFor(layout.items, d) }); };
+  const query = norm(q.trim());
+  const catalog = DEFS.filter((d) => d.cat !== "memorias" && (query ? norm(d.name).includes(query) || norm(d.t).includes(query) : d.cat === cat) && fits(d, filter));
   const lockedMeta = (k: string) => [...ROOM_OBJECTS, DUO_OBJECT].find((o) => o.key === k);
   const nudge = (dx: number, dz: number) => {
     if (!sp || !sd) return;
@@ -86,6 +104,7 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
     else { const [x, z] = clampFloor(sd, sp.x + dx, sp.z + dz, sp.r); patch(sp.id, { x, z }); }
   };
   const swatch = (on: boolean) => ({ borderColor: on ? "#fff" : "transparent", boxShadow: on ? "0 0 0 3px #8a02fc" : undefined });
+  const earned = (p: Placed) => !!DEF[p.t]?.unlock || !!p.ref;
 
   return (
     <section aria-label={title ?? "Meu Universo"} className="space-y-3">
@@ -97,22 +116,27 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
         {owner && <button type="button" onClick={() => { setEdit((v) => !v); setSel(null); }} className={edit ? "brut min-h-11 bg-white px-4 font-semibold text-black" : "brut-roxo min-h-11 px-4 font-semibold"}>{edit ? "✓ Terminar" : "✎ Decorar quarto"}</button>}
       </div>
 
-      <div className={edit ? "grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]" : ""}>
+      <div className={edit ? "grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
         <div className="min-w-0 space-y-3">
           <div className="room-frame relative overflow-hidden border-2 border-white bg-[radial-gradient(circle_at_50%_35%,#4a4166,#1d1a28)] shadow-[6px_6px_0_#8a02fc]">
             <Room3D layout={shown} editable={edit} selected={sel} onSelect={setSel} onMove={patch} />
             <p className="label pointer-events-none absolute bottom-2 left-3 text-[10px] text-white/70">{edit ? (sel ? "Arraste o objeto selecionado para mover" : "Toque num objeto para editar") : "Arraste para girar · toque nos objetos"}</p>
+            {edit && <div className="absolute left-2 top-2 flex gap-1" role="group" aria-label="Histórico">
+              <button type="button" className={btn + " min-h-10 bg-black/40 px-2.5"} disabled={!hist.past.length} onClick={undo} aria-label="Desfazer" title="Desfazer (Ctrl+Z)">↶</button>
+              <button type="button" className={btn + " min-h-10 bg-black/40 px-2.5"} disabled={!hist.future.length} onClick={redo} aria-label="Refazer" title="Refazer (Ctrl+Y)">↷</button>
+            </div>}
             {edit && saved && <p className="label absolute right-3 top-2 text-[10px] text-white/80">{saved === "salvando" ? "Salvando…" : saved === "salvo" ? "✓ Salvo na conta" : "✓ Salvo neste aparelho"}</p>}
           </div>
 
           <div aria-live="polite">
-            {!edit && shown.items.some((i) => DEF[i.t].unlock || i.ref) && (
+            {note && <p role="status" className="mb-2 text-sm text-[#ff9ab8]">{note}</p>}
+            {!edit && shown.items.some(earned) && (
               <div className="no-scrollbar mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Conquistas no quarto">
-                {shown.items.filter((i) => DEF[i.t].unlock || i.ref).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 max-w-[220px] shrink-0 truncate border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>{i.ref ? "◆" : "★"} {DEF[i.t].name}{i.ref ? ` · ${getItem(i.ref)?.title ?? ""}` : ""}</button>)}
+                {shown.items.filter(earned).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 max-w-[220px] shrink-0 truncate border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>{i.ref ? "◆" : "★"} {DEF[i.t].name}{i.ref ? ` · ${getItem(i.ref)?.title ?? ""}` : ""}</button>)}
               </div>
             )}
             {sp && sd && !edit && (
-              <div className="sx-swap border-2 border-white/40 bg-card p-4">
+              <div className="sx-swap border-2 border-white/40 bg-card p-4" data-testid="room-reason">
                 <p className="label text-[10px] text-roxo-claro">{sd.unlock ? "Conquista" : memItem ? "Lembrança" : "Escolhido para decorar"}</p>
                 <p className="display text-[26px] leading-none">{sd.name}</p>
                 {memItem ? <>
@@ -134,18 +158,22 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
           <aside className="min-w-0 space-y-4" aria-label="Decorar">
             {sp && sd ? (
               <section className="sx-swap space-y-3 border-2 border-white bg-card p-4" aria-label="Objeto selecionado">
-                <div className="flex items-center justify-between"><p className="display text-[24px] leading-none">{sd.name}{memItem && <span className="mt-1 block font-sans text-xs normal-case text-white/70">por: {memItem.title}</span>}</p><button type="button" className="min-h-11 px-2 underline" onClick={() => setSel(null)}>fechar</button></div>
+                <div className="flex items-center justify-between gap-2">
+                  <RoomThumb t={sp.t} c={sp.c ?? 0} icon={sd.icon} size={52} />
+                  <p className="display min-w-0 flex-1 text-[24px] leading-none">{sd.name}{memItem && <span className="mt-1 block font-sans text-xs normal-case text-white/70">por: {memItem.title}</span>}</p>
+                  <button type="button" className="min-h-11 px-2 underline" onClick={() => setSel(null)}>fechar</button>
+                </div>
                 {sd.colors.length > 1 && <div className="flex flex-wrap gap-2" role="group" aria-label="Cor">{sd.colors.map((c, i) => <button key={c} type="button" aria-label={`Cor ${i + 1}`} aria-pressed={(sp.c ?? 0) === i} onClick={() => patch(sp.id, { c: i })} className="h-11 w-11 border-2" style={{ background: c, ...swatch((sp.c ?? 0) === i) }} />)}</div>}
                 <div className="grid grid-cols-2 gap-2">
                   {!sd.wall && <button type="button" className={btn} onClick={() => { const r = (sp.r + 1) % 4; const [x, z] = clampFloor(sd, sp.x, sp.z, r); patch(sp.id, { r, x, z }); }}>↻ Girar</button>}
                   {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { w: sp.w === "l" ? "b" : "l" })}>⇄ Outra parede</button>}
-                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(2.7, (sp.y ?? 1.8) + .1) })}>▲ Subir</button>}
-                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(.9, (sp.y ?? 1.8) - .1) })}>▼ Descer</button>}
-                  {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(1.2, (sp.y ?? 0) + .05) })}>▲ Elevar</button>}
-                  {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(0, (sp.y ?? 0) - .05) })}>▼ Baixar</button>}
-                  {!sd.unlock && !sp.ref && <button type="button" className={btn} onClick={() => { const id = uid(); update((l) => ({ ...l, items: [...l.items, { ...sp, id, x: sp.x + .3, z: sp.z + .3 }] })); setSel(id); }}>⧉ Duplicar</button>}
+                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(2.7, Math.round(((sp.y ?? sd.y ?? 1.8) + .1) * 10) / 10) })}>▲ Subir</button>}
+                  {sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(.9, Math.round(((sp.y ?? sd.y ?? 1.8) - .1) * 10) / 10) })}>▼ Descer</button>}
+                  {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.min(1.2, Math.round(((sp.y ?? 0) + .05) * 100) / 100) })}>▲ Elevar</button>}
+                  {!sd.wall && <button type="button" className={btn} onClick={() => patch(sp.id, { y: Math.max(0, Math.round(((sp.y ?? 0) - .05) * 100) / 100) })}>▼ Baixar</button>}
+                  {!earned(sp) && <button type="button" className={btn} disabled={full} onClick={() => addItem({ ...sp, id: uid(), ...(sd.wall ? { x: Math.max(-ROOM / 2 + .6, Math.min(ROOM / 2 - .6, sp.x + .4)) } : (() => { const [x, z] = clampFloor(sd, sp.x + .3, sp.z + .3, sp.r); return { x, z }; })()) })}>⧉ Duplicar</button>}
                   {memItem && memoryCandidates(memItem).length > 1 && <button type="button" className={btn} onClick={() => { const c = memoryCandidates(memItem); const k = sp.t.slice(2); const next = c[(c.indexOf(k) + 1) % c.length]; patch(sp.id, { t: "m-" + next, c: 0 }); }}>⇆ Trocar objeto</button>}
-                  <button type="button" className={btn + " border-[#ff5d8f] text-[#ff9ab8]"} onClick={() => { update((l) => ({ ...l, items: l.items.filter((i) => i.id !== sp.id) })); setSel(null); }}>✕ Tirar do quarto</button>
+                  <button type="button" className={btn + " border-[#ff5d8f] text-[#ff9ab8]"} onClick={() => remove(sp.id)}>✕ Tirar do quarto</button>
                 </div>
                 <div className="grid grid-cols-3 gap-2" role="group" aria-label="Mover">
                   <span /><button type="button" className={btn} aria-label="Mover para trás" disabled={!!sd.wall} onClick={() => nudge(0, -.2)}>↑</button><span />
@@ -156,43 +184,46 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
               </section>
             ) : (
               <section className="space-y-3 border-2 border-white bg-card p-4" aria-label="Catálogo">
-                <div className="no-scrollbar flex gap-1 overflow-x-auto" role="tablist">{CATS.map(([k, n]) => <button key={k} role="tab" aria-selected={cat === k} type="button" onClick={() => setCat(k)} className={`label min-h-11 shrink-0 border-2 px-2.5 text-[10px] ${cat === k ? "border-white bg-roxo" : "border-white/30"}`}>{n}</button>)}</div>
-                {cat === "memorias" ? (
+                <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: sofá, planta, neon…" aria-label="Buscar no catálogo" className="min-h-11 w-full border-2 border-white/40 bg-transparent px-3 text-sm placeholder:text-white/45" />
+                {!query && <div className="no-scrollbar flex gap-1 overflow-x-auto" role="tablist" aria-label="Categorias">{CATS.map(([k, n]) => <button key={k} role="tab" aria-selected={cat === k} type="button" onClick={() => setCat(k)} className={chip(cat === k) + " min-h-11 shrink-0"}>{n}</button>)}</div>}
+                {(query || cat !== "memorias") && <div className="flex flex-wrap gap-1" role="group" aria-label="Filtro">{FILTERS.map(([k, n]) => <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={chip(filter === k)}>{n}</button>)}</div>}
+                {cat === "memorias" && !query ? (
                   memories.length ? <ul className="max-h-[360px] space-y-2 overflow-y-auto pr-1">{memories.map(({ d, it }, i) => {
                     const isIn = placedRefs.has(d.id); const key = memoryCandidates(it!)[0]; const md = DEF["m-" + key];
-                    return <li key={d.id}><button type="button" disabled={isIn} onClick={() => addMemory(d.id, key)} aria-label={isIn ? `${it!.title} já está no quarto` : `Colocar no quarto: ${it!.title}`} className="sx-person flex min-h-12 w-full items-center gap-3 border-2 border-white/25 p-2 text-left text-[12px] leading-tight disabled:opacity-50" style={{ "--i": i } as CSSProperties}>
-                      <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-white/60 text-sm" style={{ background: md.colors[0] }}>{isIn ? "✓" : "+"}</span>
+                    return <li key={d.id}><button type="button" disabled={isIn || full} onClick={() => addMemory(d.id, key)} aria-label={isIn ? `${it!.title} já está no quarto` : `Colocar no quarto: ${it!.title}`} className="sx-person flex min-h-12 w-full items-center gap-3 border-2 border-white/25 p-2 text-left text-[12px] leading-tight disabled:opacity-50" style={{ "--i": i } as CSSProperties}>
+                      <span className="relative grid h-11 w-11 shrink-0 place-items-center border-2 border-white/40 bg-black/20"><RoomThumb t={"m-" + key} icon="◆" size={40} />{isIn && <span className="absolute -right-1 -top-1 bg-roxo px-1 text-[10px]">✓</span>}</span>
                       <span className="min-w-0"><b className="line-clamp-2 block">{it!.title}</b><span className="text-white/60">vira: {md.name}{d.at ? ` · ${new Date(d.at).toLocaleDateString("pt-BR")}` : ""}</span></span>
                     </button></li>;
                   })}</ul> : <p className="text-sm text-white/65">Quando você concluir algo (livro, filme, jogo, atividade…), ele vira um objeto que você pode colocar aqui.</p>
-                ) : <div className="grid grid-cols-3 gap-2">
+                ) : catalog.length ? <div className="grid max-h-[420px] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4 lg:grid-cols-3" data-testid="room-catalog">
                   {catalog.map((d, i) => {
                     const locked = !!d.unlock && !unlocked.has(d.unlock);
                     const isIn = !!d.unlock && placedTypes.has(d.t);
                     return (
-                      <button key={d.t} type="button" disabled={locked || isIn} onClick={() => add(d.t)} aria-label={locked ? `${d.name} bloqueado` : `Adicionar ${d.name}`}
-                        className="sx-person flex min-h-[86px] flex-col items-center justify-center gap-1 border-2 border-white/25 p-1.5 text-center text-[11px] leading-tight disabled:opacity-45" style={{ "--i": i } as CSSProperties}>
-                        <span className="grid h-9 w-9 place-items-center border-2 border-white/60 text-base" style={{ background: locked ? "transparent" : d.colors[0] }}>{locked ? "🔒" : isIn ? "✓" : ""}</span>
+                      <button key={d.t} type="button" disabled={locked || isIn || full} onClick={() => add(d.t)} aria-label={locked ? `${d.name} bloqueado` : `Adicionar ${d.name}`} data-t={d.t}
+                        className="sx-person flex min-h-[96px] flex-col items-center justify-center gap-1 border-2 border-white/25 bg-black/10 p-1.5 text-center text-[11px] leading-tight disabled:opacity-45" style={{ "--i": Math.min(i, 12) } as CSSProperties}>
+                        <span className="relative">{locked ? <span className="grid h-12 w-12 place-items-center text-xl">🔒</span> : <RoomThumb t={d.t} icon={d.icon} size={48} />}{isIn && <span className="absolute -right-1 -top-1 bg-roxo px-1 text-[10px]">✓</span>}</span>
                         <span>{d.name}</span>
                         {locked && <span className="text-[9px] text-white/60">{lockedMeta(d.unlock!)?.goal}</span>}
                       </button>
                     );
                   })}
-                </div>}
-                {cat === "conquistas" && <p className="text-xs text-white/60">Conquistas aparecem quando você conclui algo da área. Colocar no quarto é opcional.</p>}
+                </div> : <p className="text-sm text-white/65">Nada encontrado{query ? ` para “${q.trim()}”` : ""}.</p>}
+                {cat === "conquistas" && !query && <p className="text-xs text-white/60">Conquistas aparecem quando você conclui algo da área. Colocar no quarto é opcional.</p>}
               </section>
             )}
             <section className="space-y-3 border-2 border-white/40 p-4" aria-label="Ambiente">
               <p className="display text-[22px] leading-none">Ambiente</p>
-              <div><p className="label mb-1 text-[10px]">Luz</p><div className="flex gap-1">{(["dia", "noite"] as const).map((m) => <button key={m} type="button" aria-pressed={shown.mood === m} onClick={() => update((l) => ({ ...l, mood: m }))} className={`label min-h-10 flex-1 border-2 text-[10px] ${shown.mood === m ? "border-white bg-roxo" : "border-white/30"}`}>{m === "dia" ? "☀ Dia" : "☾ Noite"}</button>)}</div>
+              <div><p className="label mb-1 text-[10px]">Estilos prontos</p><div className="flex flex-wrap gap-1">{ENVS.map((e) => { const on = (Object.keys(e.l) as (keyof typeof e.l)[]).every((k) => shown[k] === e.l[k]); return <button key={e.name} type="button" aria-pressed={on} onClick={() => update((l) => ({ ...l, ...e.l }))} className={chip(on)}>{e.name}</button>; })}</div></div>
+              <div><p className="label mb-1 text-[10px]">Luz</p><div className="flex gap-1">{MOODS.map(([m, n]) => <button key={m} type="button" aria-pressed={shown.mood === m} onClick={() => update((l) => ({ ...l, mood: m }))} className={chip(shown.mood === m) + " flex-1"}>{n}</button>)}</div>
                 {shown.mood === "noite" && <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Cor do LED">{LEDS.map((c) => <button key={c} type="button" aria-label={`LED ${c}`} aria-pressed={shown.led === c} onClick={() => update((l) => ({ ...l, led: c }))} className="h-10 w-10 border-2" style={{ background: c, ...swatch(shown.led === c) }} />)}</div>}</div>
               <div><p className="label mb-1 text-[10px]">Parede</p><div className="flex flex-wrap gap-2">{WALLS.map((c) => <button key={c} type="button" aria-label={`Parede ${c}`} aria-pressed={shown.wall === c} onClick={() => update((l) => ({ ...l, wall: c }))} className="h-10 w-10 border-2" style={{ background: c, ...swatch(shown.wall === c) }} />)}</div>
-                <div className="mt-2 flex gap-1">{(["tijolo", "liso", "listras"] as const).map((t) => <button key={t} type="button" aria-pressed={shown.wallTex === t} onClick={() => update((l) => ({ ...l, wallTex: t }))} className={`label min-h-10 flex-1 border-2 text-[10px] ${shown.wallTex === t ? "border-white bg-roxo" : "border-white/30"}`}>{t}</button>)}</div></div>
+                <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label="Acabamento da parede">{WALL_TEX.map(([t, n]) => <button key={t} type="button" aria-pressed={shown.wallTex === t} onClick={() => update((l) => ({ ...l, wallTex: t }))} className={chip(shown.wallTex === t)}>{n}</button>)}</div></div>
               <div><p className="label mb-1 text-[10px]">Piso</p><div className="flex flex-wrap gap-2">{FLOORS.map((c) => <button key={c} type="button" aria-label={`Piso ${c}`} aria-pressed={shown.floor === c} onClick={() => update((l) => ({ ...l, floor: c }))} className="h-10 w-10 border-2" style={{ background: c, ...swatch(shown.floor === c) }} />)}</div>
-                <div className="mt-2 flex gap-1">{(["madeira", "liso", "xadrez"] as const).map((t) => <button key={t} type="button" aria-pressed={shown.floorTex === t} onClick={() => update((l) => ({ ...l, floorTex: t }))} className={`label min-h-10 flex-1 border-2 text-[10px] ${shown.floorTex === t ? "border-white bg-roxo" : "border-white/30"}`}>{t}</button>)}</div></div>
+                <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label="Acabamento do piso">{FLOOR_TEX.map(([t, n]) => <button key={t} type="button" aria-pressed={shown.floorTex === t} onClick={() => update((l) => ({ ...l, floorTex: t }))} className={chip(shown.floorTex === t)}>{n}</button>)}</div></div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className={btn} onClick={() => { if (confirm("Tirar todos os objetos do quarto?")) { update((l) => ({ ...l, items: [] })); setSel(null); } }}>Esvaziar</button>
-                <button type="button" className={btn} onClick={() => { if (confirm("Voltar ao quarto inicial?")) { update(() => DEFAULT_LAYOUT); setSel(null); } }}>Quarto inicial</button>
+                <button type="button" className={btn} onClick={() => { if (confirm("Tirar a decoração do quarto? Suas lembranças e conquistas continuam. Dá para desfazer.")) { update((l) => ({ ...l, items: l.items.filter(earned) })); setSel(null); } }}>Esvaziar</button>
+                <button type="button" className={btn} onClick={() => { if (confirm("Voltar ao quarto inicial? Suas lembranças e conquistas continuam. Dá para desfazer.")) { update((l) => ({ ...DEFAULT_LAYOUT, items: [...DEFAULT_LAYOUT.items, ...l.items.filter(earned)] })); setSel(null); } }}>Quarto inicial</button>
               </div>
             </section>
           </aside>
