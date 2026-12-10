@@ -1,22 +1,22 @@
 "use client";
+import Image from "next/image";
+import { interestMedia } from "@/lib/editorial-media";
 import Link from "next/link";
-import { codeFor, interestIndex, type Interest } from "@/lib/catalog";
+import { type Interest } from "@/lib/catalog";
 import { useAppState, toggleInterest } from "@/lib/store";
 
 /** bloco-etiqueta de um interesse: número de série + código + nome em letra de cartaz */
 export function InterestTile({ i, note, variant = "dark", big }: { i: Interest; note?: string; variant?: "dark" | "roxo"; big?: boolean }) {
-  const roxo = variant === "roxo";
+  const image = interestMedia(i.slug);
   return (
-    <Link href={`/interesse/${i.slug}/`}
-      className={`rise ${roxo ? "brut-roxo" : "brut bg-card"} relative flex h-full flex-col justify-between gap-3 p-3 md:p-4 ${big ? "min-h-[170px] md:min-h-[210px]" : "min-h-[124px] md:min-h-[140px]"}`}>
-      <div className="label flex justify-between text-[10px]">
-        <span className={roxo ? "text-white" : "text-roxo-claro"}>Nº {interestIndex(i.slug)}</span>
-        <span className={roxo ? "text-white" : "text-white/60"}>{codeFor(i.category)}</span>
+    <Link href={`/interesse/${i.slug}/`} className={`kit-card ${variant === "roxo" ? "kit-accent" : ""} ${big ? "kit-large" : ""}`}>
+      {image && <Image alt="" src={image} width={640} height={360} className="kit-photo" />}
+      <div className="kit-copy">
+        <span className="label text-[10px] text-roxo-claro">{i.category}</span>
+        <span className="display kit-name">{i.name}</span>
+        {note && <span className="text-xs leading-snug text-white/75">{note}</span>}
       </div>
-      <div>
-        {note && <p className={`mb-1 text-[11px] leading-tight md:text-[12px] ${roxo ? "text-white" : "text-white/60"}`}>{note}</p>}
-        <p className={`display break-words leading-[0.95] ${big ? "text-[40px] md:text-[52px]" : "text-[24px] md:text-[26px]"}`}>{i.name}</p>
-      </div>
+      <span className="kit-arrow" aria-hidden>↗</span>
     </Link>
   );
 }

@@ -37,7 +37,7 @@ export function Avatar({username,theme,avatarPath,preview,size=112,label}:{usern
  const accent=theme?.accent??'#8a02fc',background=theme?.background??'#17151e',kind=theme?.avatar??'constellation';const l=label??('Avatar de @'+username);
  // eslint-disable-next-line @next/next/no-img-element
  if(kind==='upload'&&preview)return <img src={preview} alt={l} width={size} height={size} className="av-photo shrink-0 rounded-full object-cover" style={{width:size,height:size,border:`3px solid ${accent}`}}/>;
- if(kind==='upload'&&avatarPath)return <UploadedAvatar path={avatarPath} size={size} accent={accent} label={l}/>;
+ if(kind==='upload'&&avatarPath)return <UploadedAvatar key={avatarPath} path={avatarPath} size={size} accent={accent} label={l}/>;
  if(PRESETS.some(([k])=>k===kind))return <PresetAvatar id={kind} size={size} background={background} accent={accent} label={l}/>;
  return <Constellation seed={username||'nerdout'} size={size} accent={accent} background={background} label={l}/>;
 }

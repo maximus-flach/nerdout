@@ -2,6 +2,7 @@
 import META from "@/data/activity-meta.json";
 import IMAGES from "@/data/activity-images.json";
 import { ACTIVITIES, getInterest, type Item } from "./catalog";
+import { activityEditorialMedia } from "./editorial-media";
 import type { State } from "./store";
 import { allowedItem } from "./reco";
 
@@ -13,7 +14,7 @@ export const shortTitle = (it: Item) => meta[it.id]?.short ?? it.title;
 export const categoryOf = (it: Item) => getInterest(it.interests[0])?.category ?? "Mão na massa";
 export const topicOf = (it: Item) => getInterest(it.interests[0])?.name ?? "";
 /** caminho relativo da ilustração definitiva, ou null enquanto ela não existe */
-export const activityImage = (it: Item) => (ready.has(it.id) ? `art/atividades/${it.id}.webp` : null);
+export const activityImage = (it: Item) => (ready.has(it.id) ? `art/atividades/${it.id}.webp` : activityEditorialMedia(it.id)?.path ?? null);
 
 function hash(text: string) { let h = 2166136261; for (const c of text) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const minutes = (d?: string) => (d && /^(\d+) min/.test(d) ? parseInt(d) : d?.includes("h") ? 60 * (parseInt(d) || 1) : 90);

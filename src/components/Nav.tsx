@@ -1,8 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useAppState } from "@/lib/store";
+import { useAccount } from "@/lib/account";
+import { getProfile, type SocialProfile } from "@/lib/social";
 import { Logo } from "./Brand";
+import { Avatar } from "./Avatars";
 
 const TABS = [
   { href: "/", label: "Início", glyph: "◧" },
@@ -18,25 +22,51 @@ function isActive(path: string, href: string) {
   return path.startsWith(href.replace(/\/$/, "")) || (href === "/missoes/" && path.startsWith("/comunidade")) || (href === "/explorar/" && (path.startsWith("/tema") || path.startsWith("/interesse")));
 }
 
+function SignedInProfile({ current }: { current: boolean }) {
+  const [profile, setProfile] = useState<SocialProfile | null>(null);
+  useEffect(() => {
+    let active = true;
+    let revision = 0;
+    function refresh() {
+      const request = ++revision;
+      void getProfile().then((next) => {
+        if (active && request === revision) setProfile(next);
+      }).catch(() => {});
+    }
+    refresh();
+    window.addEventListener("nerdout:profile-updated", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("nerdout:profile-updated", refresh);
+    };
+  }, []);
+  return (
+    <Link href="/perfil/" aria-label="Seu perfil" aria-current={current ? "page" : undefined} className="nav-account">
+      <Avatar username={profile?.username ?? "perfil"} theme={profile?.theme} avatarPath={profile?.avatar_path} size={34} label="" />
+    </Link>
+  );
+}
+
 /** Celular: barra fixa embaixo (alcance do polegar). Tablet/notebook: barra no topo com logo. */
 export function Nav() {
   const path = usePathname();
   const s = useAppState();
+  const acc = useAccount();
   // sem perfil, só o onboarding (em /) fica sem menu; nas outras telas ele é a única saída
   if (!s || (!s.onboardedAt && path === "/")) return null;
   return (
     <>
-      <header className="sticky top-0 z-40 hidden border-b border-white/25 bg-bg/95 backdrop-blur md:block">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-6 px-8 py-3 lg:max-w-6xl">
+      <header className="sticky top-0 z-40 border-b border-white/15 bg-bg/95 backdrop-blur">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-2 md:px-5 lg:max-w-6xl lg:gap-6 lg:px-8">
           <Logo size={34} />
-          <nav aria-label="Principal">
+          <nav aria-label="Principal" className="hidden md:block">
             <ul className="flex gap-1">
-              {TABS.map((t) => {
+              {TABS.slice(0, acc.session ? -1 : undefined).map((t) => {
                 const on = isActive(path, t.href);
                 return (
                   <li key={t.href}>
                     <Link href={t.href} aria-current={on ? "page" : undefined}
-                      className={`label flex min-h-11 items-center gap-2 border-2 px-3.5 text-[12px] transition lg:px-4 ${on ? "border-white bg-roxo text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
+                      className={`label flex min-h-11 items-center gap-2 border-b-2 px-2 text-[11px] transition lg:px-4 ${on ? "border-roxo-claro text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
                       <span aria-hidden className="text-base leading-none">{t.glyph}</span>{t.label}
                     </Link>
                   </li>
@@ -44,6 +74,8 @@ export function Nav() {
               })}
             </ul>
           </nav>
+          {acc.session ? <SignedInProfile key={acc.session.user.id} current={isActive(path, "/perfil/")} /> :
+            <Link href="/entrar/" className="nav-account text-sm font-semibold">Entrar</Link>}
         </div>
       </header>
 

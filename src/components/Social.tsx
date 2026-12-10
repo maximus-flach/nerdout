@@ -6,6 +6,7 @@ import {useAccount} from '@/lib/account';
 import {useAppState} from '@/lib/store';
 import {scoreOf} from '@/lib/rank';
 import {getInterest,getItem} from '@/lib/catalog';
+import {interestMedia, missionMedia} from '@/lib/editorial-media';
 import {Avatar,PRESETS,prepareAvatar,uploadAvatar} from './Avatars';
 import {Room} from './Room';
 import {Constellation,CountUp,Icon,StatTile,RankMeter,QuestTrail,ShareInvite} from './SocialFx';
@@ -102,7 +103,13 @@ function QuestInvite({username}:{username:string}){
  return <div className="space-y-2"><button className="brut-roxo min-h-11 px-4 text-sm font-semibold" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>Convidar para missão</button>{open&&<form className="flex flex-wrap items-end gap-3" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await social('quest_invite',{username,goal,days});setMsg('Convite enviado. A missão começa quando a outra pessoa aceitar.');}catch(e){setMsg(errorText(e));}finally{setBusy(false);}}}><label>Meta juntos<select className={input} value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[2,3,5,8,10].map(n=><option key={n} value={n}>{n} conclusões</option>)}</select></label><label>Prazo<select className={input} value={days} onChange={e=>setDays(Number(e.target.value))}>{[3,7,14].map(n=><option key={n} value={n}>{n} dias</option>)}</select></label><button className={button} disabled={busy||!!msg}>Enviar convite</button>{msg&&<p role="status" className="w-full">{msg}</p>}</form>}</div>;
 }
 
-function Quests({me}:{me:string}){
+function MissionArt({theme}:{theme?:string}){
+ const thematicImage=theme ? interestMedia(theme) : undefined;
+ const image=thematicImage ?? missionMedia;
+ return <>{image&&<Image alt="" src={image} width={640} height={360} className="mission-photo"/>}<span className="label">{(thematicImage && theme && getInterest(theme)?.name) || "Exploração em dupla"}</span></>;
+}
+
+function Quests({me, theme}:{me:string;theme?:string}){
  const [rows,setRows]=useState<Quest[]>([]);const [friends,setFriends]=useState<Friend[]>([]);const [err,setErr]=useState('');const [busy,setBusy]=useState(false);const [loaded,setLoaded]=useState(false);
  const load=useCallback(async()=>{try{const [q,f]=await Promise.all([social<Quest[]>('quests'),social<Friend[]>('friends')]);setRows(q);setFriends(f);}catch(e){setErr(errorText(e));}finally{setLoaded(true);}},[]);useEffect(()=>{void Promise.resolve().then(load);},[load]);
  const act=async(op:string,id:number)=>{setBusy(true);setErr('');try{await social(op,{id});await load();}catch(e){setErr(errorText(e));}finally{setBusy(false);}};
@@ -110,15 +117,16 @@ function Quests({me}:{me:string}){
  const free=friends.filter(f=>!busyWith.has(f.username));
  return <section className="space-y-6"><div><h2 className="display text-4xl">Missões em dupla</h2><p className="mt-2 max-w-2xl opacity-85">Escolham uma meta e um prazo. Cada conteúdo que vocês concluírem acende uma estrela na trilha dos dois.</p></div>
   {err&&<p role="alert">{err}</p>}
-  <div className="grid gap-5 md:grid-cols-2">{rows.map((q,i)=>{const total=q.me+q.them;const done=total>=q.goal;const invited=q.status==='invited';return <article key={q.id} className={'sx-card space-y-4 p-4 '+(invited&&!q.mine?'sx-invited':'')} style={{'--i':i}as CSSProperties}>
-   <div className="flex items-center"><div className="sx-duo"><Constellation seed={me} size={52} label="Você"/><Constellation seed={q.partner} size={52} accent="#f6f0e4" label={'@'+q.partner}/></div>{!invited&&<span className="sx-link-rope" aria-hidden/>}<span className="label ml-auto shrink-0">{q.goal} em {q.days} dias</span></div>
+  <div className="grid gap-5 md:grid-cols-2">{rows.map((q,i)=>{const total=q.me+q.them;const done=total>=q.goal;const invited=q.status==='invited';return <article key={q.id} className={'mission-card min-w-0 '+(invited&&!q.mine?'sx-invited':'')} style={{'--i':i}as CSSProperties}>
+   <div className="mission-plate"><MissionArt theme={theme}/></div>
+   <div className="mission-body space-y-3"><div className="flex flex-wrap items-center gap-y-2"><div className="sx-duo"><Constellation seed={me} size={52} label="Você"/><Constellation seed={q.partner} size={52} accent="#f6f0e4" label={'@'+q.partner}/></div>{!invited&&<span className="sx-link-rope" aria-hidden/>}<span className="label ml-auto shrink-0">{q.goal} em {q.days} dias</span></div>
    <h3 className="text-lg font-semibold">Você + <Link className="underline" href={`/u/?nome=${encodeURIComponent(q.partner)}`}>@{q.partner}</Link></h3>
    {invited?<><p>{q.mine?'Convite enviado. A trilha começa quando a dupla aceitar.':`@${q.partner} chamou você para uma missão!`}</p><div className="flex flex-wrap gap-3">{!q.mine&&<><button className="brut-roxo min-h-11 px-5 font-semibold" disabled={busy} onClick={()=>void act('quest_accept',q.id)}>Aceitar</button><button className={button} disabled={busy} onClick={()=>void act('quest_decline',q.id)}>Recusar</button></>}{q.mine&&<button className={button} disabled={busy} onClick={()=>void act('quest_cancel',q.id)}>Cancelar convite</button>}</div></>:<>
     <QuestTrail goal={q.goal} me={q.me} them={q.them}/>
     <p className="font-semibold">{Math.min(total,q.goal)}/{q.goal} · você {q.me} · @{q.partner} {q.them}</p>
     <p className="text-sm opacity-80" role="status">{done?'Missão cumprida! Vocês acenderam a trilha inteira.':q.status==='finished'?'Prazo encerrado.':'Termina em '+new Date(q.ends_at).toLocaleDateString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>
     {q.status==='active'&&!done&&<div className="flex flex-wrap gap-3"><Link href="/fazer/" className="brut-roxo inline-flex min-h-11 items-center px-5 font-semibold">Fazer algo agora</Link><button className={button} disabled={busy} onClick={()=>void act('quest_cancel',q.id)}>Desistir</button></div>}
-   </>}
+   </>}</div>
   </article>;})}</div>
   {loaded&&!rows.length&&<div className="flex flex-wrap items-center gap-6"><div className="sx-orbit" aria-hidden><span/><span/></div><p className="max-w-sm">Nenhuma missão ainda. Chame alguém que você segue e que te segue de volta.</p></div>}
   <section className="space-y-3"><h3 className="display text-2xl">Chamar para missão</h3>{free.length?<ul className="grid gap-3 md:grid-cols-2">{free.map((f,i)=><li key={f.username} className="sx-person sx-card flex flex-wrap items-center gap-3 p-3" style={{'--i':i}as CSSProperties}><Constellation seed={f.username} size={52} label=""/><span className="min-w-0 flex-1"><b className="block break-words">{f.display_name}</b><span className="break-all text-sm opacity-75">@{f.username}</span></span><QuestInvite username={f.username}/></li>)}</ul>:<p className="opacity-85">{friends.length?'Você já tem missão com todo mundo da sua lista.':'Missões são com quem vocês se seguem mutuamente.'}</p>}</section>
@@ -134,7 +142,7 @@ export function MyProfile(){
  if(!acc.session)return null;
  if(loading)return <p role="status">Carregando perfil…</p>;
  if(err)return <p role="alert">{err}</p>;
- if(!profile||edit)return <section className="space-y-4" aria-label="Editar perfil">{profile?<button className={button} onClick={()=>setEdit(false)}>← Ver perfil</button>:<div className="space-y-1"><h2 className="display text-4xl">Monte seu perfil</h2><p className="opacity-85">Escolha nome, @ e avatar. Começa privado; você decide o que mostrar.</p></div>}<Editor key={profile?.username??'new'} existing={profile} reload={async()=>{await load();setEdit(false);}}/></section>;
+ if(!profile||edit)return <section className="space-y-4" aria-label="Editar perfil">{profile?<button className={button} onClick={()=>setEdit(false)}>← Ver perfil</button>:<div className="space-y-1"><h2 className="display text-4xl">Monte seu perfil</h2><p className="opacity-85">Escolha nome, @ e avatar. Começa privado; você decide o que mostrar.</p></div>}<Editor key={profile?.username??'new'} existing={profile} reload={async()=>{await load();window.dispatchEvent(new Event("nerdout:profile-updated"));setEdit(false);}}/></section>;
  return <ProfileView profile={profile} onRefresh={()=>void load()} onEdit={()=>setEdit(true)}/>;
 }
 
@@ -160,14 +168,14 @@ export function PeopleSidebar(){
 export function Missions(){
  const {acc,profile,status,loading}=useMine();
  return <main className="space-y-8">
-  <header className="rise"><p className="label text-roxo-claro">Missões · beta</p><h1 className="display mt-2 text-5xl md:text-7xl">Explore <span className="text-roxo-claro">junto.</span></h1></header>
+  <header className="editorial-header"><h1 className="editorial-title display">Missões</h1><p className="max-w-md text-white/75">Escolham uma meta, dividam as descobertas e acompanhem o progresso da dupla.</p></header>
   <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
    <div className="min-w-0 space-y-6">
-    {!acc.session?<section className="sx-card flex flex-wrap items-center gap-6 p-6"><div className="sx-orbit" aria-hidden><span/><span/></div><div className="space-y-3"><p className="max-w-md">Entre para fazer missões em dupla com quem você segue.</p><Link href="/entrar/" className="brut-roxo inline-flex min-h-12 items-center px-5 font-semibold">Entrar ou criar conta</Link></div></section>
+    {!acc.session?<section className="sx-card flex flex-wrap items-center gap-6 p-6"><div className="mission-plate"><MissionArt/></div><div className="space-y-3"><p className="max-w-md">Entre para fazer missões em dupla com quem você segue.</p><Link href="/entrar/" className="brut-roxo inline-flex min-h-12 items-center px-5 font-semibold">Entrar ou criar conta</Link></div></section>
     :loading?<p role="status">Carregando…</p>:<>
      {status&&!status.approved&&<p className="border border-white/30 p-4">Sua conta está suspensa dos recursos sociais.</p>}
      {!profile&&<Link href="/perfil/" className="sx-card flex min-h-14 items-center justify-between p-4 font-semibold">Monte seu perfil para fazer missões <span aria-hidden>→</span></Link>}
-     <Quests me={profile?.username??'voce'}/>
+     <Quests me={profile?.username??'voce'} theme={profile?.interests.find((slug) => interestMedia(slug))}/>
      {status?.admin&&<details className="sx-card p-4"><summary className="min-h-11 cursor-pointer font-semibold">⚑ Moderação</summary><div className="mt-4"><Moderation/></div></details>}
     </>}
    </div>

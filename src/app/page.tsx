@@ -10,7 +10,6 @@ import { InterestTile, TopicTile } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
 import { Logo, SectionTitle } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
-import { AccountBar } from "@/components/AccountBar";
 import { TorchPanel } from "@/components/Torch";
 
 const ROWS: { kinds: Kind[]; title: string; key: "video" | "book" | "film" | "series" | "game" | "podcast" | "channel" }[] = [
@@ -46,7 +45,6 @@ export default function Home() {
     <main className="space-y-12 md:space-y-16">
       <div className="space-y-4">
         <header className="md:hidden"><Logo /></header>
-        <AccountBar />
       </div>
 
       <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">

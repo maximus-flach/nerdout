@@ -1,0 +1,3093 @@
+{
+  "assets": {
+    "earthrise": {
+      "file": "NASA-Apollo8-Dec24-Earthrise.jpg",
+      "author": "William Anders / NASA",
+      "license": "Public domain (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    "ammonite": {
+      "file": "Ammonite fossil.jpg",
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "greek-theatre-masks": {
+      "file": "Terracotta roundels in the form of theatrical masks MET DP367987.jpg",
+      "author": "The Metropolitan Museum of Art",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "milky-way-night-sky": {
+      "file": "036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent.jpg",
+      "author": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg/960px-036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg"
+    },
+    "prism-light-spectrum": {
+      "file": "Light spectrum on a wall caused by sunlight going through prism and then handmade glass.jpg",
+      "author": "Pittigrilli",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Light_spectrum_on_a_wall_caused_by_sunlight_going_through_prism_and_then_handmade_glass.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Light_spectrum_on_a_wall_caused_by_sunlight_going_through_prism_and_then_handmade_glass.jpg/960px-Light_spectrum_on_a_wall_caused_by_sunlight_going_through_prism_and_then_handmade_glass.jpg"
+    },
+    "chemistry-laboratory-glassware": {
+      "file": "Equipment and glassware.jpg",
+      "author": "Belikov Maxim",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Equipment_and_glassware.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Equipment_and_glassware.jpg/960px-Equipment_and_glassware.jpg"
+    },
+    "fibonacci-spiral": {
+      "file": "Fibonacci spiral.png",
+      "author": "Jcw888us",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fibonacci_spiral.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Fibonacci_spiral.png/960px-Fibonacci_spiral.png"
+    },
+    "urban-biodiversity-plants-insects": {
+      "file": "Ecopaturage urbain Lille Mai 2019 b.jpg 05.jpg",
+      "author": "Lamiot",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ecopaturage_urbain_Lille_Mai_2019_b.jpg_05.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ecopaturage_urbain_Lille_Mai_2019_b.jpg_05.jpg/960px-Ecopaturage_urbain_Lille_Mai_2019_b.jpg_05.jpg"
+    },
+    "coral-reef-fish": {
+      "file": "Coral reef fish swim above the coral slope.jpg",
+      "author": "jadhav vikram",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coral_reef_fish_swim_above_the_coral_slope.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/8/84/Coral_reef_fish_swim_above_the_coral_slope.jpg"
+    },
+    "volcanic-eruption": {
+      "file": "001 Volcano eruption of Litli-Hrútur in Iceland in 2023 Photo by Giles Laurent.jpg",
+      "author": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:001_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Photo_by_Giles_Laurent.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/001_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Photo_by_Giles_Laurent.jpg/960px-001_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Photo_by_Giles_Laurent.jpg"
+    },
+    "human-anatomy-illustration": {
+      "file": "Illustration human vertebral column, skull, pelvic bone, scapula.jpg",
+      "author": "Bobjgalindo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Illustration_human_vertebral_column,_skull,_pelvic_bone,_scapula.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Illustration_human_vertebral_column%2C_skull%2C_pelvic_bone%2C_scapula.jpg/960px-Illustration_human_vertebral_column%2C_skull%2C_pelvic_bone%2C_scapula.jpg"
+    },
+    "human-brain-anatomy": {
+      "file": "NIA human brain drawing.jpg",
+      "author": "National Institute for Aging, a branch of NIH. As a work created by a US government employee, this is in the public domain",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:NIA_human_brain_drawing.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a6/NIA_human_brain_drawing.jpg"
+    },
+    "birdwatching-binoculars": {
+      "file": "Three men birdwatching with spotting sopes and binoculars - Higbee Beach Cape May October 2020 003 (cropped).jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Three_men_birdwatching_with_spotting_sopes_and_binoculars_-_Higbee_Beach_Cape_May_October_2020_003_(cropped).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Three_men_birdwatching_with_spotting_sopes_and_binoculars_-_Higbee_Beach_Cape_May_October_2020_003_%28cropped%29.jpg/960px-Three_men_birdwatching_with_spotting_sopes_and_binoculars_-_Higbee_Beach_Cape_May_October_2020_003_%28cropped%29.jpg"
+    },
+    "colosseum-rome": {
+      "file": "Rome Colosseum 001.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Rome_Colosseum_001.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Rome_Colosseum_001.jpg/960px-Rome_Colosseum_001.jpg"
+    },
+    "parthenon-athens": {
+      "file": "Parthenon from south.jpg",
+      "author": "Thermos",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Parthenon_from_south.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Parthenon_from_south.jpg/960px-Parthenon_from_south.jpg"
+    },
+    "giza-pyramid": {
+      "file": "All Gizah Pyramids.jpg",
+      "author": "Ricardo Liberato",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg"
+    },
+    "medieval-castle-moat": {
+      "file": "Spøttrup Castle Eastern Facade 2015-07-12.jpg",
+      "author": "Slaunger",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sp%C3%B8ttrup_Castle_Eastern_Facade_2015-07-12.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Sp%C3%B8ttrup_Castle_Eastern_Facade_2015-07-12.jpg/960px-Sp%C3%B8ttrup_Castle_Eastern_Facade_2015-07-12.jpg"
+    },
+    "thor-norse-mythology-illustration": {
+      "file": "Thor Chaining Fenrir by H. L. M.jpg",
+      "author": "Signed \"H. L. M.\"",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Thor_Chaining_Fenrir_by_H._L._M.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Thor_Chaining_Fenrir_by_H._L._M.jpg"
+    },
+    "olympian-gods-ancient-greece": {
+      "file": "Archaizing relief of Olympian gods (Yale Art Gall 1965.132).jpg",
+      "author": "Yale University Art Gallery",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Archaizing_relief_of_Olympian_gods_(Yale_Art_Gall_1965.132).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Archaizing_relief_of_Olympian_gods_%28Yale_Art_Gall_1965.132%29.jpg/960px-Archaizing_relief_of_Olympian_gods_%28Yale_Art_Gall_1965.132%29.jpg"
+    },
+    "historic-street-brazil-colonial": {
+      "file": "May2024. Modern cars navigating colonial streets in Lençóis, Bahia, Brazil 04.jpg",
+      "author": "Ridiculopathy",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:May2024._Modern_cars_navigating_colonial_streets_in_Len%C3%A7%C3%B3is,_Bahia,_Brazil_04.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/May2024._Modern_cars_navigating_colonial_streets_in_Len%C3%A7%C3%B3is%2C_Bahia%2C_Brazil_04.jpg/960px-May2024._Modern_cars_navigating_colonial_streets_in_Len%C3%A7%C3%B3is%2C_Bahia%2C_Brazil_04.jpg"
+    },
+    "world-war-ii-historical-photograph": {
+      "file": "Aerial reconnaissance photograph of Alten Fjord during World War II A19624.jpg",
+      "author": "Royal Navy official photographer",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_reconnaissance_photograph_of_Alten_Fjord_during_World_War_II_A19624.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Aerial_reconnaissance_photograph_of_Alten_Fjord_during_World_War_II_A19624.jpg"
+    },
+    "samurai-armor-museum": {
+      "file": "Samurai armor - Higgins Armory Museum - DSC05521.JPG",
+      "author": "Daderot",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Samurai_armor_-_Higgins_Armory_Museum_-_DSC05521.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Samurai_armor_-_Higgins_Armory_Museum_-_DSC05521.JPG/960px-Samurai_armor_-_Higgins_Armory_Museum_-_DSC05521.JPG"
+    },
+    "archaeological-excavation-trowel": {
+      "file": "Two Volunteers at the Waggonway Excavation 2021.jpg",
+      "author": "Dig It! Scotland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_Volunteers_at_the_Waggonway_Excavation_2021.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Two_Volunteers_at_the_Waggonway_Excavation_2021.jpg/960px-Two_Volunteers_at_the_Waggonway_Excavation_2021.jpg"
+    },
+    "world-political-map": {
+      "file": "Political World Map (with disputed territories).png",
+      "author": "Janitoalevic Original map by: CIA World Factbook",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Political_World_Map_(with_disputed_territories).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Political_World_Map_%28with_disputed_territories%29.png/960px-Political_World_Map_%28with_disputed_territories%29.png"
+    },
+    "socrates-marble-bust": {
+      "file": "Socrate du Louvre.jpg",
+      "author": "Copy of Lysippos (?)",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Socrate_du_Louvre.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Socrate_du_Louvre.jpg/960px-Socrate_du_Louvre.jpg"
+    },
+    "psychology-study-notebook": {
+      "file": "Harm aversion experiment setup.jpg",
+      "author": "Julen Hernandez-Lallement, Augustine Triumph Attah, Efe Soyman, Cindy M. Pinhal, Valeria Gazzola, Christian Keysers",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Harm_aversion_experiment_setup.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/30/Harm_aversion_experiment_setup.jpg"
+    },
+    "brazilian-real-banknotes": {
+      "file": "20 Brazilian Real banknote featuring a Golden Lion Tamarin monkey.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20_Brazilian_Real_banknote_featuring_a_Golden_Lion_Tamarin_monkey.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/20_Brazilian_Real_banknote_featuring_a_Golden_Lion_Tamarin_monkey.jpg/960px-20_Brazilian_Real_banknote_featuring_a_Golden_Lion_Tamarin_monkey.jpg"
+    },
+    "produce-market-brazil": {
+      "file": "Produce stall at the Saúde street market, São Paulo.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Produce_stall_at_the_Sa%C3%BAde_street_market,_S%C3%A3o_Paulo.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Produce_stall_at_the_Sa%C3%BAde_street_market%2C_S%C3%A3o_Paulo.jpg/960px-Produce_stall_at_the_Sa%C3%BAde_street_market%2C_S%C3%A3o_Paulo.jpg"
+    },
+    "market-stall-artisan-handmade": {
+      "file": "Traditional Beaded Jewelry Market Stall.jpg",
+      "author": "Agness Abubakar Saidi",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional_Beaded_Jewelry_Market_Stall.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Traditional_Beaded_Jewelry_Market_Stall.jpg/960px-Traditional_Beaded_Jewelry_Market_Stall.jpg"
+    },
+    "student-debate-competition": {
+      "file": "Students At Debate IMG 2472.jpg",
+      "author": "Extra Ellah",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Students_At_Debate_IMG_2472.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Students_At_Debate_IMG_2472.jpg/960px-Students_At_Debate_IMG_2472.jpg"
+    },
+    "computer-source-code-editor": {
+      "file": "VS Code (Insiders).png",
+      "author": "Microsoft",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:VS_Code_(Insiders).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/VS_Code_%28Insiders%29.png/960px-VS_Code_%28Insiders%29.png"
+    },
+    "artificial-neural-network-diagram": {
+      "file": "Neural networks diagram.png",
+      "author": "hikari_no_yume",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neural_networks_diagram.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Neural_networks_diagram.png/960px-Neural_networks_diagram.png"
+    },
+    "security-key-computer": {
+      "file": "Yubikey4.jpg",
+      "author": "Aldolat",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yubikey4.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Yubikey4.jpg/960px-Yubikey4.jpg"
+    },
+    "game-development-editor-godot": {
+      "file": "Godot-3-theme-editor.png",
+      "author": "L10nM4st3r",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Godot-3-theme-editor.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Godot-3-theme-editor.png/960px-Godot-3-theme-editor.png"
+    },
+    "educational-robot-circuit": {
+      "file": "Roboticist John Siegel making part of a robot brain.jpg",
+      "author": "Victoria Lee Croasdell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roboticist_John_Siegel_making_part_of_a_robot_brain.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Roboticist_John_Siegel_making_part_of_a_robot_brain.jpg/960px-Roboticist_John_Siegel_making_part_of_a_robot_brain.jpg"
+    },
+    "civil-engineering-bridge-truss": {
+      "file": "3rd Yamatogawa Bridge(truncate truss).jpg",
+      "author": "User:手練",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:3rd_Yamatogawa_Bridge(truncate_truss).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/3rd_Yamatogawa_Bridge%28truncate_truss%29.jpg/960px-3rd_Yamatogawa_Bridge%28truncate_truss%29.jpg"
+    },
+    "3d-printer-printing-object": {
+      "file": "3D Printing an Object using FDM Printer.jpg",
+      "author": "HRostamani",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:3D_Printing_an_Object_using_FDM_Printer.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/3D_Printing_an_Object_using_FDM_Printer.jpg/960px-3D_Printing_an_Object_using_FDM_Printer.jpg"
+    },
+    "airplane-taking-off": {
+      "file": "Airplane taking off at Zurich Airport (53076971424).jpg",
+      "author": "kuhnmi",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Airplane_taking_off_at_Zurich_Airport_(53076971424).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Airplane_taking_off_at_Zurich_Airport_%2853076971424%29.jpg/960px-Airplane_taking_off_at_Zurich_Airport_%2853076971424%29.jpg"
+    },
+    "minecraft-building-screenshot": {
+      "file": "Minecraft board game blocks 01.jpg",
+      "author": "Achim Raschka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Minecraft_board_game_blocks_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Minecraft_board_game_blocks_01.jpg/960px-Minecraft_board_game_blocks_01.jpg"
+    },
+    "chess-board-game": {
+      "file": "Opening chess position from black side.jpg",
+      "author": "MichaelMaggs",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Opening_chess_position_from_black_side.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Opening_chess_position_from_black_side.jpg/960px-Opening_chess_position_from_black_side.jpg"
+    },
+    "people-playing-board-games": {
+      "file": "Girls playing a board game.jpg",
+      "author": "Piotr Drabik from Poland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Girls_playing_a_board_game.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Girls_playing_a_board_game.jpg/960px-Girls_playing_a_board_game.jpg"
+    },
+    "tabletop-roleplaying-dice": {
+      "file": "Black Polyhedral Game Dice.jpg",
+      "author": "Dark Elf Dice",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Polyhedral_Game_Dice.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Black_Polyhedral_Game_Dice.jpg/960px-Black_Polyhedral_Game_Dice.jpg"
+    },
+    "rubik-cube-puzzle": {
+      "file": "Rubik's Cube Collection (4032144165).jpg",
+      "author": "Gerwin Sturm from Vienna, Austria",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rubik%27s_Cube_Collection_(4032144165).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Rubik%27s_Cube_Collection_%284032144165%29.jpg/960px-Rubik%27s_Cube_Collection_%284032144165%29.jpg"
+    },
+    "pokemon-trading-card-collection": {
+      "file": "Pyrkon 2022 Pokemon Trading Card Game.jpg",
+      "author": "Klapi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pyrkon_2022_Pokemon_Trading_Card_Game.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Pyrkon_2022_Pokemon_Trading_Card_Game.jpg/960px-Pyrkon_2022_Pokemon_Trading_Card_Game.jpg"
+    },
+    "architectural-model-building": {
+      "file": "An architectural model of the British Library.jpg",
+      "author": "Robert-brook",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:An_architectural_model_of_the_British_Library.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/An_architectural_model_of_the_British_Library.jpg/960px-An_architectural_model_of_the_British_Library.jpg"
+    },
+    "pencil-sketch-sketchbook": {
+      "file": "Susan Watkins Pencil Sketchbook Entry 1899.jpg",
+      "author": "Susan Watkins",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Susan_Watkins_Pencil_Sketchbook_Entry_1899.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/41/Susan_Watkins_Pencil_Sketchbook_Entry_1899.jpg"
+    },
+    "artist-mixing-paints-palette": {
+      "file": "Palette.jpg",
+      "author": "Stonda",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Palette.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Palette.jpg/960px-Palette.jpg"
+    },
+    "manga-drawing-workshop": {
+      "file": "『暁斎漫画』-Kyōsai Sketchbook (Kyōsai manga) MET 2013 765 01.jpg",
+      "author": "Kawanabe Kyōsai",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%80%8E%E6%9A%81%E6%96%8E%E6%BC%AB%E7%94%BB%E3%80%8F-Ky%C5%8Dsai_Sketchbook_(Ky%C5%8Dsai_manga)_MET_2013_765_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%E3%80%8E%E6%9A%81%E6%96%8E%E6%BC%AB%E7%94%BB%E3%80%8F-Ky%C5%8Dsai_Sketchbook_%28Ky%C5%8Dsai_manga%29_MET_2013_765_01.jpg/960px-%E3%80%8E%E6%9A%81%E6%96%8E%E6%BC%AB%E7%94%BB%E3%80%8F-Ky%C5%8Dsai_Sketchbook_%28Ky%C5%8Dsai_manga%29_MET_2013_765_01.jpg"
+    },
+    "comic-book-pages": {
+      "file": "ZIP Code comic book \"Mail moves the country, ZIP Code moves the mail\" (1968) 2.jpg",
+      "author": "Government Publishing Office",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:ZIP_Code_comic_book_%22Mail_moves_the_country,_ZIP_Code_moves_the_mail%22_(1968)_2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/ZIP_Code_comic_book_%22Mail_moves_the_country%2C_ZIP_Code_moves_the_mail%22_%281968%29_2.jpg/960px-ZIP_Code_comic_book_%22Mail_moves_the_country%2C_ZIP_Code_moves_the_mail%22_%281968%29_2.jpg"
+    },
+    "graphic-design-poster-typography": {
+      "file": "Posters by Armin Hofmann at Cleveland Institute of Art.jpg",
+      "author": "Simon Zirkunow",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Posters_by_Armin_Hofmann_at_Cleveland_Institute_of_Art.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Posters_by_Armin_Hofmann_at_Cleveland_Institute_of_Art.jpg/960px-Posters_by_Armin_Hofmann_at_Cleveland_Institute_of_Art.jpg"
+    },
+    "camera-street-photography": {
+      "file": "Colorful neon street signs in Kabukichō, Shinjuku, Tokyo.jpg",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Colorful_neon_street_signs_in_Kabukich%C5%8D%2C_Shinjuku%2C_Tokyo.jpg/960px-Colorful_neon_street_signs_in_Kabukich%C5%8D%2C_Shinjuku%2C_Tokyo.jpg"
+    },
+    "film-camera-clapperboard": {
+      "file": "Patrick Lategan on the film set with young actors.jpg",
+      "author": "TouchedbyStyle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Patrick_Lategan_on_the_film_set_with_young_actors.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Patrick_Lategan_on_the_film_set_with_young_actors.jpg/960px-Patrick_Lategan_on_the_film_set_with_young_actors.jpg"
+    },
+    "stop-motion-clay-animation": {
+      "file": "Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg",
+      "author": "Sviridov, Max",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg/960px-Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg"
+    },
+    "street-art-mural-graffiti": {
+      "file": "Mural com referências a Lisboa e São Paulo no empório Arte Nata na Rua Frei Caneca, 1380 - bem perto da Avenida Paulista.jpg",
+      "author": "Mural by João Eduardo, photo by Wilfredor",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mural_com_refer%C3%AAncias_a_Lisboa_e_S%C3%A3o_Paulo_no_emp%C3%B3rio_Arte_Nata_na_Rua_Frei_Caneca,_1380_-_bem_perto_da_Avenida_Paulista.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Mural_com_refer%C3%AAncias_a_Lisboa_e_S%C3%A3o_Paulo_no_emp%C3%B3rio_Arte_Nata_na_Rua_Frei_Caneca%2C_1380_-_bem_perto_da_Avenida_Paulista.jpg/960px-Mural_com_refer%C3%AAncias_a_Lisboa_e_S%C3%A3o_Paulo_no_emp%C3%B3rio_Arte_Nata_na_Rua_Frei_Caneca%2C_1380_-_bem_perto_da_Avenida_Paulista.jpg"
+    },
+    "origami-paper-crane": {
+      "file": "Cranes made by Origami paper.jpg",
+      "author": "Laitche",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cranes_made_by_Origami_paper.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cranes_made_by_Origami_paper.jpg/960px-Cranes_made_by_Origami_paper.jpg"
+    },
+    "scale-diorama-model": {
+      "file": "Model Churchill tank diorama (4536590190).jpg",
+      "author": "Simon Q from United Kingdom",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Model_Churchill_tank_diorama_(4536590190).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Model_Churchill_tank_diorama_%284536590190%29.jpg/960px-Model_Churchill_tank_diorama_%284536590190%29.jpg"
+    },
+    "lego-bricks": {
+      "file": "Lego bricks (banner).jpg",
+      "author": "Benjamin D. Esham ( bdesham )",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lego_bricks_(banner).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Lego_bricks_%28banner%29.jpg/960px-Lego_bricks_%28banner%29.jpg"
+    },
+    "stage-theatre-performance": {
+      "file": "Stage performance with mythological character.jpg",
+      "author": "TAPAS KUMAR HALDER",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stage_performance_with_mythological_character.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Stage_performance_with_mythological_character.jpg/960px-Stage_performance_with_mythological_character.jpg"
+    },
+    "writing-notebook-hand": {
+      "file": "Woman writing on a notebook with a pen.jpg",
+      "author": "Kristin Hardwick",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_writing_on_a_notebook_with_a_pen.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Woman_writing_on_a_notebook_with_a_pen.jpg/960px-Woman_writing_on_a_notebook_with_a_pen.jpg"
+    },
+    "poetry-reading-microphone": {
+      "file": "James Frase-White National Poetry Month reading St. Johnsbury Athenaeum St. Johnsbury VT April 2019.jpg",
+      "author": "Artaxerxes",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:James_Frase-White_National_Poetry_Month_reading_St._Johnsbury_Athenaeum_St._Johnsbury_VT_April_2019.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e5/James_Frase-White_National_Poetry_Month_reading_St._Johnsbury_Athenaeum_St._Johnsbury_VT_April_2019.jpg"
+    },
+    "machado-de-assis-portrait": {
+      "file": "Machado de Assis by Marc Ferrez.jpg",
+      "author": "Marc Ferrez / Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Machado_de_Assis_by_Marc_Ferrez.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Machado_de_Assis_by_Marc_Ferrez.jpg/960px-Machado_de_Assis_by_Marc_Ferrez.jpg"
+    },
+    "fantasy-illustration-dragon-book": {
+      "file": "A dragon - The Illuminated Books of the middle ages (1844-1849) - BL.jpg",
+      "author": "Owen Jones",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:A_dragon_-_The_Illuminated_Books_of_the_middle_ages_(1844-1849)_-_BL.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/A_dragon_-_The_Illuminated_Books_of_the_middle_ages_%281844-1849%29_-_BL.jpg/960px-A_dragon_-_The_Illuminated_Books_of_the_middle_ages_%281844-1849%29_-_BL.jpg"
+    },
+    "science-fiction-futuristic-city-illustration": {
+      "file": "Biopunk world of 'The Windup Girl' – megodont in Thailand megacity.png",
+      "author": "Prototyperspective",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Biopunk_world_of_%27The_Windup_Girl%27_%E2%80%93_megodont_in_Thailand_megacity.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Biopunk_world_of_%27The_Windup_Girl%27_%E2%80%93_megodont_in_Thailand_megacity.png/960px-Biopunk_world_of_%27The_Windup_Girl%27_%E2%80%93_megodont_in_Thailand_megacity.png"
+    },
+    "sherlock-holmes-illustration-sidney-paget": {
+      "file": "Sherlock Holmes Portrait Paget.jpg",
+      "author": "Sidney Paget",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_Portrait_Paget.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg"
+    },
+    "gothic-horror-illustration-dark-room": {
+      "file": "The Ghost Story - Frederick Smallfield.jpg",
+      "author": "Frederick Smallfield",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Ghost_Story_-_Frederick_Smallfield.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/1/15/The_Ghost_Story_-_Frederick_Smallfield.jpg"
+    },
+    "language-learning-flashcards": {
+      "file": "Flash cards for language learning.jpg",
+      "author": "bfishadow",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flash_cards_for_language_learning.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flash_cards_for_language_learning.jpg/960px-Flash_cards_for_language_learning.jpg"
+    },
+    "home-cooking-family-kitchen": {
+      "file": "Traditional Cooking in a Home Kitchen.jpg",
+      "author": "Sinodawako",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional_Cooking_in_a_Home_Kitchen.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Traditional_Cooking_in_a_Home_Kitchen.jpg"
+    },
+    "decorated-cupcakes": {
+      "file": "Christmas motifs decorated cupcakes in Australia 02.jpg",
+      "author": "Kgbo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Christmas_motifs_decorated_cupcakes_in_Australia_02.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Christmas_motifs_decorated_cupcakes_in_Australia_02.jpg/960px-Christmas_motifs_decorated_cupcakes_in_Australia_02.jpg"
+    },
+    "sourdough-bread": {
+      "file": "Home made sour dough bread.jpg",
+      "author": "Tomascastelazo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Home_made_sour_dough_bread.jpg/960px-Home_made_sour_dough_bread.jpg"
+    },
+    "container-herb-garden": {
+      "file": "Potted culinary herbs.jpg",
+      "author": "Роман Рябенко",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Potted_culinary_herbs.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Potted_culinary_herbs.jpg/960px-Potted_culinary_herbs.jpg"
+    },
+    "planted-freshwater-aquarium": {
+      "file": "A freshwater aquarium containing plants and small fish.jpg",
+      "author": "Netha Hussain",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:A_freshwater_aquarium_containing_plants_and_small_fish.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/A_freshwater_aquarium_containing_plants_and_small_fish.jpg/960px-A_freshwater_aquarium_containing_plants_and_small_fish.jpg"
+    },
+    "woodworking-bench-tools": {
+      "file": "19th century work bench with many tools, Auckland - 0866.jpg",
+      "author": "Jorge Royan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:19th_century_work_bench_with_many_tools,_Auckland_-_0866.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/19th_century_work_bench_with_many_tools%2C_Auckland_-_0866.jpg/960px-19th_century_work_bench_with_many_tools%2C_Auckland_-_0866.jpg"
+    },
+    "crochet-yarn-hook": {
+      "file": "Crochet Cross Stitch (Rounds).jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Crochet_Cross_Stitch_(Rounds).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Crochet_Cross_Stitch_%28Rounds%29.jpg/960px-Crochet_Cross_Stitch_%28Rounds%29.jpg"
+    },
+    "magician-card-trick": {
+      "file": "Magician doing a card trick.jpg",
+      "author": "Find Your Feet",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Magician_doing_a_card_trick.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Magician_doing_a_card_trick.jpg/960px-Magician_doing_a_card_trick.jpg"
+    },
+    "acoustic-guitar-player": {
+      "file": "Teenager strumming a black acoustic guitar.jpg",
+      "author": "Candeadly",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Teenager_strumming_a_black_acoustic_guitar.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Teenager_strumming_a_black_acoustic_guitar.jpg/960px-Teenager_strumming_a_black_acoustic_guitar.jpg"
+    },
+    "drum-kit-percussion": {
+      "file": "A drum kit made by Mapex Drums - Cacon Photos- Copyleft - Creative Commons 11.jpg",
+      "author": "Mostafameraji",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_11.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_11.jpg/960px-A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_11.jpg"
+    },
+    "choir-singers-performance": {
+      "file": "Girls choir singing Christmas carols, Brisbane, 2021.jpg",
+      "author": "Chris Olszewski",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Girls_choir_singing_Christmas_carols,_Brisbane,_2021.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Girls_choir_singing_Christmas_carols%2C_Brisbane%2C_2021.jpg/960px-Girls_choir_singing_Christmas_carols%2C_Brisbane%2C_2021.jpg"
+    },
+    "music-production-recording-studio": {
+      "file": "Recording Studio, Piano, Monitor (2011-07-04 by hanmaili) Pixabay - recording-studio-225491.jpg",
+      "author": "hanmaili from Korea",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Recording_Studio,_Piano,_Monitor_(2011-07-04_by_hanmaili)_Pixabay_-_recording-studio-225491.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Recording_Studio%2C_Piano%2C_Monitor_%282011-07-04_by_hanmaili%29_Pixabay_-_recording-studio-225491.jpg/960px-Recording_Studio%2C_Piano%2C_Monitor_%282011-07-04_by_hanmaili%29_Pixabay_-_recording-studio-225491.jpg"
+    },
+    "hip-hop-rap-microphone": {
+      "file": "Adeem on the mic.png",
+      "author": "Hollandassiz",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Adeem_on_the_mic.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/71/Adeem_on_the_mic.png"
+    },
+    "dance-studio-class": {
+      "file": "Social Dancing Group Class.jpg",
+      "author": "ToddCombs",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Social_Dancing_Group_Class.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Social_Dancing_Group_Class.jpg"
+    },
+    "k-pop-dance-performance": {
+      "file": "Close Your Eyes Kpop live concert stage performance 2026 1.jpg",
+      "author": "FeklaIvanova16",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Close_Your_Eyes_Kpop_live_concert_stage_performance_2026_1.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Close_Your_Eyes_Kpop_live_concert_stage_performance_2026_1.jpg/960px-Close_Your_Eyes_Kpop_live_concert_stage_performance_2026_1.jpg"
+    },
+    "road-running-race": {
+      "file": "10K Road Race - geograph.org.uk - 3030671.jpg",
+      "author": "Andy Farrington",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:10K_Road_Race_-_geograph.org.uk_-_3030671.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/79/10K_Road_Race_-_geograph.org.uk_-_3030671.jpg"
+    },
+    "forest-hiking-trail": {
+      "file": "Forest ranger walking through the trail to Netravati peak.jpg",
+      "author": "iMahesh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Forest_ranger_walking_through_the_trail_to_Netravati_peak.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Forest_ranger_walking_through_the_trail_to_Netravati_peak.jpg/960px-Forest_ranger_walking_through_the_trail_to_Netravati_peak.jpg"
+    },
+    "camping-tent-outdoors": {
+      "file": "Camping tent on tarp.jpg",
+      "author": "Eden Aviv",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Camping_tent_on_tarp.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Camping_tent_on_tarp.jpg/960px-Camping_tent_on_tarp.jpg"
+    },
+    "first-aid-kit": {
+      "file": "Standard First Aid Kit and Essential Emergency Medical Supplies 02.jpg",
+      "author": "ABORISADEADETONA",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Standard_First_Aid_Kit_and_Essential_Emergency_Medical_Supplies_02.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Standard_First_Aid_Kit_and_Essential_Emergency_Medical_Supplies_02.jpg/960px-Standard_First_Aid_Kit_and_Essential_Emergency_Medical_Supplies_02.jpg"
+    },
+    "cyclist-helmet-path": {
+      "file": "Cyclists on Tamaki Drive.jpg",
+      "author": "Brendan Gray from Auckland, New Zealand",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cyclists_on_Tamaki_Drive.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Cyclists_on_Tamaki_Drive.jpg/960px-Cyclists_on_Tamaki_Drive.jpg"
+    },
+    "skateboarder-skatepark-helmet": {
+      "file": "Judi Oyama frontside grind Winchester Skatepark 1979 photo Richard Oyama.png",
+      "author": "RSOyama",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Judi_Oyama_frontside_grind_Winchester_Skatepark_1979_photo_Richard_Oyama.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Judi_Oyama_frontside_grind_Winchester_Skatepark_1979_photo_Richard_Oyama.png/960px-Judi_Oyama_frontside_grind_Winchester_Skatepark_1979_photo_Richard_Oyama.png"
+    },
+    "amateur-football-match-brazil": {
+      "file": "Partida de futebol amador no Estádio Louis Ensch, Coronel Fabriciano MG.JPG",
+      "author": "HVL",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Partida_de_futebol_amador_no_Est%C3%A1dio_Louis_Ensch,_Coronel_Fabriciano_MG.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Partida_de_futebol_amador_no_Est%C3%A1dio_Louis_Ensch%2C_Coronel_Fabriciano_MG.JPG/960px-Partida_de_futebol_amador_no_Est%C3%A1dio_Louis_Ensch%2C_Coronel_Fabriciano_MG.JPG"
+    },
+    "formula-one-interlagos-racing": {
+      "file": "Nico Rosberg overtaking Heidfeld 2007 Brazil.jpg",
+      "author": "Morio",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nico_Rosberg_overtaking_Heidfeld_2007_Brazil.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Nico_Rosberg_overtaking_Heidfeld_2007_Brazil.jpg/960px-Nico_Rosberg_overtaking_Heidfeld_2007_Brazil.jpg"
+    },
+    "judo-dojo-practice": {
+      "file": "DSC 8102 Two martial artists in white gis practice a grappling technique on a blue mat as an instructor guides a kneeling student while another participant lies on the ground.jpg",
+      "author": "PattayaPatrol",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_8102_Two_martial_artists_in_white_gis_practice_a_grappling_technique_on_a_blue_mat_as_an_instructor_guides_a_kneeling_student_while_another_participant_lies_on_the_ground.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/DSC_8102_Two_martial_artists_in_white_gis_practice_a_grappling_technique_on_a_blue_mat_as_an_instructor_guides_a_kneeling_student_while_another_participant_lies_on_the_ground.jpg/960px-thumbnail.jpg"
+    },
+    "seated-meditation-outdoors": {
+      "file": "Yogini Barbara Tomasik in Meditation pose in London.jpg",
+      "author": "23lolo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yogini_Barbara_Tomasik_in_Meditation_pose_in_London.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Yogini_Barbara_Tomasik_in_Meditation_pose_in_London.jpg/960px-Yogini_Barbara_Tomasik_in_Meditation_pose_in_London.jpg"
+    },
+    "snorkeling-coral-reef": {
+      "file": "Snorkelers at Elkhorn Reef.jpg",
+      "author": "National Park Service/John Brooks",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Snorkelers_at_Elkhorn_Reef.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Snorkelers_at_Elkhorn_Reef.jpg/960px-Snorkelers_at_Elkhorn_Reef.jpg"
+    },
+    "travel-map-planning": {
+      "file": "70 route map (2008).png",
+      "author": "Mahogany115",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:70_route_map_(2008).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/70_route_map_%282008%29.png/960px-70_route_map_%282008%29.png"
+    },
+    "classroom-learning-workshop": {
+      "file": "Classroom Activities (35783614523).jpg",
+      "author": "Shenandoah National Park from Virginia",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Classroom_Activities_(35783614523).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Classroom_Activities_%2835783614523%29.jpg/960px-Classroom_Activities_%2835783614523%29.jpg"
+    },
+    "sigmund-freud-study-couch": {
+      "file": "Freud Museum (Couch and Office) in 2024.jpg",
+      "author": "Marcelo",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Freud_Museum_(Couch_and_Office)_in_2024.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Freud_Museum_%28Couch_and_Office%29_in_2024.jpg/960px-Freud_Museum_%28Couch_and_Office%29_in_2024.jpg"
+    },
+    "topographic-map-contour-lines": {
+      "file": "Topographical Map of Washington Showing Various Contour Lines - DPLA - 6e1e68997737cbc640af6153fc37557a.jpg",
+      "author": "War Department. Office of the Chief of Engineers. War Department Map Collection. 1939-1942",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Topographical_Map_of_Washington_Showing_Various_Contour_Lines_-_DPLA_-_6e1e68997737cbc640af6153fc37557a.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Topographical_Map_of_Washington_Showing_Various_Contour_Lines_-_DPLA_-_6e1e68997737cbc640af6153fc37557a.jpg/960px-Topographical_Map_of_Washington_Showing_Various_Contour_Lines_-_DPLA_-_6e1e68997737cbc640af6153fc37557a.jpg"
+    },
+    "hand-bookbinding-sewing": {
+      "file": "Heften-Buchblock-Handarbeit-St-Albans-Psalter-Faksimile-Buchbinderei.jpg",
+      "author": "Charlotte Kramer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Heften-Buchblock-Handarbeit-St-Albans-Psalter-Faksimile-Buchbinderei.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Heften-Buchblock-Handarbeit-St-Albans-Psalter-Faksimile-Buchbinderei.jpg/960px-Heften-Buchblock-Handarbeit-St-Albans-Psalter-Faksimile-Buchbinderei.jpg"
+    },
+    "handmade-pottery-clay-workshop": {
+      "file": "Bolesławiec pottery workshop at Wikimania 2024 04.jpg",
+      "author": "Aliceinthealice",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Boles%C5%82awiec_pottery_workshop_at_Wikimania_2024_04.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Boles%C5%82awiec_pottery_workshop_at_Wikimania_2024_04.jpg/960px-Boles%C5%82awiec_pottery_workshop_at_Wikimania_2024_04.jpg"
+    },
+    "jupiter-venus-moon-conjunction": {
+      "file": "Venus Moon Jupiter conjunction.jpg",
+      "author": "Darcy O'Shea",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Venus_Moon_Jupiter_conjunction.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Venus_Moon_Jupiter_conjunction.jpg/960px-Venus_Moon_Jupiter_conjunction.jpg"
+    },
+    "moon-through-binoculars": {
+      "file": "Full yellow Moon through binoculars.jpg",
+      "author": "Andre11BFDIfan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Full_yellow_Moon_through_binoculars.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Full_yellow_Moon_through_binoculars.jpg/960px-Full_yellow_Moon_through_binoculars.jpg"
+    },
+    "sundial-gnomon": {
+      "file": "Alkerton StMichaelAA gnomon SSE.jpg",
+      "author": "Motacilla",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alkerton_StMichaelAA_gnomon_SSE.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alkerton_StMichaelAA_gnomon_SSE.jpg"
+    },
+    "moon-phases": {
+      "file": "Galileo moon phases.jpg",
+      "author": "Galileo Galilei",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Galileo_moon_phases.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Galileo_moon_phases.jpg"
+    },
+    "astronomical-observatory-telescope": {
+      "file": "Antique Telescope at the Quito Astronomical Observatory 004.JPG",
+      "author": "David Adam Kess",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Antique_Telescope_at_the_Quito_Astronomical_Observatory_004.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Antique_Telescope_at_the_Quito_Astronomical_Observatory_004.JPG/960px-Antique_Telescope_at_the_Quito_Astronomical_Observatory_004.JPG"
+    },
+    "straw-paper-rocket-fins": {
+      "file": "SLS Straw Color Rocket DAC3 (656631755746).jpg",
+      "author": "Uploaded by Patricia Moore",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:SLS_Straw_Color_Rocket_DAC3_(656631755746).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/SLS_Straw_Color_Rocket_DAC3_%28656631755746%29.jpg/960px-SLS_Straw_Color_Rocket_DAC3_%28656631755746%29.jpg"
+    },
+    "international-space-station-orbit": {
+      "file": "STS-135 final flyaround of ISS 1.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:STS-135_final_flyaround_of_ISS_1.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/STS-135_final_flyaround_of_ISS_1.jpg/960px-STS-135_final_flyaround_of_ISS_1.jpg"
+    },
+    "model-rocket-parachute": {
+      "file": "Rocket Repairs (3502547047).jpg",
+      "author": "jurvetson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rocket_Repairs_(3502547047).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Rocket_Repairs_%283502547047%29.jpg/960px-Rocket_Repairs_%283502547047%29.jpg"
+    },
+    "inverted-glass-trapped-air-experiment": {
+      "file": "Water Glass Magic with Air Pressure (YS) (3).jpg",
+      "author": "YVSREDDY",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_Glass_Magic_with_Air_Pressure_(YS)_(3).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Water_Glass_Magic_with_Air_Pressure_%28YS%29_%283%29.jpg/960px-Water_Glass_Magic_with_Air_Pressure_%28YS%29_%283%29.jpg"
+    },
+    "magnet-paper-clips": {
+      "file": "Paper clip holder - Paperiliitinteline.jpg",
+      "author": "Abc10",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paper_clip_holder_-_Paperiliitinteline.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Paper_clip_holder_-_Paperiliitinteline.jpg/960px-Paper_clip_holder_-_Paperiliitinteline.jpg"
+    },
+    "hand-shadows-flashlight": {
+      "file": "Mão na lua.jpg",
+      "author": "VDBBscience",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%A3o_na_lua.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/M%C3%A3o_na_lua.jpg/960px-M%C3%A3o_na_lua.jpg"
+    },
+    "cardboard-periscope": {
+      "file": "PSM V88 D140 Pocket periscope.png",
+      "author": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:PSM_V88_D140_Pocket_periscope.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/df/PSM_V88_D140_Pocket_periscope.png"
+    },
+    "red-cabbage-ph-indicator": {
+      "file": "Purple cabbage used as pH indicator 01.jpg",
+      "author": "Millars",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Purple_cabbage_used_as_pH_indicator_01.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Purple_cabbage_used_as_pH_indicator_01.jpg"
+    },
+    "salt-crystals-string": {
+      "file": "Salt crystals on the hand.jpg",
+      "author": "Quangkhanhhuynh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salt_crystals_on_the_hand.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Salt_crystals_on_the_hand.jpg/960px-Salt_crystals_on_the_hand.jpg"
+    },
+    "homemade-lava-lamp-oil-water": {
+      "file": "Lava lamp (yellow).jpg",
+      "author": "DMGualtieri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lava_lamp_(yellow).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Lava_lamp_%28yellow%29.jpg/960px-Lava_lamp_%28yellow%29.jpg"
+    },
+    "sudoku-puzzle-paper": {
+      "file": "Oceans Sudoku17 Puzzle-39451 trimmed.png",
+      "author": "LithiumFlash",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oceans_Sudoku17_Puzzle-39451_trimmed.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Oceans_Sudoku17_Puzzle-39451_trimmed.png"
+    },
+    "folded-paper-layers": {
+      "file": "Zhen xian bao - top layer pocket open.jpg",
+      "author": "Obleronet",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhen_xian_bao_-_top_layer_pocket_open.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Zhen_xian_bao_-_top_layer_pocket_open.jpg/960px-Zhen_xian_bao_-_top_layer_pocket_open.jpg"
+    },
+    "mobius-strip-paper": {
+      "file": "Möbius strip Anneau de Moebius Ruban.jpg",
+      "author": "Möbius_strip.jpg : David Benbennick derivative work: F. Lamiot ( talk )",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%B6bius_strip_Anneau_de_Moebius_Ruban.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/M%C3%B6bius_strip_Anneau_de_Moebius_Ruban.jpg"
+    },
+    "inaturalist-citizen-science-photographing-plants": {
+      "file": "Trillium angustipetalum clump.jpg",
+      "author": "Catie Clune",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Trillium_angustipetalum_clump.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Trillium_angustipetalum_clump.jpg/960px-Trillium_angustipetalum_clump.jpg"
+    },
+    "closed-jar-terrarium": {
+      "file": "Terrarium by plantlover93.jpg",
+      "author": "Plantlover93",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Terrarium_by_plantlover93.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Terrarium_by_plantlover93.jpg/960px-Terrarium_by_plantlover93.jpg"
+    },
+    "leafcutter-ants-carrying-leaves": {
+      "file": "Leafcutter ant carrying leaf.jpg",
+      "author": "Alex Wild",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Leafcutter_ant_carrying_leaf.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Leafcutter_ant_carrying_leaf.jpg"
+    },
+    "public-aquarium-tank": {
+      "file": "Male whale shark at Georgia Aquarium.jpg",
+      "author": "Zac Wolf",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_whale_shark_at_Georgia_Aquarium.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Male_whale_shark_at_Georgia_Aquarium.jpg/960px-Male_whale_shark_at_Georgia_Aquarium.jpg"
+    },
+    "seashells-on-beach": {
+      "file": "Seashells on the beach, Main Beach, Queensland.jpg",
+      "author": "Kgbo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seashells_on_the_beach,_Main_Beach,_Queensland.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Seashells_on_the_beach%2C_Main_Beach%2C_Queensland.jpg/960px-Seashells_on_the_beach%2C_Main_Beach%2C_Queensland.jpg"
+    },
+    "beach-conservation-sign": {
+      "file": "Conservation sign Bic 01.jpg",
+      "author": "Cephas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Conservation_sign_Bic_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Conservation_sign_Bic_01.jpg/960px-Conservation_sign_Bic_01.jpg"
+    },
+    "rock-collection-mineral-specimens": {
+      "file": "Diverse Mineral And Rock Collection.jpg",
+      "author": "QueenCityCebu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diverse_Mineral_And_Rock_Collection.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Diverse_Mineral_And_Rock_Collection.jpg/960px-Diverse_Mineral_And_Rock_Collection.jpg"
+    },
+    "baking-soda-volcano-model": {
+      "file": "Volcano Experiment.jpg",
+      "author": "Silviaelzi",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volcano_Experiment.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Volcano_Experiment.jpg/960px-Volcano_Experiment.jpg"
+    },
+    "tectonic-plates-map": {
+      "file": "Tectonic plates.png",
+      "author": "Map: USGS Description: Muriel Gottrop~commonswiki",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Tectonic_plates.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Tectonic_plates.png/960px-Tectonic_plates.png"
+    },
+    "natural-history-museum-dinosaur-skeleton": {
+      "file": "Duck-Billed Dinosaur skeletons at American Museum of Natural History.jpg",
+      "author": "Vicpeters",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Duck-Billed_Dinosaur_skeletons_at_American_Museum_of_Natural_History.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Duck-Billed_Dinosaur_skeletons_at_American_Museum_of_Natural_History.jpg/960px-Duck-Billed_Dinosaur_skeletons_at_American_Museum_of_Natural_History.jpg"
+    },
+    "tyrannosaurus-skeleton": {
+      "file": "Skeleton of Tyrannosaurus 2.jpg",
+      "author": "Athulvis",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Skeleton_of_Tyrannosaurus_2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Skeleton_of_Tyrannosaurus_2.jpg/960px-Skeleton_of_Tyrannosaurus_2.jpg"
+    },
+    "pulse-measurement-wrist": {
+      "file": "Radial pulse (26771473070).jpg",
+      "author": "John Campbell",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Radial_pulse_(26771473070).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Radial_pulse_%2826771473070%29.jpg/960px-Radial_pulse_%2826771473070%29.jpg"
+    },
+    "stethoscope": {
+      "file": "2023 Stetoskop.jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2023_Stetoskop.jpg/960px-2023_Stetoskop.jpg"
+    },
+    "human-skeleton-anatomy": {
+      "file": "Human skeleton Braus.jpg",
+      "author": "Hermann Braus",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Human_skeleton_Braus.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Human_skeleton_Braus.jpg/960px-Human_skeleton_Braus.jpg"
+    },
+    "sleeping-person-bed": {
+      "file": "Man sleeping with framed picture.jpg",
+      "author": "LunaEatsTuna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Man_sleeping_with_framed_picture.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Man_sleeping_with_framed_picture.jpg/960px-Man_sleeping_with_framed_picture.jpg"
+    },
+    "handwriting-hand-pencil": {
+      "file": "Hand Writingwith Pencil (NIH BioArt 192).png",
+      "author": "Courtesy of NIAID Ryan Kissinger",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_Writingwith_Pencil_(NIH_BioArt_192).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Hand_Writingwith_Pencil_%28NIH_BioArt_192%29.png/960px-Hand_Writingwith_Pencil_%28NIH_BioArt_192%29.png"
+    },
+    "bird-feeding-fruit-feeder": {
+      "file": "Bananaquit Coereba flaveola (52195435528).jpg",
+      "author": "Carlos Eduardo Joos",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bananaquit_Coereba_flaveola_(52195435528).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Bananaquit_Coereba_flaveola_%2852195435528%29.jpg/960px-Bananaquit_Coereba_flaveola_%2852195435528%29.jpg"
+    },
+    "bird-photography": {
+      "file": "Eastern wood pewee in GWC (03163).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eastern_wood_pewee_in_GWC_(03163).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Eastern_wood_pewee_in_GWC_%2803163%29.jpg/960px-Eastern_wood_pewee_in_GWC_%2803163%29.jpg"
+    },
+    "roman-empire-trajan-map": {
+      "file": "Roman Empire Trajan 117AD.png",
+      "author": "Tataryn",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roman_Empire_Trajan_117AD.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Roman_Empire_Trajan_117AD.png/960px-Roman_Empire_Trajan_117AD.png"
+    },
+    "roman-numerals-inscription": {
+      "file": "Old milestone with Roman numerals - geograph.org.uk - 748911.jpg",
+      "author": "Pauline Eccles",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_milestone_with_Roman_numerals_-_geograph.org.uk_-_748911.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Old_milestone_with_Roman_numerals_-_geograph.org.uk_-_748911.jpg"
+    },
+    "roman-stone-arch-bridge": {
+      "file": "Roman bridge - Jaujac.jpg",
+      "author": "Herbythyme",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roman_bridge_-_Jaujac.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Roman_bridge_-_Jaujac.jpg/960px-Roman_bridge_-_Jaujac.jpg"
+    },
+    "ancient-greek-olympic-vase-runners": {
+      "file": "Long Distance Runners, Ancient Greece, Amphora.png",
+      "author": "RickyBennison",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Long_Distance_Runners,_Ancient_Greece,_Amphora.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Long_Distance_Runners%2C_Ancient_Greece%2C_Amphora.png"
+    },
+    "greek-mythology-vase-painting": {
+      "file": "Attic Black-Figure Volute-Krater, known as the Francois vase, ca. 570-565 BCE.jpg",
+      "author": "Ergotimos / Kleitias",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Attic_Black-Figure_Volute-Krater,_known_as_the_Francois_vase,_ca._570-565_BCE.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Attic_Black-Figure_Volute-Krater%2C_known_as_the_Francois_vase%2C_ca._570-565_BCE.jpg"
+    },
+    "egyptian-hieroglyphs": {
+      "file": "Temple of Seti I, Egyptian hieroglyphs, Abydos, Egypt.jpg",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Seti_I,_Egyptian_hieroglyphs,_Abydos,_Egypt.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Temple_of_Seti_I%2C_Egyptian_hieroglyphs%2C_Abydos%2C_Egypt.jpg/960px-Temple_of_Seti_I%2C_Egyptian_hieroglyphs%2C_Abydos%2C_Egypt.jpg"
+    },
+    "ancient-egyptian-papyrus": {
+      "file": "Edwin Smith Papyrus v2.jpg",
+      "author": "Jeff Dahl",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Edwin_Smith_Papyrus_v2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Edwin_Smith_Papyrus_v2.jpg/960px-Edwin_Smith_Papyrus_v2.jpg"
+    },
+    "castle-drawbridge": {
+      "file": "Drawbridge and Portcullis, Hever Castle.jpg",
+      "author": "Martinvl",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Drawbridge_and_Portcullis,_Hever_Castle.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Drawbridge_and_Portcullis%2C_Hever_Castle.jpg/960px-Drawbridge_and_Portcullis%2C_Hever_Castle.jpg"
+    },
+    "blackletter-calligraphy": {
+      "file": "Blackletter.jpg",
+      "author": "Jessicouture",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blackletter.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Blackletter.jpg"
+    },
+    "elder-futhark-runestone": {
+      "file": "Elgesem runestone.jpg",
+      "author": "Stephen",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Elgesem_runestone.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Elgesem_runestone.jpg"
+    },
+    "norse-mythology-edda-illustration": {
+      "file": "The Elder Edda of Saemund Sigfusson and the Younger Edda of Snorre Sturleson - A Feast in Valhalla.png",
+      "author": "Sæmundr Sigfússon and Snorri Sturluson Norroena Society",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Elder_Edda_of_Saemund_Sigfusson_and_the_Younger_Edda_of_Snorre_Sturleson_-_A_Feast_in_Valhalla.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/The_Elder_Edda_of_Saemund_Sigfusson_and_the_Younger_Edda_of_Snorre_Sturleson_-_A_Feast_in_Valhalla.png/960px-The_Elder_Edda_of_Saemund_Sigfusson_and_the_Younger_Edda_of_Snorre_Sturleson_-_A_Feast_in_Valhalla.png"
+    },
+    "viking-round-shield": {
+      "file": "Leidang kriger norrøn ringbrynje hjelm sverd middelalder Norse Scandinavian medieval warrior Chainmail replica Riveted rings Hauberk 11th C. Spangen helmet Viking round shield Leather cuffs Sword Mannequin etc Marinemuseet Museum 01.jpg",
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leidang_kriger_norr%C3%B8n_ringbrynje_hjelm_sverd_middelalder_Norse_Scandinavian_medieval_warrior_Chainmail_replica_Riveted_rings_Hauberk_11th_C._Spangen_helmet_Viking_round_shield_Leather_cuffs_Sword_Mannequin_etc_Marinemuseet_Museum_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Leidang_kriger_norr%C3%B8n_ringbrynje_hjelm_sverd_middelalder_Norse_Scandinavian_medieval_warrior_Chainmail_replica_Riveted_rings_Hauberk_11th_C._Spangen_helmet_Viking_round_shield_Leather_cuffs_Sword_Mannequin_etc_Marinemuseet_Museum_01.jpg/960px-thumbnail.jpg"
+    },
+    "minotaur-greek-vase": {
+      "file": "Theseus Minotaur BM Vase E84.jpg",
+      "author": "Unknown artist Unknown artist",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Theseus_Minotaur_BM_Vase_E84.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Theseus_Minotaur_BM_Vase_E84.jpg/960px-Theseus_Minotaur_BM_Vase_E84.jpg"
+    },
+    "icarus-fall-engraving": {
+      "file": "Simon Novellanus after Pieter Bruegel the Elder, River Landscape with the Fall of Icarus, 1553, NGA 47622.jpg",
+      "author": "Simon Novellanus after Pieter Bruegel the Elder",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Simon_Novellanus_after_Pieter_Bruegel_the_Elder,_River_Landscape_with_the_Fall_of_Icarus,_1553,_NGA_47622.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Simon_Novellanus_after_Pieter_Bruegel_the_Elder%2C_River_Landscape_with_the_Fall_of_Icarus%2C_1553%2C_NGA_47622.jpg/960px-Simon_Novellanus_after_Pieter_Bruegel_the_Elder%2C_River_Landscape_with_the_Fall_of_Icarus%2C_1553%2C_NGA_47622.jpg"
+    },
+    "brazil-street-name-sign": {
+      "file": "Little Brazil Street (84398206).jpg",
+      "author": "Diego Torres Silvestre from Sao Paulo, Brazil",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Little_Brazil_Street_(84398206).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Little_Brazil_Street_%2884398206%29.jpg/960px-Little_Brazil_Street_%2884398206%29.jpg"
+    },
+    "oral-history-interview": {
+      "file": "Oral History of Egypt's Education 2.0 Reform-Nelly ElZayat, Deena Boraie, Linda Herrera-2021.png",
+      "author": "Antoineberlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oral_History_of_Egypt%27s_Education_2.0_Reform-Nelly_ElZayat,_Deena_Boraie,_Linda_Herrera-2021.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Oral_History_of_Egypt%27s_Education_2.0_Reform-Nelly_ElZayat%2C_Deena_Boraie%2C_Linda_Herrera-2021.png/960px-Oral_History_of_Egypt%27s_Education_2.0_Reform-Nelly_ElZayat%2C_Deena_Boraie%2C_Linda_Herrera-2021.png"
+    },
+    "museu-hist-rico-nacional-rio": {
+      "file": "Museu Histórico Nacional, Rio de Janeiro 01.jpg",
+      "author": "Rudá Bruno Brandão de Ourofino",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_Nacional,_Rio_de_Janeiro_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Museu_Hist%C3%B3rico_Nacional%2C_Rio_de_Janeiro_01.jpg/960px-Museu_Hist%C3%B3rico_Nacional%2C_Rio_de_Janeiro_01.jpg"
+    },
+    "world-war-ii-1942-map-allies-axis": {
+      "file": "German and Japanese spheres of influence at greatest extent World War II 1942.jpg",
+      "author": "Ww2_allied_axis.gif : User:Hohum derivative work: 36ophiuchi ( talk )",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:German_and_Japanese_spheres_of_influence_at_greatest_extent_World_War_II_1942.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/21/German_and_Japanese_spheres_of_influence_at_greatest_extent_World_War_II_1942.jpg"
+    },
+    "world-war-ii-family-photograph": {
+      "file": "Fireman's Family- Everyday Life in Wartime London, 1942 D12057.jpg",
+      "author": "Ministry of Information Photo Division Photographer",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Fireman%27s_Family-_Everyday_Life_in_Wartime_London,_1942_D12057.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/0/01/Fireman%27s_Family-_Everyday_Life_in_Wartime_London%2C_1942_D12057.jpg"
+    },
+    "world-war-ii-soldier-letter": {
+      "file": "The Museum of World War II - 23548970445 Natick Massachusetts 2015. Eisenhower letter to wife August 8 1943 Sicilian Campaign.jpg",
+      "author": "Lee Wright",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Museum_of_World_War_II_-_23548970445_Natick_Massachusetts_2015._Eisenhower_letter_to_wife_August_8_1943_Sicilian_Campaign.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Museum_of_World_War_II_-_23548970445_Natick_Massachusetts_2015._Eisenhower_letter_to_wife_August_8_1943_Sicilian_Campaign.jpg/960px-The_Museum_of_World_War_II_-_23548970445_Natick_Massachusetts_2015._Eisenhower_letter_to_wife_August_8_1943_Sicilian_Campaign.jpg"
+    },
+    "katakana-chart": {
+      "file": "Katakana Chart Seion Dakuon Yoon.png",
+      "author": "TealComet",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Katakana_Chart_Seion_Dakuon_Yoon.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Katakana_Chart_Seion_Dakuon_Yoon.png/960px-Katakana_Chart_Seion_Dakuon_Yoon.png"
+    },
+    "onigiri-rice-balls": {
+      "file": "Japanese rice balls (onigiri).jpg",
+      "author": "tednmiki",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_rice_balls_(onigiri).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Japanese_rice_balls_%28onigiri%29.jpg/960px-Japanese_rice_balls_%28onigiri%29.jpg"
+    },
+    "archaeology-excavation-brush": {
+      "file": "David Bustos Brushes Away Sediment in a Trench (1eada75b-9b7c-4ba6-8411-2c829d8f46a0).jpg",
+      "author": "NPS",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Bustos_Brushes_Away_Sediment_in_a_Trench_(1eada75b-9b7c-4ba6-8411-2c829d8f46a0).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/David_Bustos_Brushes_Away_Sediment_in_a_Trench_%281eada75b-9b7c-4ba6-8411-2c829d8f46a0%29.jpg/960px-David_Bustos_Brushes_Away_Sediment_in_a_Trench_%281eada75b-9b7c-4ba6-8411-2c829d8f46a0%29.jpg"
+    },
+    "archaeological-excavation-site": {
+      "file": "Priniatikos Pyrgos 27.jpg",
+      "author": "Olaf Tausch",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Priniatikos_Pyrgos_27.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Priniatikos_Pyrgos_27.jpg/960px-Priniatikos_Pyrgos_27.jpg"
+    },
+    "time-capsule-container": {
+      "file": "Time Capsule 19-07-12 003.jpg",
+      "author": "Chris Light",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Time_Capsule_19-07-12_003.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Time_Capsule_19-07-12_003.jpg/960px-Time_Capsule_19-07-12_003.jpg"
+    },
+    "blank-world-country-borders-map": {
+      "file": "Blank Map of The World Mercator Projection (With Borders and Antartica).png",
+      "author": "FelixCountryBalls163",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blank_Map_of_The_World_Mercator_Projection_(With_Borders_and_Antartica).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Blank_Map_of_The_World_Mercator_Projection_%28With_Borders_and_Antartica%29.png/960px-Blank_Map_of_The_World_Mercator_Projection_%28With_Borders_and_Antartica%29.png"
+    },
+    "international-food-dishes": {
+      "file": "Egyptian food Koshary.jpg",
+      "author": "Dina Said",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/960px-Egyptian_food_Koshary.jpg"
+    },
+    "international-newspaper-front-pages": {
+      "file": "Woodalls Newspapers front pages (1519666).jpg",
+      "author": "Geoff Charles",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Woodalls_Newspapers_front_pages_(1519666).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Woodalls_Newspapers_front_pages_%281519666%29.jpg/960px-Woodalls_Newspapers_front_pages_%281519666%29.jpg"
+    },
+    "cafe-discussion-group": {
+      "file": "Starmugs Cafe interior on Lordship Lane Tottenham London England 02.jpg",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Starmugs_Cafe_interior_on_Lordship_Lane_Tottenham_London_England_02.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Starmugs_Cafe_interior_on_Lordship_Lane_Tottenham_London_England_02.jpg/960px-Starmugs_Cafe_interior_on_Lordship_Lane_Tottenham_London_England_02.jpg"
+    },
+    "marcus-aurelius-bust": {
+      "file": "(Toulouse) Buste cuirassé de Marc Aurèle agè - Musée Saint-Raymond Ra 61 b.jpg",
+      "author": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:(Toulouse)_Buste_cuirass%C3%A9_de_Marc_Aur%C3%A8le_ag%C3%A8_-_Mus%C3%A9e_Saint-Raymond_Ra_61_b.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%28Toulouse%29_Buste_cuirass%C3%A9_de_Marc_Aur%C3%A8le_ag%C3%A8_-_Mus%C3%A9e_Saint-Raymond_Ra_61_b.jpg/960px-%28Toulouse%29_Buste_cuirass%C3%A9_de_Marc_Aur%C3%A8le_ag%C3%A8_-_Mus%C3%A9e_Saint-Raymond_Ra_61_b.jpg"
+    },
+    "screen-time-smartphone": {
+      "file": "Screen time.jpg",
+      "author": "Rawpixel",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Screen_time.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Screen_time.jpg/960px-Screen_time.jpg"
+    },
+    "smartphone-on-desk": {
+      "file": "HP Elite X3.png",
+      "author": "Dienthoaiquangcao12",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:HP_Elite_X3.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/7b/HP_Elite_X3.png"
+    },
+    "handwritten-journal-notebook": {
+      "file": "Red Diary.jpg",
+      "author": "Zohasheikh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Diary.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Red_Diary.jpg/960px-Red_Diary.jpg"
+    },
+    "household-budget-ledger": {
+      "file": "Simple budgeting spreadsheet eg.jpg",
+      "author": "Smallbones",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Simple_budgeting_spreadsheet_eg.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Simple_budgeting_spreadsheet_eg.jpg/960px-Simple_budgeting_spreadsheet_eg.jpg"
+    },
+    "piggy-bank-coins": {
+      "file": "A plastic container used as a piggy bank.jpg",
+      "author": "Сергей Михель",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_plastic_container_used_as_a_piggy_bank.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/A_plastic_container_used_as_a_piggy_bank.jpg/960px-A_plastic_container_used_as_a_piggy_bank.jpg"
+    },
+    "supermarket-price-tags": {
+      "file": "2021-06-28 E-ink price tag in Sydney supermarket.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2021-06-28_E-ink_price_tag_in_Sydney_supermarket.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/2021-06-28_E-ink_price_tag_in_Sydney_supermarket.jpg/960px-2021-06-28_E-ink_price_tag_in_Sydney_supermarket.jpg"
+    },
+    "grocery-receipt": {
+      "file": "Grocery Store Receipt in Vienna.jpg",
+      "author": "Grandmaster Huon",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Grocery_Store_Receipt_in_Vienna.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Grocery_Store_Receipt_in_Vienna.jpg/960px-Grocery_Store_Receipt_in_Vienna.jpg"
+    },
+    "monopoly-board-game-money": {
+      "file": "Monopoly (12004622744).jpg",
+      "author": "James Petts from London, England",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Monopoly_(12004622744).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Monopoly_%2812004622744%29.jpg/960px-Monopoly_%2812004622744%29.jpg"
+    },
+    "craft-market-vendor-handmade": {
+      "file": "DZ6 4004 Night market colors a vendor arranges hand-crafted fruit and dessert sculptures under warm lights at Bangsaray Sattahip.jpg",
+      "author": "PattayaPatrol",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DZ6_4004_Night_market_colors_a_vendor_arranges_hand-crafted_fruit_and_dessert_sculptures_under_warm_lights_at_Bangsaray_Sattahip.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/DZ6_4004_Night_market_colors_a_vendor_arranges_hand-crafted_fruit_and_dessert_sculptures_under_warm_lights_at_Bangsaray_Sattahip.jpg/960px-DZ6_4004_Night_market_colors_a_vendor_arranges_hand-crafted_fruit_and_dessert_sculptures_under_warm_lights_at_Bangsaray_Sattahip.jpg"
+    },
+    "sticky-notes-business-planning": {
+      "file": "Stickies to brainstorm Edit.2014..jpg",
+      "author": "victorgrigas",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stickies_to_brainstorm_Edit.2014..jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Stickies_to_brainstorm_Edit.2014..jpg/960px-Stickies_to_brainstorm_Edit.2014..jpg"
+    },
+    "microphone-recording-voice": {
+      "file": "Utaco recording with Blue Snowball Microphone 20111101.jpg",
+      "author": "Danny Choo",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Utaco_recording_with_Blue_Snowball_Microphone_20111101.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/0/04/Utaco_recording_with_Blue_Snowball_Microphone_20111101.jpg"
+    },
+    "student-oral-presentation": {
+      "file": "ORSI Symposium 2015 - 4972 (17304561776).jpg",
+      "author": "The U.S. Food and Drug Administration",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ORSI_Symposium_2015_-_4972_(17304561776).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/ORSI_Symposium_2015_-_4972_%2817304561776%29.jpg/960px-ORSI_Symposium_2015_-_4972_%2817304561776%29.jpg"
+    },
+    "scratch-programming-blocks": {
+      "file": "Scratch puntare direzione2.png",
+      "author": "Lifelong Kindergarten Group at the MIT Media Lab from Uploaded a work by Lifelong Kindergarten Group from Scratch is a project of the Scratch Foundation, in collaboration with the Lifelong Kindergarten Group at the MIT Media Lab. It is available for free at https://scratch.mit.edu",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Scratch_puntare_direzione2.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Scratch_puntare_direzione2.png"
+    },
+    "sandwich-preparation-ingredients": {
+      "file": "Liat Portal for Foodie Disorder - Open turkey sandwich with avocado salad and pickles.jpg",
+      "author": "HaJunkiyada",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Open_turkey_sandwich_with_avocado_salad_and_pickles.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Liat_Portal_for_Foodie_Disorder_-_Open_turkey_sandwich_with_avocado_salad_and_pickles.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Open_turkey_sandwich_with_avocado_salad_and_pickles.jpg"
+    },
+    "image-classification-machine-learning": {
+      "file": "Feature Learning Diagram.png",
+      "author": "Fgpacini",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Feature_Learning_Diagram.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Feature_Learning_Diagram.png/960px-Feature_Learning_Diagram.png"
+    },
+    "robot-pedestrian-crossing": {
+      "file": "Traffic robot.jpg",
+      "author": "David Lienemann",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Traffic_robot.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Traffic_robot.jpg/960px-Traffic_robot.jpg"
+    },
+    "caesar-cipher-wheel": {
+      "file": "Caesar Shift Cipher Wheel.png",
+      "author": "Armchair",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Caesar_Shift_Cipher_Wheel.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Caesar_Shift_Cipher_Wheel.png"
+    },
+    "two-factor-authentication-key": {
+      "file": "YubiKey.jpg",
+      "author": "Warfieldian",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:YubiKey.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/YubiKey.jpg/960px-YubiKey.jpg"
+    },
+    "picoctf-competition": {
+      "file": "CTF Walkthrough.jpg",
+      "author": "ACS(I)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:CTF_Walkthrough.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/CTF_Walkthrough.jpg/960px-CTF_Walkthrough.jpg"
+    },
+    "scratch-game-editor": {
+      "file": "Abyss scratch 3.0.png",
+      "author": "NoahDavid771",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Abyss_scratch_3.0.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/8/87/Abyss_scratch_3.0.png"
+    },
+    "homemade-board-game-dice": {
+      "file": "Board game pieces.jpg",
+      "author": "Mshuang2",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Board_game_pieces.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Board_game_pieces.jpg/960px-Board_game_pieces.jpg"
+    },
+    "platform-game-level-design-sketch": {
+      "file": "REPLAYING the game Atheism level draft.jpg",
+      "author": "Nicky Case",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:REPLAYING_the_game_Atheism_level_draft.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/REPLAYING_the_game_Atheism_level_draft.jpg/960px-REPLAYING_the_game_Atheism_level_draft.jpg"
+    },
+    "breadboard-led-circuit": {
+      "file": "Circuit with components visible and breadboard with led and resistance and wire.jpg",
+      "author": "T Matheij",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Circuit_with_components_visible_and_breadboard_with_led_and_resistance_and_wire.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Circuit_with_components_visible_and_breadboard_with_led_and_resistance_and_wire.jpg"
+    },
+    "drawing-robot-pen": {
+      "file": "Scribble Bots",
+      "author": "San José Public Library",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/26204872@N08/15590213717",
+      "download": "https://live.staticflickr.com/7523/15590213717_0c6a111aef_b.jpg"
+    },
+    "robot-vacuum-sensors": {
+      "file": "Dyson 360 Vis Nav.png",
+      "author": "Dyson",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dyson_360_Vis_Nav.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/20/Dyson_360_Vis_Nav.png"
+    },
+    "popsicle-stick-bridge": {
+      "file": "It is a picture of a Popsicle stick bridge I made 2014-06-27 13-07.jpg",
+      "author": "User:HurricaneTracker2003",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:It_is_a_picture_of_a_Popsicle_stick_bridge_I_made_2014-06-27_13-07.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/It_is_a_picture_of_a_Popsicle_stick_bridge_I_made_2014-06-27_13-07.jpg/960px-It_is_a_picture_of_a_Popsicle_stick_bridge_I_made_2014-06-27_13-07.jpg"
+    },
+    "balloon-powered-car": {
+      "file": "Balloon Powered car Photo 86.jpg",
+      "author": "Russell2113",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Balloon_Powered_car_Photo_86.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Balloon_Powered_car_Photo_86.jpg"
+    },
+    "toilet-cistern-mechanism": {
+      "file": "Flushing cistern for squatting flush toilet (3231538151).jpg",
+      "author": "SuSanA Secretariat",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flushing_cistern_for_squatting_flush_toilet_(3231538151).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Flushing_cistern_for_squatting_flush_toilet_%283231538151%29.jpg/960px-Flushing_cistern_for_squatting_flush_toilet_%283231538151%29.jpg"
+    },
+    "3d-printed-keychain": {
+      "file": "Marvin Keychain.jpeg",
+      "author": "Koenbodewes",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Marvin_Keychain.jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/45/Marvin_Keychain.jpeg"
+    },
+    "fab-lab-3d-printer": {
+      "file": "Imprimante 3D - cité des sciences - Fab Lab - 3.JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Imprimante_3D_-_cit%C3%A9_des_sciences_-_Fab_Lab_-_3.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Imprimante_3D_-_cit%C3%A9_des_sciences_-_Fab_Lab_-_3.JPG/960px-Imprimante_3D_-_cit%C3%A9_des_sciences_-_Fab_Lab_-_3.JPG"
+    },
+    "paper-airplanes": {
+      "file": "Papierflieger -- 2021 -- 7215.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Papierflieger_--_2021_--_7215.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Papierflieger_--_2021_--_7215.jpg/960px-Papierflieger_--_2021_--_7215.jpg"
+    },
+    "air-traffic-radar-screen": {
+      "file": "Radar monitoring current Dulles air traffic (11139815845).jpg",
+      "author": "Antonio Zugaldia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Radar_monitoring_current_Dulles_air_traffic_(11139815845).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Radar_monitoring_current_Dulles_air_traffic_%2811139815845%29.jpg/960px-Radar_monitoring_current_Dulles_air_traffic_%2811139815845%29.jpg"
+    },
+    "airport-observation-deck": {
+      "file": "Berlin Brandenburg Airport observation deck 02.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Berlin_Brandenburg_Airport_observation_deck_02.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Berlin_Brandenburg_Airport_observation_deck_02.jpg/960px-Berlin_Brandenburg_Airport_observation_deck_02.jpg"
+    },
+    "lego-house-model": {
+      "file": "Lego model of Red House Theater 20190813.jpg",
+      "author": "Hangz Leundra Rumma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lego_model_of_Red_House_Theater_20190813.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lego_model_of_Red_House_Theater_20190813.jpg/960px-Lego_model_of_Red_House_Theater_20190813.jpg"
+    },
+    "floor-plan-graph-paper": {
+      "file": "First Floor Plan, Freer Gallery of Art.jpg",
+      "author": "Charles A. Platt",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:First_Floor_Plan,_Freer_Gallery_of_Art.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/First_Floor_Plan%2C_Freer_Gallery_of_Art.jpg/960px-First_Floor_Plan%2C_Freer_Gallery_of_Art.jpg"
+    },
+    "outdoor-chess-match": {
+      "file": "Chess matches, Grant Park, Chicago (7041336811).jpg",
+      "author": "InSapphoWeTrust from Los Angeles, California, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chess_matches,_Grant_Park,_Chicago_(7041336811).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Chess_matches%2C_Grant_Park%2C_Chicago_%287041336811%29.jpg/960px-Chess_matches%2C_Grant_Park%2C_Chicago_%287041336811%29.jpg"
+    },
+    "paul-morphy-opera-game-chess": {
+      "file": "Opera Game, 1858.gif",
+      "author": "Morn",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Opera_Game,_1858.gif",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Opera_Game%2C_1858.gif"
+    },
+    "board-game-pawns-dice": {
+      "file": "The Balderdash board game and pieces 02.jpg",
+      "author": "Harrison Keely",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Balderdash_board_game_and_pieces_02.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/The_Balderdash_board_game_and_pieces_02.jpg/960px-The_Balderdash_board_game_and_pieces_02.jpg"
+    },
+    "tabletop-roleplaying-players": {
+      "file": "Dave Megarry Dungeon Gary Con 2018 2.jpg",
+      "author": "Rudolph85",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Dave_Megarry_Dungeon_Gary_Con_2018_2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Dave_Megarry_Dungeon_Gary_Con_2018_2.jpg/960px-Dave_Megarry_Dungeon_Gary_Con_2018_2.jpg"
+    },
+    "fantasy-character-sketch": {
+      "file": "Unnamed Shooter Character Concept Sketch by expiredpopsicle.png",
+      "author": "Kiri Jolly",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Unnamed_Shooter_Character_Concept_Sketch_by_expiredpopsicle.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Unnamed_Shooter_Character_Concept_Sketch_by_expiredpopsicle.png"
+    },
+    "dungeon-map-grid": {
+      "file": "Miniatures by C Jones.jpg",
+      "author": "RightCowLeftCoast",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Miniatures_by_C_Jones.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Miniatures_by_C_Jones.jpg/960px-Miniatures_by_C_Jones.jpg"
+    },
+    "speedcubing-timer": {
+      "file": "Tartu Open 2017 speedcubing competition.jpg",
+      "author": "Ivo Kruusamägi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tartu_Open_2017_speedcubing_competition.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tartu_Open_2017_speedcubing_competition.jpg/960px-Tartu_Open_2017_speedcubing_competition.jpg"
+    },
+    "jigsaw-puzzle-pieces": {
+      "file": "Red jigsaw puzzle pieces 2.jpg",
+      "author": "Profpcde",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_jigsaw_puzzle_pieces_2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Red_jigsaw_puzzle_pieces_2.jpg/960px-Red_jigsaw_puzzle_pieces_2.jpg"
+    },
+    "handmade-trading-card-illustration": {
+      "file": "ATC with Hand Drawn Mermaid",
+      "author": "campbelj45ca",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/8457200@N02/8371040539",
+      "download": "https://live.staticflickr.com/8366/8371040539_683e2fbf5d_m.jpg"
+    },
+    "architectural-perspective-facade-drawing": {
+      "file": "Design for the Facade of a Theater (Perspective) MET DP804725.jpg",
+      "author": "Creator:Charles Middleton",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Design_for_the_Facade_of_a_Theater_(Perspective)_MET_DP804725.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Design_for_the_Facade_of_a_Theater_%28Perspective%29_MET_DP804725.jpg/960px-Design_for_the_Facade_of_a_Theater_%28Perspective%29_MET_DP804725.jpg"
+    },
+    "cardboard-architectural-model": {
+      "file": "Model of Whitehall Government Buildings, V&A London.jpg",
+      "author": "14GTR",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Model_of_Whitehall_Government_Buildings,_V%26A_London.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Model_of_Whitehall_Government_Buildings%2C_V%26A_London.jpg/960px-Model_of_Whitehall_Government_Buildings%2C_V%26A_London.jpg"
+    },
+    "historic-modern-buildings-streetscape": {
+      "file": "Azulejo Red and Neoclassical Windows Historic Corner in Northern Portugal (54954463579).jpg",
+      "author": "Dale Cruse - 10M views from San Francisco, CA, USA",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Azulejo_Red_and_Neoclassical_Windows_Historic_Corner_in_Northern_Portugal_(54954463579).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Azulejo_Red_and_Neoclassical_Windows_Historic_Corner_in_Northern_Portugal_%2854954463579%29.jpg/960px-Azulejo_Red_and_Neoclassical_Windows_Historic_Corner_in_Northern_Portugal_%2854954463579%29.jpg"
+    },
+    "still-life-pencil-drawing": {
+      "file": "Photo of still life sketch or drawing.jpg",
+      "author": "Teo Jin Cheng took this photo of the drawing. This drawing was created by Teo Jin Cheng and Art Pazionate(Singapore)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Photo_of_still_life_sketch_or_drawing.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Photo_of_still_life_sketch_or_drawing.jpg/960px-Photo_of_still_life_sketch_or_drawing.jpg"
+    },
+    "hand-studies-pencil-drawing": {
+      "file": "Pencil Drawing - Study Hand.JPG",
+      "author": "Quant",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pencil_Drawing_-_Study_Hand.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Pencil_Drawing_-_Study_Hand.JPG/960px-Pencil_Drawing_-_Study_Hand.JPG"
+    },
+    "blind-contour-drawing": {
+      "file": "Blind Contour Drawing of a Young Man's Face by J.D. Cabe.jpg",
+      "author": "Jolene Davis Cabe created the drawing. Kathryn Henry-Choisser took the photo of the drawing.",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Blind_Contour_Drawing_of_a_Young_Man%27s_Face_by_J.D._Cabe.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Blind_Contour_Drawing_of_a_Young_Man%27s_Face_by_J.D._Cabe.jpg/960px-Blind_Contour_Drawing_of_a_Young_Man%27s_Face_by_J.D._Cabe.jpg"
+    },
+    "urban-sketching-people": {
+      "file": "UrbanSketchers Drawers Paimbœuf Western France.jpg",
+      "author": "Acere88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:UrbanSketchers_Drawers_Paimb%C5%93uf_Western_France.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/UrbanSketchers_Drawers_Paimb%C5%93uf_Western_France.jpg/960px-UrbanSketchers_Drawers_Paimb%C5%93uf_Western_France.jpg"
+    },
+    "sunset-sky-painting": {
+      "file": "Sunset Sky - Google Art Project.jpg",
+      "author": "Unknown artist Unknown artist",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_Sky_-_Google_Art_Project.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Sunset_Sky_-_Google_Art_Project.jpg/960px-Sunset_Sky_-_Google_Art_Project.jpg"
+    },
+    "art-museum-gallery-interior": {
+      "file": "Interior of Kelvingrove Art Gallery and Museum - geograph.org.uk - 6198446.jpg",
+      "author": "Philip Halling",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Kelvingrove_Art_Gallery_and_Museum_-_geograph.org.uk_-_6198446.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/1/18/Interior_of_Kelvingrove_Art_Gallery_and_Museum_-_geograph.org.uk_-_6198446.jpg"
+    },
+    "manga-comic-panels-drawing": {
+      "file": "Kiri and Sabine by ExpiredPopsicle.png",
+      "author": "Kiri Jolly",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiri_and_Sabine_by_ExpiredPopsicle.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Kiri_and_Sabine_by_ExpiredPopsicle.png/960px-Kiri_and_Sabine_by_ExpiredPopsicle.png"
+    },
+    "manga-character-sketch": {
+      "file": "Work in Progress.JPG",
+      "author": "Deamond",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Work_in_Progress.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Work_in_Progress.JPG/960px-Work_in_Progress.JPG"
+    },
+    "studio-ghibli-museum": {
+      "file": "Ghibli Museum Mitaka 02 (2384483133).jpg",
+      "author": "Stéphane Gallay from Laconnex, Switzerland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_Mitaka_02_(2384483133).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ghibli_Museum_Mitaka_02_%282384483133%29.jpg/960px-Ghibli_Museum_Mitaka_02_%282384483133%29.jpg"
+    },
+    "folded-comic-zine": {
+      "file": "EZC Box zine (221742Bz).jpg",
+      "author": "BarbAtTheShop",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:EZC_Box_zine_(221742Bz).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/EZC_Box_zine_%28221742Bz%29.jpg/960px-EZC_Box_zine_%28221742Bz%29.jpg"
+    },
+    "brazilian-comics-library": {
+      "file": "Gibiteca de Curitiba 2022.jpg",
+      "author": "Lucio Luiz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gibiteca_de_Curitiba_2022.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Gibiteca_de_Curitiba_2022.jpg/960px-Gibiteca_de_Curitiba_2022.jpg"
+    },
+    "logo-sketches-design": {
+      "file": "Logo design designer sketching logos.jpg",
+      "author": "Claireneon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_design_designer_sketching_logos.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Logo_design_designer_sketching_logos.jpg/960px-Logo_design_designer_sketching_logos.jpg"
+    },
+    "two-color-typography-poster": {
+      "file": "Firmin Baes - Poster for the 1899 exhibition of Pour l'art.jpg",
+      "author": "Firmin Baes",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Firmin_Baes_-_Poster_for_the_1899_exhibition_of_Pour_l%27art.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Firmin_Baes_-_Poster_for_the_1899_exhibition_of_Pour_l%27art.jpg"
+    },
+    "street-photography-shadows": {
+      "file": "Glasgow. 'Shadows' (street photography).jpg",
+      "author": "Daniel Naczk",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Glasgow._%27Shadows%27_(street_photography).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Glasgow._%27Shadows%27_%28street_photography%29.jpg/960px-Glasgow._%27Shadows%27_%28street_photography%29.jpg"
+    },
+    "window-light-photography": {
+      "file": "Colourful projection of light through window 5.jpg",
+      "author": "Almanta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Colourful_projection_of_light_through_window_5.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Colourful_projection_of_light_through_window_5.jpg/960px-Colourful_projection_of_light_through_window_5.jpg"
+    },
+    "photography-prints-exhibition": {
+      "file": "Photography exhibition LCCN98507251.jpg",
+      "author": "Work Projects Administration Poster Collection",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Photography_exhibition_LCCN98507251.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/9/94/Photography_exhibition_LCCN98507251.jpg"
+    },
+    "short-film-camera-filming": {
+      "file": "Th She in me(short film) 01.png",
+      "author": "Redverse Entertainment",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Th_She_in_me(short_film)_01.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Th_She_in_me%28short_film%29_01.png/960px-Th_She_in_me%28short_film%29_01.png"
+    },
+    "film-actors-shooting-scene": {
+      "file": "Shooting Shot Of Jalachhayam-2.jpg",
+      "author": "Smart Phone Films",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shooting_Shot_Of_Jalachhayam-2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Shooting_Shot_Of_Jalachhayam-2.jpg/960px-Shooting_Shot_Of_Jalachhayam-2.jpg"
+    },
+    "movie-film-editing": {
+      "file": "Film editing equipment, MoMI.jpg",
+      "author": "Marcin Wichary from San Francisco, U.S.A.",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Film_editing_equipment,_MoMI.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Film_editing_equipment%2C_MoMI.jpg/960px-Film_editing_equipment%2C_MoMI.jpg"
+    },
+    "flipbook-animation": {
+      "file": "DS2 flipbook.gif",
+      "author": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:DS2_flipbook.gif",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/0/05/DS2_flipbook.gif"
+    },
+    "graffiti-tag-sketch": {
+      "file": "Graffiti IJmuiden.jpg",
+      "author": "Joost J. Bakker",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Graffiti_IJmuiden.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Graffiti_IJmuiden.jpg/960px-Graffiti_IJmuiden.jpg"
+    },
+    "origami-jumping-frog": {
+      "file": "Traditional-origami-2025.jpg",
+      "author": "ManuelJünior7000",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional-origami-2025.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Traditional-origami-2025.jpg/960px-Traditional-origami-2025.jpg"
+    },
+    "origami-folded-paper-box": {
+      "file": "Origami Trash (44774611234).jpg",
+      "author": "Sheila Sund from Salem, United States",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Origami_Trash_(44774611234).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Origami_Trash_%2844774611234%29.jpg/960px-Origami_Trash_%2844774611234%29.jpg"
+    },
+    "diorama-miniature-scene": {
+      "file": "Diorama techniques, mirror - Museo di Storia Naturale di Milano.jpg",
+      "author": "Mattia Luigi Nappi",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diorama_techniques,_mirror_-_Museo_di_Storia_Naturale_di_Milano.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Diorama_techniques%2C_mirror_-_Museo_di_Storia_Naturale_di_Milano.jpg/960px-Diorama_techniques%2C_mirror_-_Museo_di_Storia_Naturale_di_Milano.jpg"
+    },
+    "miniature-figure-painting": {
+      "file": "Wh40k painting miniature.jpg",
+      "author": "David Poe / US Air Force",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wh40k_painting_miniature.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Wh40k_painting_miniature.jpg/960px-Wh40k_painting_miniature.jpg"
+    },
+    "lego-toy-car": {
+      "file": "My lego car.jpg",
+      "author": "Agil209",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:My_lego_car.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/My_lego_car.jpg/960px-My_lego_car.jpg"
+    },
+    "actors-stage-rehearsal": {
+      "file": "Two actors rehearse a scene from \"Almost, Maine\".jpg",
+      "author": "Harrison Keely",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_actors_rehearse_a_scene_from_%22Almost,_Maine%22.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Two_actors_rehearse_a_scene_from_%22Almost%2C_Maine%22.jpg/960px-Two_actors_rehearse_a_scene_from_%22Almost%2C_Maine%22.jpg"
+    },
+    "improvisational-theatre-actors": {
+      "file": "Improvisational actors.jpg",
+      "author": "Hideouttheatre",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Improvisational_actors.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/Improvisational_actors.jpg"
+    },
+    "school-theatre-stage": {
+      "file": "De La Salle Theatre stage view.jpg",
+      "author": "GalacticaFan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:De_La_Salle_Theatre_stage_view.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/De_La_Salle_Theatre_stage_view.jpg/960px-De_La_Salle_Theatre_stage_view.jpg"
+    },
+    "handwritten-letter-envelope": {
+      "file": "Handwritten letter by Wilbur Underhill Jr. - Envelope.jpg",
+      "author": "Wilbur Underhill Jr.",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Handwritten_letter_by_Wilbur_Underhill_Jr._-_Envelope.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Handwritten_letter_by_Wilbur_Underhill_Jr._-_Envelope.jpg/960px-Handwritten_letter_by_Wilbur_Underhill_Jr._-_Envelope.jpg"
+    },
+    "haiku-manuscript": {
+      "file": "Shiki Memorial Museum(Matsuyama City).JPG",
+      "author": "Jyo81 (ja:User)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shiki_Memorial_Museum(Matsuyama_City).JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Shiki_Memorial_Museum%28Matsuyama_City%29.JPG/960px-Shiki_Memorial_Museum%28Matsuyama_City%29.JPG"
+    },
+    "poetry-slam-performance": {
+      "file": "Julan Shirwod Nueva performing spoken word poetry.jpg",
+      "author": "Jsnueva1022",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Julan_Shirwod_Nueva_performing_spoken_word_poetry.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Julan_Shirwod_Nueva_performing_spoken_word_poetry.jpg"
+    },
+    "machado-de-assis-books": {
+      "file": "DomCasmurroMachadodeAssis.jpg",
+      "author": "Livraria Garnier",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:DomCasmurroMachadodeAssis.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/0/05/DomCasmurroMachadodeAssis.jpg"
+    },
+    "brazil-public-library-bookshelves": {
+      "file": "Bookcases in a university library in Brazil.JPG",
+      "author": "Almanaque Lusofonista",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bookcases_in_a_university_library_in_Brazil.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bookcases_in_a_university_library_in_Brazil.JPG/960px-Bookcases_in_a_university_library_in_Brazil.JPG"
+    },
+    "reading-book-in-bed": {
+      "file": "Woman reading a book while lying on a bed by a window.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_reading_a_book_while_lying_on_a_bed_by_a_window.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Woman_reading_a_book_while_lying_on_a_bed_by_a_window.jpg/960px-Woman_reading_a_book_while_lying_on_a_bed_by_a_window.jpg"
+    },
+    "hand-drawn-fantasy-map": {
+      "file": "The Northern Part of The Province of Loreno.jpg",
+      "author": "Lambros. D Callimahos",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Northern_Part_of_The_Province_of_Loreno.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/The_Northern_Part_of_The_Province_of_Loreno.jpg/960px-The_Northern_Part_of_The_Province_of_Loreno.jpg"
+    },
+    "constructed-language-alphabet": {
+      "file": "Vötgil alphabet.png",
+      "author": "Jack Eisenmann",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%B6tgil_alphabet.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/6/60/V%C3%B6tgil_alphabet.png"
+    },
+    "science-fiction-film-videophone": {
+      "file": "Amstrad E3 Videophone.png",
+      "author": "Rsweb1",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amstrad_E3_Videophone.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Amstrad_E3_Videophone.png/960px-Amstrad_E3_Videophone.png"
+    },
+    "detective-clues-magnifying-glass": {
+      "file": "Looking For Clues (188 / 365)",
+      "author": "somegeekintn",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://www.flickr.com/photos/66335021@N00/3709203268",
+      "download": "https://live.staticflickr.com/2583/3709203268_1f8afc8392_b.jpg"
+    },
+    "hiragana-chart": {
+      "file": "Hiragana Chart Seion Dakuon Yoon.png",
+      "author": "TealComet",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiragana_Chart_Seion_Dakuon_Yoon.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Hiragana_Chart_Seion_Dakuon_Yoon.png/960px-Hiragana_Chart_Seion_Dakuon_Yoon.png"
+    },
+    "foreign-language-film-subtitles": {
+      "file": "Elephants Dream Subtitles German.jpg",
+      "author": "Ton Roosendaal et al.",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_Subtitles_German.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Elephants_Dream_Subtitles_German.jpg/960px-Elephants_Dream_Subtitles_German.jpg"
+    },
+    "family-cooking-meal-kitchen": {
+      "file": "Women preparing the family breakfast.jpg",
+      "author": "Chidinma0025",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Women_preparing_the_family_breakfast.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Women_preparing_the_family_breakfast.jpg/960px-Women_preparing_the_family_breakfast.jpg"
+    },
+    "cooked-white-rice": {
+      "file": "Cooked white rice.jpg",
+      "author": "Calgary Reviews from Calgary, Canada",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cooked_white_rice.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Cooked_white_rice.jpg/960px-Cooked_white_rice.jpg"
+    },
+    "brazilian-regional-cuisine-acaraje": {
+      "file": "Bahia acaraje.jpg",
+      "author": "José Oliveira (flickr user)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bahia_acaraje.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Bahia_acaraje.jpg/960px-Bahia_acaraje.jpg"
+    },
+    "grandmother-cooking-kitchen": {
+      "file": "The kitchen at Grandmother's place.jpg",
+      "author": "goblinbox_(queen_of_ad_hoc_bento)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_kitchen_at_Grandmother%27s_place.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/The_kitchen_at_Grandmother%27s_place.jpg/960px-The_kitchen_at_Grandmother%27s_place.jpg"
+    },
+    "microwave-mug-cake": {
+      "file": "Chocolate Mug Cake (KETO, LCHF, Low Carb, Gluten free, FIT).jpg",
+      "author": "Ewelina Podrez-Siama",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Mug_Cake_(KETO,_LCHF,_Low_Carb,_Gluten_free,_FIT).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Chocolate_Mug_Cake_%28KETO%2C_LCHF%2C_Low_Carb%2C_Gluten_free%2C_FIT%29.jpg/960px-Chocolate_Mug_Cake_%28KETO%2C_LCHF%2C_Low_Carb%2C_Gluten_free%2C_FIT%29.jpg"
+    },
+    "chocolate-chip-cookies": {
+      "file": "Choc-Chip-Cookie.jpg",
+      "author": "Evan-Amos",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Choc-Chip-Cookie.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Choc-Chip-Cookie.jpg/960px-Choc-Chip-Cookie.jpg"
+    },
+    "homemade-bread-loaf": {
+      "file": "Loaf of bread..jpg",
+      "author": "Monika M. Wahi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Loaf_of_bread..jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Loaf_of_bread..jpg/960px-Loaf_of_bread..jpg"
+    },
+    "sourdough-starter-jar": {
+      "file": "Sourdough starter.jpg",
+      "author": "PilotChicago",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sourdough_starter.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Sourdough_starter.jpg/960px-Sourdough_starter.jpg"
+    },
+    "homemade-yogurt-jar": {
+      "file": "Homemade yogurt maker - 01.jpg",
+      "author": "Anna Frodesiak",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Homemade_yogurt_maker_-_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Homemade_yogurt_maker_-_01.jpg/960px-Homemade_yogurt_maker_-_01.jpg"
+    },
+    "bean-germination-cotton": {
+      "file": "Navy Bean Seed to Seedling Germination.jpg",
+      "author": "B. Domangue",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Navy_Bean_Seed_to_Seedling_Germination.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Navy_Bean_Seed_to_Seedling_Germination.jpg/960px-Navy_Bean_Seed_to_Seedling_Germination.jpg"
+    },
+    "regrowing-green-onions-roots": {
+      "file": "Spring onion growing stock.jpg",
+      "author": "Nabunje Leticia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Spring_onion_growing_stock.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Spring_onion_growing_stock.jpg/960px-Spring_onion_growing_stock.jpg"
+    },
+    "bucket-compost-bin": {
+      "file": "Small compost bucket.jpg",
+      "author": "Andy Li",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_compost_bucket.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Small_compost_bucket.jpg/960px-Small_compost_bucket.jpg"
+    },
+    "aquarium-nitrogen-cycle": {
+      "file": "Aquarium Nitrogen Cycle(zh).png",
+      "author": "User Hkchan123 on zh.wikipedia 原作者： Ilmari Karonen ；翻譯： 就是要你冷",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aquarium_Nitrogen_Cycle(zh).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Aquarium_Nitrogen_Cycle%28zh%29.png/960px-Aquarium_Nitrogen_Cycle%28zh%29.png"
+    },
+    "wooden-crate-pallet": {
+      "file": "2018-08-29 (174) Murauer Beer crates and transport pallet piles at Seehütte at Rax, Austria.jpg",
+      "author": "GT1976",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2018-08-29_(174)_Murauer_Beer_crates_and_transport_pallet_piles_at_Seeh%C3%BCtte_at_Rax,_Austria.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2018-08-29_%28174%29_Murauer_Beer_crates_and_transport_pallet_piles_at_Seeh%C3%BCtte_at_Rax%2C_Austria.jpg/960px-2018-08-29_%28174%29_Murauer_Beer_crates_and_transport_pallet_piles_at_Seeh%C3%BCtte_at_Rax%2C_Austria.jpg"
+    },
+    "sanding-wooden-furniture": {
+      "file": "Pine wood chairside modern pine sanded.png",
+      "author": "Kurtkaiser",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Pine_wood_chairside_modern_pine_sanded.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Pine_wood_chairside_modern_pine_sanded.png/960px-Pine_wood_chairside_modern_pine_sanded.png"
+    },
+    "wooden-bird-feeder": {
+      "file": "Bird feeder in Valuevsky.jpg",
+      "author": "Stolbovsky",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bird_feeder_in_Valuevsky.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bird_feeder_in_Valuevsky.jpg/960px-Bird_feeder_in_Valuevsky.jpg"
+    },
+    "crochet-chain-stitch": {
+      "file": "Crochet Chain Stitch (Step 1).jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Crochet_Chain_Stitch_(Step_1).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Crochet_Chain_Stitch_%28Step_1%29.jpg/960px-Crochet_Chain_Stitch_%28Step_1%29.jpg"
+    },
+    "sewing-button-hand": {
+      "file": "Button hole stitch.jpg",
+      "author": "SharonaGott",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Button_hole_stitch.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Button_hole_stitch.jpg/960px-Button_hole_stitch.jpg"
+    },
+    "knitted-scarf": {
+      "file": "Knit cap and loop scarf set.jpg",
+      "author": "Tobias ToMar Maier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Knit_cap_and_loop_scarf_set.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Knit_cap_and_loop_scarf_set.jpg/960px-Knit_cap_and_loop_scarf_set.jpg"
+    },
+    "coin-magic-sleight-of-hand": {
+      "file": "Caius DeGuyerin Coin Magic.jpg",
+      "author": "Drummindood",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Caius_DeGuyerin_Coin_Magic.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Caius_DeGuyerin_Coin_Magic.jpg"
+    },
+    "acoustic-guitar-fretting-chords": {
+      "file": "Eko Rio Bravo 12 - A-mol chord. Hand on neck of acoustic guitar closeup. (2021-08-29 11.39.31 by Nenad Stojkovic).jpg",
+      "author": "Nenad Stojkovic",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eko_Rio_Bravo_12_-_A-mol_chord._Hand_on_neck_of_acoustic_guitar_closeup._(2021-08-29_11.39.31_by_Nenad_Stojkovic).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Eko_Rio_Bravo_12_-_A-mol_chord._Hand_on_neck_of_acoustic_guitar_closeup._%282021-08-29_11.39.31_by_Nenad_Stojkovic%29.jpg/960px-Eko_Rio_Bravo_12_-_A-mol_chord._Hand_on_neck_of_acoustic_guitar_closeup._%282021-08-29_11.39.31_by_Nenad_Stojkovic%29.jpg"
+    },
+    "bucket-drumming": {
+      "file": "Bucket drumming.jpg",
+      "author": "Monroe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bucket_drumming.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bucket_drumming.jpg/960px-Bucket_drumming.jpg"
+    },
+    "mechanical-metronome": {
+      "file": "Metronome Nikko.jpg",
+      "author": "Vincent Quach ( Invincible )",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Metronome_Nikko.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Metronome_Nikko.jpg/960px-Metronome_Nikko.jpg"
+    },
+    "vocal-rehearsal-singing": {
+      "file": "Zingend kwartet, RP-P-OB-17.713.jpg",
+      "author": "Rijksmuseum",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Zingend_kwartet,_RP-P-OB-17.713.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Zingend_kwartet%2C_RP-P-OB-17.713.jpg/960px-Zingend_kwartet%2C_RP-P-OB-17.713.jpg"
+    },
+    "singer-microphone-headphones-recording": {
+      "file": "Audio For Singers - Isabella Bretz por Jackson Abacatu.jpg",
+      "author": "Músicaepoesia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Audio_For_Singers_-_Isabella_Bretz_por_Jackson_Abacatu.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Audio_For_Singers_-_Isabella_Bretz_por_Jackson_Abacatu.jpg/960px-Audio_For_Singers_-_Isabella_Bretz_por_Jackson_Abacatu.jpg"
+    },
+    "digital-audio-workstation-beat-sequencer": {
+      "file": "LMMS 1.2.1 Demo.png",
+      "author": "Ranged Ranger",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:LMMS_1.2.1_Demo.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/LMMS_1.2.1_Demo.png/960px-LMMS_1.2.1_Demo.png"
+    },
+    "portable-field-recorder-sound": {
+      "file": "Sony Walkman WM-D6C.jpg",
+      "author": "edvvc",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sony_Walkman_WM-D6C.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/39/Sony_Walkman_WM-D6C.jpg"
+    },
+    "freestyle-rap-battle": {
+      "file": "Slovo Battle.jpg",
+      "author": "Dez1107",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Slovo_Battle.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Slovo_Battle.jpg"
+    },
+    "choreography-dance-rehearsal": {
+      "file": "Rehearsal of a choreography at CEDVIG for the Haitian carnival 2020.jpg",
+      "author": "Erwin509",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rehearsal_of_a_choreography_at_CEDVIG_for_the_Haitian_carnival_2020.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Rehearsal_of_a_choreography_at_CEDVIG_for_the_Haitian_carnival_2020.jpg/960px-Rehearsal_of_a_choreography_at_CEDVIG_for_the_Haitian_carnival_2020.jpg"
+    },
+    "hangul-alphabet": {
+      "file": "Hangul Korean language.png",
+      "author": "LandAndTree",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Hangul_Korean_language.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hangul_Korean_language.png/960px-Hangul_Korean_language.png"
+    },
+    "kimbap-korean-food": {
+      "file": "Gimbap Kimbap Korean food 02.jpg",
+      "author": "한국의 멋",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Gimbap_Kimbap_Korean_food_02.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gimbap_Kimbap_Korean_food_02.jpg/960px-Gimbap_Kimbap_Korean_food_02.jpg"
+    },
+    "beginner-running-group": {
+      "file": "Fitness training improves run times (8276715).jpg",
+      "author": "U.S. Air Force photo by Airman 1st Class Eve Daugherty",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Fitness_training_improves_run_times_(8276715).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Fitness_training_improves_run_times_%288276715%29.jpg/960px-Fitness_training_improves_run_times_%288276715%29.jpg"
+    },
+    "runner-stopwatch-track": {
+      "file": "Team Buckley members compete in Dash to Distance 8k 150513-F-GJ308-088.jpg",
+      "author": "Airman 1st Class Samantha Meadors",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Team_Buckley_members_compete_in_Dash_to_Distance_8k_150513-F-GJ308-088.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Team_Buckley_members_compete_in_Dash_to_Distance_8k_150513-F-GJ308-088.jpg/960px-Team_Buckley_members_compete_in_Dash_to_Distance_8k_150513-F-GJ308-088.jpg"
+    },
+    "5k-road-race": {
+      "file": "5K run in the Villages Florida.jpg",
+      "author": "Whoisjohngalt",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:5K_run_in_the_Villages_Florida.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/5K_run_in_the_Villages_Florida.jpg/960px-5K_run_in_the_Villages_Florida.jpg"
+    },
+    "urban-park-path-brazil": {
+      "file": "Path under tall trees in Ibirapuera Park, São Paulo.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Path_under_tall_trees_in_Ibirapuera_Park,_S%C3%A3o_Paulo.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Path_under_tall_trees_in_Ibirapuera_Park%2C_S%C3%A3o_Paulo.jpg/960px-Path_under_tall_trees_in_Ibirapuera_Park%2C_S%C3%A3o_Paulo.jpg"
+    },
+    "walking-nature-trail": {
+      "file": "Učka Land Art Trail, land art and rock art by Boris Pecigoš 13.jpg",
+      "author": "Ursus44",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:U%C4%8Dka_Land_Art_Trail,_land_art_and_rock_art_by_Boris_Pecigo%C5%A1_13.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/U%C4%8Dka_Land_Art_Trail%2C_land_art_and_rock_art_by_Boris_Pecigo%C5%A1_13.jpg/960px-U%C4%8Dka_Land_Art_Trail%2C_land_art_and_rock_art_by_Boris_Pecigo%C5%A1_13.jpg"
+    },
+    "bowline-rope-knot": {
+      "file": "Doublebowline.jpg",
+      "author": "The original uploader was Frencheigh at English Wikipedia .",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Doublebowline.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/23/Doublebowline.jpg"
+    },
+    "camping-tent-backyard": {
+      "file": "MN Great American Campout (27932136736).jpg",
+      "author": "vastateparksstaff",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MN_Great_American_Campout_(27932136736).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/MN_Great_American_Campout_%2827932136736%29.jpg/960px-MN_Great_American_Campout_%2827932136736%29.jpg"
+    },
+    "scouts-camping-group": {
+      "file": "Tents at scouting camp near Kouty, Třebíč District.jpg",
+      "author": "Jiří Sedláček - Frettie",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tents_at_scouting_camp_near_Kouty,_T%C5%99eb%C3%AD%C4%8D_District.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Tents_at_scouting_camp_near_Kouty%2C_T%C5%99eb%C3%AD%C4%8D_District.jpg/960px-Tents_at_scouting_camp_near_Kouty%2C_T%C5%99eb%C3%AD%C4%8D_District.jpg"
+    },
+    "first-aid-training-mannequin": {
+      "file": "XII Manewry Ratownicze - first aid training (2025) 06.jpg",
+      "author": "Klapka paradaja",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:XII_Manewry_Ratownicze_-_first_aid_training_(2025)_06.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/XII_Manewry_Ratownicze_-_first_aid_training_%282025%29_06.jpg/960px-XII_Manewry_Ratownicze_-_first_aid_training_%282025%29_06.jpg"
+    },
+    "brazil-ambulance-samu-192": {
+      "file": "SAMUsaopaulo.jpg",
+      "author": "Jatobb",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:SAMUsaopaulo.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/SAMUsaopaulo.jpg/960px-SAMUsaopaulo.jpg"
+    },
+    "bicycle-inner-tube-repair": {
+      "file": "Changing an inner tube - Removing the tube (5).jpg",
+      "author": "Fanny Schertzer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Changing_an_inner_tube_-_Removing_the_tube_(5).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Changing_an_inner_tube_-_Removing_the_tube_%285%29.jpg/960px-Changing_an_inner_tube_-_Removing_the_tube_%285%29.jpg"
+    },
+    "bicycle-chain-maintenance": {
+      "file": "Greasing bicycle chain.jpg",
+      "author": "Alextredz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Greasing_bicycle_chain.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Greasing_bicycle_chain.jpg/960px-Greasing_bicycle_chain.jpg"
+    },
+    "skateboard-ollie": {
+      "file": "Skateboarding at Mexico City - Ollie - 005.JPG",
+      "author": "Jarek Tuszyński",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Skateboarding_at_Mexico_City_-_Ollie_-_005.JPG",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Skateboarding_at_Mexico_City_-_Ollie_-_005.JPG/960px-Skateboarding_at_Mexico_City_-_Ollie_-_005.JPG"
+    },
+    "football-juggling-keepie-uppie": {
+      "file": "US Navy 090228-N-8816D-178 Chief Builder Robert Tyree, right, assigned to Naval Mobile Construction Battalion (NMCB) 133, counts the number of times each participant can juggle a soccer ball without dropping it during a 2009 Gr.jpg",
+      "author": "U.S. Navy photo by Chief Mass Communication Specialist Ryan C. Delcore",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:US_Navy_090228-N-8816D-178_Chief_Builder_Robert_Tyree,_right,_assigned_to_Naval_Mobile_Construction_Battalion_(NMCB)_133,_counts_the_number_of_times_each_participant_can_juggle_a_soccer_ball_without_dropping_it_during_a_2009_Gr.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/US_Navy_090228-N-8816D-178_Chief_Builder_Robert_Tyree%2C_right%2C_assigned_to_Naval_Mobile_Construction_Battalion_%28NMCB%29_133%2C_counts_the_number_of_times_each_participant_can_juggle_a_soccer_ball_without_dropping_it_during_a_2009_Gr.jpg/960px-thumbnail.jpg"
+    },
+    "football-tactical-formation-pitch": {
+      "file": "Voetbalopstelling 4-4-2.png",
+      "author": "The original uploader was Jerre at Dutch Wikibooks .",
+      "license": "CC BY-SA 1.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Voetbalopstelling_4-4-2.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/28/Voetbalopstelling_4-4-2.png"
+    },
+    "indoor-go-kart-track": {
+      "file": "Indoor american go-cart race track.jpg",
+      "author": "Photo by and (c)2007 Jina Lee",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Indoor_american_go-cart_race_track.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Indoor_american_go-cart_race_track.jpg/960px-Indoor_american_go-cart_race_track.jpg"
+    },
+    "interlagos-circuit-map": {
+      "file": "Interlagos-autodromo-jose-carlos-pace-1957-(openstreetmap).png",
+      "author": "© OpenStreetMap contributors, CC-BY-SA 2.0 / MotorOilStains",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interlagos-autodromo-jose-carlos-pace-1957-(openstreetmap).png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Interlagos-autodromo-jose-carlos-pace-1957-%28openstreetmap%29.png/960px-Interlagos-autodromo-jose-carlos-pace-1957-%28openstreetmap%29.png"
+    },
+    "judo-class-dojo": {
+      "file": "DSC 8027 A martial arts student demonstrates a wrist lock on a training partner during a judojiu-jitsu class.jpg",
+      "author": "PattayaPatrol",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_8027_A_martial_arts_student_demonstrates_a_wrist_lock_on_a_training_partner_during_a_judojiu-jitsu_class.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/DSC_8027_A_martial_arts_student_demonstrates_a_wrist_lock_on_a_training_partner_during_a_judojiu-jitsu_class.jpg/960px-DSC_8027_A_martial_arts_student_demonstrates_a_wrist_lock_on_a_training_partner_during_a_judojiu-jitsu_class.jpg"
+    },
+    "morning-yoga-pose": {
+      "file": "Morning Yoga (134921595).jpeg",
+      "author": "Baruc Acosta",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Morning_Yoga_(134921595).jpeg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Morning_Yoga_%28134921595%29.jpeg/960px-Morning_Yoga_%28134921595%29.jpeg"
+    },
+    "swimming-lesson-pool": {
+      "file": "Swim Instructors Ian Wood, background, right, and David Polczynski line up the children before a swimming lesson at the pool on MacDill Air Force Base, Fla., July 9, 2008 080709-F-GZ335-001.jpg",
+      "author": "Senior Airman David L. Minor",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Swim_Instructors_Ian_Wood,_background,_right,_and_David_Polczynski_line_up_the_children_before_a_swimming_lesson_at_the_pool_on_MacDill_Air_Force_Base,_Fla.,_July_9,_2008_080709-F-GZ335-001.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Swim_Instructors_Ian_Wood%2C_background%2C_right%2C_and_David_Polczynski_line_up_the_children_before_a_swimming_lesson_at_the_pool_on_MacDill_Air_Force_Base%2C_Fla.%2C_July_9%2C_2008_080709-F-GZ335-001.jpg/960px-thumbnail.jpg"
+    },
+    "brazil-city-tourist-landmark": {
+      "file": "Paraty - 55432084643.jpg",
+      "author": "xiquinhosilva",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paraty_-_55432084643.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Paraty_-_55432084643.jpg/960px-Paraty_-_55432084643.jpg"
+    },
+    "world-atlas-open-book": {
+      "file": "Atlas historique, by Chatelain Henri (13272191).jpg",
+      "author": "Henri Chatelain / Guillaume de L'Isle / Nicolas Gueudeville",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Atlas_historique,_by_Chatelain_Henri_(13272191).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Atlas_historique%2C_by_Chatelain_Henri_%2813272191%29.jpg/960px-Atlas_historique%2C_by_Chatelain_Henri_%2813272191%29.jpg"
+    },
+    "three-panel-storyboard-sketch": {
+      "file": "Storyboard - Iván López Fuente.jpg",
+      "author": "Iván López Fuente",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Storyboard_-_Iv%C3%A1n_L%C3%B3pez_Fuente.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Storyboard_-_Iv%C3%A1n_L%C3%B3pez_Fuente.jpg/960px-Storyboard_-_Iv%C3%A1n_L%C3%B3pez_Fuente.jpg"
+    },
+    "domino-tiles-educational-game": {
+      "file": "Domino -- 2021 -- 6766.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Domino_--_2021_--_6766.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Domino_--_2021_--_6766.jpg/960px-Domino_--_2021_--_6766.jpg"
+    },
+    "editing-handwritten-text": {
+      "file": "Example of copyedited manuscript.jpg",
+      "author": "Phoebe",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Example_of_copyedited_manuscript.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Example_of_copyedited_manuscript.jpg/960px-Example_of_copyedited_manuscript.jpg"
+    },
+    "bingo-vocabulary-cards": {
+      "file": "Bingo card.jpg",
+      "author": "Abbey Hendrickson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bingo_card.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bingo_card.jpg/960px-Bingo_card.jpg"
+    },
+    "sigmund-freud-portrait": {
+      "file": "Sigmund Freud LIFE.jpg",
+      "author": "Max Halberstadt",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sigmund_Freud_LIFE.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Sigmund_Freud_LIFE.jpg/960px-Sigmund_Freud_LIFE.jpg"
+    },
+    "annotated-book-text": {
+      "file": "1st page of 1488 Nuremberg ed. of Codex (Corpus juris civilis) LCCN2006691926.jpg",
+      "author": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:1st_page_of_1488_Nuremberg_ed._of_Codex_(Corpus_juris_civilis)_LCCN2006691926.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/1st_page_of_1488_Nuremberg_ed._of_Codex_%28Corpus_juris_civilis%29_LCCN2006691926.jpg/960px-1st_page_of_1488_Nuremberg_ed._of_Codex_%28Corpus_juris_civilis%29_LCCN2006691926.jpg"
+    },
+    "open-dictionary-page": {
+      "file": "Kurdish manuscript in the British Library – page of a Persian–Laki dictionary, dated 1811 CE (Add MS 26319, ff. 2v–3r).jpg",
+      "author": "British Library photograph, marked as public domain",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Kurdish_manuscript_in_the_British_Library_%E2%80%93_page_of_a_Persian%E2%80%93Laki_dictionary,_dated_1811_CE_(Add_MS_26319,_ff._2v%E2%80%933r).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Kurdish_manuscript_in_the_British_Library_%E2%80%93_page_of_a_Persian%E2%80%93Laki_dictionary%2C_dated_1811_CE_%28Add_MS_26319%2C_ff._2v%E2%80%933r%29.jpg/960px-Kurdish_manuscript_in_the_British_Library_%E2%80%93_page_of_a_Persian%E2%80%93Laki_dictionary%2C_dated_1811_CE_%28Add_MS_26319%2C_ff._2v%E2%80%933r%29.jpg"
+    },
+    "group-discussion-classroom": {
+      "file": "Reading Wikipedia in Classroom, Lebanon (Spring 2026) (15).jpg",
+      "author": "باسم",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Reading_Wikipedia_in_Classroom,_Lebanon_(Spring_2026)_(15).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Reading_Wikipedia_in_Classroom%2C_Lebanon_%28Spring_2026%29_%2815%29.jpg/960px-Reading_Wikipedia_in_Classroom%2C_Lebanon_%28Spring_2026%29_%2815%29.jpg"
+    },
+    "treasure-map-coordinates": {
+      "file": "Treasure hunt map (Unsplash).jpg",
+      "author": "N. ellladee",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Treasure_hunt_map_(Unsplash).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Treasure_hunt_map_%28Unsplash%29.jpg/960px-Treasure_hunt_map_%28Unsplash%29.jpg"
+    },
+    "accordion-fold-book": {
+      "file": "Kyoga Shu with accordion folding pages - Vanderbilt Fine Arts Gallery - 1978.153.tif",
+      "author": "Hanabusa Itchō",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyoga_Shu_with_accordion_folding_pages_-_Vanderbilt_Fine_Arts_Gallery_-_1978.153.tif",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kyoga_Shu_with_accordion_folding_pages_-_Vanderbilt_Fine_Arts_Gallery_-_1978.153.tif/lossy-page1-960px-Kyoga_Shu_with_accordion_folding_pages_-_Vanderbilt_Fine_Arts_Gallery_-_1978.153.tif.jpg"
+    },
+    "handmade-paper-notebook": {
+      "file": "Handmade bingo journal.jpg",
+      "author": "Lisa Yarost",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Handmade_bingo_journal.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Handmade_bingo_journal.jpg/960px-Handmade_bingo_journal.jpg"
+    },
+    "hand-bookbinding-covers": {
+      "file": "Embroidered bookbinding Elizabeth I.jpg",
+      "author": "Elizabeth I of England",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Embroidered_bookbinding_Elizabeth_I.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Embroidered_bookbinding_Elizabeth_I.jpg/960px-Embroidered_bookbinding_Elizabeth_I.jpg"
+    },
+    "paper-portfolio-envelope": {
+      "file": "IMG Dokumentationsmappe.jpg",
+      "author": "BlankeVla",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:IMG_Dokumentationsmappe.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/IMG_Dokumentationsmappe.jpg/960px-IMG_Dokumentationsmappe.jpg"
+    },
+    "pinch-pot-clay": {
+      "file": "Pinch Pot Workshop at Rancho Sierra Vista (26794310749).jpg",
+      "author": "Santa Monica Mountains National Recreation Area",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pinch_Pot_Workshop_at_Rancho_Sierra_Vista_(26794310749).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Pinch_Pot_Workshop_at_Rancho_Sierra_Vista_%2826794310749%29.jpg/960px-Pinch_Pot_Workshop_at_Rancho_Sierra_Vista_%2826794310749%29.jpg"
+    },
+    "impressed-textures-clay-pottery": {
+      "file": "Bottle (AM 1976.47-2).jpg",
+      "author": "Unknown author Unknown author",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottle_(AM_1976.47-2).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bottle_%28AM_1976.47-2%29.jpg/960px-Bottle_%28AM_1976.47-2%29.jpg"
+    },
+    "clay-landscape-relief": {
+      "file": "Relief (\"Campania Plate\") with Nilotic Landscape - Altes Museum, Berlin (52670857496).jpg",
+      "author": "Jamie Heath from United Kingdom",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Relief_(%22Campania_Plate%22)_with_Nilotic_Landscape_-_Altes_Museum,_Berlin_(52670857496).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Relief_%28%22Campania_Plate%22%29_with_Nilotic_Landscape_-_Altes_Museum%2C_Berlin_%2852670857496%29.jpg/960px-Relief_%28%22Campania_Plate%22%29_with_Nilotic_Landscape_-_Altes_Museum%2C_Berlin_%2852670857496%29.jpg"
+    },
+    "pottery-vessel-profile-drawing": {
+      "file": "Nazca - Happy Fisherman Vessel - Walters 482865 - Profile.jpg",
+      "author": "Anonymous ( Nazca ) Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nazca_-_Happy_Fisherman_Vessel_-_Walters_482865_-_Profile.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Nazca_-_Happy_Fisherman_Vessel_-_Walters_482865_-_Profile.jpg/960px-Nazca_-_Happy_Fisherman_Vessel_-_Walters_482865_-_Profile.jpg"
+    },
+    "soil-sediment-jar-test": {
+      "file": "Cross-section of sedimentary layers",
+      "author": "Kurt Rosenkrantz",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=11017657",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Cross-section_of_sedimentary_layers.png"
+    },
+    "counting-objects-in-jar-estimation": {
+      "file": "A jar of world coins.jpg",
+      "author": "Billjones94",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_jar_of_world_coins.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/A_jar_of_world_coins.jpg/960px-A_jar_of_world_coins.jpg"
+    },
+    "chess-pawn-endgame": {
+      "file": "Pawn Endgame 2.jpg",
+      "author": "Redactor 20090",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pawn_Endgame_2.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Pawn_Endgame_2.jpg/960px-Pawn_Endgame_2.jpg"
+    },
+    "folded-paper-accordion": {
+      "file": "Accordion fold paper manuscript (Burmese parabaik) MET DP-14374-040.jpg",
+      "author": "Creator:Court of King Mindon or Thibaw, or associated workshops",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Accordion_fold_paper_manuscript_(Burmese_parabaik)_MET_DP-14374-040.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Accordion_fold_paper_manuscript_%28Burmese_parabaik%29_MET_DP-14374-040.jpg/960px-Accordion_fold_paper_manuscript_%28Burmese_parabaik%29_MET_DP-14374-040.jpg"
+    },
+    "charcoal-still-life-shadows": {
+      "file": "Still Life No. 16 MET DP236144.jpg",
+      "author": "Marsden Hartley",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Still_Life_No._16_MET_DP236144.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Still_Life_No._16_MET_DP236144.jpg/960px-Still_Life_No._16_MET_DP236144.jpg"
+    },
+    "fresh-culinary-herbs": {
+      "file": "Liat Portal for Foodie Disorder - Fresh Herb Bundle from San Francisco Farmers Market.jpg",
+      "author": "HaJunkiyada",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fresh_Herb_Bundle_from_San_Francisco_Farmers_Market.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Liat_Portal_for_Foodie_Disorder_-_Fresh_Herb_Bundle_from_San_Francisco_Farmers_Market.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Fresh_Herb_Bundle_from_San_Francisco_Farmers_Market.jpg"
+    },
+    "window-sunlight-houseplants": {
+      "file": "Bright windowsill (Unsplash).jpg",
+      "author": "Lucas Alexander lucasalexander",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Bright_windowsill_(Unsplash).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bright_windowsill_%28Unsplash%29.jpg/960px-Bright_windowsill_%28Unsplash%29.jpg"
+    },
+    "bird-flight-silhouette": {
+      "file": "Frigate Bird Silhouette Against St Lucia Sunset 5739.jpg",
+      "author": "ImagePerson",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Frigate_Bird_Silhouette_Against_St_Lucia_Sunset_5739.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Frigate_Bird_Silhouette_Against_St_Lucia_Sunset_5739.jpg/960px-Frigate_Bird_Silhouette_Against_St_Lucia_Sunset_5739.jpg"
+    },
+    "library-wayfinding-signage": {
+      "file": "South Community Library Sign.jpg",
+      "author": "TehzeebRose",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:South_Community_Library_Sign.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/South_Community_Library_Sign.jpg"
+    },
+    "book-reading-group": {
+      "file": "Club de lecture enfant.jpg",
+      "author": "VOITAN Jaurès Didier",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Club_de_lecture_enfant.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Club_de_lecture_enfant.jpg/960px-Club_de_lecture_enfant.jpg"
+    },
+    "walking-route-city-map": {
+      "file": "Walking Route to City Centre - geograph.org.uk - 3799566.jpg",
+      "author": "Peter Holmes",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Walking_Route_to_City_Centre_-_geograph.org.uk_-_3799566.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Walking_Route_to_City_Centre_-_geograph.org.uk_-_3799566.jpg/960px-Walking_Route_to_City_Centre_-_geograph.org.uk_-_3799566.jpg"
+    },
+    "lego-tower": {
+      "file": "Elizabeth Tower in London Lego store.jpg",
+      "author": "Tristan Surtel",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_in_London_Lego_store.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Elizabeth_Tower_in_London_Lego_store.jpg/960px-Elizabeth_Tower_in_London_Lego_store.jpg"
+    },
+    "film-storyboard-sketch": {
+      "file": "Charge-concept art-storyboard.png",
+      "author": "Uploaded by Andy Goralczyk/Blender Foundation",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Charge-concept_art-storyboard.png",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Charge-concept_art-storyboard.png/960px-Charge-concept_art-storyboard.png"
+    },
+    "folded-paper-architectural-model": {
+      "file": "3D Big Ben Model.jpg",
+      "author": "Shadesofsnigdha",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:3D_Big_Ben_Model.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/3D_Big_Ben_Model.jpg/960px-3D_Big_Ben_Model.jpg"
+    }
+  },
+  "interests": {
+    "exploracao-espacial": "earthrise",
+    "paleontologia": "ammonite",
+    "astronomia": "milky-way-night-sky",
+    "fisica": "prism-light-spectrum",
+    "quimica": "chemistry-laboratory-glassware",
+    "matematica": "fibonacci-spiral",
+    "biologia": "urban-biodiversity-plants-insects",
+    "oceanos": "coral-reef-fish",
+    "geologia": "volcanic-eruption",
+    "corpo-humano": "human-anatomy-illustration",
+    "neurociencia": "human-brain-anatomy",
+    "observacao-aves": "birdwatching-binoculars",
+    "imperio-romano": "colosseum-rome",
+    "grecia-antiga": "parthenon-athens",
+    "egito-antigo": "giza-pyramid",
+    "idade-media": "medieval-castle-moat",
+    "mitologia-nordica": "thor-norse-mythology-illustration",
+    "mitologia-grega": "olympian-gods-ancient-greece",
+    "historia-brasil": "historic-street-brazil-colonial",
+    "segunda-guerra": "world-war-ii-historical-photograph",
+    "japao-samurais": "samurai-armor-museum",
+    "arqueologia": "archaeological-excavation-trowel",
+    "geopolitica": "world-political-map",
+    "filosofia": "socrates-marble-bust",
+    "psicologia": "psychology-study-notebook",
+    "financas": "brazilian-real-banknotes",
+    "economia": "produce-market-brazil",
+    "empreendedorismo": "market-stall-artisan-handmade",
+    "debate": "student-debate-competition",
+    "programacao": "computer-source-code-editor",
+    "inteligencia-artificial": "artificial-neural-network-diagram",
+    "ciberseguranca": "security-key-computer",
+    "dev-jogos": "game-development-editor-godot",
+    "robotica": "educational-robot-circuit",
+    "engenharia": "civil-engineering-bridge-truss",
+    "impressao-3d": "3d-printer-printing-object",
+    "aviacao": "airplane-taking-off",
+    "minecraft": "minecraft-building-screenshot",
+    "xadrez": "chess-board-game",
+    "jogos-tabuleiro": "people-playing-board-games",
+    "rpg-de-mesa": "tabletop-roleplaying-dice",
+    "cubo-magico": "rubik-cube-puzzle",
+    "pokemon-colecao": "pokemon-trading-card-collection",
+    "arquitetura": "architectural-model-building",
+    "desenho": "pencil-sketch-sketchbook",
+    "pintura": "artist-mixing-paints-palette",
+    "manga": "manga-drawing-workshop",
+    "quadrinhos": "comic-book-pages",
+    "design-grafico": "graphic-design-poster-typography",
+    "fotografia": "camera-street-photography",
+    "cinema": "film-camera-clapperboard",
+    "animacao": "stop-motion-clay-animation",
+    "grafite": "street-art-mural-graffiti",
+    "origami": "origami-paper-crane",
+    "modelismo": "scale-diorama-model",
+    "lego": "lego-bricks",
+    "teatro": "stage-theatre-performance",
+    "escrita-criativa": "writing-notebook-hand",
+    "poesia": "poetry-reading-microphone",
+    "literatura-brasileira": "machado-de-assis-portrait",
+    "fantasia": "fantasy-illustration-dragon-book",
+    "ficcao-cientifica": "science-fiction-futuristic-city-illustration",
+    "misterio": "sherlock-holmes-illustration-sidney-paget",
+    "terror": "gothic-horror-illustration-dark-room",
+    "idiomas": "language-learning-flashcards",
+    "culinaria": "home-cooking-family-kitchen",
+    "confeitaria": "decorated-cupcakes",
+    "fermentacao": "sourdough-bread",
+    "jardinagem": "container-herb-garden",
+    "aquarismo": "planted-freshwater-aquarium",
+    "marcenaria": "woodworking-bench-tools",
+    "costura-croche": "crochet-yarn-hook",
+    "magica": "magician-card-trick",
+    "violao": "acoustic-guitar-player",
+    "bateria": "drum-kit-percussion",
+    "canto": "choir-singers-performance",
+    "producao-musical": "music-production-recording-studio",
+    "musica-rap": "hip-hop-rap-microphone",
+    "danca": "dance-studio-class",
+    "k-pop": "k-pop-dance-performance",
+    "corrida": "road-running-race",
+    "caminhada": "forest-hiking-trail",
+    "acampamento": "camping-tent-outdoors",
+    "primeiros-socorros": "first-aid-kit",
+    "ciclismo": "cyclist-helmet-path",
+    "skate": "skateboarder-skatepark-helmet",
+    "futebol": "amateur-football-match-brazil",
+    "formula-1": "formula-one-interlagos-racing",
+    "artes-marciais": "judo-dojo-practice",
+    "meditacao": "seated-meditation-outdoors",
+    "mergulho": "snorkeling-coral-reef",
+    "viagens": "travel-map-planning",
+    "educacao": "classroom-learning-workshop",
+    "psicanalise": "sigmund-freud-study-couch",
+    "cartografia": "topographic-map-contour-lines",
+    "encadernacao": "hand-bookbinding-sewing",
+    "ceramica": "handmade-pottery-clay-workshop"
+  },
+  "activities": {
+    "act-paleontologia-1": "ammonite",
+    "act-oficina-paleontologia-1": "ammonite",
+    "act-grecia-antiga-1": "greek-theatre-masks",
+    "act-astronomia-0": "jupiter-venus-moon-conjunction",
+    "act-astronomia-1": "moon-through-binoculars",
+    "act-astronomia-2": "sundial-gnomon",
+    "act-astronomia-3": "moon-phases",
+    "act-astronomia-4": "astronomical-observatory-telescope",
+    "act-exploracao-espacial-0": "straw-paper-rocket-fins",
+    "act-exploracao-espacial-1": "international-space-station-orbit",
+    "act-exploracao-espacial-2": "model-rocket-parachute",
+    "act-fisica-0": "inverted-glass-trapped-air-experiment",
+    "act-fisica-1": "magnet-paper-clips",
+    "act-fisica-2": "hand-shadows-flashlight",
+    "act-fisica-3": "cardboard-periscope",
+    "act-quimica-0": "red-cabbage-ph-indicator",
+    "act-quimica-1": "salt-crystals-string",
+    "act-quimica-2": "homemade-lava-lamp-oil-water",
+    "act-matematica-0": "sudoku-puzzle-paper",
+    "act-matematica-1": "folded-paper-layers",
+    "act-matematica-2": "fibonacci-spiral",
+    "act-matematica-3": "mobius-strip-paper",
+    "act-biologia-0": "inaturalist-citizen-science-photographing-plants",
+    "act-biologia-1": "closed-jar-terrarium",
+    "act-biologia-2": "leafcutter-ants-carrying-leaves",
+    "act-oceanos-0": "public-aquarium-tank",
+    "act-oceanos-1": "seashells-on-beach",
+    "act-oceanos-2": "beach-conservation-sign",
+    "act-geologia-0": "rock-collection-mineral-specimens",
+    "act-geologia-1": "baking-soda-volcano-model",
+    "act-geologia-2": "tectonic-plates-map",
+    "act-paleontologia-0": "natural-history-museum-dinosaur-skeleton",
+    "act-paleontologia-2": "tyrannosaurus-skeleton",
+    "act-corpo-humano-0": "pulse-measurement-wrist",
+    "act-corpo-humano-1": "stethoscope",
+    "act-corpo-humano-2": "human-skeleton-anatomy",
+    "act-neurociencia-0": "language-learning-flashcards",
+    "act-neurociencia-1": "sleeping-person-bed",
+    "act-neurociencia-2": "handwriting-hand-pencil",
+    "act-observacao-aves-0": "birdwatching-binoculars",
+    "act-observacao-aves-1": "bird-feeding-fruit-feeder",
+    "act-observacao-aves-2": "bird-photography",
+    "act-imperio-romano-0": "roman-empire-trajan-map",
+    "act-imperio-romano-1": "roman-numerals-inscription",
+    "act-imperio-romano-2": "roman-stone-arch-bridge",
+    "act-grecia-antiga-0": "ancient-greek-olympic-vase-runners",
+    "act-grecia-antiga-2": "greek-mythology-vase-painting",
+    "act-egito-antigo-0": "egyptian-hieroglyphs",
+    "act-egito-antigo-1": "ancient-egyptian-papyrus",
+    "act-egito-antigo-2": "giza-pyramid",
+    "act-idade-media-0": "medieval-castle-moat",
+    "act-idade-media-1": "castle-drawbridge",
+    "act-idade-media-2": "blackletter-calligraphy",
+    "act-mitologia-nordica-0": "elder-futhark-runestone",
+    "act-mitologia-nordica-1": "norse-mythology-edda-illustration",
+    "act-mitologia-nordica-2": "viking-round-shield",
+    "act-mitologia-grega-0": "olympian-gods-ancient-greece",
+    "act-mitologia-grega-1": "minotaur-greek-vase",
+    "act-mitologia-grega-2": "icarus-fall-engraving",
+    "act-historia-brasil-0": "brazil-street-name-sign",
+    "act-historia-brasil-1": "oral-history-interview",
+    "act-historia-brasil-2": "museu-hist-rico-nacional-rio",
+    "act-segunda-guerra-0": "world-war-ii-1942-map-allies-axis",
+    "act-segunda-guerra-1": "world-war-ii-family-photograph",
+    "act-segunda-guerra-2": "world-war-ii-soldier-letter",
+    "act-japao-samurais-0": "origami-paper-crane",
+    "act-japao-samurais-1": "katakana-chart",
+    "act-japao-samurais-2": "onigiri-rice-balls",
+    "act-arqueologia-0": "archaeology-excavation-brush",
+    "act-arqueologia-1": "archaeological-excavation-site",
+    "act-arqueologia-2": "time-capsule-container",
+    "act-geopolitica-0": "blank-world-country-borders-map",
+    "act-geopolitica-1": "international-food-dishes",
+    "act-geopolitica-2": "international-newspaper-front-pages",
+    "act-filosofia-0": "writing-notebook-hand",
+    "act-filosofia-1": "cafe-discussion-group",
+    "act-filosofia-2": "marcus-aurelius-bust",
+    "act-psicologia-0": "screen-time-smartphone",
+    "act-psicologia-1": "smartphone-on-desk",
+    "act-psicologia-2": "handwritten-journal-notebook",
+    "act-financas-0": "household-budget-ledger",
+    "act-financas-1": "piggy-bank-coins",
+    "act-financas-2": "supermarket-price-tags",
+    "act-economia-0": "grocery-receipt",
+    "act-economia-1": "monopoly-board-game-money",
+    "act-empreendedorismo-0": "craft-market-vendor-handmade",
+    "act-empreendedorismo-1": "sticky-notes-business-planning",
+    "act-debate-0": "microphone-recording-voice",
+    "act-debate-1": "student-debate-competition",
+    "act-debate-2": "student-oral-presentation",
+    "act-programacao-0": "computer-source-code-editor",
+    "act-programacao-1": "scratch-programming-blocks",
+    "act-programacao-2": "sandwich-preparation-ingredients",
+    "act-inteligencia-artificial-0": "image-classification-machine-learning",
+    "act-inteligencia-artificial-1": "robot-pedestrian-crossing",
+    "act-ciberseguranca-0": "caesar-cipher-wheel",
+    "act-ciberseguranca-1": "two-factor-authentication-key",
+    "act-ciberseguranca-2": "picoctf-competition",
+    "act-dev-jogos-0": "scratch-game-editor",
+    "act-dev-jogos-1": "homemade-board-game-dice",
+    "act-dev-jogos-2": "platform-game-level-design-sketch",
+    "act-robotica-0": "breadboard-led-circuit",
+    "act-robotica-1": "drawing-robot-pen",
+    "act-robotica-2": "robot-vacuum-sensors",
+    "act-engenharia-0": "popsicle-stick-bridge",
+    "act-engenharia-1": "balloon-powered-car",
+    "act-engenharia-2": "toilet-cistern-mechanism",
+    "act-impressao-3d-0": "3d-printed-keychain",
+    "act-impressao-3d-1": "fab-lab-3d-printer",
+    "act-aviacao-0": "paper-airplanes",
+    "act-aviacao-1": "air-traffic-radar-screen",
+    "act-aviacao-2": "airport-observation-deck",
+    "act-minecraft-0": "minecraft-building-screenshot",
+    "act-minecraft-1": "lego-house-model",
+    "act-minecraft-2": "floor-plan-graph-paper",
+    "act-xadrez-0": "outdoor-chess-match",
+    "act-xadrez-1": "chess-board-game",
+    "act-xadrez-2": "paul-morphy-opera-game-chess",
+    "act-jogos-tabuleiro-0": "people-playing-board-games",
+    "act-jogos-tabuleiro-1": "board-game-pawns-dice",
+    "act-jogos-tabuleiro-2": "people-playing-board-games",
+    "act-rpg-de-mesa-0": "tabletop-roleplaying-players",
+    "act-rpg-de-mesa-1": "fantasy-character-sketch",
+    "act-rpg-de-mesa-2": "dungeon-map-grid",
+    "act-cubo-magico-0": "rubik-cube-puzzle",
+    "act-cubo-magico-1": "speedcubing-timer",
+    "act-cubo-magico-2": "jigsaw-puzzle-pieces",
+    "act-pokemon-colecao-0": "pokemon-trading-card-collection",
+    "act-pokemon-colecao-1": "pokemon-trading-card-collection",
+    "act-pokemon-colecao-2": "handmade-trading-card-illustration",
+    "act-arquitetura-0": "architectural-perspective-facade-drawing",
+    "act-arquitetura-1": "cardboard-architectural-model",
+    "act-arquitetura-2": "historic-modern-buildings-streetscape",
+    "act-desenho-0": "still-life-pencil-drawing",
+    "act-desenho-1": "hand-studies-pencil-drawing",
+    "act-desenho-2": "blind-contour-drawing",
+    "act-desenho-3": "urban-sketching-people",
+    "act-pintura-0": "sunset-sky-painting",
+    "act-pintura-1": "artist-mixing-paints-palette",
+    "act-pintura-2": "art-museum-gallery-interior",
+    "act-manga-0": "manga-comic-panels-drawing",
+    "act-manga-1": "manga-character-sketch",
+    "act-manga-2": "studio-ghibli-museum",
+    "act-quadrinhos-0": "folded-comic-zine",
+    "act-quadrinhos-1": "brazilian-comics-library",
+    "act-design-grafico-0": "logo-sketches-design",
+    "act-design-grafico-1": "two-color-typography-poster",
+    "act-fotografia-0": "street-photography-shadows",
+    "act-fotografia-1": "window-light-photography",
+    "act-fotografia-2": "photography-prints-exhibition",
+    "act-cinema-0": "short-film-camera-filming",
+    "act-cinema-1": "film-actors-shooting-scene",
+    "act-cinema-2": "movie-film-editing",
+    "act-animacao-0": "stop-motion-clay-animation",
+    "act-animacao-1": "flipbook-animation",
+    "act-grafite-0": "graffiti-tag-sketch",
+    "act-grafite-1": "street-art-mural-graffiti",
+    "act-origami-0": "origami-jumping-frog",
+    "act-origami-1": "origami-paper-crane",
+    "act-origami-2": "origami-folded-paper-box",
+    "act-modelismo-0": "diorama-miniature-scene",
+    "act-modelismo-1": "miniature-figure-painting",
+    "act-lego-0": "lego-bricks",
+    "act-lego-1": "lego-toy-car",
+    "act-teatro-0": "actors-stage-rehearsal",
+    "act-teatro-1": "improvisational-theatre-actors",
+    "act-teatro-2": "school-theatre-stage",
+    "act-escrita-criativa-0": "writing-notebook-hand",
+    "act-escrita-criativa-1": "writing-notebook-hand",
+    "act-escrita-criativa-2": "handwritten-letter-envelope",
+    "act-poesia-0": "haiku-manuscript",
+    "act-poesia-1": "poetry-reading-microphone",
+    "act-poesia-2": "poetry-slam-performance",
+    "act-literatura-brasileira-0": "machado-de-assis-books",
+    "act-literatura-brasileira-1": "brazil-public-library-bookshelves",
+    "act-fantasia-0": "reading-book-in-bed",
+    "act-fantasia-1": "hand-drawn-fantasy-map",
+    "act-fantasia-2": "constructed-language-alphabet",
+    "act-ficcao-cientifica-0": "science-fiction-futuristic-city-illustration",
+    "act-ficcao-cientifica-1": "science-fiction-film-videophone",
+    "act-misterio-0": "detective-clues-magnifying-glass",
+    "act-misterio-1": "sherlock-holmes-illustration-sidney-paget",
+    "act-terror-0": "gothic-horror-illustration-dark-room",
+    "act-terror-1": "gothic-horror-illustration-dark-room",
+    "act-idiomas-0": "hiragana-chart",
+    "act-idiomas-1": "foreign-language-film-subtitles",
+    "act-idiomas-2": "language-learning-flashcards",
+    "act-culinaria-0": "family-cooking-meal-kitchen",
+    "act-culinaria-1": "cooked-white-rice",
+    "act-culinaria-2": "brazilian-regional-cuisine-acaraje",
+    "act-culinaria-3": "grandmother-cooking-kitchen",
+    "act-confeitaria-0": "microwave-mug-cake",
+    "act-confeitaria-1": "chocolate-chip-cookies",
+    "act-confeitaria-2": "decorated-cupcakes",
+    "act-fermentacao-0": "homemade-bread-loaf",
+    "act-fermentacao-1": "sourdough-starter-jar",
+    "act-fermentacao-2": "homemade-yogurt-jar",
+    "act-jardinagem-0": "container-herb-garden",
+    "act-jardinagem-1": "bean-germination-cotton",
+    "act-jardinagem-2": "regrowing-green-onions-roots",
+    "act-jardinagem-3": "bucket-compost-bin",
+    "act-aquarismo-0": "planted-freshwater-aquarium",
+    "act-aquarismo-1": "planted-freshwater-aquarium",
+    "act-aquarismo-2": "aquarium-nitrogen-cycle",
+    "act-marcenaria-0": "wooden-crate-pallet",
+    "act-marcenaria-1": "sanding-wooden-furniture",
+    "act-marcenaria-2": "wooden-bird-feeder",
+    "act-costura-croche-0": "crochet-chain-stitch",
+    "act-costura-croche-1": "sewing-button-hand",
+    "act-costura-croche-2": "knitted-scarf",
+    "act-magica-0": "magician-card-trick",
+    "act-magica-1": "coin-magic-sleight-of-hand",
+    "act-violao-0": "acoustic-guitar-fretting-chords",
+    "act-violao-1": "acoustic-guitar-player",
+    "act-bateria-0": "bucket-drumming",
+    "act-bateria-1": "mechanical-metronome",
+    "act-canto-0": "vocal-rehearsal-singing",
+    "act-canto-1": "singer-microphone-headphones-recording",
+    "act-canto-2": "choir-singers-performance",
+    "act-producao-musical-0": "digital-audio-workstation-beat-sequencer",
+    "act-producao-musical-1": "portable-field-recorder-sound",
+    "act-musica-rap-0": "writing-notebook-hand",
+    "act-musica-rap-1": "freestyle-rap-battle",
+    "act-danca-0": "choreography-dance-rehearsal",
+    "act-danca-1": "dance-studio-class",
+    "act-k-pop-0": "hangul-alphabet",
+    "act-k-pop-1": "k-pop-dance-performance",
+    "act-k-pop-2": "kimbap-korean-food",
+    "act-corrida-0": "beginner-running-group",
+    "act-corrida-1": "runner-stopwatch-track",
+    "act-corrida-2": "5k-road-race",
+    "act-caminhada-0": "forest-hiking-trail",
+    "act-caminhada-1": "urban-park-path-brazil",
+    "act-caminhada-2": "walking-nature-trail",
+    "act-acampamento-0": "bowline-rope-knot",
+    "act-acampamento-1": "camping-tent-backyard",
+    "act-acampamento-2": "scouts-camping-group",
+    "act-primeiros-socorros-0": "first-aid-training-mannequin",
+    "act-primeiros-socorros-1": "first-aid-kit",
+    "act-primeiros-socorros-2": "brazil-ambulance-samu-192",
+    "act-ciclismo-0": "bicycle-inner-tube-repair",
+    "act-ciclismo-1": "cyclist-helmet-path",
+    "act-ciclismo-2": "bicycle-chain-maintenance",
+    "act-skate-0": "skateboarder-skatepark-helmet",
+    "act-skate-1": "skateboard-ollie",
+    "act-futebol-0": "football-juggling-keepie-uppie",
+    "act-futebol-1": "football-tactical-formation-pitch",
+    "act-futebol-2": "amateur-football-match-brazil",
+    "act-formula-1-0": "indoor-go-kart-track",
+    "act-formula-1-1": "balloon-powered-car",
+    "act-formula-1-2": "interlagos-circuit-map",
+    "act-artes-marciais-0": "judo-class-dojo",
+    "act-artes-marciais-1": "judo-dojo-practice",
+    "act-meditacao-0": "seated-meditation-outdoors",
+    "act-meditacao-1": "morning-yoga-pose",
+    "act-meditacao-2": "forest-hiking-trail",
+    "act-mergulho-0": "swimming-lesson-pool",
+    "act-mergulho-1": "snorkeling-coral-reef",
+    "act-viagens-0": "travel-map-planning",
+    "act-viagens-1": "brazil-city-tourist-landmark",
+    "act-viagens-2": "world-atlas-open-book",
+    "act-oficina-educacao-1": "three-panel-storyboard-sketch",
+    "act-oficina-educacao-2": "domino-tiles-educational-game",
+    "act-oficina-educacao-3": "editing-handwritten-text",
+    "act-oficina-educacao-4": "language-learning-flashcards",
+    "act-oficina-educacao-5": "classroom-learning-workshop",
+    "act-oficina-educacao-6": "bingo-vocabulary-cards",
+    "act-oficina-psicanalise-1": "sigmund-freud-portrait",
+    "act-oficina-psicanalise-2": "annotated-book-text",
+    "act-oficina-psicanalise-3": "movie-film-editing",
+    "act-oficina-psicanalise-4": "open-dictionary-page",
+    "act-oficina-psicanalise-5": "group-discussion-classroom",
+    "act-oficina-cartografia-1": "floor-plan-graph-paper",
+    "act-oficina-cartografia-2": "travel-map-planning",
+    "act-oficina-cartografia-3": "treasure-map-coordinates",
+    "act-oficina-cartografia-4": "topographic-map-contour-lines",
+    "act-oficina-encadernacao-1": "accordion-fold-book",
+    "act-oficina-encadernacao-2": "handmade-paper-notebook",
+    "act-oficina-encadernacao-3": "hand-bookbinding-covers",
+    "act-oficina-encadernacao-4": "paper-portfolio-envelope",
+    "act-oficina-ceramica-1": "pinch-pot-clay",
+    "act-oficina-ceramica-2": "impressed-textures-clay-pottery",
+    "act-oficina-ceramica-3": "clay-landscape-relief",
+    "act-oficina-ceramica-4": "pottery-vessel-profile-drawing",
+    "act-oficina-astronomia-1": "moon-phases",
+    "act-oficina-geologia-1": "soil-sediment-jar-test",
+    "act-oficina-matematica-1": "counting-objects-in-jar-estimation",
+    "act-oficina-xadrez-1": "chess-pawn-endgame",
+    "act-oficina-origami-1": "folded-paper-accordion",
+    "act-oficina-origami-2": "handwritten-letter-envelope",
+    "act-oficina-fotografia-1": "camera-street-photography",
+    "act-oficina-desenho-1": "charcoal-still-life-shadows",
+    "act-oficina-culinaria-1": "fresh-culinary-herbs",
+    "act-oficina-jardinagem-1": "window-sunlight-houseplants",
+    "act-oficina-observacao-aves-1": "bird-flight-silhouette",
+    "act-oficina-design-grafico-1": "library-wayfinding-signage",
+    "act-oficina-literatura-brasileira-1": "book-reading-group",
+    "act-oficina-musica-rap-1": "writing-notebook-hand",
+    "act-oficina-viagens-1": "walking-route-city-map",
+    "act-oficina-lego-1": "lego-tower",
+    "act-oficina-debate-1": "student-debate-competition",
+    "act-oficina-escrita-criativa-1": "writing-notebook-hand",
+    "act-oficina-idiomas-1": "language-learning-flashcards",
+    "act-oficina-cinema-1": "film-storyboard-sketch",
+    "act-oficina-arquitetura-1": "folded-paper-architectural-model"
+  },
+  "mission": "earthrise"
+}

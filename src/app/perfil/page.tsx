@@ -10,7 +10,7 @@ import { BackupRestore } from '@/components/BackupRestore';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SectionTitle } from "@/components/Brand";
-import { AccountBar } from "@/components/AccountBar";
+import { AccountLink } from "@/components/AccountBar";
 import { MyProfile, PeopleSidebar } from "@/components/Social";
 
 const FORMATS = [
@@ -55,7 +55,7 @@ export default function Perfil() {
       <div className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1"><PeopleSidebar /></div>
       <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-2">
       <div className="space-y-4">
-        <AccountBar />
+        <AccountLink />
         <Link href="/mapa/" className="flex min-h-14 items-center justify-between gap-4 bg-card2 px-4 font-semibold hover:bg-roxo md:px-6"><span>Mapa de interesses: veja como seus assuntos se conectam</span><span aria-hidden>→</span></Link>
       </div>
 

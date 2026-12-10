@@ -55,22 +55,22 @@ export function ActivityTile({ item, reason, priority = false }: { item: Item; r
   const st = s?.items[item.id]?.status;
   const href = `/conteudo/${encodeURIComponent(item.id)}/`;
   return (
-    <article className={`act-card rise group flex h-full flex-col ${st === "done" ? "act-done" : ""}`}>
-      <Link href={href} className="relative block overflow-hidden border-b-2 border-white" tabIndex={-1} aria-hidden>
+    <article className={`act-card group flex h-full flex-col ${st === "done" ? "act-done" : ""}`}>
+      <Link href={href} className="relative block overflow-hidden border-b border-white/15" tabIndex={-1} aria-hidden>
         <ActivityArt item={item} className="transition duration-300 group-hover:scale-[1.04]" />
         {st === "done" && <span className="label absolute left-2 top-2 border border-black bg-white px-1.5 py-0.5 text-[9px] text-black">✓ Feito</span>}
         {st === "started" && <span className="label absolute left-2 top-2 border border-black bg-roxo px-1.5 py-0.5 text-[9px] text-white">Fazendo</span>}
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-3.5">
+      <div className="act-copy flex flex-1 flex-col gap-2 p-3">
         <p className="label text-[10px] text-roxo-claro">{categoryOf(item)} · {topicOf(item)}</p>
-        <h3 className={`display break-words leading-[0.95] ${priority ? "text-[30px] md:text-[36px]" : "text-[24px]"}`}><Link href={href} className="hover:underline decoration-roxo decoration-4 underline-offset-4">{shortTitle(item)}</Link></h3>
+        <h3 className={`display break-words leading-tight ${priority ? "text-[30px] md:text-[36px]" : "text-xl"}`}><Link href={href} className="hover:underline decoration-roxo decoration-4 underline-offset-4">{shortTitle(item)}</Link></h3>
         {reason && <p className="text-[12px] text-white/65">→ {reason}</p>}
         <div className="label mt-auto flex flex-wrap gap-1.5 pt-1 text-[10px]">
           {item.duration && <span className="border border-white/40 px-1.5 py-0.5">◷ {item.duration}</span>}
           {item.cost && <span className="border border-white/40 px-1.5 py-0.5">{item.cost}</span>}
         </div>
         <div className="flex gap-2 pt-1">
-          <Link href={href} className="brut-roxo flex min-h-11 flex-1 items-center justify-center px-3 text-sm font-semibold">Explorar →</Link>
+          <Link href={href} className="act-explore flex min-h-11 flex-1 items-center px-1 text-sm font-semibold">Explorar →</Link>
           <button type="button" onClick={() => setItemStatus(item.id, st === "saved" ? undefined : "saved", item)} aria-pressed={st === "saved"}
             aria-label={st === "saved" ? `Remover dos salvos: ${shortTitle(item)}` : `Salvar: ${shortTitle(item)}`} title={st === "saved" ? "Salvo" : "Salvar"}
             className={`act-save grid min-h-11 w-11 place-items-center border-2 text-lg ${st === "saved" ? "border-white bg-white text-black" : "border-white/50"}`}>

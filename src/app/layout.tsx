@@ -1,9 +1,12 @@
+import Link from "next/link";
+import { mediaCredits } from "@/lib/editorial-media";
 import type { Metadata, Viewport } from "next";
 import { Anton, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { SwRegister } from "@/components/SwRegister";
 import { AccountSync } from "@/components/AccountSync";
+import { SyncNotice } from "@/components/AccountBar";
 import { Toast } from "@/components/Toast";
 import { WrappedPopup } from "@/components/WrappedPopup";
 import { LegalFooter, StorageNotice } from "@/components/Legal";
@@ -32,8 +35,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <WrappedPopup />
         <div id="conteudo" className="mx-auto w-full max-w-xl px-4 pb-32 pt-4 md:max-w-3xl md:px-8 md:pb-20 md:pt-10 lg:max-w-6xl">
           <StorageNotice />
+          <SyncNotice />
           {children}
           <LegalFooter />
+          {mediaCredits.length > 0 && <Link className="block py-3 text-sm underline" href="/creditos/">Créditos das imagens</Link>}
         </div>
         <Toast />
         <SwRegister />
