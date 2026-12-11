@@ -1,4 +1,5 @@
 "use client";
+import { BackupRestore } from "@/components/BackupRestore";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -76,7 +77,8 @@ function Login() {
           </button>
         </details>
         {err && <p role="alert">{err}</p>}
-      </main>
+        <section id="backup"><BackupRestore /></section>
+    </main>
     );
   }
 
@@ -119,9 +121,10 @@ function Login() {
             <button disabled={busy} className="brut-roxo min-h-12 w-full px-4 disabled:opacity-50">{busy ? "Aguarde…" : mode === "in" ? "Entrar" : "Criar conta"}</button>
           </form>
           {err && <p role="alert">{err}</p>}
-          <p className="text-sm text-white/70">Esqueceu a senha? A recuperação por e-mail ainda está sendo configurada. Enquanto isso, seu progresso não se perde: ele continua neste aparelho.</p>
+          <p className="text-sm text-white/70">Recuperação de senha por e-mail indisponível. Se você tem um backup, pode restaurá-lo neste aparelho.</p>
         </>
       <Link className="inline-flex min-h-11 items-center underline" href="/">Continuar sem conta</Link>
+      <section id="backup"><BackupRestore /></section>
     </main>
   );
 }

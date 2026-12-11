@@ -37,12 +37,12 @@ export const TORCH_MODES: { mode: TorchMode; name: string; when: string }[] = [
   { mode: "sleep", name: "Tocha dormindo", when: "Ainda nada feito: tocha apagada, balançando de leve." },
 ];
 
-export function TorchAnim({ mode = "idle", rank = 0, className = "h-24 w-16", label, replay = 0 }: { mode?: TorchMode; rank?: number; className?: string; label?: string; replay?: number }) {
+export function TorchAnim({ mode = "idle", rank = 0, className = "h-24 w-16", label, replay = 0, playing = false }: { mode?: TorchMode; rank?: number; className?: string; label?: string; replay?: number; playing?: boolean }) {
   const [outer, inner, core] = FLAME[Math.min(FLAME.length - 1, Math.max(0, rank))];
   const prev = FLAME[Math.max(0, rank - 1)];
   const flameOn = mode !== "sleep";
   return (
-    <svg key={mode + replay} viewBox="0 0 64 96" className={`tf tf-${mode} shrink-0 overflow-visible ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}
+    <svg data-playing={playing} key={mode + replay} viewBox="0 0 64 96" className={`tf tf-${mode} shrink-0 overflow-visible ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}
       style={{ "--f1": outer, "--f2": inner, "--f3": core, "--p1": prev[0], "--p2": prev[1] } as CSSProperties}>
       <g id="cabo" className="tf-handle">
         <path d="M25 54h14l-4 40h-6z" fill="#4b0a86" />

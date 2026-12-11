@@ -6,15 +6,17 @@
  */
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud, resetAll, EMPTY, normalizeState, onDoneChange } from "./store";
+import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud, resetAll, EMPTY, normalizeState, onDoneChange, type State } from "./store";
 
-
-// jsonb rearranges object keys. Equality must compare values, not insertion order.
-const stable = (value: unknown): string => JSON.stringify(value, (_key, v) => v && typeof v === "object" && !Array.isArray(v)
-  ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v);
+import { libraryOwnerMatches, mergeLibrary, stable } from "./library-merge";
 const OWNER = "nerdout:owner";
-function localOwner(): string | null { try { return localStorage.getItem(OWNER); } catch { return null; } }
-function markOwner(id: string) { try { localStorage.setItem(OWNER, id); } catch {} }
+const prepareStore = () => Promise.resolve();
+const readLocal = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+function writeLocal(key: string, value: string) {
+  try { localStorage.setItem(key, value); return true; } catch { return false; }
+}
+
+
 
 export const SUPABASE_URL = "https://rzelhrnqraeosbdhnwka.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_kpCziwJCODdEvnVu5GYJXg_miT5x_CK";
@@ -30,7 +32,7 @@ interface AccountState { ready: boolean; session: Session | null; sync: SyncStat
 let account: AccountState = { ready: false, session: null, sync: "off", cloudAt: null, error: null };
 const subs = new Set<() => void>();
 const emit = (p: Partial<AccountState>) => { account = { ...account, ...p }; subs.forEach((l) => l()); };
-let pending: unknown = null;
+let pending: LibraryRow | undefined;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let stopLocal: (() => void) | null = null;
 let started = false;
@@ -38,7 +40,7 @@ let leaving = false; // reset em curso: nenhuma resposta atrasada pode religar a
 
 // XP só por ação explícita do usuário; falhas não bloqueiam o progresso local.
 onDoneChange((id, done) => {
-  if (!account.session) return;
+  if (!account.session || !stopLocal) return;
   void supabase().rpc("nerdout_social", { op: done ? "complete" : "undo_complete", args: { item_id: id } }).then(() => {}, () => {});
 });
 
@@ -46,13 +48,17 @@ function start() {
   if (started || typeof window === "undefined") return;
   started = true;
   const sb = supabase();
-  sb.auth.getSession().then(({ data }) => { if (leaving) return; emit({ ready: true, session: data.session }); if (data.session) void attach(); });
-  sb.auth.onAuthStateChange((_e, session) => {
+  sb.auth.onAuthStateChange((event, session) => {
     if (leaving && session) return;
     leaving = false;
-    const changed = session?.user.id !== account.session?.user.id;
-    emit({ ready: true, session });
-    if (!session) { detach(); emit({ sync: "off" }); } else if (changed) { detach(); void attach(); }
+    const former = account.session?.user.id;
+    const next = session?.user.id;
+    if (former !== next) detach();
+    if (!next && (former || event === "INITIAL_SESSION")) void switchToGuest().then(() => {
+      if (!account.session) emit({ ready: true });
+    });
+    emit({ ready: next ? former === next && account.ready : !former && event !== "INITIAL_SESSION", session, ...(former !== next ? { sync: next ? "syncing" : "off", cloudAt: null, error: null } : {}) });
+    if (next && former !== next) setTimeout(() => void attach().catch(syncError), 0);
   });
 }
 
@@ -60,53 +66,175 @@ export function useAccount(): AccountState {
   return useSyncExternalStore((l) => { start(); subs.add(l); return () => { subs.delete(l); }; }, () => account, () => account);
 }
 
-async function push() {
-  const s = account.session; if (!s) return;
-  emit({ sync: "syncing" });
-  const { error } = await supabase().from("nerdout_library").upsert({ user_id: s.user.id, payload: currentState(), updated_at: new Date().toISOString() });
-  if (account.session?.user.id !== s.user.id) return;
-  if (!error) markOwner(s.user.id);
-  emit(error ? { sync: "error", error: "Não foi possível salvar na conta. Seu progresso continua neste aparelho." } : { sync: "synced", error: null, cloudAt: new Date().toISOString() });
+type LibraryRow = { payload: unknown; updated_at: string };
+type SyncScope = { user: string; controller: AbortController; base?: State; inFlight: boolean; dirty: boolean };
+let scope: SyncScope | undefined;
+const BASE = "nerdout:sync-base:";
+const copyKey = (user: string) => "nerdout:library:" + user;
+const GUEST = "guest";
+let switching = Promise.resolve();
+
+function switchToGuest() {
+  switching = switching.then(async () => {
+    await prepareStore();
+    const former = await readLocal(OWNER);
+    if (account.session || !former || former === GUEST) return;
+    if (!await writeLocal(copyKey(former), JSON.stringify(currentState()))) return;
+    const guest = await readLocal(copyKey(GUEST));
+    if (account.session) return;
+    if (!await writeLocal(OWNER, GUEST)) return;
+    replaceFromCloud(guest ? JSON.parse(guest) : EMPTY);
+  }).catch(() => {});
+  return switching;
 }
 
-function watchLocal(userId: string) {
-  if (account.session?.user.id !== userId) return;
-  stopLocal?.();
-  stopLocal = onLocalChange(() => { if (timer) clearTimeout(timer); timer = setTimeout(() => void push(), 1500); });
+async function readRow(active: SyncScope) {
+  return supabase().from("nerdout_library").select("payload,updated_at")
+    .eq("user_id", active.user).abortSignal(active.controller.signal).maybeSingle<LibraryRow>();
 }
-function detach() { stopLocal?.(); stopLocal = null; if (timer) clearTimeout(timer); pending = null; }
+const activeScope = (active: SyncScope) => scope === active && account.session?.user.id === active.user;
+const syncError = () => emit({ sync: "error", error: "Não foi possível sincronizar. Seu progresso continua neste aparelho." });
+
+async function remember(active: SyncScope, payload: State) {
+  if (!activeScope(active)) return;
+  active.base = payload;
+  await writeLocal(BASE + active.user, JSON.stringify(payload));
+}
+function watchLocal(active: SyncScope) {
+  if (!activeScope(active)) return;
+  stopLocal?.();
+  stopLocal = onLocalChange(() => {
+    active.dirty = true;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => void push(active), 900);
+  });
+}
+function detach() {
+  scope?.controller.abort();
+  scope = undefined;
+  stopLocal?.();
+  stopLocal = null;
+  if (timer) clearTimeout(timer);
+  pending = undefined;
+}
+
+async function push(active: SyncScope, replaceAt?: LibraryRow | null) {
+  if (!activeScope(active) || active.inFlight) return;
+  active.inFlight = true;
+  active.dirty = false;
+  emit({ sync: "syncing" });
+  try {
+    for (let attempt = 0; attempt < 3 && activeScope(active); attempt++) {
+      const read = await readRow(active);
+      if (!activeScope(active)) return;
+      if (read.error) break;
+      const remote = read.data;
+      if (replaceAt !== undefined && replaceAt?.updated_at !== remote?.updated_at) {
+        pending = remote ?? { payload: EMPTY, updated_at: "" };
+        emit({ sync: "conflict", cloudAt: remote?.updated_at ?? null });
+        return;
+      }
+      const local = currentState();
+      const payload = remote && active.base && replaceAt === undefined
+        ? mergeLibrary(active.base, local, normalizeState(remote.payload))
+        : remote ? { ...local, personalization: local.personalization ?? normalizeState(remote.payload).personalization,
+          personalJourney: local.personalJourney ?? normalizeState(remote.payload).personalJourney } : local;
+      const previousRevision = remote ? Date.parse(remote.updated_at) : 0;
+      const updated_at = new Date(Math.max(Date.now(), (Number.isFinite(previousRevision) ? previousRevision : 0) + 1)).toISOString();
+      const table = supabase().from("nerdout_library");
+      const update = remote
+        ? table.update({ payload, updated_at }).eq("user_id", active.user).eq("updated_at", remote.updated_at)
+        : table.insert({ user_id: active.user, payload, updated_at });
+      const result = await update.select("updated_at").abortSignal(active.controller.signal).maybeSingle();
+      if (!activeScope(active)) return;
+      if (result.error && result.error.code !== "23505") break;
+      if (!result.data) continue;
+      const latest = currentState();
+      stopLocal?.();
+      replaceFromCloud(mergeLibrary(local, latest, payload));
+      await remember(active, payload);
+      if (!activeScope(active)) return;
+      watchLocal(active);
+      active.dirty ||= stable(latest) !== stable(local);
+      emit({ sync: "synced", error: null, cloudAt: result.data.updated_at });
+      return;
+    }
+    if (activeScope(active)) syncError();
+  } catch { if (activeScope(active)) syncError(); }
+  finally {
+    active.inFlight = false;
+    if (active.dirty && activeScope(active) && account.sync === "synced") void push(active);
+  }
+}
 
 async function attach() {
-  const s = account.session; if (!s) return;
-  emit({ sync: "syncing" });
-  const { data, error } = await supabase().from("nerdout_library").select("payload,updated_at").eq("user_id", s.user.id).maybeSingle();
-  if (account.session?.user.id !== s.user.id) return; // saiu, trocou de conta ou apagou tudo enquanto a leitura corria
-  if (error) { emit({ sync: "error", error: "Não foi possível ler sua biblioteca na conta." }); return; }
-  const owner = localOwner();
-  if (owner && owner !== s.user.id) {
-    pending = data?.payload ?? EMPTY;
-    emit({ sync: "conflict", cloudAt: data?.updated_at ?? null });
-    return; // a shared device must never silently import another account's library
+  const user = account.session?.user.id;
+  if (!user || scope?.user === user) return;
+  const active: SyncScope = { user, controller: new AbortController(), inFlight: false, dirty: false };
+  scope = active;
+  emit({ sync: "syncing", cloudAt: null, error: null });
+  await switching;
+  await prepareStore();
+  const owner = await readLocal(OWNER);
+  const localCopy = await readLocal(copyKey(user));
+  if (!activeScope(active)) return;
+  if (!libraryOwnerMatches(owner, user)) {
+    if (!await writeLocal(copyKey(owner!), JSON.stringify(currentState())) || !activeScope(active)) {
+      if (activeScope(active)) syncError();
+      return;
+    }
+    if (owner !== GUEST || localCopy) replaceFromCloud(localCopy ? JSON.parse(localCopy) : EMPTY);
+  } else if (!owner) {
+    if (!await writeLocal(copyKey(GUEST), JSON.stringify(currentState())) || !activeScope(active)) return;
+    const legacyRoom = await readLocal("nerdout:room");
+    if (!activeScope(active)) return;
+    if (legacyRoom && !await readLocal("nerdout:room:guest")) await writeLocal("nerdout:room:guest", legacyRoom);
   }
-  if (!data) { await push(); watchLocal(s.user.id); return; }
+  if (!activeScope(active)) return;
+  if (!await writeLocal(OWNER, user) || !activeScope(active)) return;
+  emit({ ready: true });
+  const read = await readRow(active);
+  if (!activeScope(active)) return;
+  if (read.error) { syncError(); return; }
+  const row = read.data;
+  const baseline = await readLocal(BASE + user);
+  if (!activeScope(active)) return;
+  if (baseline) { try { active.base = normalizeState(JSON.parse(baseline)); } catch {} }
+  if (!row) { watchLocal(active); await push(active, null); return; }
   const local = currentState();
-  if (!hasLocalProgress(local) || stable(normalizeState(local)) === stable(normalizeState(data.payload))) {
-    replaceFromCloud(data.payload); markOwner(s.user.id); emit({ sync: "synced", cloudAt: data.updated_at }); watchLocal(s.user.id); return;
+  const cloud = normalizeState(row.payload);
+  if (!hasLocalProgress(local) || stable(local) === stable(cloud)) {
+    replaceFromCloud(cloud);
+    await remember(active, cloud);
+    if (!activeScope(active)) return;
+    watchLocal(active);
+    emit({ sync: "synced", cloudAt: row.updated_at });
+  } else if (active.base) {
+    watchLocal(active);
+    await push(active);
+  } else {
+    pending = row;
+    emit({ sync: "conflict", cloudAt: row.updated_at });
   }
-  pending = data.payload;
-  emit({ sync: "conflict", cloudAt: data.updated_at });
 }
 
-/** Resolve o conflito entre este aparelho e a conta. */
 export async function resolveConflict(use: "cloud" | "device") {
-  const s = account.session; if (!s) return;
-  if (use === "cloud" && pending) replaceFromCloud(pending);
-  pending = null;
-  await push();
-  watchLocal(s.user.id);
+  const active = scope;
+  if (!active || !activeScope(active) || !pending) return;
+  const row = pending;
+  pending = undefined;
+  if (use === "device") { await push(active, row.updated_at ? row : null); return; }
+  const read = await readRow(active);
+  if (!activeScope(active)) return;
+  if (read.error) { pending = row; syncError(); return; }
+  const cloud = normalizeState(read.data?.payload ?? EMPTY);
+  replaceFromCloud(cloud);
+  await remember(active, cloud);
+  if (!activeScope(active)) return;
+  watchLocal(active);
+  emit({ sync: "synced", cloudAt: read.data?.updated_at ?? null, error: null });
 }
 
-/** texto honesto do estado da sincronização (home, onboarding e tela da conta) */
 export const syncText = (a: AccountState) =>
   ({ off: "Desligada", syncing: "Sincronizando…", synced: "Biblioteca salva na conta", error: a.error ?? "Erro ao sincronizar", conflict: "Escolha qual biblioteca manter" })[a.sync];
 
@@ -121,7 +249,17 @@ export async function signIn(email: string, password: string) {
   const { error } = await supabase().auth.signInWithPassword({ email, password });
   if (error) throw new Error(translate(error.message));
 }
-export async function signOut() { detach(); await supabase().auth.signOut(); }
+export async function signOut() {
+  const former = account.session?.user.id;
+  detach();
+  const { error } = await supabase().auth.signOut({ scope: "local" });
+  // Supabase clears the local session before trying to revoke it remotely.
+  if (error && account.session?.user.id === former) {
+    void attach().catch(syncError);
+    throw new Error("Não foi possível sair da conta.");
+  }
+  if (former) await switching;
+}
 /**
  * "Apagar tudo e recomeçar": limpa só este aparelho e sai da conta nele.
  * A cópia na conta não é alterada nem baixada de novo; volta apenas se a pessoa entrar outra vez.
@@ -132,7 +270,11 @@ export function resetDevice() {
   emit({ session: null, sync: "off", cloudAt: null, error: null });
   resetAll();
   // remove a sessão antes de chamar a biblioteca: não pode depender de rede nem sobreviver a um recarregamento
-  try { localStorage.removeItem("nerdout:auth"); localStorage.removeItem(OWNER); } catch {}
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key === OWNER || key === "nerdout:auth" || key === "nerdout:onboarding-draft" || key.startsWith("nerdout:onboarding-draft:") || key.startsWith(BASE) || key.startsWith(copyKey("")) || key.startsWith("nerdout:room")) localStorage.removeItem(key);
+    }
+  } catch {}
   void supabase().auth.signOut({ scope: "local" }).catch(() => {}).finally(() => { leaving = false; });
 }
 export async function deleteAccount() {

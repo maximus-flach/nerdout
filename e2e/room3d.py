@@ -57,7 +57,7 @@ def room_data(page, key):
 
 
 def stored(page):
-    return json.loads(page.evaluate("localStorage.getItem('nerdout:room')"))
+    return json.loads(page.evaluate("localStorage.getItem('nerdout:room:guest') ?? localStorage.getItem('nerdout:room')"))
 
 
 def click_obj(page, oid):

@@ -30,8 +30,8 @@ export function Toast() {
 }
 
 function Done({ t, s, it }: { t: ToastMsg; s: State; it: Item }) {
-  const d = discipline(s.log, t.at);
-  const before = discipline(s.log.filter((e) => !(e.id === t.id && e.at === t.at)), t.at);
+  const d = discipline(s.log, t.at, s.personalization?.timezone);
+  const before = discipline(s.log.filter((e) => !(e.id === t.id && e.at === t.at)), t.at, s.personalization?.timezone);
   const promoted = before.rank !== d.rank;
   return (
     <div className="rise painel flex items-center gap-4 p-4">

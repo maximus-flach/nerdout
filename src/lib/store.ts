@@ -1,10 +1,12 @@
 "use client";
+import { sanitizeExternalItems } from "./external-items";
 /**
  * Estado do usuário 100% no aparelho (localStorage). Sem conta, sem servidor, sem e-mail.
  * Formato versionado para permitir migrar para o Supabase depois.
  */
 import { useSyncExternalStore } from "react";
 import type { Item } from "./catalog";
+import { sanitizeJourney, sanitizePersonalization, type Personalization, type PersonalJourney } from "./personalization";
 import { trimLog } from "./rank";
 
 export type AgeBand = "11-12" | "13-15" | "16-17" | "18+";
@@ -15,6 +17,8 @@ export interface TopicRef { title: string; qid?: string; at: number }
 export interface LogEntry { id: string; status: Status; at: number }
 export interface State {
   v: 1;
+  personalization?: Personalization;
+  personalJourney?: PersonalJourney;
   pilotStartedAt?: number;
   guideFeedback?: Record<string, number>;
   onboardedAt: number | null;
@@ -50,12 +54,14 @@ export function normalizeState(input: unknown): State {
   const log = array(s.log).filter((x): x is LogEntry => !!x && typeof x === 'object' && typeof (x as LogEntry).id === 'string' && Number.isFinite((x as LogEntry).at) && ['saved','started','done'].includes((x as LogEntry).status));
   return {
     ...EMPTY,
-    onboardedAt: typeof s.onboardedAt === 'number' && Number.isFinite(s.onboardedAt) && age ? s.onboardedAt : null,
+    personalization: sanitizePersonalization(s.personalization),
+    personalJourney: sanitizeJourney(s.personalJourney),
+    onboardedAt: typeof s.onboardedAt === 'number' && Number.isFinite(s.onboardedAt) ? s.onboardedAt : null,
     ageBand: age, formats: array(s.formats).filter((x): x is string => typeof x === 'string'),
     freeTime: typeof s.freeTime === 'string' ? s.freeTime : null,
     interests: Object.fromEntries(Object.entries(record(s.interests)).filter(([k,v]) => safeKey(k) && typeof v === 'number' && Number.isFinite(v))) as Record<string, number>,
     requested: array(s.requested).filter((x): x is string => typeof x === 'string'),
-    items: objects(s.items) as State['items'], ext: objects(s.ext) as State['ext'],
+    items: objects(s.items) as State['items'], ext: sanitizeExternalItems(s.ext),
     topics: Object.fromEntries(Object.entries(objects(s.topics)).filter(([,v]) => typeof (v as TopicRef).title === 'string')) as State['topics'],
     history: array(s.history).filter((x): x is State['history'][number] => !!x && typeof x === 'object' && typeof (x as State['history'][number]).slug === 'string' && Number.isFinite((x as State['history'][number]).at)),
     topicHistory: array(s.topicHistory).filter((x): x is State['topicHistory'][number] => !!x && typeof x === 'object' && typeof (x as State['topicHistory'][number]).title === 'string' && Number.isFinite((x as State['topicHistory'][number]).at)),
@@ -107,7 +113,7 @@ export function setItemStatus(id: string, status: Status | undefined, snapshot?:
   const removed = before?.status === "done" ? previous.log.find((e) => e.id === id && e.status === "done" && e.at === before.doneAt) : undefined;
   setState((s) => ({
     ...s,
-    log: trimLog([...(entry ? [entry] : []), ...s.log.filter((e) => e !== removed)]),
+    log: trimLog([...(entry ? [entry] : []), ...s.log.filter((e) => e !== removed)], 500, s.personalization?.timezone),
     ext: snapshot ? { ...s.ext, [id]: snapshot } : s.ext,
     items: { ...s.items, [id]: { ...s.items[id], status, dismissed: false, updatedAt: at, doneAt: status === "done" ? at : undefined } },
   }));
@@ -211,8 +217,6 @@ export function restoreBackup(text: string): void {
   const source = parsed as State;
   if (!source.items || typeof source.items !== 'object' || Array.isArray(source.items) || !source.interests || typeof source.interests !== 'object' || Array.isArray(source.interests)) throw new Error('Estrutura de backup inválida.');
   const normalized = normalizeState(parsed);
-  // Não importar links, imagens ou conteúdo arbitrários de um arquivo externo.
-  normalized.ext = {};
   localStorage.setItem(KEY, JSON.stringify(normalized));
   cache = normalized;
   clearToast();
@@ -233,7 +237,7 @@ export function replaceFromCloud(payload: unknown) {
   listeners.forEach((l) => l());
 }
 export function hasLocalProgress(s: State = load()) {
-  return !!s.onboardedAt || Object.keys(s.items).length > 0 || Object.keys(s.interests).length > 0;
+  return !!s.onboardedAt || s.log.length > 0 || [s.items, s.interests, s.topics].some((data) => Object.keys(data).length > 0);
 }
 
 export function exportData(): string {

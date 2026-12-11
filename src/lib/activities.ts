@@ -3,6 +3,7 @@ import META from "@/data/activity-meta.json";
 import IMAGES from "@/data/activity-images.json";
 import { ACTIVITIES, getInterest, type Item } from "./catalog";
 import { activityEditorialMedia } from "./editorial-media";
+import { calendarDay } from "./day";
 import type { State } from "./store";
 import { allowedItem } from "./reco";
 
@@ -24,7 +25,7 @@ const minutes = (d?: string) => (d && /^(\d+) min/.test(d) ? parseInt(d) : d?.in
  * curto o bastante para caber no tempo livre informado. Determinístico (mesmo dia = mesmo desafio).
  */
 export function dailyChallenge(s: State, who = "", date = new Date()): Item | null {
-  const day = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  const day = calendarDay(date.getTime(), s.personalization?.timezone);
   const pool = ACTIVITIES.filter((a) => allowedItem(a, s) && !s.items[a.id]?.dismissed && s.items[a.id]?.status !== "done");
   if (!pool.length) return null;
   const mine = pool.filter((a) => a.interests.some((i) => s.interests[i] !== undefined));

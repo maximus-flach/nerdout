@@ -7,7 +7,6 @@ import { allowedInterest, allowedItem } from "@/lib/reco";
 import { InterestTile, TopicTile } from "@/components/Interest";
 import { ItemRow } from "@/components/Cards";
 import { Loading } from "@/components/Loading";
-import { Tape } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
 
 export default function Explorar() {
@@ -64,7 +63,6 @@ export default function Explorar() {
         )}
       </section>
 
-      <Tape words={OPEN_TOPICS.flatMap((g) => g.topics).slice(0, 14)} className="my-12" />
 
       <section>
         <h2 className="editorial-heading display">Temas para puxar o fio</h2>

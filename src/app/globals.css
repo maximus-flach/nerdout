@@ -419,3 +419,14 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .kit-featured .kit-card:first-child .kit-name { font-size: clamp(2.2rem, 5vw, 4rem); }
 .kit-card:has(.kit-photo) { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
 .mission-photo { display: block; width: 100%; max-height: 11rem; object-fit: cover; margin-bottom: .6rem; }
+/* Decorative motion starts only on request. */
+.tape-track { animation-play-state: paused; }
+.tape-track[data-playing="true"] { animation-play-state: running; }
+.tf:not([data-playing="true"]), .tf:not([data-playing="true"]) * { animation-play-state: paused !important; }
+.constellation { position: relative; height: 92px; max-width: 350px; background: linear-gradient(156deg, transparent 48%, #cbb1ff70 49%, transparent 50%), linear-gradient(24deg, transparent 48%, #cbb1ff70 49%, transparent 50%); }
+.constellation i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #e7d8ff; box-shadow: 0 0 18px 4px #a96dff; }
+.constellation i:nth-child(1) { left: 7%; top: 72%; }
+.constellation i:nth-child(2) { left: 26%; top: 28%; }
+.constellation i:nth-child(3) { left: 47%; top: 46%; width: 13px; height: 13px; }
+.constellation i:nth-child(4) { left: 76%; top: 65%; }
+.constellation i:nth-child(5) { left: 92%; top: 14%; }

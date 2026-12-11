@@ -8,7 +8,7 @@ import { Art } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
 import { InterestTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
-import { SectionTitle, Tape } from "@/components/Brand";
+import { SectionTitle } from "@/components/Brand";
 import { workshopPicks } from "@/lib/workshop";
 
 /** inclinação e desnível de cada capa da colagem */
@@ -131,7 +131,6 @@ export function InterestView({ slug }: { slug: string }) {
         </Link>
       </section>
 
-      <Tape words={i.related.map((r) => getInterest(r)?.name ?? r)} className="my-12" />
 
       <section>
         <SectionTitle>Se curtir, explore</SectionTitle>

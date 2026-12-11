@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAppState } from "@/lib/store";
+import { hasLocalProgress, useAppState } from "@/lib/store";
 import { useAccount } from "@/lib/account";
 import { getProfile, type SocialProfile } from "@/lib/social";
 import { Logo } from "./Brand";
@@ -53,21 +53,21 @@ export function Nav() {
   const s = useAppState();
   const acc = useAccount();
   // sem perfil, só o onboarding (em /) fica sem menu; nas outras telas ele é a única saída
-  if (!s || (!s.onboardedAt && path === "/")) return null;
+  if (!s || (!hasLocalProgress(s) && path === "/")) return null;
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/15 bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-2 md:px-5 lg:max-w-6xl lg:gap-6 lg:px-8">
-          <Logo size={34} />
+          <div className="shrink-0"><Logo size={34} /></div>
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex gap-1">
+            <ul className="flex lg:gap-1">
               {TABS.slice(0, acc.session ? -1 : undefined).map((t) => {
                 const on = isActive(path, t.href);
                 return (
                   <li key={t.href}>
                     <Link href={t.href} aria-current={on ? "page" : undefined}
                       className={`label flex min-h-11 items-center gap-2 border-b-2 px-2 text-[11px] transition lg:px-4 ${on ? "border-roxo-claro text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
-                      <span aria-hidden className="text-base leading-none">{t.glyph}</span>{t.label}
+                      <span aria-hidden className="hidden text-base leading-none lg:inline">{t.glyph}</span>{t.label}
                     </Link>
                   </li>
                 );

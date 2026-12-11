@@ -14,7 +14,7 @@ with sync_playwright() as p:
     expect(page.get_by_text('Não é terapia ou diagnóstico',exact=False)).to_be_visible()
     page.goto(base+'/fazer/')
     page.get_by_label('Buscar atividades').fill('três quadros')
-    page.get_by_text('Ver ideia',exact=True).first.click()
+    page.locator('.activity-gallery a.act-explore[href="/conteudo/act-oficina-educacao-1/"]').click()
     expect(page.get_by_text('Próximas ideias escolhidas pela IA')).to_be_visible()
     expect(page.get_by_text('Materiais:',exact=False).first).to_be_visible()
     b.close()

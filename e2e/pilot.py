@@ -9,8 +9,8 @@ with sync_playwright() as p:
     page.goto(base+'/piloto/')
     page.get_by_role('button',name='Iniciar piloto').click()
     page.goto(base+'/fazer/')
-    page.locator('img[src*="/art/activity.svg"]').first.wait_for()
-    page.get_by_role('button',name='Fiz!',exact=True).first.click()
+    page.get_by_role('link',name='Aceitar o desafio →').click()
+    page.get_by_role('button',name='Fiz!',exact=True).click()
     page.goto(base+'/piloto/')
     with page.expect_download() as download:
         page.get_by_role('link',name='Baixar resumo').click()
@@ -25,4 +25,4 @@ with sync_playwright() as p:
     page.goto(base+'/conteudo/yc-uc_fk7hhbl7vv_7k8tyqjd5a/')
     expect(page.get_by_text('Este conteúdo não está disponível para a sua faixa de idade.')).to_be_visible()
     b.close()
-print('OK: piloto, exportação, exclusão, faixa etária, imagem de atividade e acesso direto.')
+print('OK: piloto, desafio do dia, exportação, exclusão, faixa etária e acesso direto.')

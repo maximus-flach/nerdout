@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { useState } from "react";
 import Link from "next/link";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -24,6 +25,7 @@ export function Logo({ size = 30 }: { size?: number }) {
 
 /** fita inclinada com letreiro rolando, de ponta a ponta da tela (assinatura visual, só na entrada) */
 export function Tape({ words, className = "" }: { words: string[]; className?: string }) {
+  const [playing, setPlaying] = useState(false);
   if (!words.length) return null;
   const labels = Array.from({ length: Math.max(1, Math.ceil(12 / words.length)) }, () => words).flat();
   const row = (
@@ -37,8 +39,9 @@ export function Tape({ words, className = "" }: { words: string[]; className?: s
     </div>
   );
   return (
-    <div className={`tape-wrap ${className}`}>
-      <div className="tape" aria-hidden><div className="tape-track">{row}{row}</div></div>
+    <div className={className}>
+      <div className="overflow-hidden"><div className="tape" aria-hidden><div className="tape-track" data-playing={playing}>{row}{row}</div></div></div>
+      <button type="button" className="min-h-11 text-sm underline" onClick={() => setPlaying(!playing)}>{playing ? "Pausar faixa" : "Animar faixa"}</button>
     </div>
   );
 }

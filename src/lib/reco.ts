@@ -1,5 +1,6 @@
 import { INTERESTS, ITEMS, getInterest, getItem, type Interest, type Item, type Kind } from "./catalog";
 import { ageFloor, type State } from "./store";
+import { calendarDay } from "./day";
 import { discipline } from "./rank";
 
 /** item pode ser mostrado para a faixa etária? (classificação indicativa ou indicação da curadoria) */
@@ -104,7 +105,7 @@ export function dailyDiscovery(s: State, date = new Date()): { interest: Interes
   const fallback: { i: Interest; from?: Interest }[] = INTERESTS.filter((i) => !chosen.has(i.slug) && allowedInterest(i, s)).map((i) => ({ i }));
   const list = pool.length ? pool : fallback;
   if (!list.length) return null;
-  const day = Math.floor(date.getTime() / 86400000);
+  const day = Date.parse(calendarDay(date.getTime(), s.personalization?.timezone)) / 86400000;
   const pick = list[day % list.length];
   return { interest: pick.i, from: pick.from };
 }
@@ -130,7 +131,7 @@ export function stats(s: State) {
   const by = (st: string) => vals.filter(([, v]) => v.status === st).length;
   const doneOf = (k: Kind) => vals.filter(([id, v]) => v.status === "done" && findAny(s, id)?.kind === k).length;
   const weekAgo = Date.now() - 7 * 86400000;
-  const streak = discipline(s.log).streak;
+  const streak = discipline(s.log, Date.now(), s.personalization?.timezone).streak;
   return {
     saved: by("saved"), started: by("started"), done: by("done"),
     // métrica norte: descobertas iniciadas (começou ou concluiu)

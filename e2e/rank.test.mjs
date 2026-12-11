@@ -2,6 +2,12 @@
 process.env.TZ = "America/Sao_Paulo";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+registerHooks({
+  resolve(specifier, context, next) {
+    return next(specifier === "./day" && context.parentURL?.endsWith("/rank.ts") ? "./day.ts" : specifier, context);
+  },
+});
 const { discipline, localDay, trimLog, RANKS } = await import("../src/lib/rank.ts");
 const at = (iso) => new Date(iso).getTime();
 const done = (iso, id = "a") => ({ id, status: "done", at: at(iso) });

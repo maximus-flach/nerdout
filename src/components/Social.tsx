@@ -1,4 +1,5 @@
 "use client";
+import { useClock } from "@/lib/use-clock";
 import Link from 'next/link';
 import Image from 'next/image';
 import {useCallback,useEffect,useState,type CSSProperties,type FormEvent,type ReactNode} from 'react';
@@ -28,7 +29,7 @@ function Library({profile}:{profile:SocialProfile}){
 function Report({kind,target}:{kind:string;target:string}){
  const [open,setOpen]=useState(false);const [reason,setReason]=useState('other');const [detail,setDetail]=useState('');const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);const acc=useAccount();
  if(!acc.session)return null;
- return <div><button className="min-h-11 text-sm underline" onClick={()=>setOpen(v=>!v)}>Denunciar</button>{open&&<form className="space-y-2" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await social('report',{kind,target,reason,detail});setMsg('Denúncia recebida para revisão.');}catch(e){setMsg(errorText(e));}finally{setBusy(false);}}}><label>Motivo<select className={input} value={reason} onChange={e=>setReason(e.target.value)}>{[['spam','Spam'],['harassment','Assédio'],['sexual','Conteúdo sexual'],['danger','Risco ou violência'],['privacy','Privacidade'],['other','Outro']].map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label><label>Detalhes<textarea className={input} maxLength={500} value={detail} onChange={e=>setDetail(e.target.value)}/></label><button className={button} disabled={busy||!!msg}>Enviar denúncia</button>{msg&&<p role="status">{msg}</p>}</form>}</div>;
+ return <div><button className="min-h-11 text-sm underline" onClick={()=>setOpen(v=>!v)}>Denunciar</button>{open&&<form className="space-y-2" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await social('report',{kind,username:target,reason,detail});setMsg('Denúncia recebida para revisão.');}catch(e){setMsg(errorText(e));}finally{setBusy(false);}}}><label>Motivo<select className={input} value={reason} onChange={e=>setReason(e.target.value)}>{[['spam','Spam'],['harassment','Assédio'],['sexual','Conteúdo sexual'],['danger','Risco ou violência'],['privacy','Privacidade'],['other','Outro']].map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label><label>Detalhes<textarea className={input} maxLength={500} value={detail} onChange={e=>setDetail(e.target.value)}/></label><button className={button} disabled={busy||!!msg}>Enviar denúncia</button>{msg&&<p role="status">{msg}</p>}</form>}</div>;
 }
 
 export function ProfileHero({name,username,bio,interests,theme,avatarPath,preview,visibility,onEdit,children}:{name:string;username:string;bio:string;interests:string[];theme:Theme;avatarPath?:string|null;preview?:string|null;visibility:'private'|'public';onEdit?:()=>void;children?:ReactNode}){
@@ -46,7 +47,8 @@ export function ProfileHero({name,username,bio,interests,theme,avatarPath,previe
 
 export function ProfileView({profile,onRefresh,onEdit}:{profile:SocialProfile;onRefresh?:()=>void;onEdit?:()=>void}){
  const acc=useAccount();const local=useAppState();const [remote,setScore]=useState<Score|null>(null);
- const score:Score|null=profile.owner&&local?{...scoreOf(local.log,local.items),rules:''}:remote;const [followers,setFollowers]=useState<Followers|null>(null);const [rel,setRel]=useState<Relationship|null>(null);const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
+ const now = useClock();
+ const score:Score|null=profile.owner&&local?{...scoreOf(local.log,local.items,now,local.personalization?.timezone),rules:''}:remote;const [followers,setFollowers]=useState<Followers|null>(null);const [rel,setRel]=useState<Relationship|null>(null);const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
  const load=useCallback(async()=>{try{const [s,f]=await Promise.all([social<Score|null>('score',{username:profile.username}),social<Followers|null>('followers',{username:profile.username})]);setScore(s);setFollowers(f);if(acc.session&&!profile.owner)setRel(await social<Relationship>('relationship',{username:profile.username}));}catch(e){setErr(errorText(e));}},[profile.username,profile.owner,acc.session]);useEffect(()=>{void Promise.resolve().then(load);},[load]);
  const action=async(op:string)=>{setBusy(true);setErr('');try{await social(op,{username:profile.username});await load();onRefresh?.();}catch(e){setErr(errorText(e));}finally{setBusy(false);}};
  const theme={...DEFAULT_THEME,...profile.theme};

@@ -1,6 +1,10 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
-import { useAppState } from "@/lib/store";
+import { universeMap } from "@/lib/next-action";
+import { AntiBoredom, PersonalJourney, UniverseLinks } from "@/components/NextAction";
+import { useAccount } from "@/lib/account";
+import { hasLocalProgress, useAppState } from "@/lib/store";
 import { getInterest, interestIndex, SECTIONS, type Kind } from "@/lib/catalog";
 import { recommend, dailyDiscovery, suggestedInterests, findAny, allowedItem } from "@/lib/reco";
 import { Onboarding } from "@/components/Onboarding";
@@ -8,7 +12,7 @@ import { ActivityCard, ItemRow } from "@/components/Cards";
 import { SectionRail } from "@/components/SectionRail";
 import { InterestTile, TopicTile } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
-import { Logo, SectionTitle } from "@/components/Brand";
+import { SectionTitle } from "@/components/Brand";
 import { SearchBox } from "@/components/SearchBox";
 import { TorchPanel } from "@/components/Torch";
 
@@ -24,8 +28,10 @@ const ROWS: { kinds: Kind[]; title: string; key: "video" | "book" | "film" | "se
 
 export default function Home() {
   const s = useAppState();
-  if (!s) return <Loading />;
-  if (!s.onboardedAt) return <Onboarding />;
+  const account = useAccount();
+  const [adjusting, setAdjusting] = useState(false);
+  if (!s || !account.ready) return <Loading />;
+  if (adjusting || !hasLocalProgress(s)) return <Onboarding key={account.session?.user.id ?? "guest"} draftOwner={account.session?.user.id} state={s} adjusting={adjusting} onExit={adjusting ? () => setAdjusting(false) : undefined} />;
 
   const daily = dailyDiscovery(s);
   const sugg = suggestedInterests(s, 5).filter((x) => x.i.slug !== daily?.interest.slug).slice(0, 4);
@@ -43,13 +49,26 @@ export default function Home() {
 
   return (
     <main className="space-y-12 md:space-y-16">
-      <div className="space-y-4">
-        <header className="md:hidden"><Logo /></header>
+      <div className="space-y-5">
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="display text-3xl md:text-4xl">Início</h1>
+          <button className="min-h-11 text-sm underline" type="button" onClick={() => setAdjusting(true)}>Ajustar minhas preferências</button>
+        </header>
+        <AntiBoredom state={s} />
       </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <PersonalJourney state={s} />
+        <UniverseLinks map={universeMap(s)} />
+      </div>
+      {inProgress.length > 0 && (
+        <section aria-label="Em andamento">
+          <SectionTitle n={num()} sub="Terminou? Um toque e está registrado.">Em andamento</SectionTitle>
+          <div className="grid-items wide">{inProgress.slice(0, 6).map((it) => <ItemRow key={it!.id} item={it!} sub={it!.creator ?? undefined} />)}</div>
+        </section>
+      )}
 
-      <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
+      <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-2">
         <div className="min-w-0">
-          <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo-claro">explorar</span> hoje?</h1>
           <div className="mt-6 max-w-2xl"><SearchBox /></div>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/guia/" className="inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-white">✦ Guia com IA: por onde começar</Link>
@@ -67,13 +86,6 @@ export default function Home() {
       <TorchPanel s={s} />
 
       {s.ageBand === '18+' && <Link href="/piloto/" className="inline-flex min-h-11 items-center underline">Participar do piloto de 7 dias →</Link>}
-      {inProgress.length > 0 && (
-        <section aria-label="Em andamento">
-          <SectionTitle n={num()} sub="Terminou? Um toque e está registrado.">Em andamento</SectionTitle>
-          <div className="grid-items wide">{inProgress.slice(0, 6).map((it) => <ItemRow key={it!.id} item={it!} sub={it!.creator ?? undefined} />)}</div>
-        </section>
-      )}
-
       {acts.length > 0 && (
         <section aria-label="Faça hoje, fora da tela">
           <SectionTitle n={num()} sub="Escolha uma, faça e toque em Fiz!"

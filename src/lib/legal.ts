@@ -1,5 +1,5 @@
 /** Documentos legais do NerdOut. Atualize VERSION ao mudar o texto (fica registrado no consentimento). */
-export const LEGAL_VERSION = "2026-12-04.2";
+export const LEGAL_VERSION = "2026-12-10.1";
 export const CONTACT = "maximusflach@gmail.com";
 export const OPERATOR = "Maximus Flach (pessoa física, fundador do NerdOut)";
 
@@ -12,16 +12,20 @@ export const DOCS: Doc[] = [
     intro: "Como o NerdOut trata seus dados pessoais, em linguagem direta, conforme a LGPD (Lei 13.709/2018).",
     blocks: [
       { h: "Quem é o responsável", p: [`Controlador: ${OPERATOR}. Contato e encarregado de dados: ${CONTACT}.`] },
-      { h: "Sem conta (padrão)", p: ["Tudo o que você escolhe — idade aproximada (faixa), interesses, itens salvos, progresso — fica só no armazenamento local do seu navegador. Não enviamos isso a nenhum servidor nosso."] },
+      { h: "Sem conta (padrão)", p: ["Seu rascunho, suas preferências, sua biblioteca e seu progresso ficam no armazenamento local deste navegador enquanto você usa o NerdOut sem conta. Buscas abertas consultam provedores externos quando você as solicita."] },
       { h: "Com conta (opcional)", li: [
         "E-mail e senha (a senha é guardada com hash pelo Supabase; nós não a vemos).",
         "Faixa de idade, data e versão dos termos aceitos (prova do consentimento).",
-        "Cópia da sua biblioteca, interesses e progresso, para sincronizar entre aparelhos.",
+        "Cópia privada da biblioteca, dos interesses, do progresso e das preferências concluídas, para sincronizar entre aparelhos. O rascunho fica no navegador. As preferências podem incluir faixa etária aproximada, estimativa opcional e datada de uso de redes sociais, satisfação, disponibilidade, objetivos, obstáculos, formatos, origem declarada, parâmetros UTM aceitos, fuso horário e jornada pessoal.",
       ], p: ["Base legal: consentimento (art. 7º, I) e execução do serviço que você pediu (art. 7º, V). Para menores, ver a seção abaixo."] },
-      { h: "O que não fazemos", li: [
+      { h: "Perfil e visitas ao quarto", p: [
+        "Você pode escolher um nome de exibição, nome de usuário, biografia, tema, foto e visibilidade. Imagens enviadas são armazenadas no Supabase e exibidas conforme as regras da superfície em que você as usa.",
+        "Visitas autorizadas ao quarto podem ser registradas e aparecer nas novidades da conta. Quem pode visitar pode ver lembranças e referências a itens concluídos que você expõe no quarto, mesmo que sua biblioteca tenha outra configuração de visibilidade. Revise sua opção de visita e remova da decoração o que quiser ocultar.",
+      ] },
+      { h: "Publicidade e medição", li: [
         "Não usamos analytics, pixels de anúncio nem rastreamento entre sites.",
         "Não vendemos nem compartilhamos dados para publicidade.",
-        "Não pedimos nome, telefone, CPF, endereço, localização ou data de nascimento completa.",
+        "Não pedimos telefone, CPF, endereço ou data de nascimento completa. A faixa de uso de redes sociais é autodeclarada. A duração estimada de itens concluídos vem do catálogo. O NerdOut não mede o tempo que você passa praticando ou em outros aplicativos.",
       ] },
       { h: "Crianças e adolescentes", p: [
         "O NerdOut é usado por pessoas a partir de 11 anos. Tratamos dados de crianças e adolescentes no seu melhor interesse (LGPD art. 14 e Lei 15.211/2025 — ECA Digital).",
@@ -30,7 +34,7 @@ export const DOCS: Doc[] = [
       ] },
       { h: "Operadores e terceiros", li: [
         "Supabase (contas e banco de dados; servidores nos EUA). Há transferência internacional; as garantias contratuais aplicáveis e sua adequação às regras da ANPD ainda precisam ser formalmente revisadas pelo responsável.",
-        "GitHub Pages (hospedagem do site; recebe o endereço IP ao carregar as páginas).",
+        "Vercel hospeda o site. As requisições ao site podem incluir endereço IP e outros dados técnicos de acesso.",
         "Imagens e buscas vêm diretamente de Wikipedia/Wikimedia, Wikidata, Open Library, Apple (Livros/Podcasts) e YouTube (miniaturas). Ao exibir essas imagens, seu navegador se conecta a esses serviços, que recebem seu IP.",
         "O guia com IA baixa um modelo de linguagem do Hugging Face e roda no seu aparelho; o texto que você digita no guia não é enviado a nós.",
       ] },
@@ -86,7 +90,7 @@ export const DOCS: Doc[] = [
         "Navegação completa por teclado e link “Pular para o conteúdo”.",
         "Foco visível, alvos de toque de no mínimo 44 px e contraste de texto AA.",
         "Texto alternativo nas capas; capas substitutas são identificadas como “não é a capa oficial”.",
-        "Respeito a “reduzir movimento” do sistema; a faixa animada pode ser pausada.",
+        "A faixa da entrada e a animação contínua da tocha têm controles de reprodução e pausa. O site respeita a preferência de reduzir movimento do sistema em suas transições e nas animações contempladas pelo tema.",
         "Layout para celular, tablet e computador, com zoom do navegador permitido.",
       ] },
       { h: "Limitações conhecidas", li: ["Descrições de algumas capas vêm das fontes originais e podem ser genéricas.", "Links externos levam a sites cuja acessibilidade não controlamos."] },

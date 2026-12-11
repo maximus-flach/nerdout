@@ -23,7 +23,7 @@ async function drawCard(w: W, friends: number | null): Promise<Blob> {
   g.fillStyle = "#fff"; g.font = `120px ${display}`;
   ["VOCÊ NÃO É", "MAIS A MESMA", "PESSOA."].forEach((t, i) => g.fillText(t, 80, 300 + i * 118));
   g.fillStyle = "#f6f0e4"; g.font = `500 40px ${body}`; g.fillText(w.label.toUpperCase(), 80, 680);
-  const stats: [string, string][] = [[String(w.done), "conclusões"], [String(w.activities), "atividades fora da tela"], [`${w.hours}h`, "em atividades (estimado)"], [friends == null ? String(w.universes) : String(friends), friends == null ? "universos explorados" : "conexões"]];
+  const stats: [string, string][] = [[String(w.done), "conclusões"], [String(w.activities), "atividades concluídas"], [`${w.estimatedHours}h`, "de duração estimada"], [friends == null ? String(w.universes) : String(friends), friends == null ? "universos explorados" : "conexões atuais"]];
   stats.forEach(([n, l], i) => {
     const x = 80 + (i % 2) * 470, y = 760 + Math.floor(i / 2) * 260;
     g.strokeStyle = "#fff"; g.lineWidth = 4; g.strokeRect(x, y, 430, 220);
@@ -45,14 +45,20 @@ function WrappedView() {
   const params = useSearchParams();
   const s = useAppState();
   const acc = useAccount();
-  const [p, setP] = useState<Period>((["mes", "mes-passado", "ano"].includes(params.get("p") ?? "") ? params.get("p") : "mes") as Period);
-  const [friends, setFriends] = useState<number | null>(null);
+  const [p, setP] = useState<Period>((["mes", "mes-passado", "ano", "ano-passado"].includes(params.get("p") ?? "") ? params.get("p") : "mes") as Period);
+  const owner = acc.session?.user.id;
+  const [connections, setConnections] = useState<{ owner: string; count: number } | null>(null);
+  const friends = connections && connections.owner === owner ? connections.count : null;
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (!acc.session) return;
-    supabase().rpc("nerdout_social", { op: "friends", args: {} }).then(({ data }) => { if (Array.isArray(data)) setFriends(data.length); });
-  }, [acc.session]);
+    if (!owner) return;
+    const request = new AbortController();
+    supabase().rpc("nerdout_social", { op: "friends", args: {} }).abortSignal(request.signal).then(({ data }) => {
+      if (!request.signal.aborted && Array.isArray(data)) setConnections({ owner, count: data.length });
+    });
+    return () => request.abort();
+  }, [owner]);
   const w = useMemo(() => (s ? wrappedOf(s, p) : null), [s, p]);
   if (!s || !w) return <Loading />;
   const share = async () => {
@@ -64,14 +70,14 @@ function WrappedView() {
       else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); URL.revokeObjectURL(a.href); setMsg("Imagem baixada (1080×1920, formato de stories)."); }
     } catch (e) { if ((e as Error).name !== "AbortError") setMsg((e as Error).message); } finally { setBusy(false); }
   };
-  const tiles: [number, string, string?][] = [[w.done, "conclusões"], [w.activities, "atividades fora da tela"], [w.hours, "horas em atividades", "estimado pela duração"], [friends ?? w.universes, friends == null ? "universos explorados" : "conexões"]];
+  const tiles: [number, string, string?][] = [[w.done, "conclusões"], [w.activities, "atividades concluídas"], [w.estimatedHours, "horas estimadas", "Duração de catálogo. O tempo real não é medido."], [friends ?? w.universes, friends == null ? "universos explorados" : "conexões atuais"]];
   return (
     <main className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/perfil/" className="min-h-11 underline">← Perfil</Link>
-        <div className="sx-tabs w-full max-w-md" style={{ "--n": 3, "--k": ["mes", "mes-passado", "ano"].indexOf(p) } as CSSProperties}>
+        <div className="sx-tabs w-full max-w-md" style={{ "--n": 4, "--k": ["mes", "mes-passado", "ano", "ano-passado"].indexOf(p) } as CSSProperties}>
           <span className="sx-tab-ind" aria-hidden />
-          {([["mes", "Este mês"], ["mes-passado", "Mês passado"], ["ano", "Este ano"]] as [Period, string][]).map(([k, l]) => <button key={k} aria-pressed={p === k} onClick={() => setP(k)}>{l}</button>)}
+          {([["mes", "Este mês"], ["mes-passado", "Mês passado"], ["ano", "Este ano"], ["ano-passado", "Ano passado"]] as [Period, string][]).map(([k, l]) => <button key={k} aria-pressed={p === k} onClick={() => setP(k)}>{l}</button>)}
         </div>
       </div>
       <section key={p} className="wr-card space-y-8 p-6 md:p-10" aria-label="Retrospectiva">

@@ -2,6 +2,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { calendarDay } from "@/lib/day";
 import { useAppState } from "@/lib/store";
 import { wrappedOf, usedForAMonth, COLORS, type Period } from "@/lib/wrapped";
 import { CountUp } from "./SocialFx";
@@ -15,20 +16,19 @@ export function WrappedPopup() {
   const [open, setOpen] = useState<Period | null>(null);
   useEffect(() => {
     if (!s?.onboardedAt || path?.startsWith("/wrapped") || !usedForAMonth(s)) return;
-    const now = new Date();
-    const key = `${now.getFullYear()}-${now.getMonth() + 1}`;
+    const now = Date.now();
+    const key = calendarDay(now, s.personalization?.timezone).slice(0, 7);
     let seen = ""; try { seen = localStorage.getItem(SEEN) ?? ""; } catch {}
     if (seen === key) return;
-    const period: Period = now.getMonth() === 0 ? "ano" : "mes-passado";
-    const yearData = period === "ano" ? wrappedOf(s, "ano") : null;
-    const w = period === "ano" && yearData && yearData.done === 0 ? wrappedOf(s, "mes-passado") : wrappedOf(s, period);
+    const period: Period = key.endsWith("-01") && wrappedOf(s, "ano-passado", now).done > 0 ? "ano-passado" : "mes-passado";
+    const w = wrappedOf(s, period, now);
     if (w.done === 0) { try { localStorage.setItem(SEEN, key); } catch {} return; }
     const t = setTimeout(() => setOpen(period), 900);
     return () => clearTimeout(t);
   }, [s, path]);
   if (!open || !s) return null;
   const w = wrappedOf(s, open);
-  const close = () => { const now = new Date(); try { localStorage.setItem(SEEN, `${now.getFullYear()}-${now.getMonth() + 1}`); } catch {} setOpen(null); };
+  const close = () => { try { localStorage.setItem(SEEN, calendarDay(Date.now(), s.personalization?.timezone).slice(0, 7)); } catch {} setOpen(null); };
   return (
     <div className="wr-pop fixed inset-0 z-[70] grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="Sua retrospectiva" onClick={close}>
       <section className="wr-card wr-pop-card w-full max-w-md space-y-5 p-6" onClick={(e) => e.stopPropagation()}>
@@ -38,7 +38,7 @@ export function WrappedPopup() {
         </div>
         <h2 className="display text-[44px] leading-[0.88]">Você não é<br />mais a mesma<br /><span className="text-roxo-claro">pessoa.</span></h2>
         <div className="grid grid-cols-2 gap-3">
-          {([[w.done, "conclusões"], [w.activities, "fora da tela"], [w.universes, "universos"], [w.days, "dias ativos"]] as [number, string][]).map(([n, l], i) => (
+          {([[w.done, "conclusões"], [w.activities, "atividades"], [w.universes, "universos"], [w.days, "dias ativos"]] as [number, string][]).map(([n, l], i) => (
             <div key={l} className="wr-in border-2 border-white p-3" style={{ "--i": i + 1 } as CSSProperties}><p className="display text-[40px] leading-none"><CountUp value={n} /></p><p className="label mt-1 text-[10px] text-white/75">{l}</p></div>
           ))}
         </div>

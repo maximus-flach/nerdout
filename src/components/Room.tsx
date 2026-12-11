@@ -21,7 +21,13 @@ const FILTERS: [Filter, string][] = [["tudo", "Tudo"], ["chao", "Chão"], ["pare
 const fits = (d: Def, f: Filter) => f === "tudo" || (f === "parede" ? !!d.wall : f === "mesa" ? !!d.top : !d.wall && !d.top);
 
 /** quarto 3D: o dono decora; visitantes (com autorização) só olham e tocam nos objetos */
-export function Room({ handle, title }: { handle?: string; title?: string }) {
+export function Room(props: { handle?: string; title?: string }) {
+  const account = useAccount();
+  if (!account.ready) return null;
+  return <RoomForOwner key={JSON.stringify([account.session?.user.id, props.handle])} {...props} />;
+}
+
+function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
   const local = useAppState();
   const acc = useAccount();
   const [remote, setRemote] = useState<{ allowed: boolean; done?: { id: string; at?: number }[]; quests_done?: number; layout?: unknown } | null>(null);
@@ -35,18 +41,28 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const [saved, setSaved] = useState<"" | "salvando" | "salvo" | "local">("");
   const [note, setNote] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const controller = useRef<AbortController | null>(null);
+  const ownerId = acc.session?.user.id;
+  const localKey = `${LOCAL}:${ownerId ?? "guest"}`;
 
   useEffect(() => {
     let alive = true;
-    if (!handle && !acc.session) { const t = setTimeout(() => { let raw: unknown = null; try { raw = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch {} setLayout(raw ? sanitize(raw) : DEFAULT_LAYOUT); }, 0); return () => clearTimeout(t); }
-    supabase().rpc("nerdout_room", handle ? { handle } : {}).then(({ data }) => {
+    const abort = new AbortController();
+    controller.current = abort;
+    const cleanup = () => {
+      alive = false;
+      abort.abort();
+      if (timer.current) clearTimeout(timer.current);
+    };
+    if (!handle && !ownerId) { const t = setTimeout(() => { let raw: unknown = null; try { raw = JSON.parse(localStorage.getItem(localKey) ?? (!localStorage.getItem("nerdout:owner") ? localStorage.getItem(LOCAL) : null) ?? "null"); } catch {} setLayout(raw ? sanitize(raw) : DEFAULT_LAYOUT); }, 0); return () => { clearTimeout(t); cleanup(); }; }
+    supabase().rpc("nerdout_room", handle ? { handle } : {}).abortSignal(abort.signal).then(({ data }) => {
       if (!alive) return; setRemote(data ?? { allowed: false });
       let raw: unknown = data?.layout ?? null;
-      if (!handle && !raw) { try { raw = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch {} }
+      if (!handle && !raw) { try { raw = JSON.parse(localStorage.getItem(localKey) || "null"); } catch {} }
       setLayout(raw ? sanitize(raw) : DEFAULT_LAYOUT);
     });
-    return () => { alive = false; };
-  }, [handle, acc.session]);
+    return cleanup;
+  }, [handle, ownerId, localKey]);
 
   const done = useMemo(() => handle ? remote?.done ?? [] : Object.entries(local?.items ?? {}).filter(([, v]) => v.status === "done").map(([id, v]) => ({ id, at: v.doneAt })), [handle, remote, local]);
   const room = useMemo(() => buildRoom(done, remote?.quests_done ?? 0), [done, remote]);
@@ -57,12 +73,18 @@ export function Room({ handle, title }: { handle?: string; title?: string }) {
   const memories = useMemo(() => done.map((d) => ({ d, it: getItem(d.id) })).filter((x) => !!x.it).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0)), [done]);
 
   const persist = useCallback((l: Layout) => {
-    try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch {}
+    try { localStorage.setItem(localKey, JSON.stringify(l)); } catch {}
     if (timer.current) clearTimeout(timer.current);
-    if (!acc.session) { setSaved("local"); return; }
+    if (!ownerId) { setSaved("local"); return; }
     setSaved("salvando");
-    timer.current = setTimeout(() => { supabase().rpc("nerdout_room_save", { layout: l }).then(({ error }) => setSaved(error ? "local" : "salvo")); }, 700);
-  }, [acc.session]);
+    const signal = controller.current?.signal;
+    timer.current = setTimeout(() => {
+      if (!signal || signal.aborted) return;
+      supabase().rpc("nerdout_room_save", { layout: l }).abortSignal(signal).then(({ error }) => {
+        if (!signal.aborted) setSaved(error ? "local" : "salvo");
+      });
+    }, 700);
+  }, [ownerId, localKey]);
   const commit = (next: Layout) => { if (!layout) return; setHist((h) => ({ past: [...h.past.slice(-49), layout], future: [] })); setLayout(next); persist(next); };
   const update = (fn: (l: Layout) => Layout) => { if (layout) commit(fn(layout)); };
   const patch = (id: string, p: Partial<Placed>) => update((l) => ({ ...l, items: l.items.map((i) => (i.id === id ? { ...i, ...p } : i)) }));
