@@ -106,12 +106,6 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
   .rail.rail-channel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
-/* fita inclinada com letreiro, de ponta a ponta da tela */
-.tape-wrap { position: relative; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; padding-block: 14px; }
-.tape { transform: rotate(-2.5deg); margin-inline: -2%; background: #8a02fc; border-block: 2px solid #fff; overflow: hidden; white-space: nowrap; }
-.tape-track { display: flex; width: max-content; animation: tape 28s linear infinite; padding: .5rem 0; }
-.tape-segment { display: flex; flex: none; min-width: 105vw; justify-content: space-around; align-items: center; gap: 1.25rem; padding-inline-end: 1.25rem; }
-@keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* textura de grão sutil (só preto/branco) */
 .grain::before {
@@ -420,13 +414,60 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .kit-card:has(.kit-photo) { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
 .mission-photo { display: block; width: 100%; max-height: 11rem; object-fit: cover; margin-bottom: .6rem; }
 /* Decorative motion starts only on request. */
-.tape-track { animation-play-state: paused; }
-.tape-track[data-playing="true"] { animation-play-state: running; }
 .tf:not([data-playing="true"]), .tf:not([data-playing="true"]) * { animation-play-state: paused !important; }
-.constellation { position: relative; height: 92px; max-width: 350px; background: linear-gradient(156deg, transparent 48%, #cbb1ff70 49%, transparent 50%), linear-gradient(24deg, transparent 48%, #cbb1ff70 49%, transparent 50%); }
-.constellation i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #e7d8ff; box-shadow: 0 0 18px 4px #a96dff; }
-.constellation i:nth-child(1) { left: 7%; top: 72%; }
-.constellation i:nth-child(2) { left: 26%; top: 28%; }
-.constellation i:nth-child(3) { left: 47%; top: 46%; width: 13px; height: 13px; }
-.constellation i:nth-child(4) { left: 76%; top: 65%; }
-.constellation i:nth-child(5) { left: 92%; top: 14%; }
+
+/* Início visual: foto, ação e feedback; explicação sob demanda. */
+.action-cta { background: var(--color-roxo); color: #fff; box-shadow: 0 4px 0 #4d1477; transition: transform .16s, box-shadow .16s; }
+.action-cta:hover { background: #9e2aff; }
+.action-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #4d1477; }
+.action-text-link { display: inline-flex; min-height: 44px; align-items: center; color: #e3cef9; font-weight: 600; font-size: 13px; }
+.action-chip { background: #ffffff08; transition: background .18s, transform .18s, border-color .18s; }
+.action-chip[aria-pressed="true"] { background: #f6f0e4; border-color: #f6f0e4; color: #1d1830; font-weight: 700; }
+.action-chip:hover { transform: translateY(-2px); border-color: #b66dff; }
+.action-summary { cursor: pointer; display: list-item; min-height: 44px; padding-block: 11px; font-size: 12px; color: #dbcbe9; }
+.action-panel { min-width: 0; padding: 18px; background: #211e2d; border: 1px solid #ffffff24; border-radius: 20px; }
+.action-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); align-items: center; overflow: hidden; background: #252032; border: 1px solid #ffffff24; border-radius: 24px; }
+.action-hero-controls { padding: 28px 28px 22px 10px; display: grid; gap: 18px; }
+.action-filters { grid-column: 1 / -1; margin: 0 20px; border-top: 1px solid #ffffff20; }
+.exploration-photo { position: relative; height: 270px; min-width: 0; overflow: hidden; }
+.exploration-frame { position: absolute; border: 5px solid #f6f0e4; border-bottom-width: 15px; border-radius: 14px; box-shadow: 0 12px 25px #0005; animation: photo-float 7s ease-in-out infinite; }
+.exploration-frame img { object-fit: cover; }
+.exploration-frame:nth-child(1) { width: 62%; height: 76%; left: 6%; top: 12%; transform: rotate(-8deg); z-index: 2; --angle:-8deg; }
+.exploration-frame:nth-child(2) { width: 38%; height: 52%; left: 58%; top: 7%; transform: rotate(10deg); animation-delay: -2s; --angle:10deg; }
+.exploration-frame:nth-child(3) { width: 32%; height: 44%; left: 64%; top: 52%; transform: rotate(6deg); animation-delay: -4s; --angle:6deg; z-index: 3; }
+.exploration-orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+.exploration-orbit path { stroke: #dec2ff; stroke-width: 1.8; fill: none; stroke-dasharray: 3 9; animation: orbit-dashes 12s linear infinite; }
+.exploration-orbit circle { fill: #ffcb3d; animation: star-wink 3s ease-in-out infinite; }
+@keyframes photo-float { 0%,100% { transform: translateY(0) rotate(var(--angle,0deg)); } 50% { transform: translateY(-9px) rotate(calc(var(--angle,0deg) + 2deg)); } }
+@keyframes orbit-dashes { to { stroke-dashoffset: -120; } }
+@keyframes star-wink { 50% { opacity: .35; } }
+.action-result { animation: action-arrive .3s cubic-bezier(.2,.8,.2,1) both; }
+.action-result img { transition: transform .6s; }
+.action-result:hover img { transform: scale(1.05); }
+@keyframes action-arrive { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.mini-map-route { position: absolute; inset: 0; width: 100%; height: 90px; pointer-events: none; }
+.mini-map-route path { stroke: #b66dff; stroke-width: 2; fill: none; stroke-dasharray: 4 6; animation: orbit-dashes 16s linear infinite; }
+.mini-map-node { display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 12px; line-height: 1.25; }
+.mini-map-image { position: relative; width: 78px; height: 78px; border-radius: 50%; overflow: hidden; border: 3px solid #b66dff; transition: transform .2s; background:#34293e; }
+.mini-map-node:hover .mini-map-image { transform: translateY(-4px); }
+.journey-panel { position: relative; overflow: hidden; isolation: isolate; min-height: 210px; }
+.journey-photo { position: absolute; inset: 0; z-index: -2; }
+.journey-photo img { animation: journey-zoom 22s ease-in-out infinite alternate; }
+.journey-panel::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#16141ff5,#16141f90); z-index:-1; }
+@keyframes journey-zoom { to { transform: scale(1.12); } }
+.journey-progress { display: flex; gap: 5px; flex-wrap: wrap; margin: 13px 0; }
+.journey-progress span { display: grid; place-items: center; height: 25px; width: 25px; border-radius: 50%; border: 1px solid #ffffff70; background:#17131e80; }
+.journey-progress span[data-done="true"] { background:#f6f0e4;color:#1d1830;border-color:white; }
+.journey-progress span[data-next="true"] { border-color:#dec2ff; box-shadow:0 0 0 3px #b66dff20; animation: star-wink 3s ease-in-out infinite; }
+.onboarding-panel { border:1px solid #ffffff26; border-radius:24px; background:#211e2d; padding:28px; }
+.onboarding-panel > .exploration-photo { height:230px; max-width:440px; margin:0 auto 18px; }
+.photo-choice { display:grid; min-width:0; padding:0; overflow:hidden; background:#2a2638; border:2px solid #ffffff25; border-radius:14px; transition:border-color .2s,transform .2s; }
+.photo-choice[aria-pressed="true"] { border-color:#ce9aff; background:#3b244e; }
+.photo-choice:hover { transform:translateY(-3px); }
+.photo-choice-image { display:block; position:relative; width:100%; aspect-ratio:1.6; overflow:hidden; }
+.photo-choice-image img { transition:transform .4s; }
+.photo-choice:hover img { transform:scale(1.06); }
+.photo-choice-label { display:flex; justify-content:space-between; align-items:center; gap:6px; min-height:48px; padding:10px; font-size:13px; text-align:left; font-weight:600; }
+.home-kit-photo { width:100%; aspect-ratio:1.9; object-fit:cover; border-radius:12px; }
+@media(max-width:640px) { .action-hero { grid-template-columns:minmax(0,1fr); } .exploration-photo { height:205px; } .action-hero-controls { padding:8px 18px 18px;gap:14px; } .action-filters { margin-inline:18px; } .mini-map-image { width:65px;height:65px; } .onboarding-panel { padding:18px; } .onboarding-panel > .exploration-photo { height:185px; } }
+@media(prefers-reduced-motion:reduce) { .exploration-frame,.exploration-orbit path,.exploration-orbit circle,.mini-map-route path,.journey-photo img,.journey-progress span,.action-result { animation:none!important; } .action-cta,.action-chip,.photo-choice,.photo-choice img,.action-result img,.mini-map-image { transition:none!important; } }

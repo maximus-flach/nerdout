@@ -1,5 +1,5 @@
 /** Documentos legais do NerdOut. Atualize VERSION ao mudar o texto (fica registrado no consentimento). */
-export const LEGAL_VERSION = "2026-12-10.1";
+export const LEGAL_VERSION = "2026-12-10.1-practice-v1";
 export const CONTACT = "maximusflach@gmail.com";
 export const OPERATOR = "Maximus Flach (pessoa física, fundador do NerdOut)";
 
@@ -18,6 +18,7 @@ export const DOCS: Doc[] = [
         "Faixa de idade, data e versão dos termos aceitos (prova do consentimento).",
         "Cópia privada da biblioteca, dos interesses, do progresso e das preferências concluídas, para sincronizar entre aparelhos. O rascunho fica no navegador. As preferências podem incluir faixa etária aproximada, estimativa opcional e datada de uso de redes sociais, satisfação, disponibilidade, objetivos, obstáculos, formatos, origem declarada, parâmetros UTM aceitos, fuso horário e jornada pessoal.",
       ], p: ["Base legal: consentimento (art. 7º, I) e execução do serviço que você pediu (art. 7º, V). Para menores, ver a seção abaixo."] },
+      { h: "Sessões e missões pessoais privadas", p: ["Ao registrar uma prática, salvamos interesse, título, item opcional, origem timer/manual, início/fim, tempo ativo, fuso, data, avaliação e nota opcional, além de suas metas pessoais. O timer conta intervalos ativos e exclui pausas; não detecta atenção nem mede outros aplicativos. Registros manuais são autodeclarados. Esses dados ficam em IndexedDB, separados por identidade; com conta podem ser sincronizados privadamente quando o serviço estiver disponível. Não são enviados ao perfil público, amigos ou analytics.", "Você pode editar e excluir registros, exportar/restaurar um backup privado na área Praticar e apagar os dados locais em Perfil. A exclusão é propagada com uma marca técnica para impedir que uma cópia antiga recrie o registro. A conta excluída remove também esses dados do banco. Backups e imagens já baixados ficam sob seu controle. O PNG omite notas e avaliações; interesses são incluídos somente quando escolhidos por você."] },
       { h: "Perfil e visitas ao quarto", p: [
         "Você pode escolher um nome de exibição, nome de usuário, biografia, tema, foto e visibilidade. Imagens enviadas são armazenadas no Supabase e exibidas conforme as regras da superfície em que você as usa.",
         "Visitas autorizadas ao quarto podem ser registradas e aparecer nas novidades da conta. Quem pode visitar pode ver lembranças e referências a itens concluídos que você expõe no quarto, mesmo que sua biblioteca tenha outra configuração de visibilidade. Revise sua opção de visita e remova da decoração o que quiser ocultar.",
@@ -25,7 +26,7 @@ export const DOCS: Doc[] = [
       { h: "Publicidade e medição", li: [
         "Não usamos analytics, pixels de anúncio nem rastreamento entre sites.",
         "Não vendemos nem compartilhamos dados para publicidade.",
-        "Não pedimos telefone, CPF, endereço ou data de nascimento completa. A faixa de uso de redes sociais é autodeclarada. A duração estimada de itens concluídos vem do catálogo. O NerdOut não mede o tempo que você passa praticando ou em outros aplicativos.",
+        "Não pedimos telefone, CPF, endereço ou data de nascimento completa. A faixa de uso de redes sociais é autodeclarada. A duração estimada de itens concluídos vem do catálogo. O NerdOut só contabiliza os intervalos ativos do timer que você iniciou ou o tempo informado manualmente; não detecta atenção, habilidade nem tempo em outros aplicativos.",
       ] },
       { h: "Crianças e adolescentes", p: [
         "O NerdOut é usado por pessoas a partir de 11 anos. Tratamos dados de crianças e adolescentes no seu melhor interesse (LGPD art. 14 e Lei 15.211/2025 — ECA Digital).",

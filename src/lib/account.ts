@@ -8,6 +8,7 @@ import { createClient, type Session, type SupabaseClient } from "@supabase/supab
 import { useSyncExternalStore } from "react";
 import { currentState, hasLocalProgress, onLocalChange, replaceFromCloud, resetAll, EMPTY, normalizeState, onDoneChange, type State } from "./store";
 
+import { eraseLocalPractice } from './practice-erasure';
 import { libraryOwnerMatches, mergeLibrary, stable } from "./library-merge";
 const OWNER = "nerdout:owner";
 const prepareStore = () => Promise.resolve();
@@ -264,7 +265,8 @@ export async function signOut() {
  * "Apagar tudo e recomeçar": limpa só este aparelho e sai da conta nele.
  * A cópia na conta não é alterada nem baixada de novo; volta apenas se a pessoa entrar outra vez.
  */
-export function resetDevice() {
+export async function resetDevice() {
+  await eraseLocalPractice();
   leaving = true;
   detach();
   emit({ session: null, sync: "off", cloudAt: null, error: null });
@@ -278,9 +280,11 @@ export function resetDevice() {
   void supabase().auth.signOut({ scope: "local" }).catch(() => {}).finally(() => { leaving = false; });
 }
 export async function deleteAccount() {
+  const owner=account.session?.user.id;
   const { error } = await supabase().rpc("delete_my_account");
   if (error) throw new Error("Não foi possível excluir a conta agora.");
   detach(); await supabase().auth.signOut({ scope: "local" });
+  if(owner)await eraseLocalPractice(owner);
 }
 
 function translate(m: string) {

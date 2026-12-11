@@ -1,0 +1,325 @@
+/* Image-first practice surfaces. Movement reflects state, never rewards time alone. */
+.practice-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.practice-screen > * {
+  margin-block: 0 !important;
+}
+.practice-tools {
+  order: 50;
+  border-top: 1px solid #ffffff18;
+  padding-top: 0.6rem;
+}
+.practice-tools summary {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.practice-tools[open] summary {
+  margin-bottom: 1rem;
+}
+.practice-art {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-card2);
+}
+.practice-art img {
+  object-fit: cover;
+}
+.practice-clock {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+}
+.practice-clock-media {
+  position: relative;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.practice-clock-photo {
+  position: absolute;
+  inset: 0;
+  animation: practice-photo-breathe 18s ease-in-out infinite alternate;
+}
+.practice-clock-media:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #16141f80, #16141f18);
+  z-index: 0;
+  pointer-events: none;
+}
+.practice-dial {
+  width: 240px;
+  height: 240px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #16141fc9;
+}
+.practice-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.practice-dial p {
+  position: relative;
+  color: #f6f0e4;
+  font-size: 66px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+}
+.practice-dial-track {
+  fill: none;
+  stroke: #ffffff24;
+  stroke-width: 7;
+}
+.practice-dial-fill {
+  fill: none;
+  stroke: #c58bff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 120px 120px;
+  transition: stroke-dasharray 1s linear;
+}
+.practice-dial-spark {
+  fill: #f6f0e4;
+  transform-origin: 120px 120px;
+  animation: practice-orbit 12s linear infinite;
+}
+.practice-clock[data-paused="true"] .practice-clock-photo,
+.practice-clock[data-paused="true"] .practice-dial-spark {
+  animation-play-state: paused;
+}
+.practice-clock-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.5rem;
+  min-width: 0;
+}
+.practice-clock-controls > button:first-child {
+  align-self: flex-end;
+  margin-bottom: 1rem;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  font-size: 12px;
+  color: #e0d2ee;
+}
+.practice-clock-controls h3 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+.practice-target {
+  color: #dec2ff;
+  font-size: 14px;
+  margin-top: 0.7rem;
+}
+.practice-setup {
+  display: grid;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.practice-setup-photo {
+  min-height: 155px;
+}
+.practice-setup-photo img {
+  animation: practice-photo-breathe 18s ease-in-out infinite alternate;
+}
+.practice-setup-form {
+  padding: 1.25rem;
+  min-width: 0;
+}
+.practice-stat {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150px;
+  border: 1px solid #ffffff26;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 1rem;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.practice-stat-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.practice-stat:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #16141ff5, #16141f08 120%);
+}
+.practice-stat > p:first-of-type {
+  font-size: 42px;
+  line-height: 1;
+}
+.practice-stat > p:last-of-type {
+  margin-top: 0.3rem;
+  font-size: 13px;
+}
+.practice-stat-photo img {
+  transition: transform 0.8s;
+}
+.practice-stat:hover .practice-stat-photo img {
+  transform: scale(1.08);
+}
+.practice-stat:hover {
+  transform: translateY(-3px);
+  border-color: #c58bff;
+}
+.practice-empty {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.65fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+.practice-empty .practice-art {
+  height: 140px;
+  border-radius: 16px;
+}
+.practice-empty .practice-art img {
+  animation: practice-photo-breathe 14s ease-in-out infinite alternate;
+}
+.practice-empty a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+.practice-mission {
+  overflow: hidden;
+}
+.practice-mission-photo {
+  height: 150px;
+  margin: -1rem -1rem 1rem;
+}
+.practice-mission-photo img {
+  animation: practice-photo-breathe 18s ease-in-out infinite alternate;
+}
+.practice-mission progress {
+  transition: all 0.4s;
+}
+.practice-screen > p[role="status"] {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  background: #211e2df5;
+  box-shadow: 0 8px 30px #0006;
+  animation: practice-toast-in 0.25s ease-out;
+}
+.practice-screen button:active {
+  transform: scale(0.97);
+}
+@keyframes practice-photo-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09) translateX(-1%);
+  }
+}
+@keyframes practice-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes practice-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (min-width: 768px) {
+  .practice-clock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .practice-clock-media {
+    min-height: 360px;
+  }
+  .practice-setup {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+  .practice-setup-photo {
+    min-height: 340px;
+  }
+  .practice-setup-form {
+    padding: 1.6rem;
+  }
+  .practice-stat {
+    min-height: 175px;
+  }
+}
+/* Secondary surfaces keep the same image-first vocabulary. */
+.practice-share-visual {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+.practice-share-visual .practice-art {
+  height: 170px;
+  border-radius: 14px;
+}
+.practice-share-visual img,
+.practice-mission-intro img {
+  animation: practice-photo-breathe 18s ease-in-out infinite alternate;
+}
+.practice-mission-intro {
+  height: 160px;
+  border-radius: 16px;
+}
+.practice-session-art {
+  float: left;
+  width: 72px;
+  height: 72px;
+  margin: 0 12px 12px 0;
+  border-radius: 12px;
+}
+.practice-session > div:last-child {
+  clear: both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-screen .practice-art,
+  .practice-screen .practice-art img,
+  .practice-dial-spark,
+  .practice-screen > p[role="status"] {
+    animation: none !important;
+  }
+  .practice-screen * {
+    transition: none !important;
+  }
+  .practice-stat:hover,
+  .practice-stat:hover img,
+  .practice-screen button:active {
+    transform: none;
+  }
+}

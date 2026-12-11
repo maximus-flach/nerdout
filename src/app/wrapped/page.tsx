@@ -7,10 +7,11 @@ import { wrappedOf, COLORS, type Period, type W } from "@/lib/wrapped";
 import { useAccount, supabase } from "@/lib/account";
 import { CountUp } from "@/components/SocialFx";
 import { Loading } from "@/components/Loading";
+import {PracticeHub} from '@/components/Practice';
 
 
 
-async function drawCard(w: W, friends: number | null): Promise<Blob> {
+async function drawCard(w: W, friends: number | null, includeTopics = false): Promise<Blob> {
   await document.fonts?.ready;
   const display = getComputedStyle(document.querySelector(".display") ?? document.body).fontFamily;
   const body = getComputedStyle(document.body).fontFamily;
@@ -30,8 +31,8 @@ async function drawCard(w: W, friends: number | null): Promise<Blob> {
     g.fillStyle = "#fff"; g.font = `130px ${display}`; g.fillText(n, x + 30, y + 140);
     g.fillStyle = "#cfc6e6"; g.font = `500 30px ${body}`; g.fillText(l, x + 30, y + 192);
   });
-  g.fillStyle = "#fff"; g.font = `64px ${display}`; g.fillText("SEUS UNIVERSOS FAVORITOS", 80, 1350);
-  w.top.forEach((t, i) => {
+  g.fillStyle = "#fff"; g.font = `64px ${display}`; if(includeTopics)g.fillText("SEUS UNIVERSOS FAVORITOS", 80, 1350);
+  (includeTopics?w.top:[]).forEach((t, i) => {
     const y = 1400 + i * 95;
     g.fillStyle = "#f6f0e4"; g.font = `600 36px ${body}`; g.fillText(t.name, 80, y + 34); g.fillText(`${t.pct}%`, 900, y + 34);
     g.fillStyle = "#2a2638"; g.fillRect(80, y + 50, 920, 22); g.fillStyle = COLORS[i]; g.fillRect(80, y + 50, 920 * t.pct / 100, 22);
@@ -51,6 +52,7 @@ function WrappedView() {
   const friends = connections && connections.owner === owner ? connections.count : null;
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [includeTopics,setIncludeTopics]=useState(false);
   useEffect(() => {
     if (!owner) return;
     const request = new AbortController();
@@ -64,7 +66,7 @@ function WrappedView() {
   const share = async () => {
     setBusy(true); setMsg("");
     try {
-      const blob = await drawCard(w, friends);
+      const blob = await drawCard(w, friends,includeTopics);
       const file = new File([blob], `nerdout-wrapped-${p}.png`, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: "Meu NerdOut Wrapped" }); setMsg("Pronto para publicar onde você quiser."); }
       else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); URL.revokeObjectURL(a.href); setMsg("Imagem baixada (1080×1920, formato de stories)."); }
@@ -73,6 +75,8 @@ function WrappedView() {
   const tiles: [number, string, string?][] = [[w.done, "conclusões"], [w.activities, "atividades concluídas"], [w.estimatedHours, "horas estimadas", "Duração de catálogo. O tempo real não é medido."], [friends ?? w.universes, friends == null ? "universos explorados" : "conexões atuais"]];
   return (
     <main className="space-y-8">
+      <section id="pratica"><PracticeHub mode="reports" /></section>
+      <h2 className="display text-3xl">Retrospectiva de conteúdos concluídos</h2>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/perfil/" className="min-h-11 underline">← Perfil</Link>
         <div className="sx-tabs w-full max-w-md" style={{ "--n": 4, "--k": ["mes", "mes-passado", "ano", "ano-passado"].indexOf(p) } as CSSProperties}>
@@ -112,6 +116,7 @@ function WrappedView() {
         <p className="display bg-roxo px-4 py-3 text-[28px] md:text-[40px]">Menos scroll. Mais vida.</p>
       </section>
       <div className="flex flex-wrap items-center gap-3">
+        <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={includeTopics} onChange={e=>setIncludeTopics(e.target.checked)} />Incluir universos favoritos na imagem de conteúdos</label>
         <button type="button" onClick={() => void share()} disabled={busy || w.done === 0} className="brut-roxo min-h-12 px-6 font-semibold">{busy ? "Gerando…" : "Gerar imagem para stories"}</button>
         <p className="text-sm text-white/65">Nada é publicado automaticamente: você escolhe onde compartilhar.</p>
       </div>

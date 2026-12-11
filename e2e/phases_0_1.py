@@ -52,8 +52,8 @@ def button(page, name):
 
 
 def capture(page, name):
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
     page.screenshot(path=str(SCRATCH / f"{name}.png"), full_page=False)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,cls:e.className,w:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right,parents:[e.parentElement,e.parentElement.parentElement,e.parentElement.parentElement.parentElement].map(x=>({tag:x.tagName,cls:x.className,position:getComputedStyle(x).position,overflow:getComputedStyle(x).overflow,height:getComputedStyle(x).height}))}))"))
 
 
 def advance(page, answer, next_button="Continuar"):
@@ -65,11 +65,6 @@ def full(browser, width):
     ctx, page, errors, writes = browser_context(browser, width)
     page.goto(BASE + "/?utm_source=fixture&utm_campaign=local&utm_term=discard")
     expect(page.get_by_role("link", name="Entrar e restaurar")).to_be_visible()
-    tape = page.locator(".tape-track").first
-    assert tape.evaluate("(el) => !el.getAnimations().some(a => a.playState === 'running')")
-    button(page, "Animar faixa").click()
-    expect(button(page, "Pausar faixa")).to_be_visible()
-    button(page, "Pausar faixa").click()
     capture(page, f"entry-{width}")
     button(page, "Começar").click()
     button(page, "Menor de 18").click()
@@ -120,6 +115,7 @@ def full(browser, width):
         nav = page.get_by_role("navigation", name="Principal").first.bounding_box()
         assert logo["x"] + logo["width"] <= nav["x"], (logo, nav)
     capture(page, f"home-{width}")
+    panel.get_by_text("Filtros avançados", exact=True).click()
     panel.get_by_role("button", name="Ativa").click()
     panel.get_by_role("button", name="R$ 0", exact=True).click()
     button(page, "Ver sugestões").click()
@@ -205,7 +201,7 @@ def legacy_and_wrapped(browser):
     ctx.close()
     ctx, page, errors, writes = browser_context(browser, initial=OLD, owner="signed-out-fixture")
     page.goto(BASE)
-    expect(page.get_by_role("heading", name="Existe um mundo além do scroll.")).to_be_visible()
+    expect(page.get_by_role("heading", name="O que vamos explorar?")).to_be_visible()
     assert page.evaluate('JSON.parse(localStorage.getItem("nerdout:library:signed-out-fixture")).interests.poesia') == 1
     assert not errors and not writes, (errors, writes)
     ctx.close()

@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SectionTitle } from "@/components/Brand";
 import { AccountLink } from "@/components/AccountBar";
+import { PracticeLink } from '@/components/Practice';
 import { MyProfile, PeopleSidebar } from "@/components/Social";
 
 const FORMATS = [
@@ -49,6 +50,7 @@ export default function Perfil() {
   return (
     <main className="grid gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1">
+      <div className="lg:col-span-2"><PracticeLink /> <Link className="inline-flex min-h-11 items-center px-4 underline" href="/wrapped/#pratica">Minha evolução e relatórios →</Link></div>
       <h1 className={acc.session ? "sr-only" : "display text-[64px] leading-[0.86] md:text-[96px]"}>Per<span className="text-roxo-claro">fil</span></h1>
       <MyProfile />
       </div>
@@ -122,7 +124,7 @@ export default function Perfil() {
           {!confirm ? (
             <button type="button" onClick={() => setConfirm(true)} className="btn-tinta">Apagar tudo e recomeçar</button>
           ) : (
-            <button type="button" onClick={() => { resetDevice(); setConfirm(false); router.replace("/"); }} className="btn-tinta bg-tinta text-white">Confirmar: apagar todos os meus dados</button>
+            <button type="button" onClick={async () => { try { await resetDevice(); setConfirm(false); router.replace("/"); } catch { window.alert('Não foi possível apagar o histórico local. Tente novamente.'); } }} className="btn-tinta bg-tinta text-white">Confirmar: apagar todos os meus dados</button>
           )}
         </div>
         {confirm && <p role="status" className="mt-4 text-sm font-semibold">{acc.session

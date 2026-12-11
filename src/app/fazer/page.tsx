@@ -71,6 +71,7 @@ export default function Fazer() {
 
   return (
     <main className="space-y-9">
+      <Link href="/praticar/" className="inline-flex min-h-12 items-center rounded-full border-2 border-roxo-claro bg-roxo px-5 py-3 font-bold">Praticar agora · Timer, registro e evolução →</Link>
       <header className="editorial-header grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <div>
           <h1 className="editorial-title display">Fazer</h1>

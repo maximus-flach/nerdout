@@ -49,26 +49,12 @@ export default function Home() {
 
   return (
     <main className="space-y-12 md:space-y-16">
-      <div className="space-y-5">
-        <header className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="display text-3xl md:text-4xl">Início</h1>
-          <button className="min-h-11 text-sm underline" type="button" onClick={() => setAdjusting(true)}>Ajustar minhas preferências</button>
-        </header>
-        <AntiBoredom state={s} />
-      </div>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <PersonalJourney state={s} />
-        <UniverseLinks map={universeMap(s)} />
-      </div>
-      {inProgress.length > 0 && (
-        <section aria-label="Em andamento">
-          <SectionTitle n={num()} sub="Terminou? Um toque e está registrado.">Em andamento</SectionTitle>
-          <div className="grid-items wide">{inProgress.slice(0, 6).map((it) => <ItemRow key={it!.id} item={it!} sub={it!.creator ?? undefined} />)}</div>
-        </section>
-      )}
 
-      <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-2">
+
+
+      <section className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
         <div className="min-w-0">
+          <h1 className="display text-[56px] leading-[0.88] md:text-[84px] lg:text-[104px]">O que vamos<br /><span className="text-roxo-claro">explorar</span> hoje?</h1>
           <div className="mt-6 max-w-2xl"><SearchBox /></div>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/guia/" className="inline-flex min-h-11 items-center border border-white/50 px-4 text-sm font-semibold hover:border-white">✦ Guia com IA: por onde começar</Link>
@@ -84,6 +70,18 @@ export default function Home() {
       </section>
 
       <TorchPanel s={s} />
+
+      <section className="space-y-5" aria-label="Prática e preferências">
+        <AntiBoredom state={s} onAdjust={() => setAdjusting(true)} />
+        <Link href="/praticar/" className="inline-flex min-h-11 items-center rounded-full border border-roxo-claro px-4 py-2 font-semibold">Praticar →</Link>
+        <div className="grid gap-4 lg:grid-cols-2"><PersonalJourney state={s} /><UniverseLinks map={universeMap(s)} /></div>
+      </section>
+      {inProgress.length > 0 && (
+        <section aria-label="Em andamento">
+          <SectionTitle n={num()}>Em andamento</SectionTitle>
+          <div className="grid-items wide">{inProgress.slice(0,6).map(it=><ItemRow key={it!.id} item={it!} sub={it!.creator??undefined} />)}</div>
+        </section>
+      )}
 
       {s.ageBand === '18+' && <Link href="/piloto/" className="inline-flex min-h-11 items-center underline">Participar do piloto de 7 dias →</Link>}
       {acts.length > 0 && (

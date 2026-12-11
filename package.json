@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/flatten-segments.mjs",
+    "build:webpack": "node scripts/build-webpack.mjs",
     "start": "next start",
     "lint": "eslint"
   },
@@ -17,6 +18,7 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

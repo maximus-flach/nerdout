@@ -1,4 +1,5 @@
 "use client";
+import { PracticeLink } from '@/components/Practice';
 import Link from "next/link";
 import { getItem, getInterest, KIND_LABEL, statusWords, ctaFor, ITEMS } from "@/lib/catalog";
 import { useAppState, setItemStatus, rateItem, dismissItem, undismissItem, type Status } from "@/lib/store";
@@ -58,6 +59,7 @@ export function ItemView({ id }: { id: string }) {
           {reason && <p className="mt-5 border-2 border-roxo px-4 py-3 text-sm"><span className="label mr-2 text-roxo-claro">Por quê</span>{reason}</p>}
 
           {/* progresso: o mais visível da página */}
+          <div className="mt-5"><PracticeLink itemId={id} /></div>
           <section className="mt-5" aria-label="Seu progresso">
             <div className={`grid max-w-xl gap-2 ${STEPS.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
               {STEPS.map((x) => (

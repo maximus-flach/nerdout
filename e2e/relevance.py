@@ -22,6 +22,8 @@ with sync_playwright() as p:
     assert not page.locator('main a[href*="/conteudo/yv-"]').count(), 'O tema herdou vídeos não verificados'
     assert page.locator('main a[href*="/interesse/paleontologia/"]').count(), 'Faltou a ponte editorial'
     assert page.get_by_text('Kit relacionado da curadoria').is_visible()
+    # o kit de IA é 13+: sem idade informada ele fica oculto de propósito
+    page.evaluate("localStorage.setItem('nerdout:v1', JSON.stringify({v: 1, onboardedAt: 1, ageBand: '18+', interests: {}, items: {}}))")
     page.goto(base + '/tema/?q=Intelig%C3%AAncia%20artificial')
     page.get_by_role('heading', name='Inteligência artificial', exact=True).wait_for(timeout=60000)
     assert page.locator('main a[href*="/interesse/inteligencia-artificial/"]').count(), 'Kit exato de IA sumiu'

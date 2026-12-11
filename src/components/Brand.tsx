@@ -1,11 +1,9 @@
-"use client";
 /* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
 import Link from "next/link";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-/** óculos do logo, como glifo vetorial (separador das fitas e ícone) */
+/** óculos do logo, como glifo vetorial */
 export function Glasses({ className = "h-3 w-7", color = "currentColor" }: { className?: string; color?: string }) {
   return (
     <svg viewBox="0 0 70 26" className={className} aria-hidden fill="none">
@@ -20,29 +18,6 @@ export function Logo({ size = 30 }: { size?: number }) {
       <img src={`${base}/logo-mark.png`} alt="" width={size} height={size} className="shrink-0" style={{ height: size, width: "auto" }} />
       <span className="display text-[22px] leading-none tracking-wide">Nerd<span className="text-roxo-claro">Out</span></span>
     </Link>
-  );
-}
-
-/** fita inclinada com letreiro rolando, de ponta a ponta da tela (assinatura visual, só na entrada) */
-export function Tape({ words, className = "" }: { words: string[]; className?: string }) {
-  const [playing, setPlaying] = useState(false);
-  if (!words.length) return null;
-  const labels = Array.from({ length: Math.max(1, Math.ceil(12 / words.length)) }, () => words).flat();
-  const row = (
-    <div className="tape-segment">
-      {labels.map((w, i) => (
-        <span key={i} className="flex shrink-0 items-center gap-5 whitespace-nowrap">
-          <span className="display text-[22px] text-white md:text-[26px]">{w}</span>
-          <Glasses className="h-3 w-8 shrink-0" color="#fff" />
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className={className}>
-      <div className="overflow-hidden"><div className="tape" aria-hidden><div className="tape-track" data-playing={playing}>{row}{row}</div></div></div>
-      <button type="button" className="min-h-11 text-sm underline" onClick={() => setPlaying(!playing)}>{playing ? "Pausar faixa" : "Animar faixa"}</button>
-    </div>
   );
 }
 
