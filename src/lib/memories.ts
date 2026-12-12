@@ -48,6 +48,9 @@ const BY_INTEREST: Record<string, string> = {
 };
 const BY_KIND: Record<string, string> = { book: "livros", film: "claquete", series: "tv", game: "controle", podcast: "microfone", video: "notebook", channel: "notebook", read: "livroAberto", activity: "frasco" };
 
+/** objeto temático de um interesse (prática de Futebol → bola); genérico quando o tema não tem peça própria */
+export const interestObject = (slug: string) => (MEM[BY_INTEREST[slug]] ? BY_INTEREST[slug] : "livroAberto");
+
 /** objetos possíveis para um item, do mais temático ao mais genérico */
 export function memoryCandidates(it: Item): string[] {
   const out = it.interests.map((i) => BY_INTEREST[i]).filter(Boolean);

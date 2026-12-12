@@ -8,6 +8,8 @@ import { CATS, DEF, DEFS, DEFAULT_LAYOUT, ENVS, FLOORS, FLOOR_TEX, LEDS, MAX_ITE
 import { getItem, getInterest, KIND_LABEL } from "@/lib/catalog";
 import { memoryCandidates, memoryReason, memoryTopic } from "@/lib/memories";
 import { RoomThumb } from "./RoomThumb";
+import { usePractice } from "@/lib/practice-store";
+import { parseRewardRef, practiceRewards, shortTopic, TIERS, VIS } from "@/lib/rewards";
 
 const Room3D = dynamic(() => import("./Room3D").then((m) => m.Room3D), { ssr: false, loading: () => <div className="grid aspect-[4/3] place-items-center bg-card2"><span className="label animate-pulse">Montando o quarto…</span></div> });
 const LOCAL = "nerdout:room";
@@ -30,7 +32,8 @@ export function Room(props: { handle?: string; title?: string }) {
 function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
   const local = useAppState();
   const acc = useAccount();
-  const [remote, setRemote] = useState<{ allowed: boolean; done?: { id: string; at?: number }[]; quests_done?: number; layout?: unknown } | null>(null);
+  const [remote, setRemote] = useState<{ allowed: boolean; done?: { id: string; at?: number }[]; quests_done?: number; layout?: unknown; practice?: string[] } | null>(null);
+  const practice = usePractice();
   const [layout, setLayout] = useState<Layout | null>(null);
   const [hist, setHist] = useState<{ past: Layout[]; future: Layout[] }>({ past: [], future: [] });
   const [sel, setSel] = useState<string | null>(null);
@@ -68,8 +71,11 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
   const room = useMemo(() => buildRoom(done, remote?.quests_done ?? 0), [done, remote]);
   const unlocked = useMemo(() => new Set(room.unlocked.map((u) => u.key)), [room]);
   const doneIds = useMemo(() => new Map(done.map((d) => [d.id, d.at])), [done]);
+  // Fase 4: marcos de prática (dono calcula das sessões locais; visitante recebe do servidor só os refs colocados e visíveis)
+  const rewards = useMemo(() => handle ? [] : practiceRewards(practice.sessions), [handle, practice.sessions]);
+  const rewardRefs = useMemo(() => new Set(handle ? remote?.practice ?? [] : rewards.map((r) => r.ref)), [handle, remote, rewards]);
   // só aparece o que foi conquistado de verdade: conquista desbloqueada e lembrança de item concluído
-  const shown = useMemo(() => layout ? { ...layout, items: layout.items.filter((p) => (!DEF[p.t]?.unlock || unlocked.has(DEF[p.t].unlock!)) && (DEF[p.t]?.cat !== "memorias" || (!!p.ref && doneIds.has(p.ref)))) } : null, [layout, unlocked, doneIds]);
+  const shown = useMemo(() => layout ? { ...layout, items: layout.items.filter((p) => (!DEF[p.t]?.unlock || unlocked.has(DEF[p.t].unlock!)) && (DEF[p.t]?.cat !== "memorias" || (!!p.ref && (doneIds.has(p.ref) || rewardRefs.has(p.ref))) || (!!handle && !p.ref))) } : null, [layout, unlocked, doneIds, rewardRefs, handle]);
   const memories = useMemo(() => done.map((d) => ({ d, it: getItem(d.id) })).filter((x) => !!x.it).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0)), [done]);
 
   const persist = useCallback((l: Layout) => {
@@ -110,13 +116,16 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
   const reason = sd?.unlock ? room.unlocked.find((u) => u.key === sd.unlock) : null;
   const memItem = sd?.cat === "memorias" && sp?.ref ? getItem(sp.ref) : undefined;
   const memAt = sp?.ref ? doneIds.get(sp.ref) : undefined;
+  const pr = parseRewardRef(sp?.ref);
+  const prInfo = pr ? { topic: shortTopic(getInterest(pr.interest)?.name ?? pr.interest), tier: TIERS.find((t) => t.k === pr.tier)!, at: rewards.find((r) => r.ref === sp?.ref)?.at } : null;
+  const secret = !owner && !!sp && (sp.h === 2 || (sd?.cat === "memorias" && !sp.ref));
   const placedRefs = new Set(shown.items.map((i) => i.ref).filter(Boolean));
   const placedTypes = new Set(shown.items.map((i) => i.t));
   const full = layout.items.length >= MAX_ITEMS;
 
   const addItem = (item: Placed) => { if (full) { setNote(`O quarto comporta até ${MAX_ITEMS} objetos. Tire algum para colocar outro.`); return; } setNote(""); update((l) => ({ ...l, items: [...l.items, item] })); setSel(item.id); };
   const add = (t: string) => { const d = DEF[t]; addItem(d.wall ? { id: uid(), t, x: 0, z: 0, r: 0, c: 0, w: "b", y: d.y ?? 1.9 } : { id: uid(), t, r: 0, c: 0, ...spotFor(layout.items, d) }); };
-  const addMemory = (ref: string, key: string) => { const t = "m-" + key; const d = DEF[t]; addItem({ id: uid(), t, ref, r: 0, c: layout.items.length % d.colors.length, ...spotFor(layout.items, d) }); };
+  const addMemory = (ref: string, key: string, c?: number) => { const t = "m-" + key; const d = DEF[t]; addItem({ id: uid(), t, ref, r: 0, c: (c ?? layout.items.length) % d.colors.length, ...spotFor(layout.items, d) }); };
   const query = norm(q.trim());
   const catalog = DEFS.filter((d) => d.cat !== "memorias" && (query ? norm(d.name).includes(query) || norm(d.t).includes(query) : d.cat === cat) && fits(d, filter));
   const lockedMeta = (k: string) => [...ROOM_OBJECTS, DUO_OBJECT].find((o) => o.key === k);
@@ -129,7 +138,7 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
   const earned = (p: Placed) => !!DEF[p.t]?.unlock || !!p.ref;
 
   return (
-    <section aria-label={title ?? "Meu Universo"} className="space-y-3">
+    <section id={owner ? "quarto" : undefined} aria-label={title ?? "Meu Universo"} className="space-y-3 scroll-mt-20">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="display text-[32px] leading-none md:text-[40px]">{title ?? "Meu Universo"}</h2>
@@ -154,14 +163,17 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
             {note && <p role="status" className="mb-2 text-sm text-[#ff9ab8]">{note}</p>}
             {!edit && shown.items.some(earned) && (
               <div className="no-scrollbar mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Conquistas no quarto">
-                {shown.items.filter(earned).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 max-w-[220px] shrink-0 truncate border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>{i.ref ? "◆" : "★"} {DEF[i.t].name}{i.ref ? ` · ${getItem(i.ref)?.title ?? ""}` : ""}</button>)}
+                {shown.items.filter(earned).map((i) => <button key={i.id} type="button" aria-pressed={sel === i.id} onClick={() => setSel(sel === i.id ? null : i.id)} className={`label min-h-10 max-w-[220px] shrink-0 truncate border-2 px-3 text-[10px] ${sel === i.id ? "border-white bg-roxo" : "border-white/35"}`}>{i.ref ? "◆" : "★"} {DEF[i.t].name}{i.ref ? ` · ${getItem(i.ref)?.title ?? (parseRewardRef(i.ref) ? TIERS.find((t) => t.k === parseRewardRef(i.ref)!.tier)!.name : "")}` : ""}</button>)}
               </div>
             )}
             {sp && sd && !edit && (
               <div className="sx-swap border-2 border-white/40 bg-card p-4" data-testid="room-reason">
-                <p className="label text-[10px] text-roxo-claro">{sd.unlock ? "Conquista" : memItem ? "Lembrança" : "Escolhido para decorar"}</p>
+                <p className="label text-[10px] text-roxo-claro">{secret ? "Lembrança pessoal" : sd.unlock ? "Conquista" : prInfo ? "Marco de prática" : memItem ? "Lembrança" : "Escolhido para decorar"}</p>
                 <p className="display text-[26px] leading-none">{sd.name}</p>
-                {memItem ? <>
+                {secret ? <p className="mt-1 text-sm text-white/70">O motivo desta peça é privado.</p> : prInfo ? <>
+                  <p className="mt-1 text-sm text-white/85" data-testid="practice-reason">Está aqui porque {owner ? "você alcançou" : "essa pessoa alcançou"} {prInfo.tier.goal} em {prInfo.topic}{owner && prInfo.at ? ` (${new Date(prInfo.at + "T12:00:00").toLocaleDateString("pt-BR")})` : ""}.</p>
+                  <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/praticar/`} className="mt-2 inline-flex min-h-11 items-center underline">{owner ? "Praticar de novo →" : "Praticar também →"}</a>
+                </> : memItem ? <>
                   <p className="mt-1 text-sm text-white/85">Está aqui porque {memoryReason(memItem, owner).replace(/^./, (ch) => ch.toLowerCase())}{memAt ? ` em ${new Date(memAt).toLocaleDateString("pt-BR")}` : ""}.{(() => { const tp = memoryTopic(memItem, sp.t.slice(2), (x) => getInterest(x)?.name); return tp ? ` ${sd.name} representa ${tp}.` : ""; })()}</p>
                   <p className="mt-1 text-sm text-white/60">{KIND_LABEL[memItem.kind]} · {memItem.interests.map((i) => getInterest(i)?.name).filter(Boolean).join(" · ")}</p>
                   <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/conteudo/${encodeURIComponent(memItem.id)}/`} className="mt-2 inline-flex min-h-11 items-center underline">Ver {memItem.kind === "activity" ? "a atividade" : "o conteúdo"} →</a>
@@ -197,6 +209,10 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
                   {memItem && memoryCandidates(memItem).length > 1 && <button type="button" className={btn} onClick={() => { const c = memoryCandidates(memItem); const k = sp.t.slice(2); const next = c[(c.indexOf(k) + 1) % c.length]; patch(sp.id, { t: "m-" + next, c: 0 }); }}>⇆ Trocar objeto</button>}
                   <button type="button" className={btn + " border-[#ff5d8f] text-[#ff9ab8]"} onClick={() => remove(sp.id)}>✕ Tirar do quarto</button>
                 </div>
+                {earned(sp) && <div className="rm-vis" role="group" aria-label="Quem visita vê">
+                  <p className="label mb-1 text-[10px]">👁 Visitantes veem</p>
+                  <div className="grid grid-cols-3 gap-1">{VIS.map(([v, n]) => <button key={v} type="button" aria-pressed={(sp.h ?? 0) === v} onClick={() => patch(sp.id, { h: v || undefined })} className={chip((sp.h ?? 0) === v) + " min-h-11"}>{n}</button>)}</div>
+                </div>}
                 <div className="grid grid-cols-3 gap-2" role="group" aria-label="Mover">
                   <span /><button type="button" className={btn} aria-label="Mover para trás" disabled={!!sd.wall} onClick={() => nudge(0, -.2)}>↑</button><span />
                   <button type="button" className={btn} aria-label="Mover para a esquerda" onClick={() => nudge(-.2, 0)}>←</button>
@@ -209,6 +225,13 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
                 <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: sofá, planta, neon…" aria-label="Buscar no catálogo" className="min-h-11 w-full border-2 border-white/40 bg-transparent px-3 text-sm placeholder:text-white/45" />
                 {!query && <div className="no-scrollbar flex gap-1 overflow-x-auto" role="tablist" aria-label="Categorias">{CATS.map(([k, n]) => <button key={k} role="tab" aria-selected={cat === k} type="button" onClick={() => setCat(k)} className={chip(cat === k) + " min-h-11 shrink-0"}>{n}</button>)}</div>}
                 {(query || cat !== "memorias") && <div className="flex flex-wrap gap-1" role="group" aria-label="Filtro">{FILTERS.map(([k, n]) => <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={chip(filter === k)}>{n}</button>)}</div>}
+                {cat === "memorias" && !query && rewards.length > 0 && <ul className="grid grid-cols-2 gap-2" aria-label="Marcos de prática" data-testid="practice-rewards">{rewards.map((r, i) => {
+                  const isIn = placedRefs.has(r.ref); const topic = shortTopic(getInterest(r.interest)?.name ?? r.interest);
+                  return <li key={r.ref}><button type="button" disabled={isIn || full} onClick={() => addMemory(r.ref, r.obj, r.color)} aria-label={isIn ? `${r.name} em ${topic} já está no quarto` : `Colocar no quarto: ${r.name} em ${topic}`} className="sx-person flex min-h-[92px] w-full flex-col items-center justify-center gap-1 border-2 border-roxo-claro/60 bg-roxo/10 p-1.5 text-center text-[11px] leading-tight disabled:opacity-50" style={{ "--i": i } as CSSProperties}>
+                    <span className="relative"><RoomThumb t={"m-" + r.obj} c={r.color} icon="◆" size={44} />{isIn && <span className="absolute -right-1 -top-1 bg-roxo px-1 text-[10px]">✓</span>}</span>
+                    <b>{r.name}</b><span className="text-white/60">{topic}</span>
+                  </button></li>;
+                })}</ul>}
                 {cat === "memorias" && !query ? (
                   memories.length ? <ul className="max-h-[360px] space-y-2 overflow-y-auto pr-1">{memories.map(({ d, it }, i) => {
                     const isIn = placedRefs.has(d.id); const key = memoryCandidates(it!)[0]; const md = DEF["m-" + key];

@@ -22,6 +22,8 @@ import {
   type PracticeSession,
 } from "@/lib/practice";
 import { usePractice, type LocalSession } from "@/lib/practice-store";
+import { newRewards, type PracticeReward } from "@/lib/rewards";
+import { RewardBurst } from "./RewardBurst";
 import { withoutMedia, type MediaRef } from "@/lib/practice-media";
 import { deleteMedia } from "@/lib/practice-media-files";
 import { PersonalMissions } from "./PersonalMissions";
@@ -87,6 +89,9 @@ function PracticeView({
   // anexos ainda não salvos (confirmação do timer / registro manual) e item do histórico recebendo anexo
   const [draftMedia, setDraftMedia] = useState<MediaRef[]>([]);
   const [attachTo, setAttachTo] = useState("");
+  // Fase 4: marco de prática alcançado agora vira peça do quarto
+  const [rewards, setRewards] = useState<PracticeReward[]>([]);
+  const celebrate = (next: PracticeSession) => setRewards(newRewards(store.sessions, [...store.sessions, next]));
   useEffect(() => {
     if (!message.startsWith("✦")) return;
     const t = setTimeout(() => setMessage(""), 3000);
@@ -192,6 +197,7 @@ function PracticeView({
       date || today,
       Number(duration),
     );
+    const saved = { ...session, updatedAt: Math.max(now, (editing?.updatedAt ?? 0) + 1) };
     await store.save({
       ...session,
       note: note.slice(0, 1000),
@@ -205,6 +211,7 @@ function PracticeView({
     setTitle("");
     if (!editing) setDraftMedia([]);
     setMessage("✦ Prática salva!");
+    celebrate(saved);
   }
   async function act(action: Parameters<typeof transition>[1]) {
     if (!active) return;
@@ -216,6 +223,7 @@ function PracticeView({
       setNote("");
       setDraftMedia([]);
       setMessage("✦ Prática salva!");
+      celebrate(next);
     }
     if (action === "cancel") {
       deleteMedia(draftMedia);
@@ -314,6 +322,7 @@ function PracticeView({
           </Link>
         </nav>
       </header>}
+      {rewards.length > 0 && <RewardBurst rewards={rewards} onClose={() => setRewards([])} />}
       {(message || store.error) && (
         <p role="status" className="rounded-xl border border-roxo-claro p-3">
           {store.error || message}

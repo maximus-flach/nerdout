@@ -143,7 +143,7 @@ export const WALL_TEX: [WallTex, string][] = [["tijolo", "Tijolo"], ["liso", "Li
 export const FLOOR_TEX: [FloorTex, string][] = [["madeira", "Tábuas"], ["espinha", "Parquet"], ["ladrilho", "Ladrilho"], ["carpete", "Carpete"], ["xadrez", "Xadrez"], ["liso", "Liso"]];
 export const MOODS: [Mood, string][] = [["dia", "☀ Dia"], ["entardecer", "🌅 Entardecer"], ["noite", "☾ Noite"]];
 
-export interface Placed { id: string; t: string; ref?: string; x: number; z: number; r: number; c?: number; w?: "b" | "l"; y?: number }
+export interface Placed { id: string; t: string; ref?: string; x: number; z: number; r: number; c?: number; w?: "b" | "l"; y?: number; h?: 1 | 2 }
 export interface Layout { v: 1; wall: string; wallTex: WallTex; floor: string; floorTex: FloorTex; mood: Mood; led: string; items: Placed[] }
 
 export const WALLS = ["#e9b9a0", "#f6f0e4", "#2a2638", "#c9d8e8", "#d7e8cf", "#f3d38a", "#e8c6e8", "#9fb8a0", "#3b4a6b", "#c87a5a", "#b9a7d6"];
@@ -221,6 +221,6 @@ export function sanitize(raw: unknown): Layout {
     v: 1, wall: hex(l.wall, DEFAULT_LAYOUT.wall), floor: hex(l.floor, DEFAULT_LAYOUT.floor),
     wallTex: pick(l.wallTex, WALL_TEX, "tijolo"), floorTex: pick(l.floorTex, FLOOR_TEX, "madeira"),
     mood: pick(l.mood, MOODS, "dia"), led: hex(l.led, "#b66dff"),
-    items: items.map((p) => ({ id: String(p.id).slice(0, 24), t: p.t, ...(typeof p.ref === "string" ? { ref: p.ref.slice(0, 60) } : {}), x: +p.x, z: +p.z, r: ((Math.round(+p.r || 0) % 4) + 4) % 4, c: Math.max(0, Math.min(DEF[p.t].colors.length - 1, Math.round(+(p.c ?? 0)))), ...(p.w === "b" || p.w === "l" ? { w: p.w } : {}), ...(Number.isFinite(p.y) ? { y: Math.max(0, Math.min(2.7, +p.y!)) } : {}) })),
+    items: items.map((p) => ({ id: String(p.id).slice(0, 24), t: p.t, ...(typeof p.ref === "string" ? { ref: p.ref.slice(0, 60) } : {}), x: +p.x, z: +p.z, r: ((Math.round(+p.r || 0) % 4) + 4) % 4, c: Math.max(0, Math.min(DEF[p.t].colors.length - 1, Math.round(+(p.c ?? 0)))), ...(p.w === "b" || p.w === "l" ? { w: p.w } : {}), ...(Number.isFinite(p.y) ? { y: Math.max(0, Math.min(2.7, +p.y!)) } : {}), ...(p.h === 1 || p.h === 2 ? { h: p.h } : {}) })),
   };
 }

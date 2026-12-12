@@ -489,3 +489,13 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 @keyframes trail-pulse { from { opacity:.7; transform:scale(1); } to { opacity:0; transform:scale(1.35); } }
 @media(prefers-reduced-motion:reduce) { .is-next .trail-dot::after { animation:none; opacity:.7; } }
 @media(prefers-reduced-motion:reduce) { .exploration-frame,.exploration-orbit path,.exploration-orbit circle,.mini-map-route path,.journey-photo img,.journey-progress span,.action-result { animation:none!important; } .action-cta,.action-chip,.photo-choice,.photo-choice img,.action-result img,.mini-map-image { transition:none!important; } }
+
+/* Fase 4: celebração de marco de prática (peça nova do quarto) */
+.rw-burst { animation: rw-in .45s cubic-bezier(.2,1.4,.4,1) both; }
+.rw-pop { animation: rw-spin 1.1s cubic-bezier(.2,1.3,.4,1) both .15s; }
+.rw-rays { position:absolute; inset:-60%; background:repeating-conic-gradient(from 0deg, rgba(182,109,255,.16) 0 10deg, transparent 10deg 30deg); animation: rw-turn 9s linear infinite; pointer-events:none; }
+@keyframes rw-in { from { transform: translateY(12px) scale(.96); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes rw-spin { from { transform: scale(0) rotate(-200deg); } to { transform:none; } }
+@keyframes rw-turn { to { transform: rotate(360deg); } }
+.rm-vis button[aria-pressed="true"] { background: var(--color-roxo, #8a02fc); border-color:#fff; }
+@media(prefers-reduced-motion:reduce) { .rw-burst,.rw-pop,.rw-rays { animation:none!important; } }
