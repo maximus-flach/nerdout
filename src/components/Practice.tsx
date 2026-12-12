@@ -118,6 +118,24 @@ function PracticeView({
   const active = store.sessions.find(
     (s) => !s.deleted && ["active", "paused", "review"].includes(s.status),
   );
+  // tela acesa enquanto o timer corre (como keep-awake no app); o navegador solta ao trocar de aba
+  const running = active?.status === "active";
+  useEffect(() => {
+    if (!running || !("wakeLock" in navigator)) return;
+    let lock: WakeLockSentinel | undefined;
+    let alive = true;
+    const take = () => {
+      if (document.visibilityState === "visible")
+        void navigator.wakeLock.request("screen").then((l) => { if (alive) lock = l; else void l.release(); }).catch(() => {});
+    };
+    take();
+    document.addEventListener("visibilitychange", take);
+    return () => {
+      alive = false;
+      document.removeEventListener("visibilitychange", take);
+      void lock?.release().catch(() => {});
+    };
+  }, [running]);
   const chosenInterest =
     interest || Object.keys(state?.interests ?? {})[0] || "desenho";
   const options = INTERESTS.filter(
