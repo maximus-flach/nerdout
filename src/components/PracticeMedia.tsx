@@ -27,7 +27,7 @@ function useMediaUrl(owner: string, id: string) {
 function Thumb({ owner, m, onOpen, onRemove }: { owner: string; m: MediaRef; onOpen: () => void; onRemove: () => void }) {
   const url = useMediaUrl(owner, m.id);
   return (
-    <div className="relative">
+    <div className="relative flex flex-col items-center">
       <button type="button" className={tile} aria-label={m.type === "video" ? "Ver vídeo" : "Ver foto"} onClick={onOpen}>
         {url && (m.type === "image"
           ? <img src={url} alt="" className="size-full object-cover" />
@@ -35,7 +35,7 @@ function Thumb({ owner, m, onOpen, onRemove }: { owner: string; m: MediaRef; onO
         {m.type === "video" && <span className="absolute inset-0 grid place-items-center bg-black/30 text-2xl" aria-hidden="true">▶</span>}
       </button>
       <button type="button" aria-label="Remover anexo" onClick={onRemove}
-        className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full border-2 border-white bg-bg text-xs">✕</button>
+        className="grid size-11 place-items-center rounded-full focus-visible:outline-2"><span className="grid size-6 place-items-center rounded-full border-2 border-white bg-bg text-xs">✕</span></button>
     </div>
   );
 }

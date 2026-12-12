@@ -1,5 +1,5 @@
 /** E/S dos anexos de prática: Blobs em IndexedDB deste navegador, separados por dono. Nunca há upload. */
-import { mediaProblem, type MediaRef } from "./practice-media";
+import { mediaProblem, videoProblem, type MediaRef } from "./practice-media";
 
 type FileRow = { id: string; owner: string; blob: Blob };
 export const itemMediaKey = (owner: string) => "nerdout:practice:items:" + owner;
@@ -41,6 +41,28 @@ async function shrink(file: File): Promise<Blob> {
   return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("Falha na foto."))), "image/jpeg", 0.8));
 }
 
+/** Read metadata locally; release decoder/object URL on success, error and timeout. */
+async function videoDuration(file: File): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    const timer = setTimeout(() => done(new Error("Não foi possível ler o vídeo.")), 10000);
+    const done = (error?: Error, duration = 0) => {
+      clearTimeout(timer);
+      video.onloadedmetadata = null;
+      video.onerror = null;
+      video.removeAttribute("src");
+      video.load();
+      URL.revokeObjectURL(url);
+      if (error) reject(error); else resolve(duration);
+    };
+    video.preload = "metadata";
+    video.onloadedmetadata = () => done(undefined, video.duration * 1000);
+    video.onerror = () => done(new Error("Não foi possível ler o vídeo."));
+    video.src = url;
+  });
+}
+
 /** guarda os arquivos escolhidos; recusa o que passar do limite e devolve o motivo */
 export async function addMediaFiles(owner: string, files: File[], count: number) {
   const media: MediaRef[] = [];
@@ -51,9 +73,13 @@ export async function addMediaFiles(owner: string, files: File[], count: number)
     const type = file.type.startsWith("video/") ? "video" : "image";
     let blob: Blob;
     try {
+      if (type === "video") {
+        const why = videoProblem(await videoDuration(file));
+        if (why) { problem = why; continue; }
+      }
       blob = type === "image" ? await shrink(file) : file;
     } catch {
-      problem = "Formato de foto não suportado neste navegador.";
+      problem = type === "video" ? "Não foi possível ler o vídeo." : "Formato de foto não suportado neste navegador.";
       continue;
     }
     const ref = { id: crypto.randomUUID(), type } as const;

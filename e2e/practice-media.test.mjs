@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { manualSession, validPracticeRecord } from "../src/lib/practice.ts";
-import { keepLocalMedia, MAX_BYTES, mediaProblem, validMedia, withoutMedia } from "../src/lib/practice-media.ts";
+import { keepLocalMedia, MAX_BYTES, mediaProblem, validMedia, withoutMedia, videoProblem } from "../src/lib/practice-media.ts";
 
 const photo = { id: "6f1c2a9e-0b1d-4e5f-9a7b-1c2d3e4f5a6b", type: "image" };
 const video = { id: "b-2", type: "video" };
@@ -32,6 +32,14 @@ test("attachment limits: 4 per record, 100 MB, only photo/video", () => {
   assert.match(mediaProblem({ type: "video/mp4", size: MAX_BYTES + 1 }, 0), /100 MB/);
   assert.ok(mediaProblem({ type: "application/pdf", size: 1 }, 0));
   assert.ok(mediaProblem({ type: "", size: 1 }, 0));
+});
+
+test("video duration rejects unknown, broken and overlong metadata before storage", () => {
+  assert.equal(videoProblem(60000), null);
+  assert.equal(videoProblem(61000), null, "one second camera rounding tolerance matches native");
+  for (const value of [undefined, null, NaN, Infinity, -1, 0]) assert.ok(videoProblem(value));
+  assert.match(videoProblem(61001), /60/);
+  assert.match(videoProblem(90000), /60/);
 });
 
 test("media references are local ids, never URLs", () => {

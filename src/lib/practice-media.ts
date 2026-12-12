@@ -7,6 +7,13 @@ export type MediaRef = { id: string; type: "image" | "video" };
 
 export const MAX_MEDIA = 4;
 export const MAX_BYTES = 100 * 1024 * 1024;
+export const MAX_VIDEO_MS = 60_000;
+
+/** Same duration contract as native, including one second of camera rounding. */
+export function videoProblem(durationMs: number | null | undefined): string | null {
+  if (typeof durationMs !== "number" || !Number.isFinite(durationMs) || durationMs <= 0) return "Não foi possível ler o vídeo.";
+  return durationMs > MAX_VIDEO_MS + 1000 ? "Vídeo de até 60 s." : null;
+}
 
 /** motivo curto para recusar um arquivo escolhido, ou null se pode anexar */
 export function mediaProblem(file: { type?: string; size?: number }, count: number): string | null {
