@@ -57,9 +57,9 @@ export function ActivityTile({ item, reason, priority = false }: { item: Item; r
   return (
     <article className={`act-card group flex h-full flex-col ${st === "done" ? "act-done" : ""}`}>
       <Link href={href} className="relative block overflow-hidden border-b border-white/15" tabIndex={-1} aria-hidden>
-        <ActivityArt item={item} className="transition duration-300 group-hover:scale-[1.04]" />
-        {st === "done" && <span className="label absolute left-2 top-2 border border-black bg-white px-1.5 py-0.5 text-[9px] text-black">✓ Feito</span>}
-        {st === "started" && <span className="label absolute left-2 top-2 border border-black bg-roxo px-1.5 py-0.5 text-[9px] text-white">Fazendo</span>}
+        <ActivityArt item={item} className={`transition duration-300 group-hover:scale-[1.04] ${st === "done" ? "opacity-70" : ""}`} />
+        {st === "done" && <span className="label absolute left-2 top-2 border-2 border-white bg-creme px-2 py-1 text-[10px] text-tinta">✓ Feito</span>}
+        {st === "started" && <span className="label absolute left-2 top-2 border-2 border-white bg-roxo px-2 py-1 text-[10px] text-white">▶ Em andamento</span>}
       </Link>
       <div className="act-copy flex flex-1 flex-col gap-2 p-3">
         <p className="label text-[10px] text-roxo-claro">{categoryOf(item)} · {topicOf(item)}</p>

@@ -9,6 +9,8 @@ import { usePractice } from "@/lib/practice-store";
 import { dailyChallenge, shortTitle, categoryOf, topicOf } from "@/lib/activities";
 import { ActivityTile, ActivityArt } from "@/components/ActivityCards";
 import { Loading } from "@/components/Loading";
+import { Torch } from "@/components/Torch";
+import { Trail, trailOf } from "@/components/Trail";
 import { STYLES } from "@/lib/workshop";
 
 const isFree = (c?: string) => !!c && /^R\$ 0(\b|$)/.test(c) && !/–|-/.test(c);
@@ -73,21 +75,15 @@ export default function Fazer() {
 
   return (
     <main className="space-y-9">
-      <Link href="/praticar/" className="inline-flex min-h-12 items-center rounded-full border-2 border-roxo-claro bg-roxo px-5 py-3 font-bold">Praticar agora · Timer, registro e evolução →</Link>
-      <header className="editorial-header grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-        <div>
-          <h1 className="editorial-title display">Fazer</h1>
-          <p className="mt-3 max-w-[52ch] text-white/75 md:text-[17px]">{ACTIVITIES.length} desafios para fazer com as mãos, o corpo e a cabeça.</p>
-        </div>
-        <div className="grid max-w-md grid-cols-3 gap-3">
-          <div className="bg-card2 p-3"><p className="display text-2xl leading-none">{String(st.activitiesDone).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Feitas</p></div>
-          <div className="border-2 border-white/40 p-3"><p className="display text-2xl leading-none">{String(st.week).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Na semana</p></div>
-          <div className="border-2 border-white/40 p-3"><p className="display text-2xl leading-none">{String(st.streak).padStart(2, "0")}</p><p className="label mt-1 text-[9px]">Ofensiva</p></div>
-        </div>
+      <header className="editorial-header flex flex-wrap items-end gap-3">
+        <h1 className="editorial-title display flex-1">Fazer</h1>
+        <p className="flex h-11 items-center gap-2 border-2 border-white/30 px-3" aria-label={`${st.activitiesDone} feitas`}><span aria-hidden>✓</span><span className="display text-2xl leading-none">{String(st.activitiesDone).padStart(2, "0")}</span></p>
+        <p className="flex h-11 items-center gap-1 border-2 border-white/30 px-3" aria-label={`${st.streak} dias de ofensiva`}><Torch lit={st.streak > 0} className="h-8 w-6" /><span className="display text-2xl leading-none">{String(st.streak).padStart(2, "0")}</span></p>
       </header>
 
+      {daily && <p className="label -mb-6 text-[11px] text-creme">✶ Próximo passo</p>}
       {daily && (
-        <section aria-label="Desafio do dia" className="act-daily grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <section aria-label="Próximo passo" className="act-daily grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <Link href={`/conteudo/${encodeURIComponent(daily.id)}/`} className="act-hero relative block overflow-hidden border-b-2 border-tinta md:min-h-72 md:border-b-0 md:border-r-2" tabIndex={-1} aria-hidden>
             <ActivityArt item={daily} className="object-cover md:absolute md:inset-0 md:aspect-auto md:h-full" />
           </Link>
@@ -99,11 +95,13 @@ export default function Fazer() {
               {daily.duration && <span className="border border-tinta px-1.5 py-0.5">◷ {daily.duration}</span>}
               {daily.cost && <span className="border border-tinta px-1.5 py-0.5">{daily.cost}</span>}
             </div>
-            <Link href={`/conteudo/${encodeURIComponent(daily.id)}/`} className="btn-tinta cheio mt-auto self-start">Aceitar o desafio →</Link>
-            <p className="text-xs opacity-70">Escolhido para você hoje. Amanhã tem outro.</p>
+            <Link href={`/conteudo/${encodeURIComponent(daily.id)}/`} className="btn-tinta cheio mt-auto self-start">{s.items[daily.id]?.status === "started" ? "▶ Em andamento · continuar →" : "Aceitar o desafio →"}</Link>
           </div>
         </section>
       )}
+
+      <Trail nodes={trailOf(s, [daily, ...forYou.map((r) => r.item)].filter((x) => !!x))} />
+      <Link href="/praticar/" className="inline-flex min-h-12 items-center rounded-full border-2 border-roxo-claro bg-roxo px-5 py-3 font-bold">▶ Praticar</Link>
 
       {forYou.length > 0 && (
         <section>
