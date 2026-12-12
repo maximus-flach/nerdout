@@ -1,5 +1,6 @@
 "use client";
 import { PracticeLink } from '@/components/Practice';
+import { ItemMedia } from '@/components/PracticeMedia';
 import Link from "next/link";
 import { getItem, getInterest, KIND_LABEL, statusWords, ctaFor, ITEMS } from "@/lib/catalog";
 import { useAppState, setItemStatus, rateItem, dismissItem, undismissItem, type Status } from "@/lib/store";
@@ -71,6 +72,7 @@ export function ItemView({ id }: { id: string }) {
               ))}
             </div>
           </section>
+          {it.kind === "activity" && <ItemMedia itemId={id} done={st?.status === "done"} />}
 
           {it.url && (
             <a href={it.url} target="_blank" rel="noopener noreferrer" className="brut display mt-5 inline-flex min-h-12 items-center bg-card px-6 text-[20px]">{ctaFor(it)} ↗</a>

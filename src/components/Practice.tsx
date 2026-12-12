@@ -21,8 +21,11 @@ import {
   validPracticeRecord,
   type PracticeSession,
 } from "@/lib/practice";
-import { usePractice } from "@/lib/practice-store";
+import { usePractice, type LocalSession } from "@/lib/practice-store";
+import { withoutMedia, type MediaRef } from "@/lib/practice-media";
+import { deleteMedia } from "@/lib/practice-media-files";
 import { PersonalMissions } from "./PersonalMissions";
+import { MediaStrip } from "./PracticeMedia";
 const button =
   "min-h-11 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold hover:border-white";
 const field =
@@ -81,6 +84,9 @@ function PracticeView({
   const [selectedDay, setSelectedDay] = useState("");
   const [privateInterests, setPrivateInterests] = useState<string[]>([]);
   const [showInterests, setShowInterests] = useState(false);
+  // anexos ainda não salvos (confirmação do timer / registro manual) e item do histórico recebendo anexo
+  const [draftMedia, setDraftMedia] = useState<MediaRef[]>([]);
+  const [attachTo, setAttachTo] = useState("");
   useEffect(() => {
     if (!message.startsWith("✦")) return;
     const t = setTimeout(() => setMessage(""), 3000);
@@ -172,22 +178,30 @@ function PracticeView({
       ...session,
       note: note.slice(0, 1000),
       rating,
+      // na edição, sem `media`: o store mantém os anexos que já estavam no registro
+      ...(editing ? {} : { media: draftMedia }),
       updatedAt: Math.max(now, (editing?.updatedAt ?? 0) + 1),
     });
     setEditing(null);
     setNote("");
     setTitle("");
+    if (!editing) setDraftMedia([]);
     setMessage("✦ Prática salva!");
   }
   async function act(action: Parameters<typeof transition>[1]) {
     if (!active) return;
-    let next = transition(active, action);
+    let next: LocalSession = transition(active, action);
     if (action === "confirm")
-      next = { ...next, note: note.slice(0, 1000), rating };
+      next = { ...next, note: note.slice(0, 1000), rating, media: draftMedia };
     await store.save(next);
     if (action === "confirm") {
       setNote("");
+      setDraftMedia([]);
       setMessage("✦ Prática salva!");
+    }
+    if (action === "cancel") {
+      deleteMedia(draftMedia);
+      setDraftMedia([]);
     }
   }
   async function exportPNG() {
@@ -319,7 +333,8 @@ function PracticeView({
                       {
                         version: 1,
                         owner: store.owner,
-                        sessions: store.sessions,
+                        // anexos ficam fora do backup: são só deste navegador
+                        sessions: store.sessions.map(withoutMedia),
                         missions: store.missions,
                       },
                       null,
@@ -367,7 +382,8 @@ function PracticeView({
                       throw new Error(
                         "Registro inválido no backup. Nenhuma alteração foi feita.",
                       );
-                    for (const s of data.sessions) await store.save(s);
+                    for (const s of data.sessions)
+                      await store.save(withoutMedia(s as LocalSession));
                     for (const m of data.missions)
                       await store.save(m, "mission");
                     setMessage(
@@ -454,6 +470,11 @@ function PracticeView({
                         onChange={(e) => setNote(e.target.value)}
                       />
                     </label>
+                    <MediaStrip
+                      owner={store.owner}
+                      media={draftMedia}
+                      onChange={setDraftMedia}
+                    />
                     <button
                       disabled={active.seconds < 1}
                       className={`${button} bg-roxo`}
@@ -574,6 +595,15 @@ function PracticeView({
                         onChange={(e) => setNote(e.target.value)}
                       />
                     </label>
+                  )}
+                  {manual && !editing && (
+                    <div className="sm:col-span-2">
+                      <MediaStrip
+                        owner={store.owner}
+                        media={draftMedia}
+                        onChange={setDraftMedia}
+                      />
+                    </div>
                   )}
                 </div>
                 <button
@@ -785,6 +815,27 @@ function PracticeView({
                       >
                         Excluir registro
                       </button>
+                      {!(s as LocalSession).media?.length && (
+                        <button
+                          className={button}
+                          aria-expanded={attachTo === s.id}
+                          onClick={() =>
+                            setAttachTo(attachTo === s.id ? "" : s.id)
+                          }
+                        >
+                          Anexar foto ou vídeo
+                        </button>
+                      )}
+                      {(!!(s as LocalSession).media?.length ||
+                        attachTo === s.id) && (
+                        <div className="w-full">
+                          <MediaStrip
+                            owner={store.owner}
+                            media={(s as LocalSession).media ?? []}
+                            onChange={(media) => store.setMedia(s.id, media)}
+                          />
+                        </div>
+                      )}
                     </div>
                   </li>
                 ))}

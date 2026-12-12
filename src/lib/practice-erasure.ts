@@ -1,9 +1,12 @@
+import { wipeMedia } from "./practice-media-files";
 let generation = 0;
 export const practiceGeneration = () => generation;
 /** Account erasure/reset hook; no auth imports (avoid account/store cycles). */
-export function eraseLocalPractice(owner?: string): Promise<void> {
+export async function eraseLocalPractice(owner?: string): Promise<void> {
   generation++;
-  if (typeof indexedDB === "undefined") return Promise.resolve();
+  if (typeof indexedDB === "undefined") return;
+  // fotos/vídeos de prática só existem neste navegador
+  await wipeMedia(owner);
   return new Promise((ok, no) => {
     const open = indexedDB.open("nerdout-practice-v1", 1);
     open.onupgradeneeded = () => {

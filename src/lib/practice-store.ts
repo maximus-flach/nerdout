@@ -9,11 +9,15 @@ import {
   type PracticeSession,
   type PersonalMission,
 } from "./practice";
+import { keepLocalMedia, validMedia, withoutMedia, type MediaRef } from "./practice-media";
+import { deleteMedia, itemMediaKey } from "./practice-media-files";
+/** `media`: anexos locais (practice-media.ts); nunca sobem ao servidor */
+export type LocalSession = PracticeSession & { media?: MediaRef[] };
 type RecordRow = {
   key: string;
   owner: string;
   kind: "session" | "mission";
-  payload: PracticeSession | PersonalMission;
+  payload: LocalSession | PersonalMission;
   dirty: boolean;
 };
 function database(): Promise<IDBDatabase> {
@@ -46,9 +50,10 @@ async function records(owner: string): Promise<RecordRow[]> {
 }
 async function persist(
   row: RecordRow,
-  expected?: PracticeSession | PersonalMission,
+  expected?: LocalSession | PersonalMission,
 ) {
   const db = await database();
+  let orphan: MediaRef[] | undefined;
   try {
     await new Promise<void>((ok, no) => {
       const t = db.transaction("events", "readwrite");
@@ -56,16 +61,24 @@ async function persist(
       const read = store.get(row.key);
       read.onsuccess = () => {
         const old = read.result as RecordRow | undefined;
+        // servidor não devolve `media`: anexos locais sobrevivem ao sync; exclusão apaga os arquivos
+        row = { ...row, payload: keepLocalMedia(row.payload, old?.payload) };
         if (
           !old ||
-          (expected && stable(old.payload) === stable(expected)) ||
+          // CAS sem `media`: anexar durante o envio não invalida a resposta do servidor
+          (expected &&
+            stable(withoutMedia(old.payload)) ===
+              stable(withoutMedia(expected))) ||
           row.payload.updatedAt > old.payload.updatedAt ||
           (row.payload.updatedAt === old.payload.updatedAt &&
             (row.payload.deleted ||
               (!old.payload.deleted &&
                 stable(row.payload) === stable(old.payload))))
-        )
+        ) {
           store.put(row);
+          if (row.payload.deleted && !old?.payload.deleted)
+            orphan = (old?.payload as LocalSession | undefined)?.media;
+        }
       };
       t.oncomplete = () => ok();
       t.onerror = () => no(t.error);
@@ -74,12 +87,68 @@ async function persist(
   } finally {
     db.close();
   }
+  deleteMedia(orphan);
   window.dispatchEvent(new Event("nerdout-practice"));
   if (typeof BroadcastChannel !== "undefined") {
     const c = new BroadcastChannel("nerdout-practice");
     c.postMessage("refresh");
     c.close();
   }
+}
+/** troca só os anexos de um registro: local, sem mudar `updatedAt` nem marcar para sincronizar */
+async function persistMedia(key: string, media: MediaRef[]) {
+  const db = await database();
+  try {
+    await new Promise<void>((ok, no) => {
+      const t = db.transaction("events", "readwrite");
+      const store = t.objectStore("events");
+      const read = store.get(key);
+      read.onsuccess = () => {
+        const old = read.result as RecordRow | undefined;
+        if (!old || old.kind !== "session" || old.payload.deleted)
+          return t.abort();
+        store.put({ ...old, payload: { ...old.payload, media } });
+      };
+      t.oncomplete = () => ok();
+      t.onerror = () => no(t.error);
+      t.onabort = () => no(t.error ?? new Error("Registro não encontrado."));
+    });
+  } finally {
+    db.close();
+  }
+  window.dispatchEvent(new Event("nerdout-practice"));
+}
+/** anexos do "Fiz!" em atividades: só neste navegador (nunca entram na biblioteca que sincroniza) */
+export function useItemMedia(itemId: string) {
+  const account = useAccount();
+  const owner = account.ready ? (account.session?.user.id ?? "guest") : "";
+  const [state, setState] = useState<{ owner: string; media: MediaRef[] }>({
+    owner: "",
+    media: [],
+  });
+  useEffect(() => {
+    if (!owner) return;
+    let list: unknown = [];
+    try {
+      list = JSON.parse(localStorage.getItem(itemMediaKey(owner)) ?? "{}")[itemId];
+    } catch {}
+    const t = setTimeout(() => setState({ owner, media: validMedia(list) ? list : [] }), 0);
+    return () => clearTimeout(t);
+  }, [owner, itemId]);
+  const set = async (media: MediaRef[]) => {
+    if (!owner || !validMedia(media)) throw new Error("Confira os anexos.");
+    const all = JSON.parse(localStorage.getItem(itemMediaKey(owner)) ?? "{}");
+    if (media.length) all[itemId] = media;
+    else delete all[itemId];
+    localStorage.setItem(itemMediaKey(owner), JSON.stringify(all));
+    setState({ owner, media });
+  };
+  return {
+    owner,
+    ready: !!owner && state.owner === owner,
+    media: state.owner === owner ? state.media : [],
+    set,
+  };
 }
 export function usePractice() {
   const account = useAccount();
@@ -117,11 +186,15 @@ export function usePractice() {
     };
   }, [refresh]);
   const save = async (
-    payload: PracticeSession | PersonalMission,
+    payload: LocalSession | PersonalMission,
     kind: "session" | "mission" = "session",
   ) => {
     if (!owner) throw new Error("Aguarde a identificação da conta.");
-    if (!validPracticeRecord(payload, kind))
+    const media = (payload as LocalSession).media;
+    if (
+      !validPracticeRecord(payload, kind) ||
+      (media !== undefined && (kind !== "session" || !validMedia(media)))
+    )
       throw new Error("Registro inválido.");
     if (payload.deleted) {
       payload =
@@ -189,7 +262,7 @@ export function usePractice() {
           {
             p_kind: row.kind,
             p_owner: owner,
-            p_payload: row.payload,
+            p_payload: withoutMedia(row.payload),
           },
         );
         if (error) throw error;
@@ -197,7 +270,7 @@ export function usePractice() {
         if (!validPracticeRecord(canonical, row.kind))
           throw new Error("Resposta de sincronização inválida.");
         await persist(
-          { ...row, payload: canonical, dirty: false },
+          { ...row, payload: withoutMedia(canonical as LocalSession), dirty: false },
           row.payload,
         );
       }
@@ -224,7 +297,7 @@ export function usePractice() {
             key: `${owner}:${remote.kind}:${remote.payload.id}`,
             owner,
             kind: remote.kind,
-            payload: remote.payload,
+            payload: withoutMedia(remote.payload as LocalSession),
             dirty: false,
           });
         }
@@ -259,12 +332,16 @@ export function usePractice() {
       [],
       rows
         .filter((r) => r.kind === "session")
-        .map((r) => r.payload as PracticeSession),
+        .map((r) => r.payload as LocalSession),
     ),
     missions: rows
       .filter((r) => r.kind === "mission")
       .map((r) => r.payload as PersonalMission),
     save,
+    setMedia: async (id: string, media: MediaRef[]) => {
+      if (!owner || !validMedia(media)) throw new Error("Confira os anexos.");
+      await persistMedia(`${owner}:session:${id}`, media);
+    },
     sync,
     syncStatus,
     error,
