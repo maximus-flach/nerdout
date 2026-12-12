@@ -1,0 +1,43 @@
+/* Missões: banner fotográfico e metas pessoais (paridade com o app mobile). */
+.mx-photo { position: absolute; inset: 0; overflow: hidden; background: var(--color-card2); }
+.mx-banner { position: relative; height: 200px; overflow: hidden; border: 2px solid #fff; box-shadow: 5px 5px 0 #8a02fc; }
+.mx-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #16141f00 30%, #16141feb 100%); }
+.mx-kenburns img { animation: mx-kenburns 18s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+.mx-banner-text { position: absolute; z-index: 1; left: 1rem; bottom: .9rem; }
+@media (min-width: 768px) { .mx-banner { height: 240px; } .mx-banner-text { left: 1.5rem; bottom: 1.2rem; } }
+@keyframes mx-kenburns { from { transform: scale(1); } to { transform: scale(1.08) translate(-1.2%, -.8%); } }
+
+.mx-ring { position: relative; flex-shrink: 0; display: grid; place-items: center; }
+.mx-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.mx-ring-track { fill: #16141fd1; stroke: #ffffff38; stroke-width: 22; }
+.mx-ring-fill { fill: none; stroke: #b66dff; stroke-width: 22; stroke-linecap: round; animation: mx-ring 0.8s cubic-bezier(.2,.8,.2,1) both; }
+.mx-ring-fill.is-done { stroke: var(--color-creme); }
+.mx-ring-center { position: relative; }
+@keyframes mx-ring { from { stroke-dasharray: 0 1; } }
+
+.mx-next { position: relative; min-height: 180px; overflow: hidden; border: 2px solid #fff; box-shadow: 5px 5px 0 #b66dff; }
+.mx-next::after { content: ""; position: absolute; inset: 0; background: #16141f8c; }
+.mx-next-body { position: relative; z-index: 1; display: flex; align-items: center; gap: 1rem; padding: 1rem; min-height: 180px; }
+
+.mx-card { position: relative; display: flex; align-items: center; gap: .75rem; padding-right: .25rem; border: 2px solid #fff; background: var(--color-card); box-shadow: 5px 5px 0 #8a02fc; }
+.mx-card.is-done { background: var(--color-tinta); box-shadow: 5px 5px 0 var(--color-creme); }
+.mx-card-photo { position: relative; width: 88px; height: 88px; flex-shrink: 0; display: grid; place-items: center; }
+.mx-card-photo.is-over .mx-photo { opacity: .45; }
+.mx-bar { height: 10px; background: var(--color-line); }
+.mx-bar span { display: block; height: 100%; background: #b66dff; animation: sx-fill .8s cubic-bezier(.2,.8,.2,1); }
+.mx-bar span.is-done { background: var(--color-creme); }
+.mx-archive { min-width: 44px; min-height: 44px; color: var(--color-muted); font-size: 1.1rem; }
+.mx-archive:hover { color: #fff; }
+.mx-empty { position: relative; display: grid; place-items: center; width: 100%; height: 120px; overflow: hidden; border: 2px solid #fff; }
+.mx-empty .mx-photo { opacity: .8; }
+.mx-empty span { position: relative; }
+.mx-rise { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+
+.mx-burst { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; }
+.mx-burst span { position: absolute; width: 8px; height: 8px; animation: mx-spark 1s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes mx-spark { to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(200deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-kenburns img, .mx-ring-fill, .mx-bar span, .mx-rise, .mx-burst span { animation: none !important; }
+  .mx-burst { display: none; }
+}

@@ -171,7 +171,7 @@ export function PeopleSidebar(){
 export function Missions(){
  const {acc,profile,status,loading}=useMine();
  return <main className="space-y-8">
-  <header className="editorial-header"><h1 className="editorial-title display">Missões</h1><p className="max-w-md text-white/75">Escolham uma meta, dividam as descobertas e acompanhem o progresso da dupla.</p></header>
+  <h2 className="display text-3xl">Em <span className="text-roxo-claro">dupla</span></h2>
   <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
    <div className="min-w-0 space-y-6">
     {!acc.session?<section className="sx-card flex flex-wrap items-center gap-6 p-6"><div className="mission-plate"><MissionArt/></div><div className="space-y-3"><p className="max-w-md">Entre para fazer missões em dupla com quem você segue.</p><Link href="/entrar/" className="brut-roxo inline-flex min-h-12 items-center px-5 font-semibold">Entrar ou criar conta</Link></div></section>

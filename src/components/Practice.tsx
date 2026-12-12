@@ -16,14 +16,13 @@ import {
   elapsedSeconds,
   sessionDay,
   summarizePractice,
-  missionProgress,
   timeReceipt,
   practiceRange,
   validPracticeRecord,
   type PracticeSession,
-  type PersonalMission,
 } from "@/lib/practice";
 import { usePractice } from "@/lib/practice-store";
+import { PersonalMissions } from "./PersonalMissions";
 const button =
   "min-h-11 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold hover:border-white";
 const field =
@@ -80,10 +79,6 @@ function PracticeView({
   const [offset, setOffset] = useState(0);
   const [filter, setFilter] = useState("");
   const [selectedDay, setSelectedDay] = useState("");
-  const [missionTitle, setMissionTitle] = useState("");
-  const [unit, setUnit] = useState<PersonalMission["unit"]>("sessions");
-  const [target, setTarget] = useState("3");
-  const [frequency, setFrequency] = useState("week");
   const [privateInterests, setPrivateInterests] = useState<string[]>([]);
   const [showInterests, setShowInterests] = useState(false);
   useEffect(() => {
@@ -195,31 +190,6 @@ function PracticeView({
       setMessage("✦ Prática salva!");
     }
   }
-  async function addMission() {
-    const n = Number(target);
-    if (!Number.isInteger(n) || n < 1 || n > 10000)
-      throw new Error("A meta deve ser de 1 a 10.000.");
-    const days = frequency === "day" ? 1 : frequency === "month" ? 30 : 7;
-    await store.save(
-      {
-        id: crypto.randomUUID(),
-        version: 1,
-        title:
-          missionTitle.trim().slice(0, 100) ||
-          `Minha prática: ${n} ${unit === "minutes" ? "minutos" : unit === "days" ? "dias" : "sessões"}`,
-        from: today,
-        to: shiftDay(today, days),
-        unit,
-        target: n,
-        interest: filter || undefined,
-        updatedAt: now,
-      },
-      "mission",
-    );
-    setMessage(
-      "Missão pessoal criada. Só sessões confirmadas dentro do período contam.",
-    );
-  }
   async function exportPNG() {
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
@@ -290,13 +260,12 @@ function PracticeView({
             : "Prática e evolução"
       }
     >
-      <header className="flex flex-wrap items-center justify-between gap-3">
+      {/* Missões: o banner fotográfico (MissionsBanner) faz o papel do título */}
+      {mode !== "missions" && <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-roxo-claro">Seu tempo, suas descobertas</p>
           <h2 className="display text-3xl md:text-4xl">
-            {mode === "missions"
-              ? "Missões pessoais"
-              : mode === "reports"
+            {mode === "reports"
                 ? "Minha prática em números"
                 : "Praticar e evoluir"}
           </h2>
@@ -312,7 +281,7 @@ function PracticeView({
             Relatórios
           </Link>
         </nav>
-      </header>
+      </header>}
       {(message || store.error) && (
         <p role="status" className="rounded-xl border border-roxo-claro p-3">
           {store.error || message}
@@ -637,140 +606,14 @@ function PracticeView({
         </>
       )}
       {mode === "missions" && (
-        <div className="space-y-4">
-          <PracticeArt className="practice-mission-intro" />
-          <div className="grid gap-3 rounded-2xl border border-white/20 bg-card p-4 sm:grid-cols-2">
-            <label className={inputLabel}>
-              Nome da missão
-              <input
-                className={field}
-                value={missionTitle}
-                maxLength={100}
-                onChange={(e) => setMissionTitle(e.target.value)}
-              />
-            </label>
-            <label className={inputLabel}>
-              Período
-              <select
-                className={field}
-                value={frequency}
-                onChange={(e) => setFrequency(e.target.value)}
-              >
-                <option value="day">Hoje</option>
-                <option value="week">Próximos 7 dias</option>
-                <option value="month">Próximos 30 dias</option>
-              </select>
-            </label>
-            <label className={inputLabel}>
-              Unidade
-              <select
-                className={field}
-                value={unit}
-                onChange={(e) =>
-                  setUnit(e.target.value as PersonalMission["unit"])
-                }
-              >
-                <option value="sessions">Sessões</option>
-                <option value="minutes">Minutos</option>
-                <option value="days">Dias com prática</option>
-              </select>
-            </label>
-            <label className={inputLabel}>
-              Meta
-              <input
-                className={field}
-                type="number"
-                min="1"
-                max="10000"
-                value={target}
-                onChange={(e) => setTarget(e.target.value)}
-              />
-            </label>
-            <label className={inputLabel}>
-              Interesse
-              <select
-                className={field}
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-              >
-                <option value="">Qualquer interesse</option>
-                {options.map((i) => (
-                  <option key={i.slug} value={i.slug}>
-                    {i.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              className={`${button} bg-roxo`}
-              onClick={() => void run(() => addMission())}
-            >
-              Criar missão
-            </button>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {store.missions
-              .filter((m) => !m.deleted)
-              .map((m) => {
-                const progress = missionProgress(store.sessions, m);
-                return (
-                  <article
-                    className="practice-mission rounded-xl border border-white/20 bg-card p-4"
-                    key={m.id}
-                  >
-                    <PracticeArt
-                      interest={m.interest}
-                      className="practice-mission-photo"
-                    />
-                    <h3 className="mt-2 font-bold">{m.title}</h3>
-                    <p className="my-2">
-                      {progress} / {m.target}{" "}
-                      {m.unit === "minutes"
-                        ? "minutos"
-                        : m.unit === "days"
-                          ? "dias"
-                          : "sessões"}{" "}
-                      ·{" "}
-                      {m.interest
-                        ? getInterest(m.interest)?.name
-                        : "Qualquer interesse"}
-                    </p>
-                    <progress
-                      className="w-full accent-purple-500"
-                      max={m.target}
-                      value={Math.min(progress, m.target)}
-                      aria-label={m.title}
-                    />
-                    <p>
-                      {progress >= m.target
-                        ? "✦ Missão concluída!"
-                        : today >= m.to
-                          ? "Encerrada"
-                          : "No seu ritmo."}
-                    </p>
-                    <button
-                      className={`${button} mt-3`}
-                      onClick={() =>
-                        void run(() =>
-                          store.save(
-                            { ...m, deleted: true, updatedAt: Date.now() },
-                            "mission",
-                          ),
-                        )
-                      }
-                    >
-                      Arquivar missão
-                    </button>
-                  </article>
-                );
-              })}
-          </div>
-          {!store.missions.some((m) => !m.deleted) && (
-            <p>
-              Escolha uma meta pequena para começar. Não há punição por pausa.
-            </p>
-          )}
-        </div>
+        <PersonalMissions
+          missions={store.missions}
+          sessions={store.sessions}
+          today={today}
+          interests={options.filter((i) => state.interests[i.slug] !== undefined)}
+          save={store.save}
+          run={run}
+        />
       )}
       {mode !== "missions" && (
         <>
