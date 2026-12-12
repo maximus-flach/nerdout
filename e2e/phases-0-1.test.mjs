@@ -40,6 +40,7 @@ Module._load = function (id, parent, ...options) {
     clearLastNotificationResponse() {},
     async scheduleNotificationAsync() { schedules++; },
   };
+  if (id === "./practice-store" && parent.filename.endsWith("notifyNative.ts")) return { practiceSessions: async () => [] };
   if (id === "./account" && parent.filename.endsWith("notifyNative.ts")) return {
     supabase: () => ({ auth: { getSession: async () => ({ data: { session: null } }) } }),
   };
