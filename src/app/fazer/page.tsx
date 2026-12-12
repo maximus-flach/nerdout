@@ -5,6 +5,7 @@ import { ACTIVITIES, getInterest, CATEGORIES, norm } from "@/lib/catalog";
 import { useAppState } from "@/lib/store";
 import { allowedItem, recommend, stats } from "@/lib/reco";
 import { useAccount } from "@/lib/account";
+import { usePractice } from "@/lib/practice-store";
 import { dailyChallenge, shortTitle, categoryOf, topicOf } from "@/lib/activities";
 import { ActivityTile, ActivityArt } from "@/components/ActivityCards";
 import { Loading } from "@/components/Loading";
@@ -28,6 +29,7 @@ const PAGE = 24;
 export default function Fazer() {
   const s = useAppState();
   const acc = useAccount();
+  const practice = usePractice();
   const [f, setF] = useState<F>("all");
   const [cat, setCat] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -62,7 +64,7 @@ export default function Fazer() {
       });
   }, [s, f, cat, q, style, minutes, materials]);
   if (!s) return <Loading />;
-  const st = stats(s);
+  const st = stats(s, practice.sessions);
   const daily = dailyChallenge(s, acc.session?.user.id ?? "");
   const forYou = recommend(s, { kinds: ["activity"], limit: 9 }).filter((r) => r.item.id !== daily?.id).slice(0, 8);
   const advanced = [minutes, materials, style].filter(Boolean).length;

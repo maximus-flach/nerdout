@@ -6,6 +6,7 @@ import {useCallback,useEffect,useState,type CSSProperties,type FormEvent,type Re
 import {useAccount} from '@/lib/account';
 import {useAppState} from '@/lib/store';
 import {scoreOf} from '@/lib/rank';
+import {usePractice} from '@/lib/practice-store';
 import {getInterest,getItem} from '@/lib/catalog';
 import {interestMedia, missionMedia} from '@/lib/editorial-media';
 import {Avatar,PRESETS,prepareAvatar,uploadAvatar} from './Avatars';
@@ -46,9 +47,9 @@ export function ProfileHero({name,username,bio,interests,theme,avatarPath,previe
 }
 
 export function ProfileView({profile,onRefresh,onEdit}:{profile:SocialProfile;onRefresh?:()=>void;onEdit?:()=>void}){
- const acc=useAccount();const local=useAppState();const [remote,setScore]=useState<Score|null>(null);
+ const acc=useAccount();const local=useAppState();const practice=usePractice();const [remote,setScore]=useState<Score|null>(null);
  const now = useClock();
- const score:Score|null=profile.owner&&local?{...scoreOf(local.log,local.items,now,local.personalization?.timezone),rules:''}:remote;const [followers,setFollowers]=useState<Followers|null>(null);const [rel,setRel]=useState<Relationship|null>(null);const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
+ const score:Score|null=profile.owner&&local?{...scoreOf(local.log,local.items,now,local.personalization?.timezone,practice.sessions),rules:''}:remote;const [followers,setFollowers]=useState<Followers|null>(null);const [rel,setRel]=useState<Relationship|null>(null);const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
  const load=useCallback(async()=>{try{const [s,f]=await Promise.all([social<Score|null>('score',{username:profile.username}),social<Followers|null>('followers',{username:profile.username})]);setScore(s);setFollowers(f);if(acc.session&&!profile.owner)setRel(await social<Relationship>('relationship',{username:profile.username}));}catch(e){setErr(errorText(e));}},[profile.username,profile.owner,acc.session]);useEffect(()=>{void Promise.resolve().then(load);},[load]);
  const action=async(op:string)=>{setBusy(true);setErr('');try{await social(op,{username:profile.username});await load();onRefresh?.();}catch(e){setErr(errorText(e));}finally{setBusy(false);}};
  const theme={...DEFAULT_THEME,...profile.theme};

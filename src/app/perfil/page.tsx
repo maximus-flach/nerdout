@@ -4,6 +4,7 @@ import { INTERESTS, CATALOG_DATE, ITEMS } from "@/lib/catalog";
 import { useAppState, setState, exportData, followTopic, type AgeBand } from "@/lib/store";
 import { resetDevice, useAccount } from "@/lib/account";
 import { stats, allowedInterest } from "@/lib/reco";
+import { usePractice } from "@/lib/practice-store";
 import { InterestChip } from "@/components/Interest";
 import { Loading } from "@/components/Loading";
 import { BackupRestore } from '@/components/BackupRestore';
@@ -34,8 +35,9 @@ export default function Perfil() {
   const [confirm, setConfirm] = useState(false);
   const router = useRouter();
   const acc = useAccount();
+  const practice = usePractice();
   if (!s) return <Loading />;
-  const st = stats(s);
+  const st = stats(s, practice.sessions);
 
   function download() {
     const blob = new Blob([exportData()], { type: "application/json" });

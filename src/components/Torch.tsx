@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { calendarDay } from "@/lib/day";
 import { useClock } from "@/lib/use-clock";
+import { usePractice } from "@/lib/practice-store";
 import { discipline, RANKS } from "@/lib/rank";
 import type { State } from "@/lib/store";
 import { TorchAnim, rankIndex, type TorchMode } from "./TorchFx";
@@ -43,7 +44,8 @@ const plural = (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`;
 /** patente, progresso e tocha do dia */
 export function TorchPanel({ s, full = false }: { s: State; full?: boolean }) {
   const timezone = s.personalization?.timezone;
-  const d = discipline(s.log, useClock(), timezone);
+  const { sessions } = usePractice();
+  const d = discipline(s.log, useClock(), timezone, sessions);
   const mode = useTorchMode(d, timezone);
   const [playing, setPlaying] = useState(false);
   return (

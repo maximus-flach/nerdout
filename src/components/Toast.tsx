@@ -4,6 +4,7 @@ import { useToast, clearToast, undoLast, useAppState, type State, type ToastMsg 
 import { statusWords, type Item } from "@/lib/catalog";
 import { findAny } from "@/lib/reco";
 import { discipline } from "@/lib/rank";
+import { usePractice } from "@/lib/practice-store";
 import { Torch } from "./Torch";
 
 /** confirmação rápida de progresso com "Desfazer"; concluir algo acende a tocha */
@@ -30,8 +31,9 @@ export function Toast() {
 }
 
 function Done({ t, s, it }: { t: ToastMsg; s: State; it: Item }) {
-  const d = discipline(s.log, t.at, s.personalization?.timezone);
-  const before = discipline(s.log.filter((e) => !(e.id === t.id && e.at === t.at)), t.at, s.personalization?.timezone);
+  const { sessions } = usePractice();
+  const d = discipline(s.log, t.at, s.personalization?.timezone, sessions);
+  const before = discipline(s.log.filter((e) => !(e.id === t.id && e.at === t.at)), t.at, s.personalization?.timezone, sessions);
   const promoted = before.rank !== d.rank;
   return (
     <div className="rise painel flex items-center gap-4 p-4">

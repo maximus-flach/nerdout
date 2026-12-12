@@ -1,5 +1,6 @@
-/** Patentes e tocha: contam dias do calendário LOCAL com algo marcado como feito. Sem sequência: faltar um dia não tira nada. */
+/** Patentes e tocha: contam dias do calendário LOCAL com algo marcado como feito ou prática confirmada. Sem sequência: faltar um dia não tira nada. */
 import { calendarDay, shiftDay } from "./day";
+import { summarizePractice, type PracticeSession } from "./practice";
 import type { LogEntry } from "./store";
 
 export const RANKS = [
@@ -12,8 +13,15 @@ export const localDay = calendarDay;
 
 const doneDays = (log: LogEntry[], timezone?: string) => new Set(log.filter((e) => e.status === "done").map((e) => localDay(e.at, timezone)));
 
-export function discipline(log: LogEntry[], now = Date.now(), timezone?: string) {
+/** Prática confirmada (concluída, não excluída, com tempo) acende o dia dela; o Set impede contar o mesmo dia duas vezes. Não dá XP. */
+const activeDays = (log: LogEntry[], timezone?: string, sessions: PracticeSession[] = []) => {
   const set = doneDays(log, timezone);
+  for (const day of Object.keys(summarizePractice(sessions, "0000-01-01", "9999-12-31").byDay)) set.add(day);
+  return set;
+};
+
+export function discipline(log: LogEntry[], now = Date.now(), timezone?: string, sessions?: PracticeSession[]) {
+  const set = activeDays(log, timezone, sessions);
   const days = set.size;
   const index = RANKS.findLastIndex((r) => days >= r.days);
   const rank = RANKS[index], next = RANKS[index + 1];
@@ -34,8 +42,8 @@ export function streakOf(set: Set<string>, now = Date.now(), timezone?: string):
 }
 
 /** Placar único (mesma regra do servidor em nerdout_social_score): 20 XP por conteúdo concluído. */
-export function scoreOf(log: LogEntry[], items: Record<string, { status?: string }>, now = Date.now(), timezone?: string) {
-  const d = discipline(log, now, timezone);
+export function scoreOf(log: LogEntry[], items: Record<string, { status?: string }>, now = Date.now(), timezone?: string, sessions?: PracticeSession[]) {
+  const d = discipline(log, now, timezone, sessions);
   const xp = 20 * Object.values(items).filter((v) => v?.status === "done").length;
   return { xp, days: d.days, streak: d.streak, lit: d.lit, rank: d.rank.name, next: d.next, missing: d.missing, progress: d.progress };
 }

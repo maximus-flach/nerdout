@@ -126,12 +126,12 @@ export function suggestedInterests(s: State, n = 6): { i: Interest; from: Intere
 
 export const findAny = (s: State, id: string): Item | undefined => getItem(id) ?? s.ext[id];
 
-export function stats(s: State) {
+export function stats(s: State, sessions?: Parameters<typeof discipline>[3]) {
   const vals = Object.entries(s.items);
   const by = (st: string) => vals.filter(([, v]) => v.status === st).length;
   const doneOf = (k: Kind) => vals.filter(([id, v]) => v.status === "done" && findAny(s, id)?.kind === k).length;
   const weekAgo = Date.now() - 7 * 86400000;
-  const streak = discipline(s.log, Date.now(), s.personalization?.timezone).streak;
+  const streak = discipline(s.log, Date.now(), s.personalization?.timezone, sessions).streak;
   return {
     saved: by("saved"), started: by("started"), done: by("done"),
     // métrica norte: descobertas iniciadas (começou ou concluiu)
