@@ -1,8 +1,10 @@
+import { ScreenHero } from "@/components/ScreenHero";
 import Link from "next/link";
 
 export default function About() {
   return (
     <main className="max-w-2xl space-y-6">
+      <ScreenHero topic="viagens" small />
       <h1 className="display text-5xl md:text-7xl">O NerdOut é <span className="text-roxo-claro">gratuito</span></h1>
       <section className="painel space-y-4 p-5 md:p-8">
         <p>Todos os kits, o mapa, o guia, a biblioteca e as conquistas estão abertos para todo mundo, sem anúncios.</p>

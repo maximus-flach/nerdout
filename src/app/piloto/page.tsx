@@ -1,4 +1,5 @@
 "use client";
+import { ScreenHero } from "@/components/ScreenHero";
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {setState,useAppState} from '@/lib/store';
@@ -23,6 +24,7 @@ export default function Pilot() {
   const button = 'brut-roxo inline-flex min-h-12 items-center px-4 font-bold';
   return <main className="max-w-2xl space-y-6">
     <Link href="/" className="inline-flex min-h-11 items-center underline">← Início</Link>
+    <ScreenHero topic="corrida" small />
     <h1 className="display text-5xl">Piloto de <span className="text-roxo-claro">7 dias</span></h1>
     <p>Experimente pelo menos uma coisa. Use os botões Comecei, Terminei ou Fiz! nos cards. Ao final, veja o que você começou ou fez — não medimos tempo de tela.</p>
     <p>Participação voluntária, para adultos nesta etapa. Nada é enviado automaticamente. O relatório exportado só tem contagens, sem nomes, títulos, buscas ou identificador. Compartilhe-o apenas se quiser.</p>

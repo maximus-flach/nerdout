@@ -1,4 +1,5 @@
 "use client";
+import { ScreenHero } from "@/components/ScreenHero";
 import { useState } from "react";
 import Link from "next/link";
 import { getInterest, KIND_LABEL, type Kind } from "@/lib/catalog";
@@ -109,5 +110,5 @@ export default function Biblioteca() {
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="max-w-3xl border-2 border-dashed border-white/30 p-8 text-center text-sm text-white/60">{text}</div>;
+  return <div className="empty-state max-w-3xl"><ScreenHero topic="literatura-brasileira" small /><p className="mt-3 text-sm text-white/70">{text}</p><Link href="/explorar/" className="brut-roxo mt-3 inline-flex min-h-11 items-center px-4 font-semibold">Explorar kits →</Link></div>;
 }

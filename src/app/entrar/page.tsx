@@ -1,4 +1,5 @@
 "use client";
+import { ScreenHero } from "@/components/ScreenHero";
 import { BackupRestore } from "@/components/BackupRestore";
 import Link from "next/link";
 import { Suspense, useState } from "react";
@@ -84,6 +85,7 @@ function Login() {
 
   return (
     <main className="max-w-xl space-y-6">
+      <ScreenHero topic="caminhada" small />
       <h1 className="display text-5xl">{mode === "in" ? "Entrar" : "Criar conta"}</h1>
       <p>A conta guarda sua biblioteca, interesses e progresso para usar em outros aparelhos. Sem ela, tudo continua funcionando neste aparelho.</p>
       {msg && <p role="status">{msg}</p>}

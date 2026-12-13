@@ -5,21 +5,32 @@ import Link from "next/link";
 import { KIND_ICON, KIND_LABEL, statusWords, getItem, type Item } from "@/lib/catalog";
 import { useAppState, setItemStatus, type Status } from "@/lib/store";
 import { ActivityTile } from "./ActivityCards";
+import { interestMedia } from "@/lib/editorial-media";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const src = (u: string) => (u.startsWith("http") ? u : `${base}/${u}`);
 
 /** imagem com as cores originais; sem imagem (ou se quebrar), vira um bloco tipográfico da marca */
 export function Art({ item, className = "", rounded = false }: { item: Item; className?: string; rounded?: boolean }) {
-  const [broken, setBroken] = useState(false);
-  if (item.image && !broken) {
+  // 0 = capa original; 1 = nova tentativa (Wikimedia às vezes limita com 429); 2 = foto licenciada do tema
+  const [tries, setTries] = useState(0);
+  const fallback = item.interests.map((i) => interestMedia(i)).find(Boolean);
+  if (item.image && tries < 2) {
     return (
       <div className={`overflow-hidden border-2 border-white bg-card2 ${rounded ? "rounded-full" : ""} ${className}`}>
-        <img src={src(item.image)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
-          onError={() => setBroken(true)} className="h-full w-full object-cover" />
+        <img key={tries} src={src(item.image) + (tries ? (item.image.includes("?") ? "&" : "?") + "r=1" : "")} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          onError={() => (tries === 0 ? setTimeout(() => setTries(1), 1500 + Math.random() * 2000) : setTries(2))} className="h-full w-full object-cover" />
       </div>
     );
   }
+  if (fallback) return (
+    <div className={`art-fallback relative overflow-hidden border-2 border-white bg-card2 ${rounded ? "rounded-full" : ""} ${className}`}>
+      <img src={fallback} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" aria-hidden />
+      <span className="absolute left-1.5 top-1 text-lg leading-none" aria-hidden>{KIND_ICON[item.kind]}</span>
+      <span className="display absolute inset-x-1.5 bottom-1.5 line-clamp-4 break-words text-[13px] leading-[1] text-white">{item.title}</span>
+    </div>
+  );
   return (
     <div className={`relative flex flex-col justify-between overflow-hidden border-2 border-white bg-roxo p-2 ${rounded ? "rounded-full" : ""} ${className}`}>
       <span className="text-lg leading-none text-black" aria-hidden>{KIND_ICON[item.kind]}</span>

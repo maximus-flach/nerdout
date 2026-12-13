@@ -1,4 +1,5 @@
 "use client";
+import {ScreenHero} from './ScreenHero';
 import { useClock } from "@/lib/use-clock";
 import Link from 'next/link';
 import Image from 'next/image';
@@ -198,5 +199,5 @@ export function PublicProfile({username}:{username:string}){const acc=useAccount
 function PublicProfileSession({username}:{username:string}){
  const acc=useAccount();const [profile,setProfile]=useState<SocialProfile|null>(null);const [privateProfile,setPrivate]=useState(false);const [loading,setLoading]=useState(true);const [err,setErr]=useState('');
  const load=useCallback(async()=>{try{const p=await getProfile(username);setProfile(p);if(!p){const peek=await social<{private:boolean}|null>('peek',{username});setPrivate(!!peek?.private);}}catch(e){setErr(errorText(e));}finally{setLoading(false);}},[username]);useEffect(()=>{void Promise.resolve().then(load);},[load]);
- return <main className="space-y-6"><Link href="/comunidade/" className="inline-flex min-h-11 items-center underline">Comunidade</Link>{loading?<p role="status">Carregando perfil…</p>:profile?<ProfileView profile={profile} onRefresh={()=>void load()}/>:<section className="space-y-4"><h1 className="display text-5xl">{privateProfile?'Perfil privado':'Perfil não disponível'}</h1><p>O perfil pode estar privado, em revisão ou indisponível.</p>{privateProfile&&acc.session&&<button className={button} onClick={async()=>{try{await social('follow',{username});setErr('Solicitação enviada.');}catch(e){setErr(errorText(e));}}}>Solicitar seguir</button>}</section>}{err&&<p role="status">{err}</p>}</main>;
+ return <main className="space-y-6"><Link href="/comunidade/" className="inline-flex min-h-11 items-center underline">Comunidade</Link>{loading?<p role="status">Carregando perfil…</p>:profile?<ProfileView profile={profile} onRefresh={()=>void load()}/>:<section className="space-y-4"><ScreenHero topic="astronomia" small/><h1 className="display text-5xl">{privateProfile?'Perfil privado':'Perfil não disponível'}</h1><p>O perfil pode estar privado, em revisão ou indisponível.</p>{privateProfile&&acc.session&&<button className={button} onClick={async()=>{try{await social('follow',{username});setErr('Solicitação enviada.');}catch(e){setErr(errorText(e));}}}>Solicitar seguir</button>}</section>}{err&&<p role="status">{err}</p>}</main>;
 }
