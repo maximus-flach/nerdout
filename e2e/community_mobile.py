@@ -40,7 +40,8 @@ def run(browser, base, shots):
     page.goto(base + "perfil")
     con = page.get_by_test_id("connections")
     expect(con).to_be_visible(timeout=30000)
-    expect(con.get_by_text("◆ @bia · 2 em comum")).to_be_visible()
+    expect(con.get_by_label("@bia, vocês se seguem, 2 em comum")).to_be_attached()
+    page.wait_for_timeout(1500)
     con.scroll_into_view_if_needed(); page.wait_for_timeout(800)
     con.screenshot(path=str(shots / "rn-connections.png"))
 

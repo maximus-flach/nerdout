@@ -12,7 +12,8 @@ import {interestMedia, missionMedia} from '@/lib/editorial-media';
 import {Avatar,PRESETS,prepareAvatar,uploadAvatar} from './Avatars';
 import {Room} from './Room';
 import {Constellation,CountUp,Icon,StatTile,RankMeter,QuestTrail,ShareInvite} from './SocialFx';
-import {Connections,SimilarPeople,ThemeChoice} from './Community';
+import {SimilarPeople,ThemeChoice} from './Community';
+import {ConnectionsUniverse} from './ConnectionsUniverse';
 import {social,community,getProfile,saveProfile,searchProfiles,profileLink,readableForeground,FORMATS,DEFAULT_THEME,STATUS_LABEL,type SocialProfile,type Theme,type SocialStatus,type Score,type Followers,type Relationship,type Quest,type Friend,type ReviewQueue} from '@/lib/social';
 
 const input='mt-1 min-h-12 w-full border border-white/50 bg-bg px-3 py-2 text-white';
@@ -68,7 +69,7 @@ export function ProfileView({profile,onRefresh,onEdit}:{profile:SocialProfile;on
    <StatTile i={3} icon={Icon.people} value={<CountUp value={score.days}/>} label="dias com algo feito"/>
   </div></section>}
   {profile.owner&&followers?.requests.length?<section className="sx-card space-y-3 p-4"><h2 className="display text-2xl">Querem te seguir</h2>{followers.requests.map(r=><div key={r.username} className="flex flex-wrap items-center gap-3"><Constellation seed={r.username} size={44} label=""/><span className="flex-1">@{r.username}</span><button className={primary} onClick={async()=>{try{await social('accept_follow',{username:r.username});await load();}catch(e){setErr(errorText(e));}}}>Aceitar</button><button className={button} onClick={async()=>{try{await social('block',{username:r.username});await load();}catch(e){setErr(errorText(e));}}}>Bloquear</button></div>)}</section>:null}
-  {profile.owner&&<Connections/>}
+  {profile.owner&&<ConnectionsUniverse me={profile}/>}
   {profile.owner?<Room/>:<Room handle={profile.username} title={`Quarto de ${profile.display_name}`}/>}
   {profile.owner&&<Link href="/wrapped/" className="wr-card flex min-h-16 items-center justify-between gap-3 p-4 font-semibold"><span><span className="label block text-[10px] text-roxo-claro">NerdOut Wrapped</span><span className="display text-[26px] leading-none">Sua retrospectiva</span></span><span aria-hidden className="text-2xl">→</span></Link>}
   <Library profile={profile}/>

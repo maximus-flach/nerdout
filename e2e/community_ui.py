@@ -23,8 +23,10 @@ AFFINITY = {"people": [
     {"username": "bia", "display_name": "Bia", "theme": THEME, "avatar_path": None, "shared": [AST, XAD], "room": True, "both_did": ["Cosmos"]},
     {"username": "caio", "display_name": "Caio", "theme": {**THEME, "avatar": "ball"}, "avatar_path": None, "shared": [FUT], "room": False, "both_did": []},
 ], "hidden": 0}
-CONNECTIONS = [{"username": "bia", "display_name": "Bia", "mutual": True, "following": True, "shared": [AST, XAD]},
-               {"username": "duda", "display_name": "Duda", "mutual": False, "following": True, "shared": []}]
+CONNECTIONS = [{"username": "bia", "display_name": "Bia", "theme": THEME, "avatar_path": None, "mutual": True, "following": True, "shared": [AST, XAD]},
+               {"username": "caio", "display_name": "Caio", "theme": {**THEME, "avatar": "ball"}, "avatar_path": None, "mutual": True, "following": True, "shared": [FUT]},
+               {"username": "duda", "display_name": "Duda", "theme": {**THEME, "avatar": "rocket"}, "avatar_path": None, "mutual": False, "following": True, "shared": []},
+               {"username": "eli", "display_name": "Eli", "theme": {**THEME, "avatar": "dino"}, "avatar_path": None, "mutual": False, "following": False, "shared": [AST]}]
 QUEST = {"id": 7, "goal": 5, "days": 7, "theme": "xadrez", "status": "active", "mine": True, "partner": "bia", "partner_name": "Bia",
          "ends_at": "2030-01-01T00:00:00Z", "me": 2, "them": 1}
 calls = []
@@ -94,8 +96,18 @@ def run(browser, base, shots, width):
     con = page.locator("[data-testid=connections]")
     expect(con).to_be_visible()
     expect(con.get_by_role("link", name="@bia, vocês se seguem, 2 em comum")).to_be_attached()
-    page.wait_for_timeout(1200)
+    con.scroll_into_view_if_needed(); page.wait_for_timeout(1500)
     con.screenshot(path=str(shots / f"connections-{width}.png"))
+    # arrastar gira o universo (os planetas mudam de lugar) e não navega
+    uv = con.locator(".uv-box"); bb = uv.bounding_box()
+    before = con.locator(".uv-planet").first.evaluate("e => e.style.transform")
+    page.mouse.move(bb["x"] + bb["width"] * .2, bb["y"] + bb["height"] * .5); page.mouse.down()
+    page.mouse.move(bb["x"] + bb["width"] * .7, bb["y"] + bb["height"] * .35, steps=12); page.mouse.up()
+    page.wait_for_timeout(300)
+    assert con.locator(".uv-planet").first.evaluate("e => e.style.transform") != before, "arrastar não girou"
+    assert "/perfil" in page.url
+    con.locator(".uv-planet").first.focus(); expect(con.locator(".uv-card")).to_be_visible()
+    page.wait_for_timeout(400); con.screenshot(path=str(shots / f"connections-drag-{width}.png"))
 
     # convite temático a partir do perfil da Bia (seguem-se mutuamente)
     page.goto(base + "u/?nome=bia")

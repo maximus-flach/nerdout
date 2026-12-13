@@ -84,37 +84,6 @@ export function SimilarPeople() {
   );
 }
 
-/** Constelação de conexões: você no centro; cada estrela é alguém que você segue ou que te segue. Linha mais grossa = mais interesses em comum. */
-export function Connections() {
-  const [rows, setRows] = useState<Connection[] | null>(null);
-  useEffect(() => { let alive = true; community<Connection[]>("connections").then((r) => { if (alive) setRows(r); }).catch(() => { if (alive) setRows([]); }); return () => { alive = false; }; }, []);
-  if (!rows?.length) return null;
-  const W = 360, H = 260, cx = W / 2, cy = H / 2;
-  const nodes = rows.map((r, i) => {
-    const a = (i / rows.length) * Math.PI * 2 - Math.PI / 2;
-    const rad = r.mutual ? 82 : 112;
-    return { ...r, x: cx + Math.cos(a) * rad * 1.35, y: cy + Math.sin(a) * rad * 0.9 };
-  });
-  return (
-    <section className="space-y-3" aria-label="Conexões" data-testid="connections">
-      <h2 className="display text-3xl">Conexões</h2>
-      <div className="sx-card overflow-hidden p-2">
-        <svg viewBox={`0 0 ${W} ${H}`} className="cn-map mx-auto block w-full max-w-md" role="img" aria-label={`${rows.length} conexões; ${rows.filter((r) => r.mutual).length} em dupla`}>
-          {nodes.map((n, i) => <line key={"l" + n.username} x1={cx} y1={cy} x2={n.x} y2={n.y} className="cn-line" style={{ "--i": i } as CSSProperties} strokeWidth={1 + Math.min(4, n.shared.length)} stroke={n.mutual ? "#b66dff" : "rgba(255,255,255,.35)"} />)}
-          <circle cx={cx} cy={cy} r={16} className="cn-me" />
-          <text x={cx} y={cy + 4} textAnchor="middle" className="cn-me-t">você</text>
-          {nodes.map((n, i) => (
-            <a key={n.username} href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/u/?nome=${encodeURIComponent(n.username)}`} aria-label={`@${n.username}${n.mutual ? ", vocês se seguem" : ""}${n.shared.length ? `, ${n.shared.length} em comum` : ""}`}>
-              <circle cx={n.x} cy={n.y} r={n.mutual ? 11 : 8} className="cn-star" style={{ "--i": i } as CSSProperties} fill={n.mutual ? "#8a02fc" : "#f6f0e4"} />
-              <text x={n.x} y={n.y + (n.y > cy ? 26 : -16)} textAnchor="middle" className="cn-name">@{n.username.slice(0, 14)}</text>
-            </a>
-          ))}
-        </svg>
-      </div>
-    </section>
-  );
-}
-
 /** convite de missão: livre (qualquer conteúdo) ou temático (um interesse do catálogo que os dois têm no perfil) */
 export function ThemeChoice({ username, value, onChange }: { username: string; value: string; onChange: (slug: string) => void }) {
   const [shared, setShared] = useState<string[]>([]);

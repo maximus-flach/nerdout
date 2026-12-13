@@ -37,10 +37,15 @@ def download(url):
     ])
 
 
-def materialize():
+def materialize(only=None):
     source = read(SOURCES)
+    previous = read(MANIFEST)["assets"] if MANIFEST.exists() else {}
     assets = {}
     for key, row in source["assets"].items():
+        # --only: baixa só as chaves pedidas; as demais reaproveitam o WebP e a atribuição já gerados
+        if only is not None and key not in only and key in previous and (PUBLIC / previous[key]["path"]).exists():
+            assets[key] = previous[key]
+            continue
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             raise ValueError(f"Invalid asset key: {key}")
         if not all(row.get(field) for field in ("file", "author", "license", "licenseUrl")):
@@ -125,7 +130,8 @@ def audit():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="download and convert the reviewed source list")
+    parser.add_argument("--only", help="chaves separadas por vírgula para baixar; o resto é reaproveitado")
     args = parser.parse_args()
     if args.download:
-        materialize()
+        materialize(set(args.only.split(",")) if args.only else None)
     raise SystemExit(audit())

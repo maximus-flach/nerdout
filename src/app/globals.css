@@ -519,3 +519,34 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 .qt-free { display:grid; place-items:center; width:52px; height:36px; background:#2a2638; }
 .qt-theme[aria-pressed="true"] { border-color:#fff; background:#8a02fc; }
 @media(prefers-reduced-motion:reduce) { .af-pic,.cn-map .cn-line,.cn-map .cn-star { animation:none!important; stroke-dashoffset:0; } }
+
+/* kits com foto (Home "Seus kits" e topo da página do kit) */
+.my-kit-photo { position:relative; display:block; height:118px; overflow:hidden; border-bottom:2px solid #fff; background:#2a2638; }
+.my-kit-photo img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.my-kit-photo .label { position:absolute; left:8px; bottom:6px; background:#16141f; padding:2px 6px; font-size:10px; color:var(--color-roxo-claro,#b66dff); }
+.my-kit:hover .my-kit-photo img, .my-kit:focus-visible .my-kit-photo img { transform:scale(1.07); }
+.kit-hero-photo { position:relative; height:clamp(150px,26vw,300px); overflow:hidden; margin-bottom:-2px; }
+.kit-hero-photo img { width:100%; height:100%; object-fit:cover; animation: kit-hero-kb 22s ease-in-out infinite alternate; }
+@keyframes kit-hero-kb { to { transform: scale(1.08) translate(-1.5%,-1%); } }
+@media(prefers-reduced-motion:reduce) { .my-kit-photo img,.kit-hero-photo img { transition:none; animation:none; } }
+
+/* Conexões: universo arrastável */
+.uv-box { position:relative; height:clamp(340px,52vw,500px); overflow:hidden; border:2px solid #fff; box-shadow:6px 6px 0 #8a02fc; touch-action:none; cursor:grab; user-select:none; background:#0b0916; }
+.uv-box:active { cursor:grabbing; }
+.uv-sky { position:absolute; inset:0; width:100%; height:100%; }
+.uv-sun { position:absolute; left:50%; top:50%; z-index:20; transform:translate(-50%,-50%); display:grid; justify-items:center; gap:4px; pointer-events:none; }
+.uv-sun > :first-child { border-radius:50%; box-shadow:0 0 0 3px #fff, 0 0 28px 10px rgba(182,109,255,.65), 0 0 70px 30px rgba(138,2,252,.35); animation: uv-pulse 4s ease-in-out infinite; }
+.uv-sun .label { font-size:10px; background:#16141f; padding:1px 6px; border:1px solid rgba(255,255,255,.5); }
+.uv-planet { position:absolute; left:0; top:0; display:grid; justify-items:center; gap:3px; will-change:transform; }
+.uv-ball { position:relative; display:block; border-radius:50%; overflow:hidden; box-shadow:0 0 18px 2px hsla(var(--hue),90%,65%,.45); }
+.uv-ball::after { content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.35), transparent 38%), radial-gradient(circle at 70% 75%, rgba(0,0,0,.55), transparent 60%); pointer-events:none; }
+.uv-ring { position:absolute; top:50%; left:50%; width:118px; height:34px; margin-top:-28px; transform:translate(-50%,-50%) rotate(-18deg); border:3px solid hsla(var(--hue),85%,70%,.85); border-radius:50%; display:none; pointer-events:none; }
+.uv-mutual .uv-ring { display:block; }
+.uv-mutual .uv-ball { z-index:1; }
+.uv-name { font-size:11px; font-weight:700; color:#fff; background:rgba(11,9,22,.75); padding:1px 6px; white-space:nowrap; }
+.uv-planet:focus-visible .uv-ball, .uv-planet:hover .uv-ball { outline:3px solid #fff; outline-offset:3px; }
+.uv-card { position:absolute; left:12px; bottom:12px; z-index:40; display:grid; gap:2px; max-width:70%; background:#16141f; border:2px solid #fff; box-shadow:4px 4px 0 #8a02fc; padding:8px 10px; pointer-events:none; animation: rw-in .25s ease-out both; }
+.uv-hint { position:absolute; right:10px; top:8px; font-size:9px; color:rgba(255,255,255,.55); pointer-events:none; }
+@keyframes uv-pulse { 50% { box-shadow:0 0 0 3px #fff, 0 0 36px 14px rgba(182,109,255,.8), 0 0 90px 40px rgba(138,2,252,.4); } }
+@media(prefers-reduced-motion:reduce) { .uv-sun > :first-child, .uv-card { animation:none; } }
+@media (max-width:640px){ .uv-sun > :first-child{ transform:scale(.72); } .uv-sun{ gap:0; } }

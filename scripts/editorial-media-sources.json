@@ -2681,6 +2681,48 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:3D_Big_Ben_Model.jpg",
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/3D_Big_Ben_Model.jpg/960px-3D_Big_Ben_Model.jpg"
+    },
+    "ai-humanoid-robot": {
+      "file": "UBTECH Alpha 1PRO Humanoid Robot - hack4no 2016.jpg",
+      "author": "Kartverket",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "programming-laptop": {
+      "file": "Programmer at work (Unsplash).jpg",
+      "author": "Crew crew",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "travel-sunset-beach": {
+      "file": "-TravelTuesday with My Public Lands (24110523331).jpg",
+      "author": "mypubliclands",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "3d-printer-printing": {
+      "file": "Printing with a 3D printer at Makers Party Bangalore 2013 11.JPG",
+      "author": "Subhashish Panigrahi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "antique-world-map": {
+      "file": "1794 Samuel Dunn Wall Map of the World in Hemispheres - Geographicus - World2-dunn-1794.jpg",
+      "author": "Thomas Kitchin",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "gamepad-red": {
+      "file": "M-tech Gamepad Joystick (52711424910).jpg",
+      "author": "Reza Almanda from Bogor, Indonesia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "conversation-bench": {
+      "file": "Unspoken Conversation - Flickr - bryan.allen.freeman.jpg",
+      "author": "Bryan Freeman",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   },
   "interests": {
@@ -2708,18 +2750,18 @@
     "arqueologia": "archaeological-excavation-trowel",
     "geopolitica": "world-political-map",
     "filosofia": "socrates-marble-bust",
-    "psicologia": "psychology-study-notebook",
+    "psicologia": "conversation-bench",
     "financas": "brazilian-real-banknotes",
     "economia": "produce-market-brazil",
     "empreendedorismo": "market-stall-artisan-handmade",
     "debate": "student-debate-competition",
-    "programacao": "computer-source-code-editor",
-    "inteligencia-artificial": "artificial-neural-network-diagram",
+    "programacao": "programming-laptop",
+    "inteligencia-artificial": "ai-humanoid-robot",
     "ciberseguranca": "security-key-computer",
-    "dev-jogos": "game-development-editor-godot",
+    "dev-jogos": "gamepad-red",
     "robotica": "educational-robot-circuit",
     "engenharia": "civil-engineering-bridge-truss",
-    "impressao-3d": "3d-printer-printing-object",
+    "impressao-3d": "3d-printer-printing",
     "aviacao": "airplane-taking-off",
     "minecraft": "minecraft-building-screenshot",
     "xadrez": "chess-board-game",
@@ -2775,10 +2817,10 @@
     "artes-marciais": "judo-dojo-practice",
     "meditacao": "seated-meditation-outdoors",
     "mergulho": "snorkeling-coral-reef",
-    "viagens": "travel-map-planning",
+    "viagens": "travel-sunset-beach",
     "educacao": "classroom-learning-workshop",
     "psicanalise": "sigmund-freud-study-couch",
-    "cartografia": "topographic-map-contour-lines",
+    "cartografia": "antique-world-map",
     "encadernacao": "hand-bookbinding-sewing",
     "ceramica": "handmade-pottery-clay-workshop"
   },
@@ -3089,5 +3131,5 @@
     "act-oficina-cinema-1": "film-storyboard-sketch",
     "act-oficina-arquitetura-1": "folded-paper-architectural-model"
   },
-  "mission": "earthrise"
+  "mission": "forest-hiking-trail"
 }

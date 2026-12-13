@@ -2687,6 +2687,62 @@
       "author": "Shadesofsnigdha",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "ai-humanoid-robot": {
+      "path": "art/editorial/ai-humanoid-robot.webp",
+      "title": "UBTECH Alpha 1PRO Humanoid Robot - hack4no 2016.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:UBTECH_Alpha_1PRO_Humanoid_Robot_-_hack4no_2016.jpg",
+      "author": "Kartverket",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "programming-laptop": {
+      "path": "art/editorial/programming-laptop.webp",
+      "title": "Programmer at work (Unsplash).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Programmer_at_work_%28Unsplash%29.jpg",
+      "author": "Crew crew",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "travel-sunset-beach": {
+      "path": "art/editorial/travel-sunset-beach.webp",
+      "title": "-TravelTuesday with My Public Lands (24110523331).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:-TravelTuesday_with_My_Public_Lands_%2824110523331%29.jpg",
+      "author": "mypubliclands",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "3d-printer-printing": {
+      "path": "art/editorial/3d-printer-printing.webp",
+      "title": "Printing with a 3D printer at Makers Party Bangalore 2013 11.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Printing_with_a_3D_printer_at_Makers_Party_Bangalore_2013_11.JPG",
+      "author": "Subhashish Panigrahi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "antique-world-map": {
+      "path": "art/editorial/antique-world-map.webp",
+      "title": "1794 Samuel Dunn Wall Map of the World in Hemispheres - Geographicus - World2-dunn-1794.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:1794_Samuel_Dunn_Wall_Map_of_the_World_in_Hemispheres_-_Geographicus_-_World2-dunn-1794.jpg",
+      "author": "Thomas Kitchin",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "gamepad-red": {
+      "path": "art/editorial/gamepad-red.webp",
+      "title": "M-tech Gamepad Joystick (52711424910).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:M-tech_Gamepad_Joystick_%2852711424910%29.jpg",
+      "author": "Reza Almanda from Bogor, Indonesia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "conversation-bench": {
+      "path": "art/editorial/conversation-bench.webp",
+      "title": "Unspoken Conversation - Flickr - bryan.allen.freeman.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Unspoken_Conversation_-_Flickr_-_bryan.allen.freeman.jpg",
+      "author": "Bryan Freeman",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   },
   "interests": {
@@ -2714,18 +2770,18 @@
     "arqueologia": "archaeological-excavation-trowel",
     "geopolitica": "world-political-map",
     "filosofia": "socrates-marble-bust",
-    "psicologia": "psychology-study-notebook",
+    "psicologia": "conversation-bench",
     "financas": "brazilian-real-banknotes",
     "economia": "produce-market-brazil",
     "empreendedorismo": "market-stall-artisan-handmade",
     "debate": "student-debate-competition",
-    "programacao": "computer-source-code-editor",
-    "inteligencia-artificial": "artificial-neural-network-diagram",
+    "programacao": "programming-laptop",
+    "inteligencia-artificial": "ai-humanoid-robot",
     "ciberseguranca": "security-key-computer",
-    "dev-jogos": "game-development-editor-godot",
+    "dev-jogos": "gamepad-red",
     "robotica": "educational-robot-circuit",
     "engenharia": "civil-engineering-bridge-truss",
-    "impressao-3d": "3d-printer-printing-object",
+    "impressao-3d": "3d-printer-printing",
     "aviacao": "airplane-taking-off",
     "minecraft": "minecraft-building-screenshot",
     "xadrez": "chess-board-game",
@@ -2781,10 +2837,10 @@
     "artes-marciais": "judo-dojo-practice",
     "meditacao": "seated-meditation-outdoors",
     "mergulho": "snorkeling-coral-reef",
-    "viagens": "travel-map-planning",
+    "viagens": "travel-sunset-beach",
     "educacao": "classroom-learning-workshop",
     "psicanalise": "sigmund-freud-study-couch",
-    "cartografia": "topographic-map-contour-lines",
+    "cartografia": "antique-world-map",
     "encadernacao": "hand-bookbinding-sewing",
     "ceramica": "handmade-pottery-clay-workshop"
   },

@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { interestMedia } from "@/lib/editorial-media";
 import { useState } from "react";
 import Link from "next/link";
 import { universeMap } from "@/lib/next-action";
@@ -102,14 +104,16 @@ export default function Home() {
               const ids = Object.values(i!.sections).flat();
               const done = ids.filter((id) => s.items[id]?.status === "done").length;
               return (
-                <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut flex w-60 flex-col gap-3 bg-card p-4">
-                  <span className="label text-roxo-claro">Nº {interestIndex(i!.slug)}</span>
+                <Link key={i!.slug} href={`/interesse/${i!.slug}/`} className="brut my-kit flex w-60 flex-col overflow-hidden bg-card">
+                  <span className="my-kit-photo">{interestMedia(i!.slug) && <Image alt="" src={interestMedia(i!.slug)!} width={480} height={270} />}<span className="label">Nº {interestIndex(i!.slug)}</span></span>
+                  <span className="flex flex-1 flex-col gap-3 p-4 pt-3">
                   <p className="display text-[28px] leading-[0.95]">{i!.name}</p>
                   <p className="label text-[10px] text-white/60">{SECTIONS.filter((x) => i!.sections[x.key]?.length).map((x) => `${i!.sections[x.key].length} ${x.short}`).slice(0, 4).join(" · ")}</p>
                   <div className="mt-auto">
                     <div className="flex h-2.5 border-2 border-white"><div className="h-full bg-roxo" style={{ width: `${ids.length ? (done / ids.length) * 100 : 0}%` }} /></div>
                     <p className="label mt-1 text-[9px] text-white/60">{done} de {ids.length} feitos</p>
                   </div>
+                  </span>
                 </Link>
               );
             })}

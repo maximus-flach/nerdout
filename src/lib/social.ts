@@ -15,7 +15,7 @@ export interface Quest {id:number;goal:number;days:number;theme?:string|null;sta
 /** Fase 5 (020): pessoas parecidas com explicação e conexões; interesses vêm como NOME (igual ao perfil). */
 export interface Similar {username:string;display_name:string;theme:Theme;avatar_path?:string|null;shared:string[];room:boolean;both_did:string[]}
 export interface Affinity {people:Similar[];hidden?:number;reason?:'profile'|'age'}
-export interface Connection {username:string;display_name:string;mutual:boolean;following:boolean;shared:string[]}
+export interface Connection {username:string;display_name:string;theme?:Theme;avatar_path?:string|null;mutual:boolean;following:boolean;shared:string[]}
 
 export async function social<T>(op:string,args:Args={}):Promise<T>{
  const {data,error}=await supabase().rpc('nerdout_social',{op,args});if(error)throw new Error(error.message);return data as T;

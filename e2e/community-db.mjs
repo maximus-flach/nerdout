@@ -31,6 +31,7 @@ await db.exec(await sql("016-phase-0-compatibility.sql"));
 await db.exec(await sql("017-practice.sql"));
 await db.exec(await sql("019-room-rewards.sql"));
 await db.exec(await sql("020-community-affinity.sql"));
+await db.exec(await sql("021-connections-avatars.sql"));
 await db.exec("insert into public.nerdout_interests values ('futebol','Futebol'),('xadrez','Xadrez'),('astronomia','Astronomia'),('culinaria','Culinária')");
 
 const prof = (k, interests, extra = {}) => db.query("insert into public.nerdout_profiles(user_id,username,display_name,interests,visibility,searchable) values($1,$2,$3,$4,$5,$6)",
@@ -79,6 +80,7 @@ await db.exec(`insert into public.nerdout_follows values('${U.A}','${U.B}','acce
 const c = await as("A", "connections");
 assert.deepEqual(c.map((x) => [x.username, x.mutual]), [["b", true], ["g", false]]);
 assert.deepEqual(c[0].shared, ["Futebol", "Xadrez"]);
+assert.ok("theme" in c[0] && "avatar_path" in c[0], "conexões trazem avatar");
 assert.deepEqual(names(await as("A", "affinity")), [], "quem já sigo sai das sugestões");
 
 // missão temática: tema precisa estar no perfil dos dois

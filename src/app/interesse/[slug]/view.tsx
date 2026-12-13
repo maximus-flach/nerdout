@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, type CSSProperties } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { interestMedia } from "@/lib/editorial-media";
 import { getInterest, getItem, codeFor, interestIndex, statusWords, KIND_LABEL, SECTIONS, type Item, type Kind } from "@/lib/catalog";
 import { useAppState, toggleInterest, visitInterest, lessOf } from "@/lib/store";
 import { allowedItem, allowedInterest, coverItems } from "@/lib/reco";
@@ -48,6 +50,7 @@ export function InterestView({ slug }: { slug: string }) {
   return (
     <main>
       <BackButton />
+      {interestMedia(slug) && <div className="rise kit-hero-photo brut"><Image alt="" src={interestMedia(slug)!} width={1280} height={720} priority /></div>}
       <section className="rise brut-roxo relative p-5 md:p-8 lg:p-10">
         <div className="label flex justify-between text-[10px]">
           <span className="text-white">Kit de Início · Nº {interestIndex(slug)}</span>
