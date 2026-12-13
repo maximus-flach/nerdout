@@ -138,7 +138,7 @@ function RoomForOwner({ handle, title }: { handle?: string; title?: string }) {
   const earned = (p: Placed) => !!DEF[p.t]?.unlock || !!p.ref;
 
   return (
-    <section id={owner ? "quarto" : undefined} aria-label={title ?? "Meu Universo"} className="space-y-3 scroll-mt-20">
+    <section id="quarto" aria-label={title ?? "Meu Universo"} className="space-y-3 scroll-mt-20">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="display text-[32px] leading-none md:text-[40px]">{title ?? "Meu Universo"}</h2>

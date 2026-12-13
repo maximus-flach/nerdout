@@ -24,6 +24,14 @@ language sql stable security definer set search_path='' as $$
 $$;
 revoke all on function public.nerdout_practice_tier_ok(uuid,text) from public, anon, authenticated;
 
+-- missões em dupla cumpridas (medalha). 020 redefine para incluir missões temáticas.
+create or replace function public.nerdout_quests_won(target uuid) returns integer
+language sql stable security definer set search_path='' as $$
+ select count(*)::int from public.nerdout_quests q where target in(q.creator,q.partner) and q.status='active'
+  and public.nerdout_quest_done(q.creator,q.started_at,q.started_at+make_interval(days=>q.days))+public.nerdout_quest_done(q.partner,q.started_at,q.started_at+make_interval(days=>q.days))>=q.goal;
+$$;
+revoke all on function public.nerdout_quests_won(uuid) from public, anon, authenticated;
+
 create or replace function public.nerdout_room(handle text default null) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare target uuid; own boolean; payload jsonb; quests int; lay jsonb; prof record; refs text[];
@@ -37,8 +45,7 @@ begin
  end if;
  select l.payload into payload from public.nerdout_library l where l.user_id=target;
  select share_formats, hidden_items into prof from public.nerdout_profiles where user_id=target;
- select count(*) into quests from public.nerdout_quests q where target in(q.creator,q.partner) and q.status='active'
-   and public.nerdout_quest_done(q.creator,q.started_at,q.started_at+make_interval(days=>q.days))+public.nerdout_quest_done(q.partner,q.started_at,q.started_at+make_interval(days=>q.days))>=q.goal;
+ quests:=public.nerdout_quests_won(target);
  select layout into lay from public.nerdout_room_layouts where user_id=target;
  if not own and lay is not null and jsonb_typeof(lay->'items')='array' then
   lay:=jsonb_set(lay,'{items}',coalesce((select jsonb_agg(case when i->>'h'='2' then i-'ref' else i end)

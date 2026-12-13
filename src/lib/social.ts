@@ -11,10 +11,17 @@ export interface Followers {followers:number;following:number;requests:{username
 export interface Board {people:{username:string;display_name:string;score:Score}[];demonstration:{name:string;xp:number;simulated:true}[];note:string}
 export interface ReviewQueue {reports:{id:number;kind:string;target:string;reason:string;detail:string}[]}
 export interface Friend {username:string;display_name:string}
-export interface Quest {id:number;goal:number;days:number;status:'invited'|'active'|'finished';mine:boolean;partner:string;partner_name:string;ends_at:string;me:number;them:number}
+export interface Quest {id:number;goal:number;days:number;theme?:string|null;status:'invited'|'active'|'finished';mine:boolean;partner:string;partner_name:string;ends_at:string;me:number;them:number}
+/** Fase 5 (020): pessoas parecidas com explicação e conexões; interesses vêm como NOME (igual ao perfil). */
+export interface Similar {username:string;display_name:string;theme:Theme;avatar_path?:string|null;shared:string[];room:boolean;both_did:string[]}
+export interface Affinity {people:Similar[];hidden?:number;reason?:'profile'|'age'}
+export interface Connection {username:string;display_name:string;mutual:boolean;following:boolean;shared:string[]}
 
 export async function social<T>(op:string,args:Args={}):Promise<T>{
  const {data,error}=await supabase().rpc('nerdout_social',{op,args});if(error)throw new Error(error.message);return data as T;
+}
+export async function community<T>(op:string,args:Args={}):Promise<T>{
+ const {data,error}=await supabase().rpc('nerdout_community',{op,args});if(error)throw new Error(error.message);return data as T;
 }
 export async function getProfile(username?:string):Promise<SocialProfile|null>{
  const {data,error}=await supabase().rpc('nerdout_profile_get',username?{handle:username}:{});if(error)throw new Error(error.message);return data as SocialProfile|null;

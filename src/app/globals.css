@@ -499,3 +499,23 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 @keyframes rw-turn { to { transform: rotate(360deg); } }
 .rm-vis button[aria-pressed="true"] { background: var(--color-roxo, #8a02fc); border-color:#fff; }
 @media(prefers-reduced-motion:reduce) { .rw-burst,.rw-pop,.rw-rays { animation:none!important; } }
+
+/* Fase 5: afinidade, conexões e tema de missão */
+.af-card { position:relative; overflow:hidden; border:2px solid rgba(255,255,255,.7); background:var(--color-card,#211e2d); box-shadow:5px 5px 0 #8a02fc; }
+.af-collage { display:flex; height:84px; overflow:hidden; background:#2a2638; }
+.af-pic { flex:1; min-width:0; height:84px; object-fit:cover; animation: af-slide .6s cubic-bezier(.2,1,.3,1) both; animation-delay: calc(var(--i,0) * 90ms); }
+.af-empty { background: radial-gradient(circle at 30% 40%,#8a02fc66,transparent 60%),#2a2638; }
+.af-chip { border:1px solid rgba(182,109,255,.8); padding:2px 8px; font-size:12px; font-weight:600; }
+@keyframes af-slide { from { transform:translateY(-14px) scale(1.08); opacity:0; } to { transform:none; opacity:1; } }
+.cn-map .cn-line { stroke-dasharray: 220; stroke-dashoffset: 220; animation: cn-draw .9s ease-out forwards; animation-delay: calc(var(--i,0) * 70ms); }
+.cn-map .cn-star { animation: sx-twinkle 3.2s ease-in-out infinite; animation-delay: calc(var(--i,0) * 300ms); stroke:#fff; stroke-width:2; }
+.cn-map a:focus-visible .cn-star, .cn-map a:hover .cn-star { stroke:#b66dff; stroke-width:4; }
+.cn-me { fill:#8a02fc; stroke:#fff; stroke-width:3; }
+.cn-me-t { fill:#fff; font-size:9px; font-weight:700; text-transform:uppercase; }
+.cn-name { fill:rgba(255,255,255,.85); font-size:10px; font-weight:600; }
+@keyframes cn-draw { to { stroke-dashoffset: 0; } }
+.qt-theme { display:flex; min-height:44px; align-items:center; gap:6px; border:2px solid rgba(255,255,255,.35); padding:3px 10px 3px 3px; font-size:13px; font-weight:600; }
+.qt-theme img { width:52px; height:36px; object-fit:cover; }
+.qt-free { display:grid; place-items:center; width:52px; height:36px; background:#2a2638; }
+.qt-theme[aria-pressed="true"] { border-color:#fff; background:#8a02fc; }
+@media(prefers-reduced-motion:reduce) { .af-pic,.cn-map .cn-line,.cn-map .cn-star { animation:none!important; stroke-dashoffset:0; } }

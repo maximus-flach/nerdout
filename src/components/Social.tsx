@@ -12,7 +12,8 @@ import {interestMedia, missionMedia} from '@/lib/editorial-media';
 import {Avatar,PRESETS,prepareAvatar,uploadAvatar} from './Avatars';
 import {Room} from './Room';
 import {Constellation,CountUp,Icon,StatTile,RankMeter,QuestTrail,ShareInvite} from './SocialFx';
-import {social,getProfile,saveProfile,searchProfiles,profileLink,readableForeground,FORMATS,DEFAULT_THEME,STATUS_LABEL,type SocialProfile,type Theme,type SocialStatus,type Score,type Followers,type Relationship,type Quest,type Friend,type ReviewQueue} from '@/lib/social';
+import {Connections,SimilarPeople,ThemeChoice} from './Community';
+import {social,community,getProfile,saveProfile,searchProfiles,profileLink,readableForeground,FORMATS,DEFAULT_THEME,STATUS_LABEL,type SocialProfile,type Theme,type SocialStatus,type Score,type Followers,type Relationship,type Quest,type Friend,type ReviewQueue} from '@/lib/social';
 
 const input='mt-1 min-h-12 w-full border border-white/50 bg-bg px-3 py-2 text-white';
 const button='inline-flex min-h-11 items-center justify-center border border-white/50 px-4 py-2 text-sm font-semibold disabled:opacity-40';
@@ -67,6 +68,7 @@ export function ProfileView({profile,onRefresh,onEdit}:{profile:SocialProfile;on
    <StatTile i={3} icon={Icon.people} value={<CountUp value={score.days}/>} label="dias com algo feito"/>
   </div></section>}
   {profile.owner&&followers?.requests.length?<section className="sx-card space-y-3 p-4"><h2 className="display text-2xl">Querem te seguir</h2>{followers.requests.map(r=><div key={r.username} className="flex flex-wrap items-center gap-3"><Constellation seed={r.username} size={44} label=""/><span className="flex-1">@{r.username}</span><button className={primary} onClick={async()=>{try{await social('accept_follow',{username:r.username});await load();}catch(e){setErr(errorText(e));}}}>Aceitar</button><button className={button} onClick={async()=>{try{await social('block',{username:r.username});await load();}catch(e){setErr(errorText(e));}}}>Bloquear</button></div>)}</section>:null}
+  {profile.owner&&<Connections/>}
   {profile.owner?<Room/>:<Room handle={profile.username} title={`Quarto de ${profile.display_name}`}/>}
   {profile.owner&&<Link href="/wrapped/" className="wr-card flex min-h-16 items-center justify-between gap-3 p-4 font-semibold"><span><span className="label block text-[10px] text-roxo-claro">NerdOut Wrapped</span><span className="display text-[26px] leading-none">Sua retrospectiva</span></span><span aria-hidden className="text-2xl">→</span></Link>}
   <Library profile={profile}/>
@@ -102,8 +104,8 @@ function Moderation(){
 }
 
 function QuestInvite({username}:{username:string}){
- const [open,setOpen]=useState(false);const [goal,setGoal]=useState(3);const [days,setDays]=useState(7);const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
- return <div className="space-y-2"><button className="brut-roxo min-h-11 px-4 text-sm font-semibold" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>Convidar para missão</button>{open&&<form className="flex flex-wrap items-end gap-3" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await social('quest_invite',{username,goal,days});setMsg('Convite enviado. A missão começa quando a outra pessoa aceitar.');}catch(e){setMsg(errorText(e));}finally{setBusy(false);}}}><label>Meta juntos<select className={input} value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[2,3,5,8,10].map(n=><option key={n} value={n}>{n} conclusões</option>)}</select></label><label>Prazo<select className={input} value={days} onChange={e=>setDays(Number(e.target.value))}>{[3,7,14].map(n=><option key={n} value={n}>{n} dias</option>)}</select></label><button className={button} disabled={busy||!!msg}>Enviar convite</button>{msg&&<p role="status" className="w-full">{msg}</p>}</form>}</div>;
+ const [open,setOpen]=useState(false);const [goal,setGoal]=useState(3);const [days,setDays]=useState(7);const [topic,setTopic]=useState('');const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
+ return <div className="space-y-2"><button className="brut-roxo min-h-11 px-4 text-sm font-semibold" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>Convidar para missão</button>{open&&<form className="flex flex-wrap items-end gap-3" onSubmit={async e=>{e.preventDefault();setBusy(true);try{if(topic)await community('quest_invite_theme',{username,goal,days,theme:topic});else await social('quest_invite',{username,goal,days});setMsg('Convite enviado. A missão começa quando a outra pessoa aceitar.');}catch(e){setMsg(errorText(e));}finally{setBusy(false);}}}><ThemeChoice username={username} value={topic} onChange={setTopic}/><label>Meta juntos<select className={input} value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[2,3,5,8,10].map(n=><option key={n} value={n}>{n} {topic?'conclusões ou práticas':'conclusões'}</option>)}</select></label><label>Prazo<select className={input} value={days} onChange={e=>setDays(Number(e.target.value))}>{[3,7,14].map(n=><option key={n} value={n}>{n} dias</option>)}</select></label><button className={button} disabled={busy||!!msg}>Enviar convite</button>{msg&&<p role="status" className="w-full">{msg}</p>}</form>}</div>;
 }
 
 function MissionArt({theme}:{theme?:string}){
@@ -121,14 +123,15 @@ function Quests({me, theme}:{me:string;theme?:string}){
  return <section className="space-y-6"><div><h2 className="display text-4xl">Missões em dupla</h2><p className="mt-2 max-w-2xl opacity-85">Escolham uma meta e um prazo. Cada conteúdo que vocês concluírem acende uma estrela na trilha dos dois.</p></div>
   {err&&<p role="alert">{err}</p>}
   <div className="grid gap-5 md:grid-cols-2">{rows.map((q,i)=>{const total=q.me+q.them;const done=total>=q.goal;const invited=q.status==='invited';return <article key={q.id} className={'mission-card min-w-0 '+(invited&&!q.mine?'sx-invited':'')} style={{'--i':i}as CSSProperties}>
-   <div className="mission-plate"><MissionArt theme={theme}/></div>
-   <div className="mission-body space-y-3"><div className="flex flex-wrap items-center gap-y-2"><div className="sx-duo"><Constellation seed={me} size={52} label="Você"/><Constellation seed={q.partner} size={52} accent="#f6f0e4" label={'@'+q.partner}/></div>{!invited&&<span className="sx-link-rope" aria-hidden/>}<span className="label ml-auto shrink-0">{q.goal} em {q.days} dias</span></div>
+   <div className="mission-plate"><MissionArt theme={q.theme??theme}/></div>
+   <div className="mission-body space-y-3"><div className="flex flex-wrap items-center gap-y-2"><div className="sx-duo"><Constellation seed={me} size={52} label="Você"/><Constellation seed={q.partner} size={52} accent="#f6f0e4" label={'@'+q.partner}/></div>{!invited&&<span className="sx-link-rope" aria-hidden/>}<span className="label ml-auto shrink-0">{q.theme?'◆ ':''}{q.goal} em {q.days} dias</span></div>
    <h3 className="text-lg font-semibold">Você + <Link className="underline" href={`/u/?nome=${encodeURIComponent(q.partner)}`}>@{q.partner}</Link></h3>
    {invited?<><p>{q.mine?'Convite enviado. A trilha começa quando a dupla aceitar.':`@${q.partner} chamou você para uma missão!`}</p><div className="flex flex-wrap gap-3">{!q.mine&&<><button className="brut-roxo min-h-11 px-5 font-semibold" disabled={busy} onClick={()=>void act('quest_accept',q.id)}>Aceitar</button><button className={button} disabled={busy} onClick={()=>void act('quest_decline',q.id)}>Recusar</button></>}{q.mine&&<button className={button} disabled={busy} onClick={()=>void act('quest_cancel',q.id)}>Cancelar convite</button>}</div></>:<>
     <QuestTrail goal={q.goal} me={q.me} them={q.them}/>
     <p className="font-semibold">{Math.min(total,q.goal)}/{q.goal} · você {q.me} · @{q.partner} {q.them}</p>
     <p className="text-sm opacity-80" role="status">{done?'Missão cumprida! Vocês acenderam a trilha inteira.':q.status==='finished'?'Prazo encerrado.':'Termina em '+new Date(q.ends_at).toLocaleDateString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>
-    {q.status==='active'&&!done&&<div className="flex flex-wrap gap-3"><Link href="/fazer/" className="brut-roxo inline-flex min-h-11 items-center px-5 font-semibold">Fazer algo agora</Link><button className={button} disabled={busy} onClick={()=>void act('quest_cancel',q.id)}>Desistir</button></div>}
+    {q.theme&&<p className="text-sm opacity-80" data-testid="quest-theme">Vale concluir ou praticar {getInterest(q.theme)?.name.replace(/\s*\([^)]*\)$/,'')??q.theme}.</p>}
+    {q.status==='active'&&!done&&<div className="flex flex-wrap gap-3">{q.theme&&<Link href={`/praticar/`} className={button}>Praticar</Link>}<Link href="/fazer/" className="brut-roxo inline-flex min-h-11 items-center px-5 font-semibold">Fazer algo agora</Link><button className={button} disabled={busy} onClick={()=>void act('quest_cancel',q.id)}>Desistir</button></div>}
    </>}</div>
   </article>;})}</div>
   {loaded&&!rows.length&&<div className="flex flex-wrap items-center gap-6"><div className="sx-orbit" aria-hidden><span/><span/></div><p className="max-w-sm">Nenhuma missão ainda. Chame alguém que você segue e que te segue de volta.</p></div>}
@@ -161,6 +164,7 @@ const linkFor=(p:SocialProfile|null)=>typeof window==='undefined'?'':p?profileLi
 export function PeopleSidebar(){
  const {acc,profile}=useMine();
  return <aside aria-label="Pessoas" className="min-w-0 space-y-6">
+  {acc.session&&<SimilarPeople/>}
   {acc.session?<Search compact/>:<section className="sx-card space-y-3 p-5"><h2 className="display text-3xl">Pessoas</h2><p className="text-sm">Entre para encontrar e seguir pessoas.</p><Link href="/entrar/" className="brut-roxo inline-flex min-h-11 items-center px-4 font-semibold">Entrar</Link></section>}
   <ShareInvite link={linkFor(profile)}/>
   <Link href="/missoes/" className="sx-card flex min-h-14 items-center justify-between gap-3 p-4 font-semibold"><span className="flex items-center gap-2"><span aria-hidden className="text-xl">☄</span>Missões em dupla</span><span aria-hidden>→</span></Link>

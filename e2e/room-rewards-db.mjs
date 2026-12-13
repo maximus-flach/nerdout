@@ -16,7 +16,7 @@ await db.exec(`create role anon; create role authenticated; create schema auth; 
  create table public.nerdout_social_catalog(id text primary key, kind text, min_age int);
  create table public.nerdout_room_layouts(user_id uuid primary key, layout jsonb not null, updated_at timestamptz default now());
  create table public.nerdout_room_visits(owner uuid, visitor uuid, day date default current_date, primary key(owner,visitor,day));
- create table public.nerdout_quests(creator uuid, partner uuid, status text, started_at timestamptz, days int, goal int);
+ create table public.nerdout_quests(id bigserial primary key, creator uuid, partner uuid, status text, started_at timestamptz, days int, goal int, created_at timestamptz default now());
  create function public.nerdout_social_visible(u uuid) returns boolean language sql as $$ select true $$;
  create function public.nerdout_social_blocked(a uuid, b uuid) returns boolean language sql as $$ select false $$;
  create function public.nerdout_social_min_age(u uuid) returns int language sql as $$ select 18 $$;`);
