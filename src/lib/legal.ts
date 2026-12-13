@@ -26,6 +26,8 @@ export const DOCS: Doc[] = [
       { h: "Publicidade e medição", li: [
         "Não usamos analytics, pixels de anúncio nem rastreamento entre sites.",
         "Não vendemos nem compartilhamos dados para publicidade.",
+        "Links de compra (Shopee): algumas páginas mostram produtos para começar um hobby e botões de compra de livros e jogos. Esses links podem ser de afiliado — o NerdOut pode receber uma comissão da loja se você comprar, sem custo extra para você. Ao clicar, você vai para o site da Shopee, que passa a tratar seus dados pela política dela. O NerdOut não envia à loja seu nome, conta, interesses, idade nem histórico, e não sabe o que você comprou.",
+        "A lista de produtos é a mesma para todos em cada kit (não é personalizada pelo seu perfil). Produtos com idade mínima de uso acima da sua faixa não aparecem.",
         "Não pedimos telefone, CPF, endereço ou data de nascimento completa. A faixa de uso de redes sociais é autodeclarada. A duração estimada de itens concluídos vem do catálogo. O NerdOut só contabiliza os intervalos ativos do timer que você iniciou ou o tempo informado manualmente; não detecta atenção, habilidade nem tempo em outros aplicativos.",
       ] },
       { h: "Crianças e adolescentes", p: [
@@ -36,6 +38,7 @@ export const DOCS: Doc[] = [
       { h: "Operadores e terceiros", li: [
         "Supabase (contas e banco de dados; servidores nos EUA). Há transferência internacional; as garantias contratuais aplicáveis e sua adequação às regras da ANPD ainda precisam ser formalmente revisadas pelo responsável.",
         "Vercel hospeda o site. As requisições ao site podem incluir endereço IP e outros dados técnicos de acesso.",
+        "Shopee: destino dos links de compra. Só recebe dados quando você clica e abre o site/app dela.",
         "Imagens e buscas vêm diretamente de Wikipedia/Wikimedia, Wikidata, Open Library, Apple (Livros/Podcasts) e YouTube (miniaturas). Ao exibir essas imagens, seu navegador se conecta a esses serviços, que recebem seu IP.",
         "O guia com IA baixa um modelo de linguagem do Hugging Face e roda no seu aparelho; o texto que você digita no guia não é enviado a nós.",
       ] },
@@ -48,7 +51,8 @@ export const DOCS: Doc[] = [
     intro: "Regras para usar o NerdOut. Ao criar uma conta você concorda com elas.",
     blocks: [
       { h: "O serviço", p: ["O NerdOut recomenda livros, filmes, séries, jogos, vídeos, podcasts e atividades fora da tela. É um projeto em fase beta, gratuito, oferecido como está; pode mudar ou sair do ar."] },
-      { h: "Conteúdo de terceiros", p: ["Títulos, capas e links pertencem aos seus autores e plataformas. O NerdOut não hospeda esses conteúdos, não é afiliado a eles e não garante que continuem disponíveis. Ao abrir um link você passa a seguir as regras daquele site."] },
+      { h: "Conteúdo de terceiros", p: ["Títulos, capas e links pertencem aos seus autores e plataformas. O NerdOut não hospeda esses conteúdos e não garante que continuem disponíveis. Ao abrir um link você passa a seguir as regras daquele site."] },
+      { h: "Links de compra", p: ["O NerdOut participa do programa de afiliados da Shopee: alguns links de produtos, livros e jogos podem gerar comissão para o NerdOut, sem custo extra para quem compra. A venda, o preço, a entrega, a troca e a garantia são de responsabilidade da Shopee e do vendedor. Faixas de preço mostradas são estimativas e podem mudar. Menores de idade devem comprar com um responsável."] },
       { h: "Atividades práticas", p: ["As atividades mão na massa são sugestões gerais. Use bom senso, equipamento de proteção e supervisão de um adulto quando houver ferramentas, calor, água, altura ou eletricidade. Você é responsável por como realiza cada atividade."] },
       { h: "Conta", li: [
         "Use um e-mail seu e uma senha só sua; você responde pelo que acontece na sua conta.",
@@ -71,7 +75,7 @@ export const DOCS: Doc[] = [
         "Cache do app (service worker) e do modelo de IA do guia — para funcionar offline e mais rápido.",
       ] },
       { h: "Por que não pedimos 'aceitar cookies'", p: ["Tudo acima é estritamente necessário para o serviço que você pediu; não há cookies opcionais para aceitar ou recusar. Se um dia adicionarmos medição de uso, ela só será ligada com sua escolha explícita."] },
-      { h: "Sites de terceiros", p: ["Imagens de Wikipedia, Apple, Open Library e YouTube são carregadas diretamente desses serviços. Não incorporamos players nem iframes. Ao abrir um link externo, valem os cookies daquele site."] },
+      { h: "Sites de terceiros", p: ["Imagens de Wikipedia, Apple, Open Library e YouTube são carregadas diretamente desses serviços. Não incorporamos players nem iframes. Ao abrir um link externo, valem os cookies daquele site.", "Links de compra da Shopee podem conter um código de afiliado do NerdOut. Ao abrir, a Shopee pode gravar cookies dela para registrar a indicação; o NerdOut não grava cookies para isso."] },
       { h: "Como apagar", p: ["Perfil → Apagar meus dados, ou limpe os dados do site nas configurações do navegador."] },
     ],
   },

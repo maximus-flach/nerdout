@@ -1,4 +1,5 @@
 "use client";
+import { itemBuyUrl, shopAge } from "@/lib/shop";
 import { PracticeLink } from '@/components/Practice';
 import { ItemMedia } from '@/components/PracticeMedia';
 import Link from "next/link";
@@ -22,6 +23,7 @@ export function ItemView({ id }: { id: string }) {
   const w = statusWords(it.kind);
   const interests = it.interests.map(getInterest).filter(Boolean);
   const reason = reasonFor(s, it);
+  const buy = itemBuyUrl(id, it.minAge ?? 18, shopAge(s.ageBand));
 
   if (!allowedItem(it, s))
     return (<main><BackButton /><p className="text-white/70">Este conteúdo não está disponível para a sua faixa de idade.</p></main>);
@@ -77,6 +79,7 @@ export function ItemView({ id }: { id: string }) {
           {it.url && (
             <a href={it.url} target="_blank" rel="noopener noreferrer" className="brut display mt-5 inline-flex min-h-12 items-center bg-card px-6 text-[20px]">{ctaFor(it)} ↗</a>
           )}
+          {buy && <a href={buy} target="_blank" rel="noopener noreferrer sponsored" data-testid="buy" className="brut-roxo display mt-5 ml-3 inline-flex min-h-12 items-center px-6 text-[20px]">🛒 Comprar ↗</a>}
           {it.olUrl && <a href={it.olUrl} target="_blank" rel="noopener noreferrer" className="label ml-3 inline-flex min-h-12 items-center text-[10px] text-white/70 underline">Open Library ↗</a>}
         </div>
       </div>

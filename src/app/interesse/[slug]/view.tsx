@@ -11,6 +11,7 @@ import { SectionRail } from "@/components/SectionRail";
 import { InterestTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
 import { SectionTitle } from "@/components/Brand";
+import { KitShop } from "@/components/KitShop";
 import { workshopPicks } from "@/lib/workshop";
 
 /** inclinação e desnível de cada capa da colagem */
@@ -118,6 +119,7 @@ export function InterestView({ slug }: { slug: string }) {
         </section>
       )}
 
+      <KitShop slug={slug} ageBand={s.ageBand} name={i.name} />
       {picks.length > 0 && <section className="mt-10"><SectionRail kind="activity" title="Seleção de IA para começar" sub="Atividades deste tema, ordenadas por afinidade e variedade." items={picks} initial={3} /></section>}
       <div className="mt-12 space-y-14">
         {secs.map((x, idx) => (

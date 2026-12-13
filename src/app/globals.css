@@ -550,3 +550,10 @@ a.brut-roxo:active, button.brut-roxo:not(:disabled):active { transform: translat
 @keyframes uv-pulse { 50% { box-shadow:0 0 0 3px #fff, 0 0 36px 14px rgba(182,109,255,.8), 0 0 90px 40px rgba(138,2,252,.4); } }
 @media(prefers-reduced-motion:reduce) { .uv-sun > :first-child, .uv-card { animation:none; } }
 @media (max-width:640px){ .uv-sun > :first-child{ transform:scale(.72); } .uv-sun{ gap:0; } }
+
+/* vitrine "Para começar" */
+.shop-card { flex:0 0 172px; min-height:178px; border:2px solid rgba(255,255,255,.7); background:var(--color-card,#211e2d); box-shadow:4px 4px 0 #8a02fc; animation: rw-in .4s ease-out both; animation-delay: calc(var(--i,0) * 60ms); transition: transform .15s; }
+.shop-card:hover, .shop-card:focus-within { transform: translate(-2px,-2px); box-shadow:6px 6px 0 #8a02fc; }
+.shop-ico { display:grid; place-items:center; width:54px; height:54px; font-size:30px; background:#2a2638; border:2px solid rgba(255,255,255,.4); }
+.shop-cta { font-size:12px; font-weight:700; color:var(--color-roxo-claro,#b66dff); }
+@media(prefers-reduced-motion:reduce){ .shop-card{ animation:none; transition:none; } }
