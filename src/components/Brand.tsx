@@ -15,7 +15,7 @@ export function Glasses({ className = "h-3 w-7", color = "currentColor" }: { cla
 export function Logo({ size = 30 }: { size?: number }) {
   return (
     <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="NerdOut, início">
-      <img src={`${base}/logo-mark.png`} alt="" width={size} height={size} className="shrink-0" style={{ height: size, width: "auto" }} />
+      <img src={`${base}/logo-mark.png?v=3`} alt="" width={size} height={size} className="shrink-0" style={{ height: size, width: "auto" }} />
       <span className="display text-[22px] leading-none tracking-wide">Nerd<span className="text-roxo-claro">Out</span></span>
     </Link>
   );

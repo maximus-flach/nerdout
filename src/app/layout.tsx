@@ -20,7 +20,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const metadata: Metadata = {
   title: "NerdOut: Stop scrolling. Start exploring.",
   description: "Pare de rolar o feed. Descubra qualquer assunto, hobbies e conteúdos de verdade.",
-  icons: { icon: [{ url: `${base}/favicon.png`, sizes: "64x64" }, { url: `${base}/icon-192.png`, sizes: "192x192" }], apple: `${base}/apple-touch-icon.png` },
+  icons: { icon: [{ url: `${base}/favicon.png?v=3`, sizes: "64x64" }, { url: `${base}/icon-192.png`, sizes: "192x192" }], apple: `${base}/apple-touch-icon.png?v=3` },
   appleWebApp: { capable: true, title: "NerdOut", statusBarStyle: "black-translucent" },
 };
 

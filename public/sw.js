@@ -1,6 +1,6 @@
 // Service worker do NerdOut: funciona offline depois da primeira visita.
 // Páginas: rede primeiro (conteúdo atualizado), cache como reserva. Arquivos estáticos: cache primeiro.
-const CACHE = "nerdout-v2";
+const CACHE = "nerdout-v3";
 const SCOPE = self.registration.scope;
 
 self.addEventListener("install", (e) => {
