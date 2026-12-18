@@ -21,7 +21,7 @@ with sync_playwright() as p:
         can = any("Canivete" in n for n in names)
         assert can == (band == "18+"), (band, names)
         assert not pg.get_by_text("afiliado", exact=False).count(), "não deve haver selo"
-        href = sh.locator("a").first.get_attribute("href"); assert href.startswith("https://shopee.com.br/"), href
+        href = sh.locator("a").first.get_attribute("href"); assert href.startswith("https://s.shopee.com.br/an_redir?") and "affiliate_id=18395271384" in href and "sub_id=site-" in href, href
         sh.scroll_into_view_if_needed(); pg.wait_for_timeout(900); sh.screenshot(path=str(OUT / f"kit-shop-{band.replace('+','mais')}-{w}.png"))
         # livro: comprar respeita a idade do item
         bid = next(k for k in shop["items"] if k.startswith("ab-") or k.startswith("ol-"))

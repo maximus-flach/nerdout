@@ -112,6 +112,9 @@ P = {
  "encadernacao": [("Kit encadernação manual (agulha, linha encerada, furador)", "kit encadernacao artesanal", "40–120", 11, 1, ""), ("Papel kraft e papel pólen", "papel kraft a4", "20–60", 11, 2, ""), ("Dobradeira de osso", "dobradeira osso", "10–30", 11, 3, ""), ("Estilete e base de corte", "base de corte a4 estilete", "30–80", 13, 2, "Lâmina: com adulto")],
  "ceramica": [("Argila de secagem ao ar", "argila secagem ao ar", "20–60", 11, 1, ""), ("Kit estecas de modelagem", "kit estecas modelagem", "20–60", 11, 1, ""), ("Torno de cerâmica infantil/elétrico pequeno", "torno ceramica", "150–600", 11, 3, ""), ("Tinta acrílica para pintar peças", "tinta acrilica kit", "40–120", 11, 2, "")],
 }
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).parent))
+from afiliados_extra import P2, MAT
+P.update({k: v for k, v in P2.items() if k in NAME})
 missing = [s for s in NAME if s not in P]
 assert not missing, missing
 
@@ -134,11 +137,16 @@ if "--importar" in sys.argv:
             if u.startswith("https://") and ("shopee" in u or "shp.ee" in u): got[r[ki]] = u
     LINKS.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("importados", len(got), "links de afiliado"); sys.exit(0)
-link = lambda q: "https://shopee.com.br/search?keyword=" + urllib.parse.quote(q)
+AFF = "18395271384"  # ID de afiliado da NerdOut (igual a src/lib/shop.ts)
+def link(q, tag="planilha"):
+    """link longo oficial de afiliado (an_redir) para a busca: já dá comissão, sem gerar no painel"""
+    sub = _re.sub(r"[^a-z0-9]", "", tag.lower())[:40] or "geral"
+    return ("https://s.shopee.com.br/an_redir?origin_link=" + urllib.parse.quote("https://shopee.com.br/search?keyword=" + urllib.parse.quote(q), safe="")
+            + f"&affiliate_id={AFF}&sub_id=planilha-{sub}")
 rows = []
 for slug, prods in P.items():
     for prod, q, price, age, prio, note in prods:
-        rows.append([NAME[slug], key(slug, prod), prod, f"R$ {price}", age, prio, note, q, link(q)])
+        rows.append([NAME[slug], key(slug, prod), prod, f"R$ {price}", age, prio, note, q, link(q, slug)])
 
 games = [i for i in CAT["items"] if i["kind"] == "game" and i.get("format") == "Jogo de tabuleiro"]
 grows = [[g["title"], ", ".join(NAME.get(s, s) for s in g["interests"]), g.get("minAge", 0) or 0, f"jogo de tabuleiro {g['title']}", link(f"{g['title']} jogo de tabuleiro"), g["id"]] for g in games]
@@ -171,9 +179,9 @@ for line in [
     f"Jogos de tabuleiro do catálogo: {len(grows)} | Livros do catálogo: {len(brows)} | Videogames: {len(vrows)} | Atividades com custo: {len(arows)}",
     "",
     "COMO USAR",
-    "0. Cole o link de afiliado na coluna 'Link afiliado' e rode: python app/scripts/afiliados-shopee.py --importar (o site/app passam a usar o seu link).",
-    "1. A coluna 'Link de busca' abre a busca na Shopee. Escolha o anúncio (vendedor oficial/indicado, nota ≥ 4,7, muitas vendas).",
-    "2. Converta o anúncio escolhido em link de afiliado no painel do Programa de Afiliados Shopee e cole na coluna 'Link afiliado'.",
+    "0. JÁ ESTÁ VALENDO: todo produto e livro do site/app usa link de afiliado NerdOut (busca na Shopee + affiliate_id 18395271384 + sub_id origem-kit). Nada a fazer para ganhar comissão.",
+    "1. A coluna 'Link de busca' já é link de afiliado (sub_id planilha-<kit>). Veja os cliques em Relatório de cliques, por sub_id (site-astronomia, app-xadrez...).",
+    "2. OPCIONAL: para apontar um item a um anúncio específico (loja oficial, nota alta), cole o link do painel em 'Link afiliado' e rode: uv run --with openpyxl python app/scripts/afiliados-shopee.py --importar",
     "3. Preço = faixa ESTIMADA para orientar a escolha, não é cotação. Confira na hora.",
     "4. Prioridade 1 = o que mais ajuda a começar o hobby; 3 = acessório/opcional.",
     "",
@@ -205,7 +213,27 @@ print(out, len(rows), "equip,", len(grows), "jogos,", len(brows), "livros,", len
 
 # ---- dados do site/app: vitrine fixa por kit (igual para todos; filtrada só pela idade mínima do produto) ----
 shop = {"kits": {slug: [{"k": key(slug, p[0]), "n": p[0], "q": p[1], "p": p[2], "a": p[3], "o": p[4]} for p in sorted(prods, key=lambda x: x[4])] for slug, prods in P.items()},
-        "items": {i["id"]: {"q": (f"{i['title']} jogo de tabuleiro" if i["kind"] == "game" else f"{i['title']} {(i.get('creator') or '').split(',')[0]} livro").strip()} for i in games + books}}
+        "items": {i["id"]: {"q": (f"{i['title']} jogo de tabuleiro" if i["kind"] == "game" else f"{i['title']} {(i.get('creator') or '').split(',')[0]} livro").strip(), "s": i["interests"][0]} for i in games + books}}
+# materiais das atividades com custo (lista fechada MAT; a idade da atividade também vale)
+def _acts():
+    out = {}
+    keys = sorted(MAT, key=len, reverse=True)
+    for a in CAT["items"]:
+        if a["kind"] != "activity" or not a.get("materials") or _re.match(r"^R\$ ?0( se|$)", str(a.get("cost", ""))): continue
+        if _re.search(r"adulto|estilete|faca|fogo|solda|furadeira|álcool|lâmina", a["materials"].lower()) and (a.get("minAge") or 0) < 16: pass
+        got = []
+        for part in _re.split(r"[;,]", a["materials"]):
+            t = part.strip().lower()
+            if not t or _re.search(r"adulto|estilete|faca|fogo|solda|furadeira|álcool|lâmina|celular|app|internet|computador", t): continue
+            k = next((k for k in keys if _re.search(r"(^|)" + _re.escape(k) + r"s?(|$)", t)), None)
+            if k and MAT[k][0] not in [g["n"] for g in got]:
+                n, q, age = MAT[k]; got.append({"n": n, "q": q, "a": max(age, a.get("minAge") or 0)})
+        if got: out[a["id"]] = got[:4]
+    return out
+shop["acts"] = _acts()
+try:
+    shop["items"].update(json.loads((ROOT / "app/src/data/shop-videogames.json").read_text(encoding="utf-8")))
+except FileNotFoundError: pass
 (ROOT / "app/src/data/shop.json").write_text(json.dumps(shop, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 if not LINKS.exists(): LINKS.write_text("{}\n", encoding="utf-8")
 print("shop.json:", sum(len(v) for v in shop["kits"].values()), "produtos,", len(shop["items"]), "itens com compra;", len(old_links), "links de afiliado preenchidos")

@@ -17,6 +17,12 @@ import { workshopPicks } from "@/lib/workshop";
 /** inclinação e desnível de cada capa da colagem */
 const TILT = [[-7, 10], [4, -4], [-3, 8], [7, -2]];
 
+/** largura (em "em") da maior palavra do nome, na fonte display em caixa alta; o título usa a largura real da coluna (cqi) */
+function wordEm(name: string): number {
+  const em = (w: string) => [...w.toUpperCase()].reduce((t, ch) => t + (/[MW]/.test(ch) ? 0.75 : /[IJ1]/.test(ch) ? 0.32 : 0.5), 0) * 1.04;
+  return Math.max(...name.split(/\s+/).map(em), 1);
+}
+
 export function InterestView({ slug }: { slug: string }) {
   const s = useAppState();
   const i = getInterest(slug)!;
@@ -58,8 +64,8 @@ export function InterestView({ slug }: { slug: string }) {
           <span>{codeFor(i.category)} / {i.category}</span>
         </div>
         <div className={covers.length ? "grid min-w-0 items-center gap-x-10 lg:grid-cols-2" : ""}>
-        <div className="min-w-0">
-        <h1 className="display mt-4 text-[56px] leading-[0.86] md:text-[84px] lg:text-[104px]">{i.name}</h1>
+        <div className="min-w-0 [container-type:inline-size]">
+        <h1 className="display mt-4 text-[length:min(56px,calc(100cqi/var(--w)))] leading-[0.86] md:text-[length:min(84px,calc(100cqi/var(--w)))] lg:text-[length:min(104px,calc(100cqi/var(--w)))]" style={{ "--w": wordEm(i.name) } as CSSProperties}>{i.name}</h1>
         <p className="mt-3 max-w-[60ch] text-[17px] leading-snug md:text-[20px]">{i.why}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => toggleInterest(slug)}

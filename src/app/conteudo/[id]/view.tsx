@@ -1,5 +1,5 @@
 "use client";
-import { itemBuyUrl, shopAge } from "@/lib/shop";
+import { activityMaterials, itemBuyUrl, shopAge } from "@/lib/shop";
 import { PracticeLink } from '@/components/Practice';
 import { ItemMedia } from '@/components/PracticeMedia';
 import Link from "next/link";
@@ -24,6 +24,7 @@ export function ItemView({ id }: { id: string }) {
   const interests = it.interests.map(getInterest).filter(Boolean);
   const reason = reasonFor(s, it);
   const buy = itemBuyUrl(id, it.minAge ?? 18, shopAge(s.ageBand));
+  const mats = it.kind === "activity" ? activityMaterials(id, shopAge(s.ageBand), it.interests[0]) : [];
 
   if (!allowedItem(it, s))
     return (<main><BackButton /><p className="text-white/70">Este conteúdo não está disponível para a sua faixa de idade.</p></main>);
@@ -89,6 +90,15 @@ export function ItemView({ id }: { id: string }) {
           <h2 className="display text-[30px]">Como fazer</h2>
           <p className="text-[17px] font-semibold leading-snug md:text-[19px]">{it.title}</p>
           {it.materials && <p><b>Materiais:</b> {it.materials}</p>}
+          {mats.length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label="Materiais na Shopee" data-testid="act-materials">
+              {mats.map((m, i) => (
+                <li key={m.n} className="shop-card !min-h-0 !flex-none" style={{ animationDelay: `${i * 60}ms` }}>
+                  <a href={m.url} target="_blank" rel="noopener noreferrer sponsored" className="label flex min-h-11 items-center gap-2 px-3 text-[11px]">🛒 {m.n} ↗</a>
+                </li>
+              ))}
+            </ul>
+          )}
           {it.description && <p className="leading-relaxed">{it.description}</p>}
           {it.activityStyle && <p className="label text-[10px]">Tipo: {STYLES[it.activityStyle]}</p>}
           {s.ageBand !== "18+" && <p className="text-sm">Combine com um responsável antes de usar ferramentas, cozinhar ou sair de casa.</p>}

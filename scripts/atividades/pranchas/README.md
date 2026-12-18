@@ -1,6 +1,6 @@
 # Pranchas das atividades
 
-305 atividades em 51 pranchas de 6.
+1032 atividades em 172 pranchas de 6.
 
 Fluxo: cole o prompt da prancha no ChatGPT → salve a imagem como `scripts/atividades/entrada/prancha-NN.png` → rode `uv run --with pillow python scripts/atividades/recortar.py`.
 
@@ -54,4 +54,125 @@ Fluxo: cole o prompt da prancha no ChatGPT → salve a imagem como `scripts/ativ
 - [Prancha 48](prancha-48.md): O perfil de um vaso · Calendário da Lua · Fósseis na massinha · Camadas no pote · Jogo das estimativas · Final só com peões
 - [Prancha 49](prancha-49.md): Três dobras, um papel · Envelope sem cola · Exposição sem câmera · Desenhe pelas sombras · Aromas sem fogão · Mapa da luz na janela
 - [Prancha 50](prancha-50.md): Silhuetas de aves · Nova placa da biblioteca · Roda de um parágrafo · Quatro versos na palma · Passeio sem GPS · Uma forma, três alturas
-- [Prancha 51](prancha-51.md): Os dois lados · Troque o narrador · Cartões da casa · Storyboard em 6 quadros · Estruturas de papel
+- [Prancha 51](prancha-51.md): Os dois lados · Troque o narrador · Cartões da casa · Storyboard em 6 quadros · Estruturas de papel · Constelações de papel
+- [Prancha 52](prancha-52.md): Sistema solar em escala · Foguete de garrafa PET · Missão a Marte · Ovo que não quebra · Pêndulo do tempo · Vulcão de espuma
+- [Prancha 53](prancha-53.md): Slime caseiro · Mosaico geométrico · Matemática do mercado · Germinação comparada · Microscópio de celular · Maré na garrafa
+- [Prancha 54](prancha-54.md): Plástico no mar · Camadas de rocha · Cristais de geodo · Escavação de gesso · Linha do tempo da vida · Pulmão de garrafa
+- [Prancha 55](prancha-55.md): Mapa do paladar · Ilusão de ótica · Tempo de reação · Bebedouro de beija-flor · Gravar cantos · Mosaico romano
+- [Prancha 56](prancha-56.md): Aqueduto de canudos · Teorema de Pitágoras · Assembleia grega · Mumificar uma maçã · Cartucho egípcio · Brasão de família
+- [Prancha 57](prancha-57.md): Catapulta de palitos · Yggdrasil · Runas de pedra · Cartas de deuses · Labirinto do Minotauro · Quiz da história
+- [Prancha 58](prancha-58.md): Foto antiga e atual · Código Enigma · Pracinhas brasileiros · Haikai do dia · Jardim zen · Quadrícula de escavação
+- [Prancha 59](prancha-59.md): Restaurar um vaso · Fronteiras estranhas · Simulação da ONU · Dilema do bonde · Alegoria da caverna · Rastreador de hábitos
+- [Prancha 60](prancha-60.md): Mapa das emoções · Meta de poupança · Juros compostos · Oferta e procura · Inflação da cesta · Pitch de 1 minuto
+- [Prancha 61](prancha-61.md): Plano de negócio de 1 página · Discurso de 2 minutos · Falácias na TV · Calculadora em Python · Robô de papel · IA pega erro
+- [Prancha 62](prancha-62.md): Árvore de decisão · Senha forte · Golpe ou verdade · Fase no Mario Maker · Documento de jogo · Mão robótica
+- [Prancha 63](prancha-63.md): Robô que desvia · Torre de espaguete · Elevador de linha · Peça que resolve · Modelo da sua escola · Planador de isopor
+- [Prancha 64](prancha-64.md): Forças do voo · Circuito de redstone · Minecraft da vida real · Mate do pastor · Problemas de mate · Jogo cooperativo
+- [Prancha 65](prancha-65.md): Jogo de bolso · Aventura de 1 sessão · Dados de papel · Padrões no cubo · Torre de Hanói · Deck de 60 cartas
+- [Prancha 66](prancha-66.md): Pokédex da vida real · Casa dos sonhos · Arquitetura de Niemeyer · Perspectiva de 1 ponto · Caricatura · Aquarela de gradiente
+- [Prancha 67](prancha-67.md): Pintura com café · Ficha de personagem · Leitura invertida · Tirinha em 3 quadros · Super-herói brasileiro · Paleta de cores
+- [Prancha 68](prancha-68.md): Ícones da casa · Regra dos terços · Foto macro · Planos de câmera · Trailer falso · Zootrópio
+- [Prancha 69](prancha-69.md): Bola quicando · Estêncil · Letras 3D · Origami modular · Avião de origami que plana · Árvore de miniatura
+- [Prancha 70](prancha-70.md): Maquete de trem · Ponte de LEGO · Mosaico de LEGO · Monólogo · Jogo do espelho · Microconto
+- [Prancha 71](prancha-71.md): Escrita com objetos · Poema achado · Slam em casa · Mapa literário · Carta para um autor · Criatura mágica
+- [Prancha 72](prancha-72.md): Sistema de magia · Invenção do futuro · Linguagem alienígena · Enigma em código · Interrogatório · Radionovela de terror
+- [Prancha 73](prancha-73.md): Monstro do bairro · Frase em 10 línguas · Troca de idiomas · Prato sem receita · Massa fresca · Brigadeiro gourmet
+- [Prancha 74](prancha-74.md): Pão de mel · Picles rápido · Kombucha · Kokedama · Mudas de estaca · Aquário de plantas
+- [Prancha 75](prancha-75.md): Teste da água · Prateleira simples · Colher de pau · Amigurumi simples · Bordado do nome · Leitura de mente
+- [Prancha 76](prancha-76.md): Show de 5 minutos · Batida de bossa · Cifra própria · Rudimentos · Ritmo de rock · Respiração diafragmática
+- [Prancha 77](prancha-77.md): Afinação · Sample da rua · Remix de 30 segundos · Rima de 16 barras · História do hip hop · Passo de forró
+- [Prancha 78](prancha-78.md): Coreografia relâmpago · Ler hangul · Cover de dança · Tiros de 100 m · Corrida com objetivo · Trilha da cidade
+- [Prancha 79](prancha-79.md): Caminhada dos 10 mil · Fogareiro de lata · Mochila de 1 dia · RCP com boneco · Plano de emergência · Regular o freio
+- [Prancha 80](prancha-80.md): Pedal noturno seguro · Manual · Fingerboard · Chute de precisão · Análise tática · Carro de corrida de balão
+- [Prancha 81](prancha-81.md): Estratégia de pit stop · Kata básico · Alongamento de lutador · Respiração 4-7-8 · Escaneamento do corpo · Apneia segura
+- [Prancha 82](prancha-82.md): Nadar 4 estilos · Roteiro de 3 dias · Passaporte do bairro · Aula de 3 minutos · Mapa mental · Diário de sonhos
+- [Prancha 83](prancha-83.md): Freud no cinema · Mapa do quarto 3D · Mapa mental do bairro · Costura japonesa · Sketchbook · Pote de rolinhos
+- [Prancha 84](prancha-84.md): Placa com textura · Pluviômetro de garrafa · Diário do céu · Nuvem num pote · Contar o trovão · Anemômetro de copinhos
+- [Prancha 85](prancha-85.md): DNA de morango · Árvore de traços · Quadro de Punnett · Modelo de dupla hélice · Hotel de insetos · Safári de 1 metro
+- [Prancha 86](prancha-86.md): Armadilha de luz · Fazenda de formigas · Auditoria do lixo · Composteira de balde · Mapa verde do bairro · Pegada de água
+- [Prancha 87](prancha-87.md): Digitais com grafite · Cromatografia de canetas · Caso das pegadas · Mistério da sala · Primeira página · Site do hobby
+- [Prancha 88](prancha-88.md): Protótipo no papel · Botão que muda de cor · Raio-X de computador velho · Limpeza do PC · Monte o PC dos sonhos · Binário com cartões
+- [Prancha 89](prancha-89.md): Pesquisa da turma · Gráfico enganoso · Lançar dados 100 vezes · Planilha do mês · Invenção de sucata · Máquina de Rube Goldberg
+- [Prancha 90](prancha-90.md): Linha do tempo das invenções · Patente imaginária · Calendário maia · Números maias · Quipu inca · Pirâmide de papelão
+- [Prancha 91](prancha-91.md): Palavras tupi · Mapa dos povos · Peteca artesanal · Grafismo indígena · Jogo de mancala · Mapa dos impérios
+- [Prancha 92](prancha-92.md): Símbolos adinkra · Palavras de origem africana · Papel artesanal · Bússola de agulha · Caligrafia chinesa · Tangram chinês
+- [Prancha 93](prancha-93.md): Mapa do tesouro envelhecido · Nós de marinheiro · Barco que flutua · Diário de bordo · Mensagem cifrada · Linha do tempo do espaço
+- [Prancha 94](prancha-94.md): Muro de Berlim · Entreviste quem viveu · Bestiário brasileiro · Lenda da família · Gorro do Saci · Teatro de sombras
+- [Prancha 95](prancha-95.md): Máscara de kitsune · Enciclopédia de yokais · Teru teru bozu · Tsuru da sorte · Jornal da casa · Checagem de fatos
+- [Prancha 96](prancha-96.md): Entrevista de 5 perguntas · Manchete em 8 palavras · Mapa dos sotaques · Língua inventada · Etimologia de 10 palavras · Alfabeto fonético
+- [Prancha 97](prancha-97.md): Etnografia da cozinha · Festa de outro povo · Museu de família · Rituais do dia a dia · Carta ao vereador · Simulado de votação
+- [Prancha 98](prancha-98.md): Os 5 direitos · Orçamento da cidade · Legenda em inglês · Diário de 3 frases · Música traduzida · Casa etiquetada
+- [Prancha 99](prancha-99.md): Falsos amigos · Receita em espanhol · Música latina · Conversa de 5 minutos · Hiragana em 2 semanas · Seu nome em katakana
+- [Prancha 100](prancha-100.md): Contar até 100 · Bentô japonês · Alfabeto manual · 10 sinais do dia a dia · Música em Libras · Apresentação em sinais
+- [Prancha 101](prancha-101.md): Alfabeto brush · Plaquinha de frase · Nome com sombra · Cartão escrito à mão · Personagem 16x16 · Animação de 4 quadros
+- [Prancha 102](prancha-102.md): Pixel art com miçangas · Mosaico de post-its · Releitura famosa · Museu virtual · Pontilhismo · Linha do tempo de estilos
+- [Prancha 103](prancha-103.md): Croqui de coleção · Camiseta customizada · Cartela de cores · Desfile de reaproveitamento · Escala de dó · 3 acordes, 1 música
+- [Prancha 104](prancha-104.md): Teclado de papel · Melodia própria · 4 acordes mágicos · Afinação de ouvido · Ritmo de batida · Música completa
+- [Prancha 105](prancha-105.md): Ritmo com objetos · Playlist por década · Pandeiro básico · Entrevista musical · Instrumentos da orquestra · Concerto ao vivo
+- [Prancha 106](prancha-106.md): Música de filme · Rege você · Contar BPM · Primeira mixagem · Beat no celular · Set de 15 minutos
+- [Prancha 107](prancha-107.md): 100 arremessos · Circuito de drible · Cesta de papel · Estatística do jogo · Manchete na parede · Toque de cabeça
+- [Prancha 108](prancha-108.md): Vôlei de balão · Jogo de rua · 100 toques · Mesa improvisada · Saque com efeito · Torneio da família
+- [Prancha 109](prancha-109.md): Aula experimental · Nós de escalada · Força de pegada · Equilíbrio · Ler a previsão de ondas · Pop-up no chão
+- [Prancha 110](prancha-110.md): Aula de surfe · Skate de terra · Torneio em casa · Análise de partida · Rotina de atleta · Narração
+- [Prancha 111](prancha-111.md): Frear com segurança · Slalom de garrafas · Dança sobre rodas · Passeio no parque · Linha do tempo dos consoles · Jogo do pai ou da mãe
+- [Prancha 112](prancha-112.md): Speedrun de fase · Cartucho de papelão · Game jam de 1 dia · Crítica de jogo · Jogo de papel · Desenvolvedores brasileiros
+- [Prancha 113](prancha-113.md): Escape room em casa · Palavras cruzadas próprias · Charada por dia · Sudoku do zero · Clube do livro · Booktrailer
+- [Prancha 114](prancha-114.md): Desafio de leitura · Final alternativo · Meu primeiro cordel · Xilogravura de isopor · Folheto de cordel · Repente
+- [Prancha 115](prancha-115.md): Original vs. filme · Fábula com moral · Conto moderno · Fantoches · Biografia de alguém da família · Linha do tempo de herói
+- [Prancha 116](prancha-116.md): Sua autobiografia · Pessoas brasileiras incríveis · Regras da distopia · Comparar com hoje · Debate do clube · Conto de 1 página
+- [Prancha 117](prancha-117.md): Organizador de latas · Ecobag de camiseta · Vaso de garrafa · Brinquedo de sucata · Sabonete de glicerina · Vela em pote
+- [Prancha 118](prancha-118.md): Sal de banho · Rótulo e preço · Cubo de personagem · Cartão pop-up · Cidade de papel · Low poly
+- [Prancha 119](prancha-119.md): Caixa de ferramentas · Conserto da casa · Remendo de roupa · Pneu de bicicleta · Truque novo · Brinquedo de gato
+- [Prancha 120](prancha-120.md): Visita a abrigo · Diário do pet · Primeiro geocache · Bússola na praça · Caça ao tesouro em casa · Coordenadas
+- [Prancha 121](prancha-121.md): Herbário · Planta que bebe tinta · Fototropismo · Mão suja, pão mofado · Fermento vivo · Esporada de cogumelo
+- [Prancha 122](prancha-122.md): Bicos de Darwin · Árvore da vida · Camuflagem · Forno solar · Cata-vento gerador · Conta de luz
+- [Prancha 123](prancha-123.md): Arco-íris caseiro · Câmera escura · Disco de Newton · Telefone de lata · Xilofone de copos · Sal que dança
+- [Prancha 124](prancha-124.md): Pilha de limão · Eletroímã · Motor homopolar · Rótulo detetive · Prato colorido · Diário de água
+- [Prancha 125](prancha-125.md): Fenda dupla · Gêmeos no espaço · Buraco negro de lençol · Rios voadores · Plante uma árvore · Camadas da floresta
+- [Prancha 126](prancha-126.md): Ficha de animal · Visita ao zoológico · Pegadas · Ciclo do sapo · Sangue frio · Cobras do Brasil
+- [Prancha 127](prancha-127.md): Óculos de papelão · Filtro de AR · Museu em 360° · Regras do céu · Simulador de drone · Hélice de papel
+- [Prancha 128](prancha-128.md): Vídeo de 30 s · Efeito Kuleshov · Legenda e trilha · Roteiro de 1 minuto · Checklist de privacidade · Thumbnail
+- [Prancha 129](prancha-129.md): Episódio piloto · Vinheta · Entrevista · Mapa de metrô · Trem de papelão · Passeio de trem
+- [Prancha 130](prancha-130.md): LED que pisca · Sensor de luz · Circuito em papel · Mapa dos cabos · Pacotes humanos · Traceroute
+- [Prancha 131](prancha-131.md): Pintura rupestre · Ferramenta de pedra · Serra da Capivara · Escrita cuneiforme · Jogo de Ur · Base 60
+- [Prancha 132](prancha-132.md): Caderno do Da Vinci · Teto da Sistina · Perspectiva · Linha de montagem · Máquina a vapor · Trabalho infantil
+- [Prancha 133](prancha-133.md): Declaração da casa · Linha do tempo das revoluções · Música da revolução · Trégua de Natal · Mapa de 1914 e 1919 · Gripe espanhola
+- [Prancha 134](prancha-134.md): Cartaz de procurado · Mito e realidade · Laço · Olimpíada da família · Medalhistas brasileiros · Recorde pessoal
+- [Prancha 135](prancha-135.md): Pesagem do coração · Deus com cabeça de bicho · Olho de Hórus · Nó celta · Távola redonda · Espada na pedra
+- [Prancha 136](prancha-136.md): Conto de Anansi · Máscara africana · Contadores de histórias · Zodíaco chinês · Dragão de papel · Lanterna da lua
+- [Prancha 137](prancha-137.md): Bestiário · Dragão em massinha · Dragões pelo mundo · 30 artigos · Herói dos direitos · Acessibilidade
+- [Prancha 138](prancha-138.md): Regras invisíveis · Pesquisa de hábitos · Grupos da escola · Verdade ou mentira · Tabela verdade · Mastermind de papel
+- [Prancha 139](prancha-139.md): Praça ideal · Contagem de tráfego · Cidade de sucata · Campanha de doação · Carta para idosos · Mutirão
+- [Prancha 140](prancha-140.md): Análise de comercial · Campanha do bem · Marca própria · Calendário de festas · Arquitetura sagrada · Respeito na prática
+- [Prancha 141](prancha-141.md): 20 palavras · Receita francesa · Música francesa · Gestos italianos · Massa e vocabulário · Sobrenome italiano
+- [Prancha 142](prancha-142.md): Palavras compostas · Conto no original · Contar até 20 · Hangul em 1 dia · Seu nome em coreano · Kimbap
+- [Prancha 143](prancha-143.md): Quatro tons · Ideogramas que contam histórias · Contar com a mão · Raízes latinas · Lema da família · Nomes científicos
+- [Prancha 144](prancha-144.md): Escultura em sabão · Arame e silhueta · Papel machê · Camadas · Releitura digital · Paleta limitada
+- [Prancha 145](prancha-145.md): Cicatriz falsa · Tela verde · Miniatura gigante · Pulseira de nome · Pulseira da amizade · Chaveiro de miçanga
+- [Prancha 146](prancha-146.md): Vitral de papel · Mosaico de tampinhas · Mosaico de ovo · Massinha andando · LEGO em ação · Objeto mágico
+- [Prancha 147](prancha-147.md): Acessório de EVA · Ficha de cosplay · Sessão de fotos · Fantoche de meia · Marionete de fio · Show de fantoches
+- [Prancha 148](prancha-148.md): Riff famoso · Árvore do rock · Banda de garagem · Blues de 12 compassos · Improviso · Playlist de jazz
+- [Prancha 149](prancha-149.md): Tema de game no instrumento · Trocar a trilha · Tema do herói · Ler partitura · Ritmo com palmas · Acorde maior e menor
+- [Prancha 150](prancha-150.md): Primeiras notas · Flauta de canudo · Música do Zelda · Três sons básicos · Grave e sobreponha · Batalha amistosa
+- [Prancha 151](prancha-151.md): Triângulo · Passo do forró · Sombrinha de frevo · Salto em distância · Revezamento · Arremesso de peso
+- [Prancha 152](prancha-152.md): Rolamento · Prancha · Sequência de solo · Ginga · Música da roda · Roda
+- [Prancha 153](prancha-153.md): Arremesso com salto · Passe em movimento · Regras em 1 página · Aterrissagem · Equilíbrio no meio-fio · Circuito de praça
+- [Prancha 154](prancha-154.md): Bola na parede · Mira · Pontuação · Goalball · Bocha · Atletas brasileiros
+- [Prancha 155](prancha-155.md): Aula de stand up · Barco de garrafa · Isaquias Queiroz · Truco · Paciência real · Probabilidade do baralho
+- [Prancha 156](prancha-156.md): Go 9x9 · Torneio de damas · Reversi de papel · Diário de estratégia · Wargame de papel · Recursos limitados
+- [Prancha 157](prancha-157.md): Rota real · Painel de cockpit · Da tela à vida · Livro-jogo · História no Twine · Analise uma escolha
+- [Prancha 158](prancha-158.md): Clássico em 1 mês · Clássico moderno · Capa nova · Insultos shakespearianos · Cena em 2 versões · Frases famosas
+- [Prancha 159](prancha-159.md): Mapa de autores · História única · Conto de Mia Couto · Realismo mágico · Mafalda · Poema de Neruda
+- [Prancha 160](prancha-160.md): Haicai de estação · Café e viagem no tempo · Clube de leitura · Tirinha de 3 quadros · Crônica do cotidiano · Stand-up de 2 minutos
+- [Prancha 161](prancha-161.md): E se...? · Resenha de 1 página · Explique para uma criança · Suporte de planta · Tear de papelão · Chaveiro de nós
+- [Prancha 162](prancha-162.md): Pipa de papel de seda · Bilboquê de garrafa · Brincadeira dos avós · Hambúrguer de grão-de-bico · Feira das cores · Semana sem carne
+- [Prancha 163](prancha-163.md): Chá de ervas · Coado no pano · Rota do café · Terrário aberto de suculentas · Ciclo da água fechado · Mini cenário
+- [Prancha 164](prancha-164.md): Nós de pesca · Pesque e solte · Peixes do Brasil · Aula de equitação · Linguagem do cavalo · Desenho de anatomia
+- [Prancha 165](prancha-165.md): Mapa dos parques · Roteiro de visita · Biomas · Do campo à mesa · Visita a sítio · Manteiga caseira
+- [Prancha 166](prancha-166.md): Chuva de meteoros · Estrelas do Cruzeiro · Constelações indígenas · Mochila de emergência · Prédio antissísmico · Furacão na garrafa
+- [Prancha 167](prancha-167.md): Tábua de marés · Poças de maré · Castelo de areia · Folha de expressões · Personagem de 3 formas · Poses com bonecos-palito
+- [Prancha 168](prancha-168.md): Poema de 3 minutos · Ritmo da fala · Sarau em casa · Abrigo de galhos · Filtro de água · Regra dos 3
+- [Prancha 169](prancha-169.md): Bordas primeiro · Quebra-cabeça próprio · Corrida contra o tempo · Linha do tempo de um fandom · Fanart · Quiz de fã
+- [Prancha 170](prancha-170.md): Alfaia de balde · Mapa dos ritmos · Chocalho de garrafa · Leitor de tela · Invenção acessível · Braille
+- [Prancha 171](prancha-171.md): Museu de brinquedos · Jogo de Senet · Brinquedo do futuro · Desafio sem descartável · Feira de troca · Vida de uma camiseta
+- [Prancha 172](prancha-172.md): Filme mudo · Década por filme · Taumatrópio · Fractal de papel · Espirais na natureza · Simetria

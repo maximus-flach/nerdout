@@ -11,7 +11,7 @@ Painéis:
 3. Cartões da casa — cena: Criar cartões ilustrados de objetos da casa (materiais: Papel; lápis). Tema: Idiomas.
 4. Storyboard em 6 quadros — cena: Transformar uma cena em storyboard de seis quadros (materiais: Papel; lápis). Tema: Fazer cinema e vídeo.
 5. Estruturas de papel — cena: Dobrar estruturas de papel para uma maquete (materiais: Papel; régua). Tema: Arquitetura.
-6-6. Painéis vazios em creme liso.
+6. Constelações de papel — cena: Desenhe 5 constelações e encontre-as no céu numa noite limpa (materiais: Papel; app de céu). Tema: Astronomia.
 ```
 
 Arquivos gerados:
@@ -20,3 +20,4 @@ Arquivos gerados:
 - painel 3 → public/art/atividades/act-oficina-idiomas-1.webp
 - painel 4 → public/art/atividades/act-oficina-cinema-1.webp
 - painel 5 → public/art/atividades/act-oficina-arquitetura-1.webp
+- painel 6 → public/art/atividades/act-astronomia-5.webp
