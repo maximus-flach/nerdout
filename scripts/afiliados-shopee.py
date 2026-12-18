@@ -115,6 +115,9 @@ P = {
 import sys as _sys; _sys.path.insert(0, str(Path(__file__).parent))
 from afiliados_extra import P2, MAT
 P.update({k: v for k, v in P2.items() if k in NAME})
+from afiliados_extra2 import P3
+for _k, _v in P3.items():  # completar kits com poucos produtos (sem repetir nome)
+    if _k in P: P[_k] = P[_k] + [x for x in _v if x[0] not in {y[0] for y in P[_k]}]
 missing = [s for s in NAME if s not in P]
 assert not missing, missing
 
@@ -231,6 +234,8 @@ def _acts():
         if got: out[a["id"]] = got[:4]
     return out
 shop["acts"] = _acts()
+# videogames com mídia física em console (Wikidata P400 + P437, ver scripts/shop-videogames-fisicos.json)
+shop["items"].update(json.loads((ROOT / "app/scripts/shop-videogames-fisicos.json").read_text(encoding="utf-8")))
 try:
     shop["items"].update(json.loads((ROOT / "app/src/data/shop-videogames.json").read_text(encoding="utf-8")))
 except FileNotFoundError: pass

@@ -5,12 +5,14 @@ import {calendarDay} from '@/lib/day';
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { getItem, KIND_ICON } from "@/lib/catalog";
+import { getItem } from "@/lib/catalog";
 import { activityEditorialMedia, interestMedia, missionMedia } from "@/lib/editorial-media";
 import { COMMITMENTS } from "@/lib/personalization";
 import { DEFAULT_CONTEXT, journeyDays, suggestActions, universeMap, type ActionContext, type ActionSuggestion } from "@/lib/next-action";
 import { setState, useAppState, type State } from "@/lib/store";
 import { ExplorationPhoto } from "./ExplorationPhoto";
+import { Obj3D } from "@/components/Obj3D";
+import { KIND_OBJ } from "@/lib/objetos";
 
 const link = "action-cta inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 font-bold";
 const compact = "action-chip min-h-11 rounded-full border border-white/25 px-3 py-1.5 text-sm";
@@ -29,7 +31,7 @@ export function Suggestion({ suggestion: { item, minutes, reason }, onStart, sta
   return <article className="action-result flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-card">
     <div className="relative aspect-[2.45] overflow-hidden bg-card2">
       {src && !broken ? <Image src={src} fill alt="" sizes="(min-width: 768px) 340px, 90vw" className="object-cover" onError={() => setBroken(true)} />
-        : <span aria-hidden className="grid h-full place-items-center text-5xl">{KIND_ICON[item.kind]}</span>}
+        : <span className="grid h-full place-items-center"><Obj3D name={KIND_OBJ[item.kind]} size={72} /></span>}
     </div>
     <div className="flex flex-1 flex-col items-start gap-2 p-3.5">
       <h3 className="font-bold leading-tight">{item.title}</h3>

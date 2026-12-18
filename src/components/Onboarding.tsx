@@ -6,12 +6,14 @@ import { useRouter } from "next/navigation";
 import { getInterest, searchInterests } from "@/lib/catalog";
 import { isAdultText, resolveTopic } from "@/lib/engine";
 import { ageFloor, setState, type AgeBand, type State, type TopicRef } from "@/lib/store";
-import { BASELINES, COHORTS, COMMITMENTS, EXPLORATION, GOALS, MINUTES, OBSTACLES, ORIGINS, SATISFACTION, UTM_KEYS, sanitizePersonalization, sanitizeUtm, type Personalization } from "@/lib/personalization";
+import { UTM_KEYS, sanitizePersonalization, sanitizeUtm, type Personalization } from "@/lib/personalization";
 import { DEFAULT_CONTEXT, suggestActions, universeMap } from "@/lib/next-action";
 import { useClock } from "@/lib/use-clock";
 import { Logo } from "./Brand";
 import { interestMedia } from "@/lib/editorial-media";
-import { ExplorationPhoto } from "./ExplorationPhoto";
+import { Obj3D } from "./Obj3D";
+import { categoryObj, type Objeto } from "@/lib/objetos";
+import { AGE_BANDS, OPT, countFor, pickable, PICK_CATEGORIES, type Opt } from "@/lib/onboarding";
 import { Suggestion, UniverseLinks } from "./NextAction";
 
 const KEY = "nerdout:onboarding-draft";
@@ -25,10 +27,10 @@ const questions = {
   8: "Quanto tempo cabe no seu dia?", 9: "Como você prefere explorar?",
   10: "Quantos dias de prática?", 11: "Como você conheceu o NerdOut?",
 } as Record<number, string>;
-const option = "min-h-12 rounded-xl border border-white/25 px-4 py-3 text-left aria-pressed:border-roxo-claro aria-pressed:bg-roxo hover:border-white";
-const firstInterests = ["astronomia", "desenho", "observacao-aves", "poesia", "xadrez", "robotica"];
-const formatPhotos = ["cinema", "poesia", "desenho", "xadrez", "jogos-tabuleiro", "robotica"];
-const primary = "action-cta rounded-full inline-flex min-h-12 items-center justify-center px-5 py-3 text-center font-semibold text-white";
+const option = "ob-option";
+const HERO: Objeto[] = ["livro", "controle", "frasco", "fone", "paleta", "bola", "foguete", "violao"];
+const LOGO = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/art/objetos3d/logo.webp`;
+const primary = "ob-cta";
 const secondary = "inline-flex min-h-12 items-center justify-center px-3 py-2 underline";
 
 function loadDraft(key: string): Draft {
@@ -66,6 +68,7 @@ export function Onboarding({ state, adjusting = false, onExit, draftOwner }: { s
   const [q, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [cat, setCat] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const step = resume ? 1 : draft.step;
   const a = draft.answers;
@@ -83,10 +86,13 @@ export function Onboarding({ state, adjusting = false, onExit, draftOwner }: { s
     requestAnimationFrame(() => heading.current?.focus());
   }
   const update = (patch: Partial<Personalization>) => save({ answers: { ...a, ...patch } });
-  const choice = <T extends string | number>(values: readonly T[], labels: readonly string[], selected: T | undefined | null, choose: (value: T) => void) =>
-    values.map((value, i) => <button key={value} type="button" className={option} aria-pressed={selected === value} onClick={() => choose(value)}>{labels[i]}</button>);
-  const multi = <T extends string>(values: readonly T[], labels: readonly string[], selected: readonly T[] = [], choose: (values: T[]) => void) =>
-    values.map((value, i) => <button key={value} type="button" className={option} aria-pressed={selected.includes(value)} onClick={() => choose(selected.includes(value) ? selected.filter((entry) => entry !== value) : [...selected, value])}>{labels[i]}</button>);
+  const card = (o: Opt<string | number>, on: boolean, click: () => void, i: number) => <button key={String(o.v)} type="button" className={option} aria-pressed={on} onClick={click} style={{ animationDelay: `${i * 45}ms` }}>
+    <Obj3D name={o.obj} size={52} className="ob-option-obj" /><span className="min-w-0 flex-1"><span className="block font-semibold leading-tight">{o.label}</span>{o.sub && <span className="block text-sm text-white/65">{o.sub}</span>}</span>
+    <span className="ob-check" aria-hidden>{on ? "✓" : ""}</span></button>;
+  const choice = <T extends string | number>(opts: Opt<T>[], selected: T | undefined | null, choose: (value: T) => void) =>
+    opts.map((o, i) => card(o as Opt<string | number>, selected === o.v, () => choose(o.v), i));
+  const multi = <T extends string>(opts: Opt<T>[], selected: readonly T[] = [], choose: (values: T[]) => void) =>
+    opts.map((o, i) => card(o as Opt<string | number>, selected.includes(o.v), () => choose(selected.includes(o.v) ? selected.filter((entry) => entry !== o.v) : [...selected, o.v]), i));
 
   async function addTopic() {
     if (!q.trim() || busy || draft.topics.length >= 20) return;
@@ -105,7 +111,7 @@ export function Onboarding({ state, adjusting = false, onExit, draftOwner }: { s
   }
 
   const picked = draft.picked.filter((slug) => (getInterest(slug)?.minAge ?? 99) <= floor);
-  const available = step === 7 ? [...new Set([...picked, ...(q.trim() ? searchInterests(q).map(({ slug }) => slug) : firstInterests).filter((slug) => (getInterest(slug)?.minAge ?? 99) <= floor).slice(0, 18)])] : [];
+  const available = step === 7 ? (q.trim() ? searchInterests(q).map(({ slug }) => slug).filter((slug) => (getInterest(slug)?.minAge ?? 99) <= floor).slice(0, 24) : pickable(cat, floor).map(({ slug }) => slug)) : [];
   const topics = draft.topics.filter((topic) => draft.age === "18+" || !isAdultText(topic.title));
   const formats = (a.exploration ?? []).flatMap((value) => value === "book" ? ["book", "read"] : value === "projects" ? ["activity"] : value === "people" ? [] : [value]);
   const profile: State = {
@@ -148,16 +154,25 @@ export function Onboarding({ state, adjusting = false, onExit, draftOwner }: { s
 
   return <main className="mx-auto max-w-3xl">
     <header className="flex flex-wrap items-center justify-between gap-2"><Logo /><Link href="/entrar/" className={secondary}>Entrar e restaurar</Link></header>
-    <div className="my-6">
-      <p className="mb-2 text-sm text-white/75">Etapa {step} de 12</p>
-      <div className="grid grid-cols-12 gap-1.5" aria-hidden>{Array.from({ length: 12 }, (_, i) => <span key={i} className={`h-1.5 rounded-full ${i < step ? "bg-roxo-claro" : "bg-white/15"}`} />)}</div>
-    </div>
-    <section className="onboarding-panel">
-      {step === 1 && <ExplorationPhoto slugs={firstInterests.slice(0, 3)} />}
-      <h1 ref={heading} tabIndex={-1} className="display text-3xl leading-tight md:text-4xl">{title}</h1>
+    {step > 1 && <div className="my-5 flex items-center gap-3">
+      <button type="button" className="ob-back" onClick={() => move(step - 1)} aria-label="Voltar">←</button>
+      <div className="ob-progress" role="progressbar" aria-label={`Etapa ${step} de 12`} aria-valuemin={1} aria-valuemax={12} aria-valuenow={step}><i style={{ width: `${(step / 12) * 100}%` }} /></div>
+      <span className="label text-[11px] text-white/60">{step}/12</span>
+    </div>}
+    <section className={step === 1 ? "ob-hero" : "onboarding-panel ob-panel"} key={step}>
+      {step === 1 && <div className="ob-orbit" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="ob-orbit-logo" src={LOGO} alt="" />
+        {HERO.map((o, i) => <span key={o} className="ob-orbit-item" style={{ "--a": `${(i / HERO.length) * 360}deg`, "--d": `${i * 0.06}s` } as React.CSSProperties}><Obj3D name={o} size={64} /></span>)}
+      </div>}
+      {step > 1 && <div className="ob-mascot">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LOGO} alt="" className="ob-mascot-face" />
+        <h1 ref={heading} tabIndex={-1} className="ob-bubble display">{title}</h1></div>}
+      {step === 1 && <h1 ref={heading} tabIndex={-1} className="display mt-6 text-center text-4xl leading-none md:text-6xl">{title}</h1>}
       {step === 1 ? <>
-        <p className="mt-2 text-white/80">Encontre algo para fazer hoje. Comece sem conta.</p>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <p className="mt-3 text-center text-lg text-white/80">Mais de 250 temas para fazer, ler, jogar e criar. Comece sem conta.</p>
+        <div className="mt-6 flex flex-col items-center gap-3">
           <button className={primary} onClick={() => move(resume ? draft.step : 2)}>{resume ? "Retomar de onde parei" : "Começar"}</button>
           <Link href="/entrar/#backup" className={secondary}>Restaurar um backup</Link>
           {onExit && <button className={secondary} onClick={onExit}>Voltar ao início</button>}
@@ -187,32 +202,32 @@ export function Onboarding({ state, adjusting = false, onExit, draftOwner }: { s
           {q.trim() && <button className={secondary} onClick={addTopic} disabled={busy}>Buscar tema aberto</button>}
           {message && <p className="w-full text-sm" role="status">{message}</p>}
         </div>}
-        <div className={`mt-4 grid gap-2 ${step === 7 || step === 9 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-          {step === 2 && choice(COHORTS, ["Menor de 18", "18–24", "25–34", "35–44", "45+", "Prefiro não responder"], a.ageCohort,
+        {step === 7 && !q.trim() && <div className="ob-cats no-scrollbar" role="tablist" aria-label="Categorias">
+          <button type="button" role="tab" aria-selected={!cat} className="ob-cat" onClick={() => setCat(null)}><Obj3D name="estrela" size={34} />Populares</button>
+          {PICK_CATEGORIES.filter((c) => countFor(c, floor)).map((c) => <button key={c} type="button" role="tab" aria-selected={cat === c} className="ob-cat" onClick={() => setCat(c)}><Obj3D name={categoryObj(c)} size={34} />{c}<span className="ob-cat-n">{countFor(c, floor)}</span></button>)}
+        </div>}
+        {step === 7 && picked.length > 0 && <p className="mt-3 text-sm text-roxo-claro" role="status">{picked.length} {picked.length === 1 ? "tema escolhido" : "temas escolhidos"}</p>}
+        <div className={`mt-4 grid gap-2.5 ${step === 7 ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "sm:grid-cols-2"}`}>
+          {step === 2 && choice(OPT.cohort, a.ageCohort,
             (ageCohort) => save({ age: ageCohort === "under18" || ageCohort === "unknown" ? null : "18+", answers: { ...a, ageCohort } }))}
-          {step === 3 && choice(BASELINES, ["Menos de 1 h", "1 a 3 h", "3 a 5 h", "5 a 7 h", "Mais de 7 h", "Não sei"], a.baseline?.range, (range) => update({ baseline: { range, declaredAt: now } }))}
-          {step === 4 && choice(SATISFACTION, ["Quero mudar bastante", "Depende do dia", "Gosto de como está"], a.satisfaction, (satisfaction) => update({ satisfaction }))}
-          {step === 5 && multi(OBSTACLES, ["Pouco tempo", "Orçamento apertado", "Faltam materiais", "Falta companhia", "É difícil manter o ritmo", "Não sei por onde começar", "Ainda não sei do que gosto", "Acabo rolando as redes sociais"], a.obstacles, (obstacles) => update({ obstacles }))}
-          {step === 6 && multi(GOALS, ["Sair da tela", "Aprender pela prática", "Criar projetos", "Relaxar", "Fazer coisas em companhia", "Rolar menos as redes sociais", "Ganhar conhecimento", "Descobrir novos interesses", "Criar uma rotina"], a.goals, (goals) => update({ goals }))}
-          {step === 7 && available.map((slug) => <PhotoChoice key={slug} slug={slug} label={getInterest(slug)!.name} selected={picked.includes(slug)}
+          {step === 3 && choice(OPT.baseline, a.baseline?.range, (range) => update({ baseline: { range, declaredAt: now } }))}
+          {step === 4 && choice(OPT.satisfaction, a.satisfaction, (satisfaction) => update({ satisfaction }))}
+          {step === 5 && multi(OPT.obstacles, a.obstacles, (obstacles) => update({ obstacles }))}
+          {step === 6 && multi(OPT.goals, a.goals, (goals) => update({ goals }))}
+          {step === 7 && available.map((slug, i) => <PhotoChoice key={slug} slug={slug} i={i} label={getInterest(slug)!.name} selected={picked.includes(slug)}
             onClick={() => save({ picked: picked.includes(slug) ? picked.filter((entry) => entry !== slug) : [...picked, slug] })} />)}
           {step === 7 && topics.map((topic) => <button className={option} key={topic.title} aria-pressed onClick={() => save({ topics: draft.topics.filter((entry) => entry.title !== topic.title) })}>{topic.title} ×</button>)}
-          {step === 8 && choice(MINUTES, ["5 min", "15 min", "30 min", "60 min", "Mais de 60 min"], a.dailyMinutes, (dailyMinutes) => update({ dailyMinutes }))}
-          {step === 9 && EXPLORATION.map((value, index) => <PhotoChoice key={value} slug={formatPhotos[index]}
-            label={["Vídeos", "Livros e artigos", "Mão na massa", "Jogos", "Missões com outras pessoas", "Projetos"][index]}
-            selected={a.exploration?.includes(value) ?? false} onClick={() => {
-              const selection = a.exploration ?? [];
-              update({ exploration: selection.includes(value) ? selection.filter((entry) => entry !== value) : [...selection, value] });
-            }} />)}
-          {step === 10 && choice(COMMITMENTS, ["2 dias", "5 dias", "7 dias", "14 dias"], a.commitment, (commitment) => update({ commitment }))}
-          {step === 11 && choice(ORIGINS, ["Instagram", "TikTok", "YouTube", "Dev Maximus", "Google", "Amigos", "Outro"], a.acquisition?.manual, (manual) => update({ acquisition: { ...a.acquisition, manual } }))}
+          {step === 8 && choice(OPT.minutes, a.dailyMinutes, (dailyMinutes) => update({ dailyMinutes }))}
+          {step === 9 && multi(OPT.exploration, a.exploration, (exploration) => update({ exploration }))}
+          {step === 10 && choice(OPT.commitment, a.commitment, (commitment) => update({ commitment }))}
+          {step === 11 && choice(OPT.origin, a.acquisition?.manual, (manual) => update({ acquisition: { ...a.acquisition, manual } }))}
         </div>
         {step === 2 && a.ageCohort === "under18" && <fieldset className="mt-5">
           <legend className="mb-2 font-semibold">Qual faixa se aplica a você?</legend>
-          <div className="grid gap-2 sm:grid-cols-2">{choice(["below11", "11-12", "13-15", "16-17"] as const, ["Menos de 11", "11–12", "13–15", "16–17"], draft.age === "18+" ? null : draft.age, (age) => save({ age }))}</div>
+          <div className="grid gap-2 sm:grid-cols-2">{choice(AGE_BANDS, draft.age === "18+" ? null : draft.age, (age) => save({ age }))}</div>
         </fieldset>}
         {step === 10 && <p className="mt-3 text-sm text-white/75">Cada dia com atividade concluída conta.</p>}
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="ob-actions">
           <button className={primary} disabled={busy || step === 2 && !hasAge || step === 8 && !a.dailyMinutes} onClick={() => move(step + 1)}>{step === 7 && !picked.length && !topics.length ? "Me ajude a descobrir" : step === 11 ? "Montar meu universo" : "Continuar"}</button>
           {skip && <button className={secondary} onClick={() => move(step + 1, { answers: { ...a, ...skip } })}>{step === 10 ? "Decidir depois" : "Pular"}</button>}
           <button className={secondary} disabled={busy} onClick={() => move(step - 1)}>Voltar</button>
@@ -222,10 +237,13 @@ export function Onboarding({ state, adjusting = false, onExit, draftOwner }: { s
   </main>;
 }
 
-function PhotoChoice({ slug, label, selected, onClick }: { slug: string; label: string; selected: boolean; onClick: () => void }) {
+function PhotoChoice({ slug, label, selected, onClick, i = 0 }: { slug: string; label: string; selected: boolean; onClick: () => void; i?: number }) {
   const photo = interestMedia(slug);
-  return <button type="button" className="photo-choice" aria-pressed={selected} onClick={onClick}>
-    {photo && <span className="photo-choice-image"><Image src={photo} fill sizes="(min-width: 640px) 230px, 45vw" alt="" className="object-cover" /></span>}
-    <span className="photo-choice-label">{label}<span aria-hidden>{selected ? "✓" : "+"}</span></span>
+  const cat = getInterest(slug)?.category ?? "";
+  return <button type="button" className="ob-photo" aria-pressed={selected} onClick={onClick} style={{ animationDelay: `${Math.min(i, 16) * 30}ms` }}>
+    {photo && <span className="ob-photo-img"><Image src={photo} fill sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 46vw" alt="" className="object-cover" /></span>}
+    <Obj3D name={categoryObj(cat)} size={38} className="ob-photo-obj" />
+    <span className="ob-photo-check" aria-hidden>{selected ? "✓" : "+"}</span>
+    <span className="ob-photo-label">{label}</span>
   </button>;
 }

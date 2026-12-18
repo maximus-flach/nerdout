@@ -3,7 +3,7 @@ import { useEffect, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { interestMedia } from "@/lib/editorial-media";
-import { getInterest, getItem, codeFor, interestIndex, statusWords, KIND_LABEL, SECTIONS, type Item, type Kind } from "@/lib/catalog";
+import { getInterest, getItem, interestIndex, statusWords, KIND_LABEL, SECTIONS, type Item, type Kind } from "@/lib/catalog";
 import { useAppState, toggleInterest, visitInterest, lessOf } from "@/lib/store";
 import { allowedItem, allowedInterest, coverItems } from "@/lib/reco";
 import { Art } from "@/components/Cards";
@@ -12,6 +12,8 @@ import { InterestTile } from "@/components/Interest";
 import { BackButton, Loading } from "@/components/Loading";
 import { SectionTitle } from "@/components/Brand";
 import { KitShop } from "@/components/KitShop";
+import { Obj3D } from "@/components/Obj3D";
+import { categoryObj } from "@/lib/objetos";
 import { workshopPicks } from "@/lib/workshop";
 
 /** inclinação e desnível de cada capa da colagem */
@@ -61,7 +63,7 @@ export function InterestView({ slug }: { slug: string }) {
       <section className="rise brut-roxo relative p-5 md:p-8 lg:p-10">
         <div className="label flex justify-between text-[10px]">
           <span className="text-white">Kit de Início · Nº {interestIndex(slug)}</span>
-          <span>{codeFor(i.category)} / {i.category}</span>
+          <span className="inline-flex items-center gap-1.5"><Obj3D name={categoryObj(i.category)} size={28} />{i.category}</span>
         </div>
         <div className={covers.length ? "grid min-w-0 items-center gap-x-10 lg:grid-cols-2" : ""}>
         <div className="min-w-0 [container-type:inline-size]">

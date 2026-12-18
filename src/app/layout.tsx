@@ -8,6 +8,7 @@ import { SwRegister } from "@/components/SwRegister";
 import { AccountSync } from "@/components/AccountSync";
 import { SyncNotice } from "@/components/AccountBar";
 import { Toast } from "@/components/Toast";
+import { Intro } from "@/components/Intro";
 import { WrappedPopup } from "@/components/WrappedPopup";
 import { LegalFooter, StorageNotice } from "@/components/Legal";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR" className={`h-full ${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="grain min-h-full overflow-x-hidden font-sans">
+        <Intro />
         <a href="#conteudo" className="skip label">Pular para o conteúdo</a>
         <Nav />
         <WrappedPopup />

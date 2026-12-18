@@ -7,6 +7,8 @@ import { useAccount } from "@/lib/account";
 import { getProfile, type SocialProfile } from "@/lib/social";
 import { Logo } from "./Brand";
 import { Avatar } from "./Avatars";
+import { Obj3D } from "@/components/Obj3D";
+import { NAV_OBJ } from "@/lib/objetos";
 
 const TABS = [
   { href: "/", label: "Início", glyph: "◧" },
@@ -67,7 +69,7 @@ export function Nav() {
                   <li key={t.href}>
                     <Link href={t.href} aria-current={on ? "page" : undefined}
                       className={`label flex min-h-11 items-center gap-2 border-b-2 px-2 text-[11px] transition lg:px-4 ${on ? "border-roxo-claro text-white" : "border-transparent text-white/70 hover:border-white/40 hover:text-white"}`}>
-                      <span aria-hidden className="hidden text-base leading-none lg:inline">{t.glyph}</span>{t.label}
+                      <Obj3D name={NAV_OBJ[t.href]} size={26} className="hidden lg:inline-block" />{t.label}
                     </Link>
                   </li>
                 );
@@ -87,7 +89,7 @@ export function Nav() {
               <li key={t.href} className="border-r border-white/15 last:border-r-0">
                 <Link href={t.href} aria-current={on ? "page" : undefined}
                   className={`flex min-h-14 flex-col items-center justify-center gap-0.5 ${on ? "bg-roxo text-white" : "text-white/60"}`}>
-                  <span className="text-lg leading-none" aria-hidden>{t.glyph}</span>
+                  <Obj3D name={NAV_OBJ[t.href]} size={on ? 30 : 26} className="transition-all" />
                   <span className="label" style={{ fontSize: 10, letterSpacing: 0 }}>{t.label}</span>
                 </Link>
               </li>

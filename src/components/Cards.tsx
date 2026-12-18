@@ -2,10 +2,12 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import Link from "next/link";
-import { KIND_ICON, KIND_LABEL, statusWords, getItem, type Item } from "@/lib/catalog";
+import { KIND_LABEL, statusWords, getItem, type Item } from "@/lib/catalog";
 import { useAppState, setItemStatus, type Status } from "@/lib/store";
 import { ActivityTile } from "./ActivityCards";
 import { interestMedia } from "@/lib/editorial-media";
+import { Obj3D } from "@/components/Obj3D";
+import { KIND_OBJ } from "@/lib/objetos";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const src = (u: string) => (u.startsWith("http") ? u : `${base}/${u}`);
@@ -27,13 +29,13 @@ export function Art({ item, className = "", rounded = false }: { item: Item; cla
     <div className={`art-fallback relative overflow-hidden border-2 border-white bg-card2 ${rounded ? "rounded-full" : ""} ${className}`}>
       <img src={fallback} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" aria-hidden />
-      <span className="absolute left-1.5 top-1 text-lg leading-none" aria-hidden>{KIND_ICON[item.kind]}</span>
+      <Obj3D name={KIND_OBJ[item.kind]} size={30} className="absolute left-1 top-1 drop-shadow" />
       <span className="display absolute inset-x-1.5 bottom-1.5 line-clamp-4 break-words text-[13px] leading-[1] text-white">{item.title}</span>
     </div>
   );
   return (
     <div className={`relative flex flex-col justify-between overflow-hidden border-2 border-white bg-roxo p-2 ${rounded ? "rounded-full" : ""} ${className}`}>
-      <span className="text-lg leading-none text-black" aria-hidden>{KIND_ICON[item.kind]}</span>
+      <Obj3D name={KIND_OBJ[item.kind]} size={34} />
       <span className="display line-clamp-4 break-words text-[13px] leading-[1] text-white">{item.title}</span>
     </div>
   );
@@ -191,7 +193,7 @@ export function ItemRow({ item, sub }: { item: Item; sub?: string }) {
         <Art item={item} rounded={item.kind === "channel"} className={item.kind === "video" ? "aspect-video w-24" : item.kind === "podcast" || item.kind === "channel" ? "h-16 w-16" : "h-20 w-14"} />
       </CardLink>
       <CardLink item={item} className="min-w-0 flex-1">
-        <p className="label text-[9px] text-roxo-claro">{KIND_ICON[item.kind]} {item.format ?? KIND_LABEL[item.kind]}</p>
+        <p className="label flex items-center gap-1 text-[9px] text-roxo-claro"><Obj3D name={KIND_OBJ[item.kind]} size={18} />{item.format ?? KIND_LABEL[item.kind]}</p>
         <h3 className="line-clamp-2 text-[14px] font-semibold leading-tight">{item.title}</h3>
         {sub && <p className="truncate text-[12px] text-muted">{sub}</p>}
       </CardLink>
