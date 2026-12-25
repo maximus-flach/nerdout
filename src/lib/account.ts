@@ -19,8 +19,8 @@ function writeLocal(key: string, value: string) {
 
 
 
-export const SUPABASE_URL = "https://rzelhrnqraeosbdhnwka.supabase.co";
-export const SUPABASE_KEY = "sb_publishable_kpCziwJCODdEvnVu5GYJXg_miT5x_CK";
+export const SUPABASE_URL = "https://dyoytvyimllmwocsohbh.supabase.co";
+export const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR5b3l0dnlpbWxsbXdvY3NvaGJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMjQwNDksImV4cCI6MjExMzgwMDA0OX0.y_3xEp0PGpgE9caMHKH9o46a81HZtLvVW-ulht8tEzA";
 
 let client: SupabaseClient | null = null;
 export function supabase(): SupabaseClient {
